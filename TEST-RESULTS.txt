@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 11589,
-  "passed": 11589,
+  "tests": 11704,
+  "passed": 11704,
   "failed": [],
   "results": [
+    {
+      "name": "example-383",
+      "passed": true
+    },
+    {
+      "name": "missing-383",
+      "passed": true
+    },
     {
       "name": "example-755",
       "passed": true
@@ -46361,6 +46369,458 @@
     },
     {
       "name": "bulk-retail-reject-{\"offers\":\"A | 1 | 1 | 1 | 0\\nA | 2 | 2 | 1 | 0\"}",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-open-items-first",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-15",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-16",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-17",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-18",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-19",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-20",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-21",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-22",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-23",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-24",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-25",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-26",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-27",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-28",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-29",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-30",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-31",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-32",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-33",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-34",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-35",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-36",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-37",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-38",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-39",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-40",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-41",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-42",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-43",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-44",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-45",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-46",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-47",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-48",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-49",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-50",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-51",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-52",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-53",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-54",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-55",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-56",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-57",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-58",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-59",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-60",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-61",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-62",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-63",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-64",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-65",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-66",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-67",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-68",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-69",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-70",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-71",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-72",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-73",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-74",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-75",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-76",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-77",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-78",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-79",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-80",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-81",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-82",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-83",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-84",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-85",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-86",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-87",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-88",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-89",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-90",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-91",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-92",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-93",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-94",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-95",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-96",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-97",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-98",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-99",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-100",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-101",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-102",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-103",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-104",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-105",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-106",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-107",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-108",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-109",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-110",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-111",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-112",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-113",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-114",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-115",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-116",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-117",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-118",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-119",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reserve-and-pauses-120",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-uncontained-blocks-new",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reject-{\"budget\":\"121\"}",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reject-{\"reserve\":\"120\"}",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reject-{\"block\":\"0\"}",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reject-{\"zones\":\"A | مجهول | 1 | 1 | 1\"}",
+      "passed": true
+    },
+    {
+      "name": "wardrobe-session-reject-{\"zones\":\"A | لم تفتح | 0 | 1 | 1\"}",
       "passed": true
     }
   ]
