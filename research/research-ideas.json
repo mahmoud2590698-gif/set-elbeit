@@ -351,5 +351,14 @@
   "mapped_catalogue_ids": [],
   "mapped_extra_id": 1020,
   "note": "r/Emiratis, 2023-09-03"
+ },
+ {
+  "id": "R36",
+  "language": "ar",
+  "problem": "A person who just collected a rotating-savings payout (gam3eya) hesitates to spend most of it on a phone because the remaining months of installments would leave little each month; replies say to weigh the payout against the installment burden (post plus 4 of 10 comments shown, partial read)",
+  "source_url": "https://www.reddit.com/r/CAIRO/comments/1gkg3se/%D8%AF%D8%AE%D9%84%D8%AA_%D8%AC%D9%85%D8%B9%D9%8A%D8%A9/",
+  "mapped_catalogue_ids": [],
+  "mapped_extra_id": 1021,
+  "note": "r/CAIRO, 2024-11-05"
  }
 ]
