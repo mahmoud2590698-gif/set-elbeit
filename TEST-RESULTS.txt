@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 24720,
-  "passed": 24720,
+  "tests": 24788,
+  "passed": 24788,
   "failed": [],
   "results": [
+    {
+      "name": "example-320",
+      "passed": true
+    },
+    {
+      "name": "missing-320",
+      "passed": true
+    },
     {
       "name": "example-343",
       "passed": true
@@ -98885,6 +98893,270 @@
     },
     {
       "name": "room-checklist-reject-{\"rooms\":\"R | أ\\nR | ب\"}",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-1",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-2",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-3",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-4",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-5",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-6",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-7",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-8",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-9",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-10",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-11",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-12",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-13",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-14",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-15",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-16",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-17",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-18",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-19",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-20",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-21",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-22",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-23",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-24",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-25",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-26",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-27",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-28",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-29",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-30",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-31",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-32",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-33",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-34",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-35",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-36",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-37",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-38",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-39",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-40",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-41",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-42",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-43",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-44",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-45",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-46",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-47",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-48",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-49",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-50",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-51",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-52",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-53",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-54",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-55",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-56",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-57",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-58",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-59",
+      "passed": true
+    },
+    {
+      "name": "waiting-bank-subset-60",
+      "passed": true
+    },
+    {
+      "name": "waiting-no-repeat",
+      "passed": true
+    },
+    {
+      "name": "waiting-fewer-switches",
+      "passed": true
+    },
+    {
+      "name": "waiting-reject-{\"slots\":\"W | أ | 61 | جلوس\"}",
+      "passed": true
+    },
+    {
+      "name": "waiting-reject-{\"activities\":\"A | أ | 31 | جلوس | نعم | نعم\"}",
+      "passed": true
+    },
+    {
+      "name": "waiting-reject-{\"activities\":\"A | أ | 5 | مشي | نعم | نعم\"}",
+      "passed": true
+    },
+    {
+      "name": "waiting-reject-{\"activities\":\"A0 | أ | 1 | كلاهما | نعم | نعم\\nA1 | أ | 1 | كلاهما | نعم | نعم\\nA2 | أ | 1 | كلاهما | نعم | نعم\\nA3 | أ | 1 | كلاهما | نعم | نعم\\nA4 | أ | 1 | كلاهما | نعم | نعم\\nA5 | أ | 1 | كلاهما | نعم | نعم\\nA6 | أ | 1 | كلاهما | نعم | نعم\\nA7 | أ | 1 | كلاهما | نعم | نعم\\nA8 | أ | 1 | كلاهما | نعم | نعم\\nA9 | أ | 1 | كلاهما | نعم | نعم\\nA10 | أ | 1 | كلاهما | نعم | نعم\\nA11 | أ | 1 | كلاهما | نعم | نعم\\nA12 | أ | 1 | كلاهما | نعم | نعم\"}",
       "passed": true
     }
   ]
