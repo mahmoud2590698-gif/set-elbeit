@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 11923,
-  "passed": 11923,
+  "tests": 12030,
+  "passed": 12030,
   "failed": [],
   "results": [
+    {
+      "name": "example-756",
+      "passed": true
+    },
+    {
+      "name": "missing-756",
+      "passed": true
+    },
     {
       "name": "example-749",
       "passed": true
@@ -47697,6 +47705,426 @@
     },
     {
       "name": "fixed-variable-all-unknown-remain-visible",
+      "passed": true
+    },
+    {
+      "name": "gift-account-default-states",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-1",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-2",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-3",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-4",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-5",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-6",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-7",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-8",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-9",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-10",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-11",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-12",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-13",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-14",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-15",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-16",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-17",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-18",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-19",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-20",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-21",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-22",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-23",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-24",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-25",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-26",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-27",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-28",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-29",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-30",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-31",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-32",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-33",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-34",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-35",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-36",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-37",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-38",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-39",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-40",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-41",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-42",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-43",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-44",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-45",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-46",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-47",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-48",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-49",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-50",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-51",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-52",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-53",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-54",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-55",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-56",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-57",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-58",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-59",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-60",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-61",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-62",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-63",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-64",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-65",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-66",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-67",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-68",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-69",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-70",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-71",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-72",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-73",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-74",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-75",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-76",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-77",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-78",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-79",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-80",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-81",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-82",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-83",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-84",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-85",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-86",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-87",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-88",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-89",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-90",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-91",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-92",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-93",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-94",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-95",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-96",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-97",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-98",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-99",
+      "passed": true
+    },
+    {
+      "name": "gift-account-quantity-not-cost-multiplier-100",
+      "passed": true
+    },
+    {
+      "name": "gift-account-reject-{\"limit\":\"0.001\"}",
+      "passed": true
+    },
+    {
+      "name": "gift-account-reject-{\"gifts\":\"G | عينة | تم التسليم | 1 | 1 | 1 | 1 | 1 | 0\"}",
+      "passed": true
+    },
+    {
+      "name": "gift-account-reject-{\"gifts\":\"G | عينة | غير معروف | 1 | 1 | 1 | 1 | 1 | 1\"}",
+      "passed": true
+    },
+    {
+      "name": "gift-account-reject-{\"gifts\":\"G | عينة | مخطط | 1 | 1 | 0.5 | 1 | 1 | 1\"}",
       "passed": true
     }
   ]
