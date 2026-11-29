@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 20582,
-  "passed": 20582,
+  "tests": 20617,
+  "passed": 20617,
   "failed": [],
   "results": [
+    {
+      "name": "example-406",
+      "passed": true
+    },
+    {
+      "name": "missing-406",
+      "passed": true
+    },
     {
       "name": "example-434",
       "passed": true
@@ -82333,6 +82341,138 @@
     },
     {
       "name": "extended-bills-reject-{\"bills\":\"B1 | H1 | مرفق | 2026-12-01 | 1 | 2 | نشط\"}",
+      "passed": true
+    },
+    {
+      "name": "flat-visual-matrix-1",
+      "passed": true
+    },
+    {
+      "name": "flat-visual-matrix-2",
+      "passed": true
+    },
+    {
+      "name": "flat-visual-matrix-3",
+      "passed": true
+    },
+    {
+      "name": "flat-visual-matrix-4",
+      "passed": true
+    },
+    {
+      "name": "flat-visual-matrix-5",
+      "passed": true
+    },
+    {
+      "name": "flat-visual-matrix-6",
+      "passed": true
+    },
+    {
+      "name": "flat-visual-matrix-7",
+      "passed": true
+    },
+    {
+      "name": "flat-visual-matrix-8",
+      "passed": true
+    },
+    {
+      "name": "flat-visual-matrix-9",
+      "passed": true
+    },
+    {
+      "name": "flat-visual-matrix-10",
+      "passed": true
+    },
+    {
+      "name": "flat-visual-matrix-11",
+      "passed": true
+    },
+    {
+      "name": "flat-visual-matrix-12",
+      "passed": true
+    },
+    {
+      "name": "flat-visual-matrix-13",
+      "passed": true
+    },
+    {
+      "name": "flat-visual-matrix-14",
+      "passed": true
+    },
+    {
+      "name": "flat-visual-matrix-15",
+      "passed": true
+    },
+    {
+      "name": "flat-visual-matrix-16",
+      "passed": true
+    },
+    {
+      "name": "flat-visual-matrix-17",
+      "passed": true
+    },
+    {
+      "name": "flat-visual-matrix-18",
+      "passed": true
+    },
+    {
+      "name": "flat-visual-matrix-19",
+      "passed": true
+    },
+    {
+      "name": "flat-visual-matrix-20",
+      "passed": true
+    },
+    {
+      "name": "flat-visual-states-لم يرصد ظاهرًايحتاج مختصًا",
+      "passed": true
+    },
+    {
+      "name": "flat-visual-states-لم يرصد ظاهرًاطلب توضيح",
+      "passed": true
+    },
+    {
+      "name": "flat-visual-states-لم يرصد ظاهرًالا متابعة مسجلة",
+      "passed": true
+    },
+    {
+      "name": "flat-visual-states-لوحظيحتاج مختصًا",
+      "passed": true
+    },
+    {
+      "name": "flat-visual-states-لوحظطلب توضيح",
+      "passed": true
+    },
+    {
+      "name": "flat-visual-states-لوحظلا متابعة مسجلة",
+      "passed": true
+    },
+    {
+      "name": "flat-visual-states-تعذر الفحصيحتاج مختصًا",
+      "passed": true
+    },
+    {
+      "name": "flat-visual-states-تعذر الفحصطلب توضيح",
+      "passed": true
+    },
+    {
+      "name": "flat-visual-states-تعذر الفحصلا متابعة مسجلة",
+      "passed": true
+    },
+    {
+      "name": "flat-visual-reject-{\"date\":\"2026-02-30\"}",
+      "passed": true
+    },
+    {
+      "name": "flat-visual-reject-{\"rooms\":\"R1 | أ\\nR1 | ب\"}",
+      "passed": true
+    },
+    {
+      "name": "flat-visual-reject-{\"findings\":\"F | R1 | كهرباء | لوحظ | ملاحظة | يحتاج مختصًا\"}",
+      "passed": true
+    },
+    {
+      "name": "flat-visual-reject-{\"findings\":\"F | R1 | جدران | لوحظ | ملاحظة | يحتاج مختصًا\\nG | R1 | جدران | لوحظ | ملاحظة | يحتاج مختصًا\"}",
       "passed": true
     }
   ]
