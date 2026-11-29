@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 12893,
-  "passed": 12893,
+  "tests": 12962,
+  "passed": 12962,
   "failed": [],
   "results": [
+    {
+      "name": "example-690",
+      "passed": true
+    },
+    {
+      "name": "missing-690",
+      "passed": true
+    },
     {
       "name": "example-697",
       "passed": true
@@ -51577,6 +51585,274 @@
     },
     {
       "name": "partner-settlement-reject-{\"receipts\":\"R | صندوق | 999\"}",
+      "passed": true
+    },
+    {
+      "name": "packaging-default-review-gate",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-1-true",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-1-false",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-2-true",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-2-false",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-3-true",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-3-false",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-4-true",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-4-false",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-5-true",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-5-false",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-6-true",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-6-false",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-7-true",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-7-false",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-8-true",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-8-false",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-9-true",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-9-false",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-10-true",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-10-false",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-11-true",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-11-false",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-12-true",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-12-false",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-13-true",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-13-false",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-14-true",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-14-false",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-15-true",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-15-false",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-16-true",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-16-false",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-17-true",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-17-false",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-18-true",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-18-false",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-19-true",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-19-false",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-20-true",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-20-false",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-21-true",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-21-false",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-22-true",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-22-false",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-23-true",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-23-false",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-24-true",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-24-false",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-25-true",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-25-false",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-26-true",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-26-false",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-27-true",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-27-false",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-28-true",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-28-false",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-29-true",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-29-false",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-30-true",
+      "passed": true
+    },
+    {
+      "name": "packaging-upright-fit-30-false",
+      "passed": true
+    },
+    {
+      "name": "packaging-horizontal-rotation-allowed",
+      "passed": true
+    },
+    {
+      "name": "packaging-tilt-not-allowed",
+      "passed": true
+    },
+    {
+      "name": "packaging-reject-{\"item\":\"1 | 2\"}",
+      "passed": true
+    },
+    {
+      "name": "packaging-reject-{\"clearance\":\"11\"}",
+      "passed": true
+    },
+    {
+      "name": "packaging-reject-{\"orders\":\"0\"}",
+      "passed": true
+    },
+    {
+      "name": "packaging-reject-{\"options\":\"A | 0 | 1 | 1 | 1 | 1 | 0 | لم تراجع | وصف\"}",
       "passed": true
     }
   ]
