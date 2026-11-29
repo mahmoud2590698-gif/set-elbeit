@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 16710,
-  "passed": 16710,
+  "tests": 16818,
+  "passed": 16818,
   "failed": [],
   "results": [
+    {
+      "name": "example-131",
+      "passed": true
+    },
+    {
+      "name": "missing-131",
+      "passed": true
+    },
     {
       "name": "example-606",
       "passed": true
@@ -66845,6 +66853,430 @@
     },
     {
       "name": "invitation-reject-{\"parties\":\"A | 0 | 0 | اعتذر | 0 | 0\"}",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-0",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-1",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-2",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-3",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-4",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-5",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-6",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-7",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-8",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-9",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-10",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-11",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-12",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-13",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-14",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-15",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-16",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-17",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-18",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-19",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-20",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-21",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-22",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-23",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-24",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-25",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-26",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-27",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-28",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-29",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-30",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-31",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-32",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-33",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-34",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-35",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-36",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-37",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-38",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-39",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-40",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-41",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-42",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-43",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-44",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-45",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-46",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-47",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-48",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-49",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-50",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-51",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-52",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-53",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-54",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-55",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-56",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-57",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-58",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-59",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-60",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-61",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-62",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-63",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-64",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-65",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-66",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-67",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-68",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-69",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-70",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-71",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-72",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-73",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-74",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-75",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-76",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-77",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-78",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-79",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-80",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-81",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-82",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-83",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-84",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-85",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-86",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-87",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-88",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-89",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-90",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-91",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-92",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-93",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-94",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-95",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-96",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-97",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-98",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-99",
+      "passed": true
+    },
+    {
+      "name": "priority-spending-cut-100",
+      "passed": true
+    },
+    {
+      "name": "priority-unknown-not-cut",
+      "passed": true
+    },
+    {
+      "name": "priority-filter-reject-{\"rules\":\"X | كمالي\\nX | ضروري\"}",
+      "passed": true
+    },
+    {
+      "name": "priority-filter-reject-{\"rules\":\"X | مجهول\"}",
+      "passed": true
+    },
+    {
+      "name": "priority-filter-reject-{\"expenses\":\"A | بند | X | 1 | ربما\"}",
+      "passed": true
+    },
+    {
+      "name": "priority-filter-reject-{\"target\":\"1.001\"}",
       "passed": true
     }
   ]
