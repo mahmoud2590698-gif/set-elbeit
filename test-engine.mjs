@@ -1732,4 +1732,10 @@ for(let n=1;n<=40;n++)test('neighbor-threshold-'+n,()=>{const r=run(113,{...defa
 test('neighbor-largest-remainder-tie',()=>{const r=run(113,{...defaults(113),delivery:'0.01',split:'بالتساوي',requests:'B | 1 | مؤكد\nA | 1 | مؤكد'});assert.ok(r.some(v=>v.startsWith('A:')&&v.includes('شحن ٠٫٠١')));assert.ok(r.some(v=>v.startsWith('B:')&&v.includes('شحن ٠٫٠٠')));});
 test('neighbor-no-confirmed',()=>assert.ok(run(113,{...defaults(113),requests:'A | 5 | معلق'}).some(v=>v.includes('لا بيوت مؤكدة'))));
 for(const patch of [{delivery:'0.001'},{requests:'A | 1.5 | مؤكد'},{requests:'A | 1 | مؤكد\nA | 2 | مؤكد'},{split:'بالتقريب'}])test('neighbor-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(113,{...defaults(113),...patch})));
+
+for(let cap=1;cap<=100;cap++)test('entry-capacity-'+cap,()=>{const r=run(392,{zones:`Z | مكان | ${cap} | 1 | نعم`,items:'I | شنطة | 50 | 1 | Z'});assert.ok(r.some(v=>v.startsWith('I /')&&v.includes(cap<50?'بلا مكان':'→ Z')));});
+for(let distance=0;distance<=20;distance++)test('entry-distance-'+distance,()=>{const r=run(392,{zones:`A | أ | 10 | ${distance} | نعم\nB | ب | 10 | 10 | نعم`,items:'I | شنطة | 1 | 1 | A,B'});assert.ok(r.some(v=>v.startsWith('I /')&&v.includes(distance<=10?'→ A':'→ B')));});
+test('entry-frequent-first',()=>{const r=run(392,{zones:'Z | أ | 1 | 1 | نعم',items:'L | قليل | 1 | 1 | Z\nH | كثير | 1 | 2 | Z'});assert.ok(r.some(v=>v.startsWith('H /')&&v.includes('→ Z')));assert.ok(r.some(v=>v.startsWith('L /')&&v.includes('بلا مكان')));});
+test('entry-clearance-gate',()=>assert.ok(run(392,{zones:'Z | أ | 10 | 0 | لا',items:'I | أ | 1 | 1 | Z'}).some(v=>v.startsWith('I /')&&v.includes('بلا مكان'))));
+for(const patch of [{zones:'Z | أ | 101 | 1 | نعم'},{items:'I | أ | 1 | 51 | Z1'},{items:'I | أ | 1 | 1 | Z1,Z1'},{items:'I | أ | 1 | 1 | مجهول'}])test('entry-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(392,{...defaults(392),...patch})));
 console.log(JSON.stringify({tests:results.length,passed:results.filter(r=>r.passed).length,failed:results.filter(r=>!r.passed),results},null,2));if(results.some(r=>!r.passed))process.exitCode=1;

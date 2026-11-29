@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 24485,
-  "passed": 24485,
+  "tests": 24614,
+  "passed": 24614,
   "failed": [],
   "results": [
+    {
+      "name": "example-392",
+      "passed": true
+    },
+    {
+      "name": "missing-392",
+      "passed": true
+    },
     {
       "name": "example-113",
       "passed": true
@@ -97945,6 +97953,514 @@
     },
     {
       "name": "neighbor-reject-{\"split\":\"بالتقريب\"}",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-1",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-2",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-3",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-4",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-5",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-6",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-7",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-8",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-9",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-10",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-11",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-12",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-13",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-14",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-15",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-16",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-17",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-18",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-19",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-20",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-21",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-22",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-23",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-24",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-25",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-26",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-27",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-28",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-29",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-30",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-31",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-32",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-33",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-34",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-35",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-36",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-37",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-38",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-39",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-40",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-41",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-42",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-43",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-44",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-45",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-46",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-47",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-48",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-49",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-50",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-51",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-52",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-53",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-54",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-55",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-56",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-57",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-58",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-59",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-60",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-61",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-62",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-63",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-64",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-65",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-66",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-67",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-68",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-69",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-70",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-71",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-72",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-73",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-74",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-75",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-76",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-77",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-78",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-79",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-80",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-81",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-82",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-83",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-84",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-85",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-86",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-87",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-88",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-89",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-90",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-91",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-92",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-93",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-94",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-95",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-96",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-97",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-98",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-99",
+      "passed": true
+    },
+    {
+      "name": "entry-capacity-100",
+      "passed": true
+    },
+    {
+      "name": "entry-distance-0",
+      "passed": true
+    },
+    {
+      "name": "entry-distance-1",
+      "passed": true
+    },
+    {
+      "name": "entry-distance-2",
+      "passed": true
+    },
+    {
+      "name": "entry-distance-3",
+      "passed": true
+    },
+    {
+      "name": "entry-distance-4",
+      "passed": true
+    },
+    {
+      "name": "entry-distance-5",
+      "passed": true
+    },
+    {
+      "name": "entry-distance-6",
+      "passed": true
+    },
+    {
+      "name": "entry-distance-7",
+      "passed": true
+    },
+    {
+      "name": "entry-distance-8",
+      "passed": true
+    },
+    {
+      "name": "entry-distance-9",
+      "passed": true
+    },
+    {
+      "name": "entry-distance-10",
+      "passed": true
+    },
+    {
+      "name": "entry-distance-11",
+      "passed": true
+    },
+    {
+      "name": "entry-distance-12",
+      "passed": true
+    },
+    {
+      "name": "entry-distance-13",
+      "passed": true
+    },
+    {
+      "name": "entry-distance-14",
+      "passed": true
+    },
+    {
+      "name": "entry-distance-15",
+      "passed": true
+    },
+    {
+      "name": "entry-distance-16",
+      "passed": true
+    },
+    {
+      "name": "entry-distance-17",
+      "passed": true
+    },
+    {
+      "name": "entry-distance-18",
+      "passed": true
+    },
+    {
+      "name": "entry-distance-19",
+      "passed": true
+    },
+    {
+      "name": "entry-distance-20",
+      "passed": true
+    },
+    {
+      "name": "entry-frequent-first",
+      "passed": true
+    },
+    {
+      "name": "entry-clearance-gate",
+      "passed": true
+    },
+    {
+      "name": "entry-reject-{\"zones\":\"Z | أ | 101 | 1 | نعم\"}",
+      "passed": true
+    },
+    {
+      "name": "entry-reject-{\"items\":\"I | أ | 1 | 51 | Z1\"}",
+      "passed": true
+    },
+    {
+      "name": "entry-reject-{\"items\":\"I | أ | 1 | 1 | Z1,Z1\"}",
+      "passed": true
+    },
+    {
+      "name": "entry-reject-{\"items\":\"I | أ | 1 | 1 | مجهول\"}",
       "passed": true
     }
   ]
