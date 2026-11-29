@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {clothingPalette,parseAchievements,activityCandidates,run,number,definitions,makeBedtimeStory,flashPairs,swapMealDays,renewalCalendar,drawSavingsOrder,parseDesigns} from './src/tool-engine.mjs';
+import {roomChecklist,clothingPalette,parseAchievements,activityCandidates,run,number,definitions,makeBedtimeStory,flashPairs,swapMealDays,renewalCalendar,drawSavingsOrder,parseDesigns} from './src/tool-engine.mjs';
 const results=[];function test(name,fn){try{fn();results.push({name,passed:true});}catch(e){results.push({name,passed:false,error:e.message});}}
 const defaults=id=>Object.fromEntries(definitions.find(d=>d.id===id).fields.map(([k,,v])=>[k,v]));
 for(const d of definitions){test(`example-${d.id}`,()=>{const out=run(d.id,defaults(d.id));assert.ok(out.length);assert.ok(out.every(v=>typeof v==='string'&&!v.includes('NaN')&&!v.includes('Infinity')));});test(`missing-${d.id}`,()=>assert.throws(()=>run(d.id,{})));}
@@ -1738,4 +1738,7 @@ for(let distance=0;distance<=20;distance++)test('entry-distance-'+distance,()=>{
 test('entry-frequent-first',()=>{const r=run(392,{zones:'Z | أ | 1 | 1 | نعم',items:'L | قليل | 1 | 1 | Z\nH | كثير | 1 | 2 | Z'});assert.ok(r.some(v=>v.startsWith('H /')&&v.includes('→ Z')));assert.ok(r.some(v=>v.startsWith('L /')&&v.includes('بلا مكان')));});
 test('entry-clearance-gate',()=>assert.ok(run(392,{zones:'Z | أ | 10 | 0 | لا',items:'I | أ | 1 | 1 | Z'}).some(v=>v.startsWith('I /')&&v.includes('بلا مكان'))));
 for(const patch of [{zones:'Z | أ | 101 | 1 | نعم'},{items:'I | أ | 1 | 51 | Z1'},{items:'I | أ | 1 | 1 | Z1,Z1'},{items:'I | أ | 1 | 1 | مجهول'}])test('entry-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(392,{...defaults(392),...patch})));
+
+for(let n=1;n<=100;n++)test('room-checklist-count-'+n,()=>{const rows=Array.from({length:n},(_,i)=>`T${i} | R1 | مهمة${i} | ${i%2?'تم':'لم يبدأ'} | نعم`).join('\n'),r=roomChecklist({...defaults(343),tasks:rows});assert.equal(r[0].tasks.length,n);assert.equal(r[0].tasks.filter(t=>t.state==='تم').length,Math.floor(n/2));assert.equal(r[1].tasks.length,0);});
+for(const patch of [{tasks:'T | X | أ | تم | نعم'},{tasks:'T | R1 | أ | تم | لا'},{tasks:'T | R1 | أ | تم | نعم\nT | R2 | ب | تم | نعم'},{rooms:'R | أ\nR | ب'}])test('room-checklist-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(343,{...defaults(343),...patch})));
 console.log(JSON.stringify({tests:results.length,passed:results.filter(r=>r.passed).length,failed:results.filter(r=>!r.passed),results},null,2));if(results.some(r=>!r.passed))process.exitCode=1;
