@@ -1650,4 +1650,7 @@ for(const patch of [{photos:'X | نعم'},{items:'A | قطعة | مقاس | 1.00
 
 for(let n=1;n<=200;n++)test('school-installment-fifo-cent-'+n,()=>{const r=run(236,{asof:'2026-12-01',lead:'30',contracts:'C | A | 2',installments:'I1 | C | 2026-11-01 | 1\nI2 | C | 2026-12-01 | 1',payments:`P | C | 2026-12-01 | دفع | ${(n/100).toFixed(2)} | مرجع`});const f=v=>new Intl.NumberFormat('ar-EG',{minimumFractionDigits:2,maximumFractionDigits:2}).format(v/100);assert.ok(r.some(v=>v.startsWith('I1 /')&&v.includes('مخصص حسابيًا '+f(Math.min(100,n)))));assert.ok(r.some(v=>v.startsWith('I2 /')&&v.includes('مخصص حسابيًا '+f(Math.max(0,n-100)))));});
 for(const patch of [{contracts:'C1 | A | 2999'},{payments:'R | C1 | 2026-12-01 | استرداد | 1 | مرجع'},{payments:'P | C1 | 2026-12-02 | دفع | 1 | مرجع'},{lead:'91'}])test('school-installment-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(236,{...defaults(236),...patch})));
+
+for(let n=50;n<=150;n++)test('product-photo-brightness-'+n,()=>assert.ok(run(710,{...defaults(710),light:String(n)})[0].includes('سطوع '+n+'٪')));
+for(const patch of [{light:'49'},{light:'151'},{ratio:'دائري'},{photo:'رفع'}])test('product-photo-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(710,{...defaults(710),...patch})));
 console.log(JSON.stringify({tests:results.length,passed:results.filter(r=>r.passed).length,failed:results.filter(r=>!r.passed),results},null,2));if(results.some(r=>!r.passed))process.exitCode=1;

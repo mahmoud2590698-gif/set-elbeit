@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 21771,
-  "passed": 21771,
+  "tests": 21878,
+  "passed": 21878,
   "failed": [],
   "results": [
+    {
+      "name": "example-710",
+      "passed": true
+    },
+    {
+      "name": "missing-710",
+      "passed": true
+    },
     {
       "name": "example-236",
       "passed": true
@@ -87089,6 +87097,426 @@
     },
     {
       "name": "school-installment-reject-{\"lead\":\"91\"}",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-50",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-51",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-52",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-53",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-54",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-55",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-56",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-57",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-58",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-59",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-60",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-61",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-62",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-63",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-64",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-65",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-66",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-67",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-68",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-69",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-70",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-71",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-72",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-73",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-74",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-75",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-76",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-77",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-78",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-79",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-80",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-81",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-82",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-83",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-84",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-85",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-86",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-87",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-88",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-89",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-90",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-91",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-92",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-93",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-94",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-95",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-96",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-97",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-98",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-99",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-100",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-101",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-102",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-103",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-104",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-105",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-106",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-107",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-108",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-109",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-110",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-111",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-112",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-113",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-114",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-115",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-116",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-117",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-118",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-119",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-120",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-121",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-122",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-123",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-124",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-125",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-126",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-127",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-128",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-129",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-130",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-131",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-132",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-133",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-134",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-135",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-136",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-137",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-138",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-139",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-140",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-141",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-142",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-143",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-144",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-145",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-146",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-147",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-148",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-149",
+      "passed": true
+    },
+    {
+      "name": "product-photo-brightness-150",
+      "passed": true
+    },
+    {
+      "name": "product-photo-reject-{\"light\":\"49\"}",
+      "passed": true
+    },
+    {
+      "name": "product-photo-reject-{\"light\":\"151\"}",
+      "passed": true
+    },
+    {
+      "name": "product-photo-reject-{\"ratio\":\"دائري\"}",
+      "passed": true
+    },
+    {
+      "name": "product-photo-reject-{\"photo\":\"رفع\"}",
       "passed": true
     }
   ]
