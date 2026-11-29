@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 19034,
-  "passed": 19034,
+  "tests": 19144,
+  "passed": 19144,
   "failed": [],
   "results": [
+    {
+      "name": "example-432",
+      "passed": true
+    },
+    {
+      "name": "missing-432",
+      "passed": true
+    },
     {
       "name": "example-429",
       "passed": true
@@ -76141,6 +76149,438 @@
     },
     {
       "name": "outage-reject-{\"logs\":\"E | مياه | 2026-02-30T10:00 | 2026-12-01T13:00\"}",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-1",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-2",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-3",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-4",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-5",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-6",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-7",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-8",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-9",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-10",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-11",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-12",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-13",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-14",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-15",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-16",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-17",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-18",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-19",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-20",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-21",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-22",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-23",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-24",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-25",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-26",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-27",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-28",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-29",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-30",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-31",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-32",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-33",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-34",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-35",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-36",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-37",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-38",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-39",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-40",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-41",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-42",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-43",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-44",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-45",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-46",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-47",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-48",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-49",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-50",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-51",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-52",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-53",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-54",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-55",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-56",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-57",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-58",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-59",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-60",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-61",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-62",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-63",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-64",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-65",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-66",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-67",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-68",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-69",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-70",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-71",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-72",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-73",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-74",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-75",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-76",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-77",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-78",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-79",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-80",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-81",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-82",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-83",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-84",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-85",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-86",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-87",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-88",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-89",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-90",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-91",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-92",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-93",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-94",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-95",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-96",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-97",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-98",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-99",
+      "passed": true
+    },
+    {
+      "name": "heater-efficiency-100",
+      "passed": true
+    },
+    {
+      "name": "heater-negative-break-even",
+      "passed": true
+    },
+    {
+      "name": "heater-reject-{\"hot\":\"20\"}",
+      "passed": true
+    },
+    {
+      "name": "heater-reject-{\"cold\":\"51\"}",
+      "passed": true
+    },
+    {
+      "name": "heater-reject-{\"ee\":\"0\"}",
+      "passed": true
+    },
+    {
+      "name": "heater-reject-{\"ge\":\"101\"}",
+      "passed": true
+    },
+    {
+      "name": "heater-reject-{\"heat\":\"0.5\"}",
+      "passed": true
+    },
+    {
+      "name": "heater-reject-{\"days\":\"32\"}",
+      "passed": true
+    },
+    {
+      "name": "heater-reject-{\"liters\":\"2001\"}",
       "passed": true
     }
   ]
