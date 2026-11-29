@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 18493,
-  "passed": 18493,
+  "tests": 18705,
+  "passed": 18705,
   "failed": [],
   "results": [
+    {
+      "name": "example-667",
+      "passed": true
+    },
+    {
+      "name": "missing-667",
+      "passed": true
+    },
     {
       "name": "example-689",
       "passed": true
@@ -73977,6 +73985,846 @@
     },
     {
       "name": "project-profit-reject-{\"orders\":\"A | سلم | 1 | 0 | 0 | 0\\nA | سلم | 1 | 0 | 0 | 0\"}",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-0-0",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-0-1",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-0-2",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-0-3",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-0-4",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-0-5",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-0-6",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-0-7",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-0-8",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-0-9",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-0-10",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-1-0",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-1-1",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-1-2",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-1-3",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-1-4",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-1-5",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-1-6",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-1-7",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-1-8",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-1-9",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-1-10",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-2-0",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-2-1",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-2-2",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-2-3",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-2-4",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-2-5",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-2-6",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-2-7",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-2-8",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-2-9",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-2-10",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-3-0",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-3-1",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-3-2",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-3-3",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-3-4",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-3-5",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-3-6",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-3-7",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-3-8",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-3-9",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-3-10",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-4-0",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-4-1",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-4-2",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-4-3",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-4-4",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-4-5",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-4-6",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-4-7",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-4-8",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-4-9",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-4-10",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-5-0",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-5-1",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-5-2",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-5-3",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-5-4",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-5-5",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-5-6",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-5-7",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-5-8",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-5-9",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-5-10",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-6-0",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-6-1",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-6-2",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-6-3",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-6-4",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-6-5",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-6-6",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-6-7",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-6-8",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-6-9",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-6-10",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-7-0",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-7-1",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-7-2",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-7-3",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-7-4",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-7-5",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-7-6",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-7-7",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-7-8",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-7-9",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-7-10",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-8-0",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-8-1",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-8-2",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-8-3",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-8-4",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-8-5",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-8-6",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-8-7",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-8-8",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-8-9",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-8-10",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-9-0",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-9-1",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-9-2",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-9-3",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-9-4",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-9-5",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-9-6",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-9-7",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-9-8",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-9-9",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-9-10",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-10-0",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-10-1",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-10-2",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-10-3",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-10-4",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-10-5",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-10-6",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-10-7",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-10-8",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-10-9",
+      "passed": true
+    },
+    {
+      "name": "family-visits-targets-10-10",
+      "passed": true
+    },
+    {
+      "name": "family-visits-default",
+      "passed": true
+    },
+    {
+      "name": "family-visits-balanced-flex",
+      "passed": true
+    },
+    {
+      "name": "visits-reject-{\"a\":\"11\"}",
+      "passed": true
+    },
+    {
+      "name": "visits-reject-{\"month\":\"2026-13\"}",
+      "passed": true
+    },
+    {
+      "name": "visits-reject-{\"slots\":\"X | 2026-11-01 | 10:00 | 11:00 | أ\"}",
+      "passed": true
+    },
+    {
+      "name": "visits-reject-{\"slots\":\"X | 2026-12-01 | 10:00 | 10:00 | أ\"}",
+      "passed": true
+    },
+    {
+      "name": "visits-reject-{\"slots\":\"X | 2026-12-01 | 10:00 | 11:00 | أ\\nY | 2026-12-01 | 10:30 | 12:00 | ب\"}",
+      "passed": true
+    },
+    {
+      "name": "visits-reject-{\"slots\":\"X | 2026-12-01 | 10:00 | 11:00 | أ\\nX | 2026-12-02 | 10:00 | 11:00 | ب\"}",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-0",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-1",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-2",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-3",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-4",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-5",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-6",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-7",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-8",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-9",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-10",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-11",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-12",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-13",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-14",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-15",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-16",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-17",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-18",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-19",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-20",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-21",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-22",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-23",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-24",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-25",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-26",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-27",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-28",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-29",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-30",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-31",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-32",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-33",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-34",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-35",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-36",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-37",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-38",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-39",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-40",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-41",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-42",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-43",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-44",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-45",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-46",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-47",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-48",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-49",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-50",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-51",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-52",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-53",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-54",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-55",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-56",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-57",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-58",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-59",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-60",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-61",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-62",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-63",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-64",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-65",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-66",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-67",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-68",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-69",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-70",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-71",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-72",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-73",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-74",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-75",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-76",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-77",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-78",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-79",
+      "passed": true
+    },
+    {
+      "name": "visits-independent-oracle-80",
       "passed": true
     }
   ]
