@@ -3,10 +3,50 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 27127,
-  "passed": 27127,
+  "tests": 27162,
+  "passed": 27162,
   "failed": [],
   "results": [
+    {
+      "name": "example-341",
+      "passed": true
+    },
+    {
+      "name": "missing-341",
+      "passed": true
+    },
+    {
+      "name": "example-344",
+      "passed": true
+    },
+    {
+      "name": "missing-344",
+      "passed": true
+    },
+    {
+      "name": "example-345",
+      "passed": true
+    },
+    {
+      "name": "missing-345",
+      "passed": true
+    },
+    {
+      "name": "example-624",
+      "passed": true
+    },
+    {
+      "name": "missing-624",
+      "passed": true
+    },
+    {
+      "name": "example-628",
+      "passed": true
+    },
+    {
+      "name": "missing-628",
+      "passed": true
+    },
     {
       "name": "example-834",
       "passed": true
@@ -108513,6 +108553,106 @@
     },
     {
       "name": "notification-reject-{\"channels\":\"A | فئة | 1 | فوري | نعم | لا | 2026-11-25\"}",
+      "passed": true
+    },
+    {
+      "name": "weekly-341-no-same-day-repeat",
+      "passed": true
+    },
+    {
+      "name": "weekly-341-over-capacity",
+      "passed": true
+    },
+    {
+      "name": "weekly-341-bad-day",
+      "passed": true
+    },
+    {
+      "name": "weekly-341-dup-day",
+      "passed": true
+    },
+    {
+      "name": "weekly-341-freq-8",
+      "passed": true
+    },
+    {
+      "name": "weekly-341-total",
+      "passed": true
+    },
+    {
+      "name": "deep-344-overdue",
+      "passed": true
+    },
+    {
+      "name": "deep-344-unknown-not-invented",
+      "passed": true
+    },
+    {
+      "name": "deep-344-future-last",
+      "passed": true
+    },
+    {
+      "name": "deep-344-due-today-is-soon",
+      "passed": true
+    },
+    {
+      "name": "deep-344-bad-date",
+      "passed": true
+    },
+    {
+      "name": "daily-345-priority-first",
+      "passed": true
+    },
+    {
+      "name": "daily-345-no-split",
+      "passed": true
+    },
+    {
+      "name": "daily-345-deferral-breaks-tie",
+      "passed": true
+    },
+    {
+      "name": "daily-345-all-fit",
+      "passed": true
+    },
+    {
+      "name": "daily-345-bad-priority",
+      "passed": true
+    },
+    {
+      "name": "move-624-wait",
+      "passed": true
+    },
+    {
+      "name": "move-624-buffer-rounds-up",
+      "passed": true
+    },
+    {
+      "name": "move-624-midnight",
+      "passed": true
+    },
+    {
+      "name": "move-624-bad-time",
+      "passed": true
+    },
+    {
+      "name": "move-624-chain-delay",
+      "passed": true
+    },
+    {
+      "name": "home-628-unknown-separate",
+      "passed": true
+    },
+    {
+      "name": "home-628-surplus-complete",
+      "passed": true
+    },
+    {
+      "name": "home-628-shortfall",
+      "passed": true
+    },
+    {
+      "name": "home-628-dup",
       "passed": true
     }
   ]
