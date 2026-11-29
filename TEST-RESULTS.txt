@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 20473,
-  "passed": 20473,
+  "tests": 20582,
+  "passed": 20582,
   "failed": [],
   "results": [
+    {
+      "name": "example-434",
+      "passed": true
+    },
+    {
+      "name": "missing-434",
+      "passed": true
+    },
     {
       "name": "example-881",
       "passed": true
@@ -81897,6 +81905,434 @@
     },
     {
       "name": "weekly-errand-reject-{\"errands\":\"A | غرض | Z | 601 | 2026-12-01 | 2026-12-02\"}",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-0",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-1",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-2",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-3",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-4",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-5",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-6",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-7",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-8",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-9",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-10",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-11",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-12",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-13",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-14",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-15",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-16",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-17",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-18",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-19",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-20",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-21",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-22",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-23",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-24",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-25",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-26",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-27",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-28",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-29",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-30",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-31",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-32",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-33",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-34",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-35",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-36",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-37",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-38",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-39",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-40",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-41",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-42",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-43",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-44",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-45",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-46",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-47",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-48",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-49",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-50",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-51",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-52",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-53",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-54",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-55",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-56",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-57",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-58",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-59",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-60",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-61",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-62",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-63",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-64",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-65",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-66",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-67",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-68",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-69",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-70",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-71",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-72",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-73",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-74",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-75",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-76",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-77",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-78",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-79",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-80",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-81",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-82",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-83",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-84",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-85",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-86",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-87",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-88",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-89",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-90",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-91",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-92",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-93",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-94",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-95",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-96",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-97",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-98",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-99",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-recovery-cent-100",
+      "passed": true
+    },
+    {
+      "name": "extended-cancelled-cash-retained",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-reject-{\"homes\":\"H1\\nH1\"}",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-reject-{\"cash\":\"R | B1 | 2026-12-01 | رده المزود | 1 | مرجع\"}",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-reject-{\"cash\":\"R | B1 | 2026-12-01 | استرددت من البيت | 1 | مرجع\"}",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-reject-{\"cash\":\"P | B1 | 2026-12-02 | دفعته عن البيت | 1 | مرجع\"}",
+      "passed": true
+    },
+    {
+      "name": "extended-bills-reject-{\"bills\":\"B1 | H1 | مرفق | 2026-12-01 | 1 | 2 | نشط\"}",
       "passed": true
     }
   ]
