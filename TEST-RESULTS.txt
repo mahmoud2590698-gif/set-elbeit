@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 17907,
-  "passed": 17907,
+  "tests": 18015,
+  "passed": 18015,
   "failed": [],
   "results": [
+    {
+      "name": "example-915",
+      "passed": true
+    },
+    {
+      "name": "missing-915",
+      "passed": true
+    },
     {
       "name": "example-711",
       "passed": true
@@ -71633,6 +71641,430 @@
     },
     {
       "name": "product-story-reject-{\"availability\":\"مضمونة\"}",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-0",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-1",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-2",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-3",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-4",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-5",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-6",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-7",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-8",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-9",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-10",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-11",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-12",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-13",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-14",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-15",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-16",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-17",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-18",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-19",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-20",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-21",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-22",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-23",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-24",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-25",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-26",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-27",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-28",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-29",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-30",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-31",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-32",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-33",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-34",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-35",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-36",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-37",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-38",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-39",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-40",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-41",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-42",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-43",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-44",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-45",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-46",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-47",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-48",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-49",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-50",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-51",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-52",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-53",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-54",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-55",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-56",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-57",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-58",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-59",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-60",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-61",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-62",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-63",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-64",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-65",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-66",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-67",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-68",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-69",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-70",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-71",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-72",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-73",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-74",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-75",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-76",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-77",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-78",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-79",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-80",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-81",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-82",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-83",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-84",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-85",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-86",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-87",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-88",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-89",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-90",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-91",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-92",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-93",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-94",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-95",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-96",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-97",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-98",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-99",
+      "passed": true
+    },
+    {
+      "name": "office-wait-median-100",
+      "passed": true
+    },
+    {
+      "name": "office-wait-censored-not-zero",
+      "passed": true
+    },
+    {
+      "name": "office-wait-reject-{\"logs\":\"A | O1 | S1 | 2026-12-02 | 09:00 | 1 | تمت\"}",
+      "passed": true
+    },
+    {
+      "name": "office-wait-reject-{\"logs\":\"A | O1 | S1 | 2026-11-22 | 24:00 | 1 | تمت\"}",
+      "passed": true
+    },
+    {
+      "name": "office-wait-reject-{\"age\":\"366\"}",
+      "passed": true
+    },
+    {
+      "name": "office-wait-reject-{\"logs\":\"A | O1 | S1 | 2026-11-22 | 09:00 | 601 | تمت\"}",
       "passed": true
     }
   ]
