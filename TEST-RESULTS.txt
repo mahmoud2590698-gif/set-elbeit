@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 10858,
-  "passed": 10858,
+  "tests": 10931,
+  "passed": 10931,
   "failed": [],
   "results": [
+    {
+      "name": "example-909",
+      "passed": true
+    },
+    {
+      "name": "missing-909",
+      "passed": true
+    },
     {
       "name": "example-737",
       "passed": true
@@ -43437,6 +43445,290 @@
     },
     {
       "name": "lapsed-independent-gate-100-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "school-files-default-independent-gates",
+      "passed": true
+    },
+    {
+      "name": "school-files-reject-{\"learners\":\"A | تجديد\"}",
+      "passed": true
+    },
+    {
+      "name": "school-files-reject-{\"documents\":\"A | D1 | 101 | الأصل موجود | 2026-12-01 | مقبول يدويًا\"}",
+      "passed": true
+    },
+    {
+      "name": "school-files-reject-{\"documents\":\"A | D1 | 1 | الأصل موجود | 2026-02-30 | مقبول يدويًا\"}",
+      "passed": true
+    },
+    {
+      "name": "school-files-reject-{\"requirements\":\"تقديم | D1 | 1 | لا أصل | مصدر\\nتقديم | D1 | 2 | لا أصل | مصدر\"}",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-0-الأصل موجود-2026-12-01",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-0-الأصل موجود-2026-11-30",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-0-الأصل موجود-لا انتهاء مدخل",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-0-الأصل غير متاح-2026-12-01",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-0-الأصل غير متاح-2026-11-30",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-0-الأصل غير متاح-لا انتهاء مدخل",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-1-الأصل موجود-2026-12-01",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-1-الأصل موجود-2026-11-30",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-1-الأصل موجود-لا انتهاء مدخل",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-1-الأصل غير متاح-2026-12-01",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-1-الأصل غير متاح-2026-11-30",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-1-الأصل غير متاح-لا انتهاء مدخل",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-2-الأصل موجود-2026-12-01",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-2-الأصل موجود-2026-11-30",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-2-الأصل موجود-لا انتهاء مدخل",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-2-الأصل غير متاح-2026-12-01",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-2-الأصل غير متاح-2026-11-30",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-2-الأصل غير متاح-لا انتهاء مدخل",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-3-الأصل موجود-2026-12-01",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-3-الأصل موجود-2026-11-30",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-3-الأصل موجود-لا انتهاء مدخل",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-3-الأصل غير متاح-2026-12-01",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-3-الأصل غير متاح-2026-11-30",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-3-الأصل غير متاح-لا انتهاء مدخل",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-4-الأصل موجود-2026-12-01",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-4-الأصل موجود-2026-11-30",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-4-الأصل موجود-لا انتهاء مدخل",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-4-الأصل غير متاح-2026-12-01",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-4-الأصل غير متاح-2026-11-30",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-4-الأصل غير متاح-لا انتهاء مدخل",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-5-الأصل موجود-2026-12-01",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-5-الأصل موجود-2026-11-30",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-5-الأصل موجود-لا انتهاء مدخل",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-5-الأصل غير متاح-2026-12-01",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-5-الأصل غير متاح-2026-11-30",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-5-الأصل غير متاح-لا انتهاء مدخل",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-6-الأصل موجود-2026-12-01",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-6-الأصل موجود-2026-11-30",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-6-الأصل موجود-لا انتهاء مدخل",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-6-الأصل غير متاح-2026-12-01",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-6-الأصل غير متاح-2026-11-30",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-6-الأصل غير متاح-لا انتهاء مدخل",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-7-الأصل موجود-2026-12-01",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-7-الأصل موجود-2026-11-30",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-7-الأصل موجود-لا انتهاء مدخل",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-7-الأصل غير متاح-2026-12-01",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-7-الأصل غير متاح-2026-11-30",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-7-الأصل غير متاح-لا انتهاء مدخل",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-8-الأصل موجود-2026-12-01",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-8-الأصل موجود-2026-11-30",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-8-الأصل موجود-لا انتهاء مدخل",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-8-الأصل غير متاح-2026-12-01",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-8-الأصل غير متاح-2026-11-30",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-8-الأصل غير متاح-لا انتهاء مدخل",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-9-الأصل موجود-2026-12-01",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-9-الأصل موجود-2026-11-30",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-9-الأصل موجود-لا انتهاء مدخل",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-9-الأصل غير متاح-2026-12-01",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-9-الأصل غير متاح-2026-11-30",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-9-الأصل غير متاح-لا انتهاء مدخل",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-10-الأصل موجود-2026-12-01",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-10-الأصل موجود-2026-11-30",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-10-الأصل موجود-لا انتهاء مدخل",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-10-الأصل غير متاح-2026-12-01",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-10-الأصل غير متاح-2026-11-30",
+      "passed": true
+    },
+    {
+      "name": "school-files-independent-10-الأصل غير متاح-لا انتهاء مدخل",
       "passed": true
     }
   ]
