@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 17240,
-  "passed": 17240,
+  "tests": 17267,
+  "passed": 17267,
   "failed": [],
   "results": [
+    {
+      "name": "example-240",
+      "passed": true
+    },
+    {
+      "name": "missing-240",
+      "passed": true
+    },
     {
       "name": "example-225",
       "passed": true
@@ -68965,6 +68973,106 @@
     },
     {
       "name": "uniform-reject-{\"maxage\":\"366\"}",
+      "passed": true
+    },
+    {
+      "name": "school-transport-coverage-1",
+      "passed": true
+    },
+    {
+      "name": "school-transport-coverage-2",
+      "passed": true
+    },
+    {
+      "name": "school-transport-coverage-3",
+      "passed": true
+    },
+    {
+      "name": "school-transport-coverage-4",
+      "passed": true
+    },
+    {
+      "name": "school-transport-coverage-5",
+      "passed": true
+    },
+    {
+      "name": "school-transport-coverage-6",
+      "passed": true
+    },
+    {
+      "name": "school-transport-coverage-7",
+      "passed": true
+    },
+    {
+      "name": "school-transport-coverage-8",
+      "passed": true
+    },
+    {
+      "name": "school-transport-coverage-9",
+      "passed": true
+    },
+    {
+      "name": "school-transport-coverage-10",
+      "passed": true
+    },
+    {
+      "name": "school-transport-coverage-11",
+      "passed": true
+    },
+    {
+      "name": "school-transport-coverage-12",
+      "passed": true
+    },
+    {
+      "name": "school-transport-coverage-13",
+      "passed": true
+    },
+    {
+      "name": "school-transport-coverage-14",
+      "passed": true
+    },
+    {
+      "name": "school-transport-coverage-15",
+      "passed": true
+    },
+    {
+      "name": "school-transport-coverage-16",
+      "passed": true
+    },
+    {
+      "name": "school-transport-coverage-17",
+      "passed": true
+    },
+    {
+      "name": "school-transport-coverage-18",
+      "passed": true
+    },
+    {
+      "name": "school-transport-coverage-19",
+      "passed": true
+    },
+    {
+      "name": "school-transport-coverage-20",
+      "passed": true
+    },
+    {
+      "name": "school-transport-default",
+      "passed": true
+    },
+    {
+      "name": "school-transport-reject-{\"rides\":\"R | 2026-12-06 | ذهاب | B | C1,C2 | وافق\"}",
+      "passed": true
+    },
+    {
+      "name": "school-transport-reject-{\"rides\":\"R | 2026-12-06 | ذهاب | A | C1 | وافق\\nS | 2026-12-06 | ذهاب | B | C1 | وافق\"}",
+      "passed": true
+    },
+    {
+      "name": "school-transport-reject-{\"required\":\"2026-12-13 | ذهاب | C1\"}",
+      "passed": true
+    },
+    {
+      "name": "school-transport-reject-{\"rides\":\"R | 2026-12-06 | ذهاب | X | C1 | وافق\"}",
       "passed": true
     }
   ]
