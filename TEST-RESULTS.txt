@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 13985,
-  "passed": 13985,
+  "tests": 14053,
+  "passed": 14053,
   "failed": [],
   "results": [
+    {
+      "name": "example-935",
+      "passed": true
+    },
+    {
+      "name": "missing-935",
+      "passed": true
+    },
     {
       "name": "example-938",
       "passed": true
@@ -55945,6 +55953,270 @@
     },
     {
       "name": "patient-visits-reject-{\"gap\":\"121\"}",
+      "passed": true
+    },
+    {
+      "name": "long-course-default-admin-not-treatment",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-0",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-1",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-2",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-3",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-4",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-5",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-6",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-7",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-8",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-9",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-10",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-11",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-12",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-13",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-14",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-15",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-16",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-17",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-18",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-19",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-20",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-21",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-22",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-23",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-24",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-25",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-26",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-27",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-28",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-29",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-30",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-31",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-32",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-33",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-34",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-35",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-36",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-37",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-38",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-39",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-40",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-41",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-42",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-43",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-44",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-45",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-46",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-47",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-48",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-49",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-50",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-51",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-52",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-53",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-54",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-55",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-56",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-57",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-58",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-59",
+      "passed": true
+    },
+    {
+      "name": "long-course-attendance-60",
+      "passed": true
+    },
+    {
+      "name": "long-course-reject-{\"sessions\":\"S | A | 2026-12-02 | حضرت حسب سجلي\"}",
+      "passed": true
+    },
+    {
+      "name": "long-course-reject-{\"sessions\":\"S | A | 2026-12-02 | فاتت\"}",
+      "passed": true
+    },
+    {
+      "name": "long-course-reject-{\"sessions\":\"S | Z | 2026-11-01 | مقررة\"}",
+      "passed": true
+    },
+    {
+      "name": "long-course-reject-{\"sessions\":\"S | A | 2026-11-01 | حضرت حسب سجلي\\nQ | A | 2026-11-01 | مقررة\"}",
       "passed": true
     }
   ]
