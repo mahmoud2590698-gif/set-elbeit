@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 12298,
-  "passed": 12298,
+  "tests": 12349,
+  "passed": 12349,
   "failed": [],
   "results": [
+    {
+      "name": "example-758",
+      "passed": true
+    },
+    {
+      "name": "missing-758",
+      "passed": true
+    },
     {
       "name": "example-757",
       "passed": true
@@ -49197,6 +49205,202 @@
     },
     {
       "name": "profit-allocation-no-negative-cash-or-profit",
+      "passed": true
+    },
+    {
+      "name": "quarter-report-default-weighted",
+      "passed": true
+    },
+    {
+      "name": "quarter-report-month-membership-2020-1",
+      "passed": true
+    },
+    {
+      "name": "quarter-report-month-membership-2021-1",
+      "passed": true
+    },
+    {
+      "name": "quarter-report-month-membership-2022-1",
+      "passed": true
+    },
+    {
+      "name": "quarter-report-month-membership-2023-1",
+      "passed": true
+    },
+    {
+      "name": "quarter-report-month-membership-2024-1",
+      "passed": true
+    },
+    {
+      "name": "quarter-report-month-membership-2025-1",
+      "passed": true
+    },
+    {
+      "name": "quarter-report-month-membership-2026-1",
+      "passed": true
+    },
+    {
+      "name": "quarter-report-month-membership-2027-1",
+      "passed": true
+    },
+    {
+      "name": "quarter-report-month-membership-2028-1",
+      "passed": true
+    },
+    {
+      "name": "quarter-report-month-membership-2029-1",
+      "passed": true
+    },
+    {
+      "name": "quarter-report-month-membership-2030-1",
+      "passed": true
+    },
+    {
+      "name": "quarter-report-month-membership-2020-2",
+      "passed": true
+    },
+    {
+      "name": "quarter-report-month-membership-2021-2",
+      "passed": true
+    },
+    {
+      "name": "quarter-report-month-membership-2022-2",
+      "passed": true
+    },
+    {
+      "name": "quarter-report-month-membership-2023-2",
+      "passed": true
+    },
+    {
+      "name": "quarter-report-month-membership-2024-2",
+      "passed": true
+    },
+    {
+      "name": "quarter-report-month-membership-2025-2",
+      "passed": true
+    },
+    {
+      "name": "quarter-report-month-membership-2026-2",
+      "passed": true
+    },
+    {
+      "name": "quarter-report-month-membership-2027-2",
+      "passed": true
+    },
+    {
+      "name": "quarter-report-month-membership-2028-2",
+      "passed": true
+    },
+    {
+      "name": "quarter-report-month-membership-2029-2",
+      "passed": true
+    },
+    {
+      "name": "quarter-report-month-membership-2030-2",
+      "passed": true
+    },
+    {
+      "name": "quarter-report-month-membership-2020-3",
+      "passed": true
+    },
+    {
+      "name": "quarter-report-month-membership-2021-3",
+      "passed": true
+    },
+    {
+      "name": "quarter-report-month-membership-2022-3",
+      "passed": true
+    },
+    {
+      "name": "quarter-report-month-membership-2023-3",
+      "passed": true
+    },
+    {
+      "name": "quarter-report-month-membership-2024-3",
+      "passed": true
+    },
+    {
+      "name": "quarter-report-month-membership-2025-3",
+      "passed": true
+    },
+    {
+      "name": "quarter-report-month-membership-2026-3",
+      "passed": true
+    },
+    {
+      "name": "quarter-report-month-membership-2027-3",
+      "passed": true
+    },
+    {
+      "name": "quarter-report-month-membership-2028-3",
+      "passed": true
+    },
+    {
+      "name": "quarter-report-month-membership-2029-3",
+      "passed": true
+    },
+    {
+      "name": "quarter-report-month-membership-2030-3",
+      "passed": true
+    },
+    {
+      "name": "quarter-report-month-membership-2020-4",
+      "passed": true
+    },
+    {
+      "name": "quarter-report-month-membership-2021-4",
+      "passed": true
+    },
+    {
+      "name": "quarter-report-month-membership-2022-4",
+      "passed": true
+    },
+    {
+      "name": "quarter-report-month-membership-2023-4",
+      "passed": true
+    },
+    {
+      "name": "quarter-report-month-membership-2024-4",
+      "passed": true
+    },
+    {
+      "name": "quarter-report-month-membership-2025-4",
+      "passed": true
+    },
+    {
+      "name": "quarter-report-month-membership-2026-4",
+      "passed": true
+    },
+    {
+      "name": "quarter-report-month-membership-2027-4",
+      "passed": true
+    },
+    {
+      "name": "quarter-report-month-membership-2028-4",
+      "passed": true
+    },
+    {
+      "name": "quarter-report-month-membership-2029-4",
+      "passed": true
+    },
+    {
+      "name": "quarter-report-month-membership-2030-4",
+      "passed": true
+    },
+    {
+      "name": "quarter-report-reject-{\"quarter\":\"5\"}",
+      "passed": true
+    },
+    {
+      "name": "quarter-report-reject-{\"months\":\"2026-10 | 1 | 2 | 0 | 0 | 1 | 1\\n2026-11 | 1 | 0 | 0 | 0 | 1 | 1\\n2026-12 | 1 | 0 | 0 | 0 | 1 | 1\"}",
+      "passed": true
+    },
+    {
+      "name": "quarter-report-reject-{\"months\":\"2026-10 | 1 | 0 | 0 | 0 | 1 | 1\\n2026-10 | 1 | 0 | 0 | 0 | 1 | 1\\n2026-12 | 1 | 0 | 0 | 0 | 1 | 1\"}",
+      "passed": true
+    },
+    {
+      "name": "quarter-report-zero-denominators",
       "passed": true
     }
   ]
