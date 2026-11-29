@@ -297,5 +297,14 @@
   "mapped_catalogue_ids": [],
   "mapped_extra_id": 1014,
   "note": "r/ynab, 2023-04-08"
+ },
+ {
+  "id": "R30",
+  "language": "en",
+  "problem": "A parent is overwhelmed by school flyers, forms, medical paperwork and money requests; replies: put every dated item in a calendar with a reminder, handle form and money requests the next day, keep one folder per child (read the post and 9 top comments of 13 reported)",
+  "source_url": "https://www.reddit.com/r/Parenting/comments/7045ea/what_is_your_system_for_keeping_track_of/",
+  "mapped_catalogue_ids": [],
+  "mapped_extra_id": 1015,
+  "note": "r/Parenting, 2017-09-14"
  }
 ]
