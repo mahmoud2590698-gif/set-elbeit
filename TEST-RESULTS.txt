@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 12030,
-  "passed": 12030,
+  "tests": 12120,
+  "passed": 12120,
   "failed": [],
   "results": [
+    {
+      "name": "example-750",
+      "passed": true
+    },
+    {
+      "name": "missing-750",
+      "passed": true
+    },
     {
       "name": "example-756",
       "passed": true
@@ -48125,6 +48133,358 @@
     },
     {
       "name": "gift-account-reject-{\"gifts\":\"G | عينة | مخطط | 1 | 1 | 0.5 | 1 | 1 | 1\"}",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-default-scope",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-0",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-1",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-2",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-3",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-4",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-5",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-6",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-7",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-8",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-9",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-10",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-11",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-12",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-13",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-14",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-15",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-16",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-17",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-18",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-19",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-20",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-21",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-22",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-23",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-24",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-25",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-26",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-27",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-28",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-29",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-30",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-31",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-32",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-33",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-34",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-35",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-36",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-37",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-38",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-39",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-40",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-41",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-42",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-43",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-44",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-45",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-46",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-47",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-48",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-49",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-50",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-51",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-52",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-53",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-54",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-55",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-56",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-57",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-58",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-59",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-60",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-61",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-62",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-63",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-64",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-65",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-66",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-67",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-68",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-69",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-70",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-71",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-72",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-73",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-74",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-75",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-76",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-77",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-78",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-79",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-margin-not-markup-80",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-reject-{\"margin\":\"81\"}",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-reject-{\"margin\":\"1.5\"}",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-reject-{\"tasks\":\"T | 1 | 0\"}",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-reject-{\"materials\":\"M | 100001 | 1\"}",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-reject-{\"rate\":\"0.001\"}",
+      "passed": true
+    },
+    {
+      "name": "service-pricing-zero-does-not-invent-margin",
       "passed": true
     }
   ]
