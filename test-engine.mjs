@@ -1410,4 +1410,9 @@ for(const patch of [{logs:'A | 2026-11-30 | سوق | باص | 1 | 1 | 0'},{logs:
 for(let n=1;n<=101;n++)test('eid-gift-stock-conservation-'+n,()=>{const r=run(776,{gift:'هدية',stock:String(n),reserve:'0',families:'A | 200 | 0 | 1 | نشط'});assert.ok(r.some(v=>v.includes('تخصيص قادم '+n+'، طلب نشط بلا تخصيص '+(200-n)+'، مخزون بعد التخصيص المقترح 0')));});
 test('eid-withdrawn-delivery-retained',()=>{const r=run(776,{gift:'هدية',stock:'10',reserve:'2',families:'A | 10 | 3 | 1 | منسحب\nB | 10 | 0 | 2 | نشط'});assert.ok(r.some(v=>v.includes('B:')&&v.includes('تخصيص مقترح 5')));assert.ok(r.some(v=>v.includes('مخزون بعد التخصيص المقترح 2')));});
 for(const patch of [{stock:'0'},{reserve:'21'},{families:'A | 3 | 4 | 1 | نشط'},{families:'A | 30 | 21 | 1 | نشط'},{families:'A | 3 | 0 | 1 | نشط\nA | 2 | 0 | 2 | نشط'}])test('eid-gift-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(776,{...defaults(776),...patch})));
+
+for(let q=1;q<=101;q++)test('wholesale-all-unit-tier-'+q,()=>{const r=run(685,{unit:'1',setup:'0',capacity:'200',target:'0',tiers:'1 | 5\n50 | 4',qty:String(q)});const rev=new Intl.NumberFormat('ar-EG',{maximumFractionDigits:2,minimumFractionDigits:2}).format(q*(q<50?5:4));assert.ok(r.some(v=>v.startsWith('طلب '+q+' وحدة')&&v.includes('مبيعات '+rev)));});
+test('wholesale-discount-cliff',()=>assert.ok(run(685,defaults(685)).some(v=>v.includes('قفزة سعر تقلل الربح'))));
+test('wholesale-no-contribution',()=>assert.ok(run(685,{...defaults(685),unit:'45',tiers:'1 | 45'}).some(v=>v.includes('لا كمية بلا خسارة'))));
+for(const patch of [{qty:'201'},{tiers:'2 | 45'},{tiers:'1 | 45\n1 | 40'},{tiers:'1 | 0'},{target:'91'},{unit:'1.001'}])test('wholesale-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(685,{...defaults(685),...patch})));
 console.log(JSON.stringify({tests:results.length,passed:results.filter(r=>r.passed).length,failed:results.filter(r=>!r.passed),results},null,2));if(results.some(r=>!r.passed))process.exitCode=1;

@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 14710,
-  "passed": 14710,
+  "tests": 14821,
+  "passed": 14821,
   "failed": [],
   "results": [
+    {
+      "name": "example-685",
+      "passed": true
+    },
+    {
+      "name": "missing-685",
+      "passed": true
+    },
     {
       "name": "example-776",
       "passed": true
@@ -58845,6 +58853,442 @@
     },
     {
       "name": "eid-gift-reject-{\"families\":\"A | 3 | 0 | 1 | نشط\\nA | 2 | 0 | 2 | نشط\"}",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-1",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-2",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-3",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-4",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-5",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-6",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-7",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-8",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-9",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-10",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-11",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-12",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-13",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-14",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-15",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-16",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-17",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-18",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-19",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-20",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-21",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-22",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-23",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-24",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-25",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-26",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-27",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-28",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-29",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-30",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-31",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-32",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-33",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-34",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-35",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-36",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-37",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-38",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-39",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-40",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-41",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-42",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-43",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-44",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-45",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-46",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-47",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-48",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-49",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-50",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-51",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-52",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-53",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-54",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-55",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-56",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-57",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-58",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-59",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-60",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-61",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-62",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-63",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-64",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-65",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-66",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-67",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-68",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-69",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-70",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-71",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-72",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-73",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-74",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-75",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-76",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-77",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-78",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-79",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-80",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-81",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-82",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-83",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-84",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-85",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-86",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-87",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-88",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-89",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-90",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-91",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-92",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-93",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-94",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-95",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-96",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-97",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-98",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-99",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-100",
+      "passed": true
+    },
+    {
+      "name": "wholesale-all-unit-tier-101",
+      "passed": true
+    },
+    {
+      "name": "wholesale-discount-cliff",
+      "passed": true
+    },
+    {
+      "name": "wholesale-no-contribution",
+      "passed": true
+    },
+    {
+      "name": "wholesale-reject-{\"qty\":\"201\"}",
+      "passed": true
+    },
+    {
+      "name": "wholesale-reject-{\"tiers\":\"2 | 45\"}",
+      "passed": true
+    },
+    {
+      "name": "wholesale-reject-{\"tiers\":\"1 | 45\\n1 | 40\"}",
+      "passed": true
+    },
+    {
+      "name": "wholesale-reject-{\"tiers\":\"1 | 0\"}",
+      "passed": true
+    },
+    {
+      "name": "wholesale-reject-{\"target\":\"91\"}",
+      "passed": true
+    },
+    {
+      "name": "wholesale-reject-{\"unit\":\"1.001\"}",
       "passed": true
     }
   ]
