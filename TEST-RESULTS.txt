@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 23042,
-  "passed": 23042,
+  "tests": 23201,
+  "passed": 23201,
   "failed": [],
   "results": [
+    {
+      "name": "example-312",
+      "passed": true
+    },
+    {
+      "name": "missing-312",
+      "passed": true
+    },
     {
       "name": "example-309",
       "passed": true
@@ -92173,6 +92181,634 @@
     },
     {
       "name": "holiday-skill-review-gate",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-1",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-2",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-3",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-4",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-5",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-6",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-7",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-8",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-9",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-10",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-11",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-12",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-13",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-14",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-15",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-16",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-17",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-18",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-19",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-20",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-21",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-22",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-23",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-24",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-25",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-26",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-27",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-28",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-29",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-30",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-31",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-32",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-33",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-34",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-35",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-36",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-37",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-38",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-39",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-40",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-41",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-42",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-43",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-44",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-45",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-46",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-47",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-48",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-49",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-50",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-51",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-52",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-53",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-54",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-55",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-56",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-57",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-58",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-59",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-60",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-61",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-62",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-63",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-64",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-65",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-66",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-67",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-68",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-69",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-70",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-71",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-72",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-73",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-74",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-75",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-76",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-77",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-78",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-79",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-80",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-81",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-82",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-83",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-84",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-85",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-86",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-87",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-88",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-89",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-90",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-91",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-92",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-93",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-94",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-95",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-96",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-97",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-98",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-99",
+      "passed": true
+    },
+    {
+      "name": "party-guest-cost-100",
+      "passed": true
+    },
+    {
+      "name": "party-reserve-cent-0",
+      "passed": true
+    },
+    {
+      "name": "party-reserve-cent-1",
+      "passed": true
+    },
+    {
+      "name": "party-reserve-cent-2",
+      "passed": true
+    },
+    {
+      "name": "party-reserve-cent-3",
+      "passed": true
+    },
+    {
+      "name": "party-reserve-cent-4",
+      "passed": true
+    },
+    {
+      "name": "party-reserve-cent-5",
+      "passed": true
+    },
+    {
+      "name": "party-reserve-cent-6",
+      "passed": true
+    },
+    {
+      "name": "party-reserve-cent-7",
+      "passed": true
+    },
+    {
+      "name": "party-reserve-cent-8",
+      "passed": true
+    },
+    {
+      "name": "party-reserve-cent-9",
+      "passed": true
+    },
+    {
+      "name": "party-reserve-cent-10",
+      "passed": true
+    },
+    {
+      "name": "party-reserve-cent-11",
+      "passed": true
+    },
+    {
+      "name": "party-reserve-cent-12",
+      "passed": true
+    },
+    {
+      "name": "party-reserve-cent-13",
+      "passed": true
+    },
+    {
+      "name": "party-reserve-cent-14",
+      "passed": true
+    },
+    {
+      "name": "party-reserve-cent-15",
+      "passed": true
+    },
+    {
+      "name": "party-reserve-cent-16",
+      "passed": true
+    },
+    {
+      "name": "party-reserve-cent-17",
+      "passed": true
+    },
+    {
+      "name": "party-reserve-cent-18",
+      "passed": true
+    },
+    {
+      "name": "party-reserve-cent-19",
+      "passed": true
+    },
+    {
+      "name": "party-reserve-cent-20",
+      "passed": true
+    },
+    {
+      "name": "party-reserve-cent-21",
+      "passed": true
+    },
+    {
+      "name": "party-reserve-cent-22",
+      "passed": true
+    },
+    {
+      "name": "party-reserve-cent-23",
+      "passed": true
+    },
+    {
+      "name": "party-reserve-cent-24",
+      "passed": true
+    },
+    {
+      "name": "party-reserve-cent-25",
+      "passed": true
+    },
+    {
+      "name": "party-reserve-cent-26",
+      "passed": true
+    },
+    {
+      "name": "party-reserve-cent-27",
+      "passed": true
+    },
+    {
+      "name": "party-reserve-cent-28",
+      "passed": true
+    },
+    {
+      "name": "party-reserve-cent-29",
+      "passed": true
+    },
+    {
+      "name": "party-reserve-cent-30",
+      "passed": true
+    },
+    {
+      "name": "party-reserve-cent-31",
+      "passed": true
+    },
+    {
+      "name": "party-reserve-cent-32",
+      "passed": true
+    },
+    {
+      "name": "party-reserve-cent-33",
+      "passed": true
+    },
+    {
+      "name": "party-reserve-cent-34",
+      "passed": true
+    },
+    {
+      "name": "party-reserve-cent-35",
+      "passed": true
+    },
+    {
+      "name": "party-reserve-cent-36",
+      "passed": true
+    },
+    {
+      "name": "party-reserve-cent-37",
+      "passed": true
+    },
+    {
+      "name": "party-reserve-cent-38",
+      "passed": true
+    },
+    {
+      "name": "party-reserve-cent-39",
+      "passed": true
+    },
+    {
+      "name": "party-reserve-cent-40",
+      "passed": true
+    },
+    {
+      "name": "party-reserve-cent-41",
+      "passed": true
+    },
+    {
+      "name": "party-reserve-cent-42",
+      "passed": true
+    },
+    {
+      "name": "party-reserve-cent-43",
+      "passed": true
+    },
+    {
+      "name": "party-reserve-cent-44",
+      "passed": true
+    },
+    {
+      "name": "party-reserve-cent-45",
+      "passed": true
+    },
+    {
+      "name": "party-reserve-cent-46",
+      "passed": true
+    },
+    {
+      "name": "party-reserve-cent-47",
+      "passed": true
+    },
+    {
+      "name": "party-reserve-cent-48",
+      "passed": true
+    },
+    {
+      "name": "party-reserve-cent-49",
+      "passed": true
+    },
+    {
+      "name": "party-reserve-cent-50",
+      "passed": true
+    },
+    {
+      "name": "party-reject-{\"guests\":\"1.5\"}",
+      "passed": true
+    },
+    {
+      "name": "party-reject-{\"buffer\":\"51\"}",
+      "passed": true
+    },
+    {
+      "name": "party-reject-{\"costs\":\"أ | طعام | فرد | 1 | 1\"}",
+      "passed": true
+    },
+    {
+      "name": "party-reject-{\"costs\":\"أ | أكل | ثابت | 1.001 | 1\"}",
+      "passed": true
+    },
+    {
+      "name": "party-reject-{\"agenda\":\"أ | ألعاب | 5 | ربما\"}",
+      "passed": true
+    },
+    {
+      "name": "party-suspended-agenda",
       "passed": true
     }
   ]
