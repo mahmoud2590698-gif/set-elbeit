@@ -1449,4 +1449,8 @@ for(const patch of [{rules:'X | كمالي\nX | ضروري'},{rules:'X | مجه�
 for(let age=0;age<=90;age++)test('lab-price-age-'+age,()=>{const date=new Date(Date.parse('2026-12-01T00:00:00Z')-age*86400000).toISOString().slice(0,10);const r=run(927,{asof:'2026-12-01',maxage:'7',codes:'T1',offers:`A | ${date} | 1 | 0 | T1 | نعم`});assert.ok(r.some(v=>v.includes(age<=7?'الأقل إجماليًا ضمن':'لا عرض مؤهل')));});
 test('lab-price-incomplete-not-cheapest',()=>{const r=run(927,defaults(927));assert.ok(r.some(v=>v.includes('الأقل إجماليًا ضمن العروض المؤهلة بالتعادل: A')));});
 for(const patch of [{codes:'T1\nT1'},{offers:'A | 2026-12-02 | 1 | 0 | T1 | نعم'},{offers:'A | 2026-12-01 | 1 | 0 | T1,T1 | نعم'},{maxage:'91'}])test('lab-price-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(927,{...defaults(927),...patch})));
+
+for(let n=1;n<=101;n++)test('errand-capacity-boundary-'+n,()=>{const r=run(897,{people:'A | 60 | 0\nB | 0 | 0',errands:`E | مشوار | ${n} | A,B`});assert.ok(r.some(v=>v.startsWith('E /')&&v.includes(n<=60?'مقترح إلى A':'لم يوزع')));assert.ok(r.some(v=>v.includes('إجمالي جديد '+n)));});
+test('errand-eligibility',()=>{const r=run(897,{people:'A | 60 | 0\nB | 60 | 0',errands:'E | مشوار | 30 | B'});assert.ok(r.some(v=>v.includes('مقترح إلى B')));});
+for(const patch of [{people:'A | 60 | 61\nB | 60 | 0'},{errands:'E | مشوار | 30 | X'},{errands:'E | مشوار | 30 | A,A'},{people:'A | 60 | 0\nA | 60 | 0'}])test('errand-distribution-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(897,{...defaults(897),...patch})));
 console.log(JSON.stringify({tests:results.length,passed:results.filter(r=>r.passed).length,failed:results.filter(r=>!r.passed),results},null,2));if(results.some(r=>!r.passed))process.exitCode=1;
