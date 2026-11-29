@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 25393,
-  "passed": 25393,
+  "tests": 25462,
+  "passed": 25462,
   "failed": [],
   "results": [
+    {
+      "name": "example-594",
+      "passed": true
+    },
+    {
+      "name": "missing-594",
+      "passed": true
+    },
     {
       "name": "example-561",
       "passed": true
@@ -101577,6 +101585,274 @@
     },
     {
       "name": "journal-reject-{\"date\":\"2026-02-30\"}",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-0",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-1",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-2",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-3",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-4",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-5",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-6",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-7",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-8",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-9",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-10",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-11",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-12",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-13",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-14",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-15",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-16",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-17",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-18",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-19",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-20",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-21",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-22",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-23",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-24",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-25",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-26",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-27",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-28",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-29",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-30",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-31",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-32",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-33",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-34",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-35",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-36",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-37",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-38",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-39",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-40",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-41",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-42",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-43",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-44",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-45",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-46",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-47",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-48",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-49",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-50",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-51",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-52",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-53",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-54",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-55",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-56",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-57",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-58",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-overlap-59",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-boundary-2026-12-31",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-boundary-2028-02-28",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-boundary-2026-02-28",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-reject-{\"people\":\"A\\nA\"}",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-reject-{\"events\":\"E | أ | 2026-11-25 | 10:00 | 09:00 | A | مؤكد | لا\"}",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-reject-{\"events\":\"E | أ | 2026-11-25 | طوال اليوم | 10:00 | A | مؤكد | لا\"}",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-reject-{\"events\":\"E | أ | 2026-11-25 | 09:00 | 10:00 | X | مؤكد | لا\"}",
       "passed": true
     }
   ]

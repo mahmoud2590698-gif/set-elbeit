@@ -1769,4 +1769,8 @@ for(const patch of [{adults:'A\nA'},{shifts:'S | Z | 2026-11-23 12:00 | 2026-11-
 
 for(let n=1;n<=100;n++)test('journal-preserve-text-'+n,()=>{const entry=('سطر '+n+'\n').repeat(n).trim(),r=journalPage({date:'2026-11-24',title:'عنوان',entry});assert.equal(r.entry,entry);assert.ok(!run(561,{date:'2026-11-24',title:'عنوان',entry}).some(v=>v===entry));});
 for(const patch of [{title:''},{entry:''},{title:'أ'.repeat(101)},{entry:'أ'.repeat(10001)},{date:'2026-02-30'}])test('journal-reject-'+JSON.stringify(patch).slice(0,150),()=>assert.throws(()=>journalPage({...defaults(561),...patch})));
+
+for(let n=0;n<=59;n++)test('tomorrow-overlap-'+n,()=>{const r=run(594,{today:'2026-11-24',people:'A',events:`A | أ | 2026-11-25 | 09:00 | 10:00 | A | مؤكد | لا\nB | ب | 2026-11-25 | ${n===0?'10:00':'09:'+String(n).padStart(2,'0')} | 11:00 | A | مؤكد | لا`});assert.ok(r.some(v=>v.includes('أزواج تداخل وقت '+(n===0?0:1))));});
+for(const [today,next] of [['2026-12-31','2027-01-01'],['2028-02-28','2028-02-29'],['2026-02-28','2026-03-01']])test('tomorrow-boundary-'+today,()=>assert.ok(run(594,{today,people:'A',events:`E | أ | ${next} | طوال اليوم | طوال اليوم | A | مؤكد | لا`})[0].includes(next)));
+for(const patch of [{people:'A\nA'},{events:'E | أ | 2026-11-25 | 10:00 | 09:00 | A | مؤكد | لا'},{events:'E | أ | 2026-11-25 | طوال اليوم | 10:00 | A | مؤكد | لا'},{events:'E | أ | 2026-11-25 | 09:00 | 10:00 | X | مؤكد | لا'}])test('tomorrow-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(594,{...defaults(594),...patch})));
 console.log(JSON.stringify({tests:results.length,passed:results.filter(r=>r.passed).length,failed:results.filter(r=>!r.passed),results},null,2));if(results.some(r=>!r.passed))process.exitCode=1;
