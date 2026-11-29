@@ -1806,4 +1806,9 @@ for(let n=1;n<=10;n++)for(let cap=1;cap<=10;cap++)test(`brain-dump-cap-${n}-${ca
 test('brain-dump-no-cascade',()=>{const r=run(831,{capacity:'3',notes:'A | أول | فعل | ابدأ | لا | 1 | مفتوح\nB | ثان | فعل | أكمل | A | 1 | مفتوح'});assert.ok(r.some(v=>v.startsWith('B /')&&v.includes('معلق حتى إنهاء A')));});
 test('brain-dump-done-unblocks',()=>assert.ok(run(831,{capacity:'3',notes:'A | أول | فعل | ابدأ | لا | 1 | تم\nB | ثان | فعل | أكمل | A | 1 | مفتوح'}).some(v=>v.startsWith('B /')&&v.includes('مقترح تنفيذ'))));
 for(const patch of [{capacity:'11'},{notes:'A | أول | فعل | ابدأ | B | 1 | مفتوح'},{notes:'A | أول | فعل | ابدأ | B | 1 | مفتوح\nB | ثان | فعل | أكمل | A | 1 | مفتوح'},{notes:'A | أول | فعل | ابدأ | لا | 0 | مفتوح'}])test('brain-dump-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(831,{...defaults(831),...patch})));
+
+for(let n=1;n<=100;n++)test('gift-person-budget-'+n,()=>{const r=run(602,{...defaults(602),budget:String(n),ideas:'X | فكرة | 50 | رسم | لا | لا'});assert.ok(r.some(v=>v.startsWith('X /')&&v.includes(n<50?'فوق الحد':'اجتاز حدود')));});
+for(const [type,size,expected] of [['حذاء','39','اجتاز حدود'],['حذاء','40','لا يطابق'],['ملابس','M','غير مؤكد']])test('gift-person-size-'+type+size,()=>assert.ok(run(602,{...defaults(602),ideas:`X | فكرة | 100 | رسم | ${type} | ${size}`}).some(v=>v.startsWith('X /')&&v.includes(expected))));
+test('gift-person-repeat-id',()=>assert.ok(run(602,defaults(602)).some(v=>v.startsWith('BOOK1 /')&&v.includes('سبق إهداؤه'))));
+for(const patch of [{past:'لا\nX'},{sizes:'حذاء | 39\nحذاء | 40'},{ideas:'X | فكرة | 1 | رسم | لا | M'}])test('gift-person-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(602,{...defaults(602),...patch})));
 console.log(JSON.stringify({tests:results.length,passed:results.filter(r=>r.passed).length,failed:results.filter(r=>!r.passed),results},null,2));if(results.some(r=>!r.passed))process.exitCode=1;

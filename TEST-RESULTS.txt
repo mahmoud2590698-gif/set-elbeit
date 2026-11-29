@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 26222,
-  "passed": 26222,
+  "tests": 26331,
+  "passed": 26331,
   "failed": [],
   "results": [
+    {
+      "name": "example-602",
+      "passed": true
+    },
+    {
+      "name": "missing-602",
+      "passed": true
+    },
     {
       "name": "example-831",
       "passed": true
@@ -104893,6 +104901,434 @@
     },
     {
       "name": "brain-dump-reject-{\"notes\":\"A | أول | فعل | ابدأ | لا | 0 | مفتوح\"}",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-1",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-2",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-3",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-4",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-5",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-6",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-7",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-8",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-9",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-10",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-11",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-12",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-13",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-14",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-15",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-16",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-17",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-18",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-19",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-20",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-21",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-22",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-23",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-24",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-25",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-26",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-27",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-28",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-29",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-30",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-31",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-32",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-33",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-34",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-35",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-36",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-37",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-38",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-39",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-40",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-41",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-42",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-43",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-44",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-45",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-46",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-47",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-48",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-49",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-50",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-51",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-52",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-53",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-54",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-55",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-56",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-57",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-58",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-59",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-60",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-61",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-62",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-63",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-64",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-65",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-66",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-67",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-68",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-69",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-70",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-71",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-72",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-73",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-74",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-75",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-76",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-77",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-78",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-79",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-80",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-81",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-82",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-83",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-84",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-85",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-86",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-87",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-88",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-89",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-90",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-91",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-92",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-93",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-94",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-95",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-96",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-97",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-98",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-99",
+      "passed": true
+    },
+    {
+      "name": "gift-person-budget-100",
+      "passed": true
+    },
+    {
+      "name": "gift-person-size-حذاء39",
+      "passed": true
+    },
+    {
+      "name": "gift-person-size-حذاء40",
+      "passed": true
+    },
+    {
+      "name": "gift-person-size-ملابسM",
+      "passed": true
+    },
+    {
+      "name": "gift-person-repeat-id",
+      "passed": true
+    },
+    {
+      "name": "gift-person-reject-{\"past\":\"لا\\nX\"}",
+      "passed": true
+    },
+    {
+      "name": "gift-person-reject-{\"sizes\":\"حذاء | 39\\nحذاء | 40\"}",
+      "passed": true
+    },
+    {
+      "name": "gift-person-reject-{\"ideas\":\"X | فكرة | 1 | رسم | لا | M\"}",
       "passed": true
     }
   ]
