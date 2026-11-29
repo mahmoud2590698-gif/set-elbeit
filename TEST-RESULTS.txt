@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 11369,
-  "passed": 11369,
+  "tests": 11478,
+  "passed": 11478,
   "failed": [],
   "results": [
+    {
+      "name": "example-754",
+      "passed": true
+    },
+    {
+      "name": "missing-754",
+      "passed": true
+    },
     {
       "name": "example-742",
       "passed": true
@@ -45481,6 +45489,434 @@
     },
     {
       "name": "hourly-rate-zero-target-allowed",
+      "passed": true
+    },
+    {
+      "name": "supplier-default-weighted-quality",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-0",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-1",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-2",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-3",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-4",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-5",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-6",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-7",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-8",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-9",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-10",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-11",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-12",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-13",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-14",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-15",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-16",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-17",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-18",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-19",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-20",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-21",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-22",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-23",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-24",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-25",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-26",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-27",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-28",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-29",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-30",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-31",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-32",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-33",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-34",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-35",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-36",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-37",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-38",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-39",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-40",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-41",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-42",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-43",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-44",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-45",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-46",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-47",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-48",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-49",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-50",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-51",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-52",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-53",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-54",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-55",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-56",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-57",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-58",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-59",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-60",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-61",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-62",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-63",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-64",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-65",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-66",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-67",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-68",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-69",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-70",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-71",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-72",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-73",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-74",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-75",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-76",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-77",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-78",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-79",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-80",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-81",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-82",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-83",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-84",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-85",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-86",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-87",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-88",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-89",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-90",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-91",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-92",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-93",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-94",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-95",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-96",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-97",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-98",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-99",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-rate-100",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-O | S | M | 2026-12-01 | 2026-12-02 | 1 | 0 | 1",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-O | S | M | 2026-12-01 | لم يستلم | 0 | 0 | 1",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-O | S | M | 2026-12-01 | 2026-12-01 | 0 | 0 | 1",
+      "passed": true
+    },
+    {
+      "name": "supplier-reject-O | S | M | 2026-12-01 | 2026-12-01 | 1 | 0 | 0.001",
+      "passed": true
+    },
+    {
+      "name": "supplier-no-delivery-no-false-rate",
       "passed": true
     }
   ]
