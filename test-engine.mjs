@@ -1614,4 +1614,8 @@ for(let n=1;n<=100;n++)test('weekly-menu-whole-order-'+n,()=>{const r=run(683,{.
 test('weekly-menu-cutoff-minute',()=>assert.ok(run(683,{...defaults(683),orders:'O | 2026-12-03T18:00 | نشط | A:1'}).some(v=>v.startsWith('طلبات مخصصة حسابيًا 1'))));
 test('weekly-menu-cancelled-free',()=>assert.ok(run(683,{...defaults(683),orders:'O | 2026-12-02T12:00 | ملغى | A:10'}).includes('A: مخصص 0، متبق حسابيًا 10.')));
 for(const patch of [{orders:'O | 2026-12-04T12:00 | نشط | A:1'},{orders:'O | 2026-12-02T12:00 | نشط | A:1,A:2'},{orders:'O | 2026-12-02T12:00 | نشط | Z:1'},{cutoff:'2026-02-30T12:00'}])test('weekly-menu-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(683,{...defaults(683),...patch})));
+
+for(let gap=1;gap<=30;gap++)test('group-post-cooldown-'+gap,()=>{const r=run(698,{start:'2026-12-01',groups:`G | مسموح | 0,1,2,3,4,5,6 | 7 | ${gap} | لم ينشر`,posts:'A | موضوع أول | G\nB | موضوع ثان | G'});assert.ok(r.some(v=>v.startsWith('مسودات فكرة وجروب '+(gap<=6?2:1))));});
+for(const permission of ['ممنوع','مجهول'])test('group-post-permission-'+permission,()=>assert.ok(run(698,{start:'2026-12-01',groups:`G | ${permission} | 0,1,2,3,4,5,6 | 7 | 1 | لم ينشر`,posts:'A | موضوع | G'}).some(v=>v.startsWith('مسودات فكرة وجروب 0'))));
+for(const patch of [{groups:'G | مسموح | 1,1 | 1 | 1 | لم ينشر'},{groups:'G | مسموح | 1 | 1 | 1 | 2026-12-01'},{posts:'A | موضوع | G1,G1'},{posts:'A | موضوع | X'}])test('group-post-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(698,{...defaults(698),...patch})));
 console.log(JSON.stringify({tests:results.length,passed:results.filter(r=>r.passed).length,failed:results.filter(r=>!r.passed),results},null,2));if(results.some(r=>!r.passed))process.exitCode=1;

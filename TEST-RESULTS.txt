@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 20763,
-  "passed": 20763,
+  "tests": 20801,
+  "passed": 20801,
   "failed": [],
   "results": [
+    {
+      "name": "example-698",
+      "passed": true
+    },
+    {
+      "name": "missing-698",
+      "passed": true
+    },
     {
       "name": "example-683",
       "passed": true
@@ -83057,6 +83065,150 @@
     },
     {
       "name": "weekly-menu-reject-{\"cutoff\":\"2026-02-30T12:00\"}",
+      "passed": true
+    },
+    {
+      "name": "group-post-cooldown-1",
+      "passed": true
+    },
+    {
+      "name": "group-post-cooldown-2",
+      "passed": true
+    },
+    {
+      "name": "group-post-cooldown-3",
+      "passed": true
+    },
+    {
+      "name": "group-post-cooldown-4",
+      "passed": true
+    },
+    {
+      "name": "group-post-cooldown-5",
+      "passed": true
+    },
+    {
+      "name": "group-post-cooldown-6",
+      "passed": true
+    },
+    {
+      "name": "group-post-cooldown-7",
+      "passed": true
+    },
+    {
+      "name": "group-post-cooldown-8",
+      "passed": true
+    },
+    {
+      "name": "group-post-cooldown-9",
+      "passed": true
+    },
+    {
+      "name": "group-post-cooldown-10",
+      "passed": true
+    },
+    {
+      "name": "group-post-cooldown-11",
+      "passed": true
+    },
+    {
+      "name": "group-post-cooldown-12",
+      "passed": true
+    },
+    {
+      "name": "group-post-cooldown-13",
+      "passed": true
+    },
+    {
+      "name": "group-post-cooldown-14",
+      "passed": true
+    },
+    {
+      "name": "group-post-cooldown-15",
+      "passed": true
+    },
+    {
+      "name": "group-post-cooldown-16",
+      "passed": true
+    },
+    {
+      "name": "group-post-cooldown-17",
+      "passed": true
+    },
+    {
+      "name": "group-post-cooldown-18",
+      "passed": true
+    },
+    {
+      "name": "group-post-cooldown-19",
+      "passed": true
+    },
+    {
+      "name": "group-post-cooldown-20",
+      "passed": true
+    },
+    {
+      "name": "group-post-cooldown-21",
+      "passed": true
+    },
+    {
+      "name": "group-post-cooldown-22",
+      "passed": true
+    },
+    {
+      "name": "group-post-cooldown-23",
+      "passed": true
+    },
+    {
+      "name": "group-post-cooldown-24",
+      "passed": true
+    },
+    {
+      "name": "group-post-cooldown-25",
+      "passed": true
+    },
+    {
+      "name": "group-post-cooldown-26",
+      "passed": true
+    },
+    {
+      "name": "group-post-cooldown-27",
+      "passed": true
+    },
+    {
+      "name": "group-post-cooldown-28",
+      "passed": true
+    },
+    {
+      "name": "group-post-cooldown-29",
+      "passed": true
+    },
+    {
+      "name": "group-post-cooldown-30",
+      "passed": true
+    },
+    {
+      "name": "group-post-permission-ممنوع",
+      "passed": true
+    },
+    {
+      "name": "group-post-permission-مجهول",
+      "passed": true
+    },
+    {
+      "name": "group-post-reject-{\"groups\":\"G | مسموح | 1,1 | 1 | 1 | لم ينشر\"}",
+      "passed": true
+    },
+    {
+      "name": "group-post-reject-{\"groups\":\"G | مسموح | 1 | 1 | 1 | 2026-12-01\"}",
+      "passed": true
+    },
+    {
+      "name": "group-post-reject-{\"posts\":\"A | موضوع | G1,G1\"}",
+      "passed": true
+    },
+    {
+      "name": "group-post-reject-{\"posts\":\"A | موضوع | X\"}",
       "passed": true
     }
   ]
