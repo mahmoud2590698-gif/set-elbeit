@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 20366,
-  "passed": 20366,
+  "tests": 20473,
+  "passed": 20473,
   "failed": [],
   "results": [
+    {
+      "name": "example-881",
+      "passed": true
+    },
+    {
+      "name": "missing-881",
+      "passed": true
+    },
     {
       "name": "example-662",
       "passed": true
@@ -81469,6 +81477,426 @@
     },
     {
       "name": "mental-load-reject-{\"duties\":\"D | مهمة | A | 1 | A | 1 | A | 1 | أكد الجميع | 2027-01\"}",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-1",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-2",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-3",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-4",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-5",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-6",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-7",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-8",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-9",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-10",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-11",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-12",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-13",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-14",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-15",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-16",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-17",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-18",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-19",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-20",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-21",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-22",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-23",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-24",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-25",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-26",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-27",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-28",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-29",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-30",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-31",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-32",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-33",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-34",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-35",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-36",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-37",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-38",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-39",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-40",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-41",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-42",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-43",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-44",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-45",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-46",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-47",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-48",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-49",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-50",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-51",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-52",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-53",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-54",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-55",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-56",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-57",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-58",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-59",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-60",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-61",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-62",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-63",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-64",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-65",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-66",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-67",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-68",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-69",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-70",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-71",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-72",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-73",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-74",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-75",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-76",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-77",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-78",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-79",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-80",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-81",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-82",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-83",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-84",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-85",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-86",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-87",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-88",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-89",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-90",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-91",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-92",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-93",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-94",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-95",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-96",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-97",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-98",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-99",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-capacity-100",
+      "passed": true
+    },
+    {
+      "name": "weekly-errands-zones",
+      "passed": true
+    },
+    {
+      "name": "weekly-errand-reject-{\"days\":\"2026-12-08 | 100\"}",
+      "passed": true
+    },
+    {
+      "name": "weekly-errand-reject-{\"days\":\"2026-12-01 | 100\\n2026-12-01 | 100\"}",
+      "passed": true
+    },
+    {
+      "name": "weekly-errand-reject-{\"errands\":\"A | غرض | Z | 30 | 2026-12-03 | 2026-12-01\"}",
+      "passed": true
+    },
+    {
+      "name": "weekly-errand-reject-{\"errands\":\"A | غرض | Z | 601 | 2026-12-01 | 2026-12-02\"}",
       "passed": true
     }
   ]
