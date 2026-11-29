@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 21443,
-  "passed": 21443,
+  "tests": 21553,
+  "passed": 21553,
   "failed": [],
   "results": [
+    {
+      "name": "example-601",
+      "passed": true
+    },
+    {
+      "name": "missing-601",
+      "passed": true
+    },
     {
       "name": "example-234",
       "passed": true
@@ -85777,6 +85785,438 @@
     },
     {
       "name": "teen-allowance-reject-{\"plans\":\"V1 | A | أصل | 2026-11-01 | 100 | أسبوع | مصروف شخصي حسب نقاشنا | نراجع مع تغير التكلفة | وافق | وافق\\nV2 | A | V1 | 2026-12-01 | 120 | أسبوع | النطاق السابق كما راجعناه | نراجع الشهر القادم | وافق | لم يحسم\\nV3 | A | V1 | 2026-12-01 | 200 | أسبوع | نطاق | شرط | وافق | وافق\"}",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-0",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-1",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-2",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-3",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-4",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-5",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-6",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-7",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-8",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-9",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-10",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-11",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-12",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-13",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-14",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-15",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-16",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-17",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-18",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-19",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-20",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-21",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-22",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-23",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-24",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-25",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-26",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-27",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-28",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-29",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-30",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-31",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-32",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-33",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-34",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-35",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-36",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-37",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-38",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-39",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-40",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-41",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-42",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-43",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-44",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-45",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-46",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-47",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-48",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-49",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-50",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-51",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-52",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-53",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-54",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-55",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-56",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-57",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-58",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-59",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-60",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-61",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-62",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-63",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-64",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-65",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-66",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-67",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-68",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-69",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-70",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-71",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-72",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-73",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-74",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-75",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-76",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-77",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-78",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-79",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-80",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-81",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-82",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-83",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-84",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-85",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-86",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-87",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-88",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-89",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-90",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-91",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-92",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-93",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-94",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-95",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-96",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-97",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-98",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-99",
+      "passed": true
+    },
+    {
+      "name": "family-event-distance-100",
+      "passed": true
+    },
+    {
+      "name": "family-event-leap-تجاوز",
+      "passed": true
+    },
+    {
+      "name": "family-event-leap-28فبراير",
+      "passed": true
+    },
+    {
+      "name": "family-event-leap-1مارس",
+      "passed": true
+    },
+    {
+      "name": "family-event-reject-{\"horizon\":\"367\"}",
+      "passed": true
+    },
+    {
+      "name": "family-event-reject-{\"leap\":\"تلقائي\"}",
+      "passed": true
+    },
+    {
+      "name": "family-event-reject-{\"events\":\"E | مناسبة | 2026-02-30 | سنوي | 7\"}",
+      "passed": true
+    },
+    {
+      "name": "family-event-reject-{\"events\":\"E | مناسبة | 2026-12-01 | سنوي | 61\"}",
       "passed": true
     }
   ]
