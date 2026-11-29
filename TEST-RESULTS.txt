@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 25897,
-  "passed": 25897,
+  "tests": 26006,
+  "passed": 26006,
   "failed": [],
   "results": [
+    {
+      "name": "example-623",
+      "passed": true
+    },
+    {
+      "name": "missing-623",
+      "passed": true
+    },
     {
       "name": "example-634",
       "passed": true
@@ -103593,6 +103601,434 @@
     },
     {
       "name": "prep-reject-{\"stages\":\"شعر | 30 | 5 | ربما\"}",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-1",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-2",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-3",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-4",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-5",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-6",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-7",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-8",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-9",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-10",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-11",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-12",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-13",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-14",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-15",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-16",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-17",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-18",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-19",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-20",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-21",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-22",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-23",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-24",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-25",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-26",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-27",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-28",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-29",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-30",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-31",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-32",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-33",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-34",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-35",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-36",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-37",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-38",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-39",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-40",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-41",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-42",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-43",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-44",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-45",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-46",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-47",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-48",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-49",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-50",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-51",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-52",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-53",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-54",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-55",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-56",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-57",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-58",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-59",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-60",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-61",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-62",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-63",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-64",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-65",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-66",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-67",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-68",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-69",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-70",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-71",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-72",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-73",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-74",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-75",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-76",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-77",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-78",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-79",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-80",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-81",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-82",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-83",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-84",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-85",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-86",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-87",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-88",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-89",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-90",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-91",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-92",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-93",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-94",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-95",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-96",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-97",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-98",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-99",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-guests-100",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-exclusion-A | أ | 1 | 0 | 0 | 0 | 100 | مجهول | مكان",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-exclusion-A | أ | 1 | 0 | 0 | 0 | 1 | نعم | مكان",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-exclusion-A | أ | 1 | 0 | 0 | 0 | 100 | نعم | تصوير",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-deposit-not-cost",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-reject-{\"guests\":\"0\"}",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-reject-{\"needs\":\"مكان\\nمكان\"}",
+      "passed": true
+    },
+    {
+      "name": "occasion-quote-reject-{\"quotes\":\"A | أ | 1.001 | 0 | 0 | 0 | 100 | نعم | مكان\"}",
       "passed": true
     }
   ]
