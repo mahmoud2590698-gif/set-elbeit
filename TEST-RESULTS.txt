@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 21565,
-  "passed": 21565,
+  "tests": 21771,
+  "passed": 21771,
   "failed": [],
   "results": [
+    {
+      "name": "example-236",
+      "passed": true
+    },
+    {
+      "name": "missing-236",
+      "passed": true
+    },
     {
       "name": "example-702",
       "passed": true
@@ -86265,6 +86273,822 @@
     },
     {
       "name": "craft-gallery-reject-{\"items\":\"A | قطعة | مقاس | 1 | جاهز\\nA | قطعة | مقاس | 1 | جاهز\"}",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-1",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-2",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-3",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-4",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-5",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-6",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-7",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-8",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-9",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-10",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-11",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-12",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-13",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-14",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-15",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-16",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-17",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-18",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-19",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-20",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-21",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-22",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-23",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-24",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-25",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-26",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-27",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-28",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-29",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-30",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-31",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-32",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-33",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-34",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-35",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-36",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-37",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-38",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-39",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-40",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-41",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-42",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-43",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-44",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-45",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-46",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-47",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-48",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-49",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-50",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-51",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-52",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-53",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-54",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-55",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-56",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-57",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-58",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-59",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-60",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-61",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-62",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-63",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-64",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-65",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-66",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-67",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-68",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-69",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-70",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-71",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-72",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-73",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-74",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-75",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-76",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-77",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-78",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-79",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-80",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-81",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-82",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-83",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-84",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-85",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-86",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-87",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-88",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-89",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-90",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-91",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-92",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-93",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-94",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-95",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-96",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-97",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-98",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-99",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-100",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-101",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-102",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-103",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-104",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-105",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-106",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-107",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-108",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-109",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-110",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-111",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-112",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-113",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-114",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-115",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-116",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-117",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-118",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-119",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-120",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-121",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-122",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-123",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-124",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-125",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-126",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-127",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-128",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-129",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-130",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-131",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-132",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-133",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-134",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-135",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-136",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-137",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-138",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-139",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-140",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-141",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-142",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-143",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-144",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-145",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-146",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-147",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-148",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-149",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-150",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-151",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-152",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-153",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-154",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-155",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-156",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-157",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-158",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-159",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-160",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-161",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-162",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-163",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-164",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-165",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-166",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-167",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-168",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-169",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-170",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-171",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-172",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-173",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-174",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-175",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-176",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-177",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-178",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-179",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-180",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-181",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-182",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-183",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-184",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-185",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-186",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-187",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-188",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-189",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-190",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-191",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-192",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-193",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-194",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-195",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-196",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-197",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-198",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-199",
+      "passed": true
+    },
+    {
+      "name": "school-installment-fifo-cent-200",
+      "passed": true
+    },
+    {
+      "name": "school-installment-reject-{\"contracts\":\"C1 | A | 2999\"}",
+      "passed": true
+    },
+    {
+      "name": "school-installment-reject-{\"payments\":\"R | C1 | 2026-12-01 | استرداد | 1 | مرجع\"}",
+      "passed": true
+    },
+    {
+      "name": "school-installment-reject-{\"payments\":\"P | C1 | 2026-12-02 | دفع | 1 | مرجع\"}",
+      "passed": true
+    },
+    {
+      "name": "school-installment-reject-{\"lead\":\"91\"}",
       "passed": true
     }
   ]
