@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 27003,
-  "passed": 27003,
+  "tests": 27127,
+  "passed": 27127,
   "failed": [],
   "results": [
+    {
+      "name": "example-834",
+      "passed": true
+    },
+    {
+      "name": "missing-834",
+      "passed": true
+    },
     {
       "name": "example-615",
       "passed": true
@@ -108017,6 +108025,494 @@
     },
     {
       "name": "new-mother-reject-{\"maxguests\":\"0\"}",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-0",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-1",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-2",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-3",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-4",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-5",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-6",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-7",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-8",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-9",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-10",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-11",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-12",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-13",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-14",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-15",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-16",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-17",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-18",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-19",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-20",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-21",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-22",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-23",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-24",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-25",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-26",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-27",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-28",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-29",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-30",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-31",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-32",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-33",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-34",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-35",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-36",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-37",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-38",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-39",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-40",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-41",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-42",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-43",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-44",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-45",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-46",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-47",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-48",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-49",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-50",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-51",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-52",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-53",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-54",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-55",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-56",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-57",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-58",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-59",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-60",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-61",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-62",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-63",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-64",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-65",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-66",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-67",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-68",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-69",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-70",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-71",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-72",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-73",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-74",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-75",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-76",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-77",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-78",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-79",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-80",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-81",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-82",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-83",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-84",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-85",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-86",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-87",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-88",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-89",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-90",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-91",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-92",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-93",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-94",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-95",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-96",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-97",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-98",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-99",
+      "passed": true
+    },
+    {
+      "name": "notification-observed-count-100",
+      "passed": true
+    },
+    {
+      "name": "notification-gate-نعم-نعم-فوري",
+      "passed": true
+    },
+    {
+      "name": "notification-gate-نعم-نعم-دفعات",
+      "passed": true
+    },
+    {
+      "name": "notification-gate-نعم-نعم-مراجعة كتم",
+      "passed": true
+    },
+    {
+      "name": "notification-gate-نعم-لا-فوري",
+      "passed": true
+    },
+    {
+      "name": "notification-gate-نعم-لا-دفعات",
+      "passed": true
+    },
+    {
+      "name": "notification-gate-نعم-لا-مراجعة كتم",
+      "passed": true
+    },
+    {
+      "name": "notification-gate-لا-نعم-فوري",
+      "passed": true
+    },
+    {
+      "name": "notification-gate-لا-نعم-دفعات",
+      "passed": true
+    },
+    {
+      "name": "notification-gate-لا-نعم-مراجعة كتم",
+      "passed": true
+    },
+    {
+      "name": "notification-gate-لا-لا-فوري",
+      "passed": true
+    },
+    {
+      "name": "notification-gate-لا-لا-دفعات",
+      "passed": true
+    },
+    {
+      "name": "notification-gate-لا-لا-مراجعة كتم",
+      "passed": true
+    },
+    {
+      "name": "notification-gate-مجهول-نعم-فوري",
+      "passed": true
+    },
+    {
+      "name": "notification-gate-مجهول-نعم-دفعات",
+      "passed": true
+    },
+    {
+      "name": "notification-gate-مجهول-نعم-مراجعة كتم",
+      "passed": true
+    },
+    {
+      "name": "notification-gate-مجهول-لا-فوري",
+      "passed": true
+    },
+    {
+      "name": "notification-gate-مجهول-لا-دفعات",
+      "passed": true
+    },
+    {
+      "name": "notification-gate-مجهول-لا-مراجعة كتم",
+      "passed": true
+    },
+    {
+      "name": "notification-reject-{\"windows\":\"10:00 | 10:30\\n10:20 | 10:40\"}",
+      "passed": true
+    },
+    {
+      "name": "notification-reject-{\"channels\":\"A | فئة | 1.5 | فوري | نعم | لا | 2026-11-23\"}",
+      "passed": true
+    },
+    {
+      "name": "notification-reject-{\"channels\":\"A | فئة | 1 | فوري | نعم | لا | 2026-11-25\"}",
       "passed": true
     }
   ]
