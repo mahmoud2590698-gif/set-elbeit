@@ -1415,4 +1415,11 @@ for(let q=1;q<=101;q++)test('wholesale-all-unit-tier-'+q,()=>{const r=run(685,{u
 test('wholesale-discount-cliff',()=>assert.ok(run(685,defaults(685)).some(v=>v.includes('قفزة سعر تقلل الربح'))));
 test('wholesale-no-contribution',()=>assert.ok(run(685,{...defaults(685),unit:'45',tiers:'1 | 45'}).some(v=>v.includes('لا كمية بلا خسارة'))));
 for(const patch of [{qty:'201'},{tiers:'2 | 45'},{tiers:'1 | 45\n1 | 40'},{tiers:'1 | 0'},{target:'91'},{unit:'1.001'}])test('wholesale-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(685,{...defaults(685),...patch})));
+
+for(let n=1;n<=60;n++)test('eid-envelope-exact-change-'+n,()=>{const r=run(609,{groups:`A | 1 | ${n}`,cash:'7 | 10\n3 | 10\n1 | 100'});assert.ok(r.some(v=>v.includes('أظرف مجهزة حسابيًا 1 من 1، مبلغ موزع مقترح '+n)));});
+test('eid-envelope-nongreedy',()=>{const r=run(609,{groups:'A | 1 | 6',cash:'4 | 1\n3 | 2'});assert.ok(r.some(v=>v.includes('6 = 3 × 2، 2 قطع')));});
+test('eid-envelope-failed-no-deduction',()=>{const r=run(609,{groups:'A | 1 | 5\nB | 1 | 4',cash:'4 | 1'});assert.ok(r.some(v=>v.includes('أظرف مجهزة حسابيًا 1 من 2، مبلغ موزع مقترح 4')));});
+for(const patch of [{groups:'A | 31 | 1'},{cash:'5 | 1\n5 | 2'},{cash:'0 | 1'},{groups:'A | 1 | 1.5'},{cash:'1 | 101'}])test('eid-envelope-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(609,{...defaults(609),...patch})));
+
+for(let a=0;a<=3;a++)for(let b=0;b<=3;b++)for(let c=0;c<=3;c++)for(let value=1;value<=20;value++)test(`eid-envelope-bruteforce-${a}-${b}-${c}-${value}`,()=>{let best=Infinity;for(let x=0;x<=a;x++)for(let y=0;y<=b;y++)for(let z=0;z<=c;z++)if(x*4+y*3+z===value)best=Math.min(best,x+y+z);const r=run(609,{groups:`A | 1 | ${value}`,cash:`4 | ${a}\n3 | ${b}\n1 | ${c}`});if(best===Infinity)assert.ok(r.some(v=>v.includes('لم يجهز')));else assert.ok(r.some(v=>v.startsWith('A / ظرف 1:')&&v.endsWith(`، ${best} قطع.`)));});
 console.log(JSON.stringify({tests:results.length,passed:results.filter(r=>r.passed).length,failed:results.filter(r=>!r.passed),results},null,2));if(results.some(r=>!r.passed))process.exitCode=1;
