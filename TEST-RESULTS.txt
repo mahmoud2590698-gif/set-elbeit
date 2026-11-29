@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 17853,
-  "passed": 17853,
+  "tests": 17907,
+  "passed": 17907,
   "failed": [],
   "results": [
+    {
+      "name": "example-711",
+      "passed": true
+    },
+    {
+      "name": "missing-711",
+      "passed": true
+    },
     {
       "name": "example-995",
       "passed": true
@@ -71417,6 +71425,214 @@
     },
     {
       "name": "teen-trip-reject-{\"members\":\"A\\nA\"}",
+      "passed": true
+    },
+    {
+      "name": "product-story-optional-{\"size\":\"غير مقاس\",\"care\":\"لم تتحقق\",\"distinct\":\"لا يوجد\",\"limits\":\"لا يوجد\",\"availability\":\"جاهزة\"}",
+      "passed": true
+    },
+    {
+      "name": "product-story-optional-{\"size\":\"غير مقاس\",\"care\":\"لم تتحقق\",\"distinct\":\"لا يوجد\",\"limits\":\"لا يوجد\",\"availability\":\"تصنع عند الطلب\"}",
+      "passed": true
+    },
+    {
+      "name": "product-story-optional-{\"size\":\"غير مقاس\",\"care\":\"لم تتحقق\",\"distinct\":\"لا يوجد\",\"limits\":\"لا يوجد\",\"availability\":\"غير متاحة\"}",
+      "passed": true
+    },
+    {
+      "name": "product-story-optional-{\"size\":\"غير مقاس\",\"care\":\"لم تتحقق\",\"distinct\":\"لا يوجد\",\"limits\":\"حد مدخل\",\"availability\":\"جاهزة\"}",
+      "passed": true
+    },
+    {
+      "name": "product-story-optional-{\"size\":\"غير مقاس\",\"care\":\"لم تتحقق\",\"distinct\":\"لا يوجد\",\"limits\":\"حد مدخل\",\"availability\":\"تصنع عند الطلب\"}",
+      "passed": true
+    },
+    {
+      "name": "product-story-optional-{\"size\":\"غير مقاس\",\"care\":\"لم تتحقق\",\"distinct\":\"لا يوجد\",\"limits\":\"حد مدخل\",\"availability\":\"غير متاحة\"}",
+      "passed": true
+    },
+    {
+      "name": "product-story-optional-{\"size\":\"غير مقاس\",\"care\":\"لم تتحقق\",\"distinct\":\"تفصيلة\",\"limits\":\"لا يوجد\",\"availability\":\"جاهزة\"}",
+      "passed": true
+    },
+    {
+      "name": "product-story-optional-{\"size\":\"غير مقاس\",\"care\":\"لم تتحقق\",\"distinct\":\"تفصيلة\",\"limits\":\"لا يوجد\",\"availability\":\"تصنع عند الطلب\"}",
+      "passed": true
+    },
+    {
+      "name": "product-story-optional-{\"size\":\"غير مقاس\",\"care\":\"لم تتحقق\",\"distinct\":\"تفصيلة\",\"limits\":\"لا يوجد\",\"availability\":\"غير متاحة\"}",
+      "passed": true
+    },
+    {
+      "name": "product-story-optional-{\"size\":\"غير مقاس\",\"care\":\"لم تتحقق\",\"distinct\":\"تفصيلة\",\"limits\":\"حد مدخل\",\"availability\":\"جاهزة\"}",
+      "passed": true
+    },
+    {
+      "name": "product-story-optional-{\"size\":\"غير مقاس\",\"care\":\"لم تتحقق\",\"distinct\":\"تفصيلة\",\"limits\":\"حد مدخل\",\"availability\":\"تصنع عند الطلب\"}",
+      "passed": true
+    },
+    {
+      "name": "product-story-optional-{\"size\":\"غير مقاس\",\"care\":\"لم تتحقق\",\"distinct\":\"تفصيلة\",\"limits\":\"حد مدخل\",\"availability\":\"غير متاحة\"}",
+      "passed": true
+    },
+    {
+      "name": "product-story-optional-{\"size\":\"غير مقاس\",\"care\":\"تعليمات مدخلة\",\"distinct\":\"لا يوجد\",\"limits\":\"لا يوجد\",\"availability\":\"جاهزة\"}",
+      "passed": true
+    },
+    {
+      "name": "product-story-optional-{\"size\":\"غير مقاس\",\"care\":\"تعليمات مدخلة\",\"distinct\":\"لا يوجد\",\"limits\":\"لا يوجد\",\"availability\":\"تصنع عند الطلب\"}",
+      "passed": true
+    },
+    {
+      "name": "product-story-optional-{\"size\":\"غير مقاس\",\"care\":\"تعليمات مدخلة\",\"distinct\":\"لا يوجد\",\"limits\":\"لا يوجد\",\"availability\":\"غير متاحة\"}",
+      "passed": true
+    },
+    {
+      "name": "product-story-optional-{\"size\":\"غير مقاس\",\"care\":\"تعليمات مدخلة\",\"distinct\":\"لا يوجد\",\"limits\":\"حد مدخل\",\"availability\":\"جاهزة\"}",
+      "passed": true
+    },
+    {
+      "name": "product-story-optional-{\"size\":\"غير مقاس\",\"care\":\"تعليمات مدخلة\",\"distinct\":\"لا يوجد\",\"limits\":\"حد مدخل\",\"availability\":\"تصنع عند الطلب\"}",
+      "passed": true
+    },
+    {
+      "name": "product-story-optional-{\"size\":\"غير مقاس\",\"care\":\"تعليمات مدخلة\",\"distinct\":\"لا يوجد\",\"limits\":\"حد مدخل\",\"availability\":\"غير متاحة\"}",
+      "passed": true
+    },
+    {
+      "name": "product-story-optional-{\"size\":\"غير مقاس\",\"care\":\"تعليمات مدخلة\",\"distinct\":\"تفصيلة\",\"limits\":\"لا يوجد\",\"availability\":\"جاهزة\"}",
+      "passed": true
+    },
+    {
+      "name": "product-story-optional-{\"size\":\"غير مقاس\",\"care\":\"تعليمات مدخلة\",\"distinct\":\"تفصيلة\",\"limits\":\"لا يوجد\",\"availability\":\"تصنع عند الطلب\"}",
+      "passed": true
+    },
+    {
+      "name": "product-story-optional-{\"size\":\"غير مقاس\",\"care\":\"تعليمات مدخلة\",\"distinct\":\"تفصيلة\",\"limits\":\"لا يوجد\",\"availability\":\"غير متاحة\"}",
+      "passed": true
+    },
+    {
+      "name": "product-story-optional-{\"size\":\"غير مقاس\",\"care\":\"تعليمات مدخلة\",\"distinct\":\"تفصيلة\",\"limits\":\"حد مدخل\",\"availability\":\"جاهزة\"}",
+      "passed": true
+    },
+    {
+      "name": "product-story-optional-{\"size\":\"غير مقاس\",\"care\":\"تعليمات مدخلة\",\"distinct\":\"تفصيلة\",\"limits\":\"حد مدخل\",\"availability\":\"تصنع عند الطلب\"}",
+      "passed": true
+    },
+    {
+      "name": "product-story-optional-{\"size\":\"غير مقاس\",\"care\":\"تعليمات مدخلة\",\"distinct\":\"تفصيلة\",\"limits\":\"حد مدخل\",\"availability\":\"غير متاحة\"}",
+      "passed": true
+    },
+    {
+      "name": "product-story-optional-{\"size\":\"20 سم\",\"care\":\"لم تتحقق\",\"distinct\":\"لا يوجد\",\"limits\":\"لا يوجد\",\"availability\":\"جاهزة\"}",
+      "passed": true
+    },
+    {
+      "name": "product-story-optional-{\"size\":\"20 سم\",\"care\":\"لم تتحقق\",\"distinct\":\"لا يوجد\",\"limits\":\"لا يوجد\",\"availability\":\"تصنع عند الطلب\"}",
+      "passed": true
+    },
+    {
+      "name": "product-story-optional-{\"size\":\"20 سم\",\"care\":\"لم تتحقق\",\"distinct\":\"لا يوجد\",\"limits\":\"لا يوجد\",\"availability\":\"غير متاحة\"}",
+      "passed": true
+    },
+    {
+      "name": "product-story-optional-{\"size\":\"20 سم\",\"care\":\"لم تتحقق\",\"distinct\":\"لا يوجد\",\"limits\":\"حد مدخل\",\"availability\":\"جاهزة\"}",
+      "passed": true
+    },
+    {
+      "name": "product-story-optional-{\"size\":\"20 سم\",\"care\":\"لم تتحقق\",\"distinct\":\"لا يوجد\",\"limits\":\"حد مدخل\",\"availability\":\"تصنع عند الطلب\"}",
+      "passed": true
+    },
+    {
+      "name": "product-story-optional-{\"size\":\"20 سم\",\"care\":\"لم تتحقق\",\"distinct\":\"لا يوجد\",\"limits\":\"حد مدخل\",\"availability\":\"غير متاحة\"}",
+      "passed": true
+    },
+    {
+      "name": "product-story-optional-{\"size\":\"20 سم\",\"care\":\"لم تتحقق\",\"distinct\":\"تفصيلة\",\"limits\":\"لا يوجد\",\"availability\":\"جاهزة\"}",
+      "passed": true
+    },
+    {
+      "name": "product-story-optional-{\"size\":\"20 سم\",\"care\":\"لم تتحقق\",\"distinct\":\"تفصيلة\",\"limits\":\"لا يوجد\",\"availability\":\"تصنع عند الطلب\"}",
+      "passed": true
+    },
+    {
+      "name": "product-story-optional-{\"size\":\"20 سم\",\"care\":\"لم تتحقق\",\"distinct\":\"تفصيلة\",\"limits\":\"لا يوجد\",\"availability\":\"غير متاحة\"}",
+      "passed": true
+    },
+    {
+      "name": "product-story-optional-{\"size\":\"20 سم\",\"care\":\"لم تتحقق\",\"distinct\":\"تفصيلة\",\"limits\":\"حد مدخل\",\"availability\":\"جاهزة\"}",
+      "passed": true
+    },
+    {
+      "name": "product-story-optional-{\"size\":\"20 سم\",\"care\":\"لم تتحقق\",\"distinct\":\"تفصيلة\",\"limits\":\"حد مدخل\",\"availability\":\"تصنع عند الطلب\"}",
+      "passed": true
+    },
+    {
+      "name": "product-story-optional-{\"size\":\"20 سم\",\"care\":\"لم تتحقق\",\"distinct\":\"تفصيلة\",\"limits\":\"حد مدخل\",\"availability\":\"غير متاحة\"}",
+      "passed": true
+    },
+    {
+      "name": "product-story-optional-{\"size\":\"20 سم\",\"care\":\"تعليمات مدخلة\",\"distinct\":\"لا يوجد\",\"limits\":\"لا يوجد\",\"availability\":\"جاهزة\"}",
+      "passed": true
+    },
+    {
+      "name": "product-story-optional-{\"size\":\"20 سم\",\"care\":\"تعليمات مدخلة\",\"distinct\":\"لا يوجد\",\"limits\":\"لا يوجد\",\"availability\":\"تصنع عند الطلب\"}",
+      "passed": true
+    },
+    {
+      "name": "product-story-optional-{\"size\":\"20 سم\",\"care\":\"تعليمات مدخلة\",\"distinct\":\"لا يوجد\",\"limits\":\"لا يوجد\",\"availability\":\"غير متاحة\"}",
+      "passed": true
+    },
+    {
+      "name": "product-story-optional-{\"size\":\"20 سم\",\"care\":\"تعليمات مدخلة\",\"distinct\":\"لا يوجد\",\"limits\":\"حد مدخل\",\"availability\":\"جاهزة\"}",
+      "passed": true
+    },
+    {
+      "name": "product-story-optional-{\"size\":\"20 سم\",\"care\":\"تعليمات مدخلة\",\"distinct\":\"لا يوجد\",\"limits\":\"حد مدخل\",\"availability\":\"تصنع عند الطلب\"}",
+      "passed": true
+    },
+    {
+      "name": "product-story-optional-{\"size\":\"20 سم\",\"care\":\"تعليمات مدخلة\",\"distinct\":\"لا يوجد\",\"limits\":\"حد مدخل\",\"availability\":\"غير متاحة\"}",
+      "passed": true
+    },
+    {
+      "name": "product-story-optional-{\"size\":\"20 سم\",\"care\":\"تعليمات مدخلة\",\"distinct\":\"تفصيلة\",\"limits\":\"لا يوجد\",\"availability\":\"جاهزة\"}",
+      "passed": true
+    },
+    {
+      "name": "product-story-optional-{\"size\":\"20 سم\",\"care\":\"تعليمات مدخلة\",\"distinct\":\"تفصيلة\",\"limits\":\"لا يوجد\",\"availability\":\"تصنع عند الطلب\"}",
+      "passed": true
+    },
+    {
+      "name": "product-story-optional-{\"size\":\"20 سم\",\"care\":\"تعليمات مدخلة\",\"distinct\":\"تفصيلة\",\"limits\":\"لا يوجد\",\"availability\":\"غير متاحة\"}",
+      "passed": true
+    },
+    {
+      "name": "product-story-optional-{\"size\":\"20 سم\",\"care\":\"تعليمات مدخلة\",\"distinct\":\"تفصيلة\",\"limits\":\"حد مدخل\",\"availability\":\"جاهزة\"}",
+      "passed": true
+    },
+    {
+      "name": "product-story-optional-{\"size\":\"20 سم\",\"care\":\"تعليمات مدخلة\",\"distinct\":\"تفصيلة\",\"limits\":\"حد مدخل\",\"availability\":\"تصنع عند الطلب\"}",
+      "passed": true
+    },
+    {
+      "name": "product-story-optional-{\"size\":\"20 سم\",\"care\":\"تعليمات مدخلة\",\"distinct\":\"تفصيلة\",\"limits\":\"حد مدخل\",\"availability\":\"غير متاحة\"}",
+      "passed": true
+    },
+    {
+      "name": "product-story-reject-{\"availability\":\"جاهزة\",\"lead\":\"3 أيام\"}",
+      "passed": true
+    },
+    {
+      "name": "product-story-reject-{\"process\":\"\"}",
+      "passed": true
+    },
+    {
+      "name": "product-story-reject-{\"size\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}",
+      "passed": true
+    },
+    {
+      "name": "product-story-reject-{\"availability\":\"مضمونة\"}",
       "passed": true
     }
   ]
