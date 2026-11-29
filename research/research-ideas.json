@@ -234,5 +234,26 @@
   "mapped_catalogue_ids": [],
   "mapped_extra_id": 1008,
   "note": "r/Parenting, 2024-08-11"
+ },
+ {
+  "id": "R24",
+  "language": "ar",
+  "problem": "Young man planning marriage asks how couples split household expenses, not necessarily 50/50, with a share that fits each (read the post and the top reply only)",
+  "source_url": "https://www.reddit.com/r/Egypt/comments/1kb7jvf/%D8%AA%D9%82%D8%B3%D9%8A%D9%85_%D9%85%D8%B5%D8%A7%D8%B1%D9%8A%D9%81_%D8%A7%D9%84%D8%A8%D9%8A%D8%AA_%D8%A8%D8%A7%D9%84%D9%86%D8%B5/",
+  "mapped_catalogue_ids": [],
+  "mapped_extra_id": 1009,
+  "note": "r/Egypt, 2025-04-30"
+ },
+ {
+  "id": "R25",
+  "language": "en",
+  "problem": "Caring for an aging father: conditional (as-needed) medications, tracking symptoms and updating siblings, keeping records for doctors; replies: shared docs, spreadsheets (read the post and top comments)",
+  "source_url": "https://www.reddit.com/r/AgingParents/comments/1czp75t/what_systems_do_you_use_to_manage_medications_and/",
+  "mapped_catalogue_ids": [
+   464,
+   471
+  ],
+  "mapped_extra_id": 1010,
+  "note": "r/AgingParents, 2024-05-24"
  }
 ]
