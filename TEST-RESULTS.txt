@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 17132,
-  "passed": 17132,
+  "tests": 17240,
+  "passed": 17240,
   "failed": [],
   "results": [
+    {
+      "name": "example-225",
+      "passed": true
+    },
+    {
+      "name": "missing-225",
+      "passed": true
+    },
     {
       "name": "example-237",
       "passed": true
@@ -68533,6 +68541,430 @@
     },
     {
       "name": "school-request-reject-{\"requests\":\"R | A | P | 1 | 2026-02-30 | 1 | نشط\"}",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-0",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-1",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-2",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-3",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-4",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-5",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-6",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-7",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-8",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-9",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-10",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-11",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-12",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-13",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-14",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-15",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-16",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-17",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-18",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-19",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-20",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-21",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-22",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-23",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-24",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-25",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-26",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-27",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-28",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-29",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-30",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-31",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-32",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-33",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-34",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-35",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-36",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-37",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-38",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-39",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-40",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-41",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-42",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-43",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-44",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-45",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-46",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-47",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-48",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-49",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-50",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-51",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-52",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-53",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-54",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-55",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-56",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-57",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-58",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-59",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-60",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-61",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-62",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-63",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-64",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-65",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-66",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-67",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-68",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-69",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-70",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-71",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-72",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-73",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-74",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-75",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-76",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-77",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-78",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-79",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-80",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-81",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-82",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-83",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-84",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-85",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-86",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-87",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-88",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-89",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-90",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-91",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-92",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-93",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-94",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-95",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-96",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-97",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-98",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-99",
+      "passed": true
+    },
+    {
+      "name": "school-uniform-fit-age-100",
+      "passed": true
+    },
+    {
+      "name": "uniform-repair-not-ready",
+      "passed": true
+    },
+    {
+      "name": "uniform-reject-{\"season\":\"ربيعي\"}",
+      "passed": true
+    },
+    {
+      "name": "uniform-reject-{\"stock\":\"S | N1 | شتوي | 8 | لم يجرب | مناسب | جاهز\"}",
+      "passed": true
+    },
+    {
+      "name": "uniform-reject-{\"stock\":\"S | N1 | شتوي | 8 | 2026-12-02 | مناسب | جاهز\"}",
+      "passed": true
+    },
+    {
+      "name": "uniform-reject-{\"maxage\":\"366\"}",
       "passed": true
     }
   ]
