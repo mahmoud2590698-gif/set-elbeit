@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 14053,
-  "passed": 14053,
+  "tests": 14161,
+  "passed": 14161,
   "failed": [],
   "results": [
+    {
+      "name": "example-951",
+      "passed": true
+    },
+    {
+      "name": "missing-951",
+      "passed": true
+    },
     {
       "name": "example-935",
       "passed": true
@@ -56217,6 +56225,430 @@
     },
     {
       "name": "long-course-reject-{\"sessions\":\"S | A | 2026-11-01 | حضرت حسب سجلي\\nQ | A | 2026-11-01 | مقررة\"}",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-default-buffer",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-0",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-1",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-2",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-3",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-4",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-5",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-6",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-7",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-8",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-9",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-10",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-11",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-12",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-13",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-14",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-15",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-16",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-17",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-18",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-19",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-20",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-21",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-22",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-23",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-24",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-25",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-26",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-27",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-28",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-29",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-30",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-31",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-32",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-33",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-34",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-35",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-36",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-37",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-38",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-39",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-40",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-41",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-42",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-43",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-44",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-45",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-46",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-47",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-48",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-49",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-50",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-51",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-52",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-53",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-54",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-55",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-56",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-57",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-58",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-59",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-60",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-61",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-62",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-63",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-64",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-65",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-66",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-67",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-68",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-69",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-70",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-71",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-72",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-73",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-74",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-75",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-76",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-77",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-78",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-79",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-80",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-81",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-82",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-83",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-84",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-85",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-86",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-87",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-88",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-89",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-90",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-91",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-92",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-93",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-94",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-95",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-96",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-97",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-98",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-99",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-buffer-boundary-100",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-reject-{\"event\":\"2026-02-30 18:00\"}",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-reject-{\"offers\":\"A | 2026-12-10 24:00 | 1 | فراغ بديل\"}",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-reject-{\"busy\":\"X | 2026-12-10 13:00 | 2026-12-10 12:00\"}",
+      "passed": true
+    },
+    {
+      "name": "salon-calendar-reject-{\"lead\":\"169\"}",
       "passed": true
     }
   ]
