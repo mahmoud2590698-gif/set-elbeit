@@ -2249,6 +2249,7 @@ test('hs-283-feasible',()=>assert.match(J(run(283,{home:'ورق',minutes:'15',ac
 test('hs-283-none',()=>assert.match(J(run(283,{home:'ورق',minutes:'5',acts:'ر | 15 | ورق'})),/لا نشاط يناسب/));
 test('hs-283-longest-first',()=>assert.match(J(run(283,{home:'ورق',minutes:'20',acts:'أ | 5 | ورق\nب | 15 | ورق'})),/ب: 15د.*أ: 5د/s));
 test('hs-283-max3',()=>assert.ok(run(283,{home:'ورق',minutes:'20',acts:'1 | 5 | ورق\n2 | 6 | ورق\n3 | 7 | ورق\n4 | 8 | ورق'}).filter(v=>/د، يحتاج/.test(v)).length===3));
+test('hs-283-empty-home',()=>assert.throws(()=>run(283,{home:'',minutes:'15',acts:'ر | 15 | ورق'})));
 test('hs-283-bad-min',()=>assert.throws(()=>run(283,{home:'ورق',minutes:'x',acts:'ر | 15 | ورق'})));
 test('hs-257-tokens',()=>assert.match(J(run(257,{helper:'أ',younger:'ب',maxday:'30',tokens:'1',cap:'5',sessions:'الأحد | 30 | ر'})),/الأحد: ر 30د ← 2 نجمة/));
 test('hs-257-cap',()=>assert.match(J(run(257,{helper:'أ',younger:'ب',maxday:'60',tokens:'2',cap:'3',sessions:'الأحد | 30 | ر'})),/النجوم المحسوبة 4، والسقف 3 فتحتسب 3/));

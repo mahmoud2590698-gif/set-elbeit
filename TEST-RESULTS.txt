@@ -3,8 +3,8 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 27725,
-  "passed": 27725,
+  "tests": 27726,
+  "passed": 27726,
   "failed": [],
   "results": [
     {
@@ -110801,6 +110801,10 @@
     },
     {
       "name": "hs-283-max3",
+      "passed": true
+    },
+    {
+      "name": "hs-283-empty-home",
       "passed": true
     },
     {
