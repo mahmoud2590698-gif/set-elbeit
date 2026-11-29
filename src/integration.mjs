@@ -97,3 +97,43 @@ export function transferToField(lines, current, mode = 'append', max = 300) {
   if (next.length > max) throw new Error(`النتيجة أطول من ${max} سطر.`);
   return next.join('\n');
 }
+
+// ---- Structured transfer (lane 2, round 2) ----
+// A target field label looks like "البند | السعر". Its column count decides the row shape.
+export const columnsOf = label => String(label ?? '').split('|').map(s => s.trim()).filter(Boolean);
+// Convert output lines into rows with exactly n columns. "اسم: قيمة" fills columns 1 and 2, the rest stay blank
+// and are reported so the user fills them. With n = 1 only the part before ':' is kept.
+export function rowsForColumns(lines, n) {
+  if (!Array.isArray(lines)) throw new Error('المخرجات ليست قائمة نصوص.');
+  if (!Number.isInteger(n) || n < 1 || n > 12) throw new Error('عدد الأعمدة من 1 إلى 12.');
+  const rows = [];
+  let blanks = 0;
+  for (const raw of lines) {
+    const s = String(raw).trim(); if (!s) continue;
+    const i = s.indexOf(':');
+    const parts = i > 0 && i < s.length - 1 ? [s.slice(0, i), s.slice(i + 1)] : [s];
+    const cells = n === 1 ? [parts[0]] : parts.slice(0, n).concat(Array(Math.max(0, n - parts.length)).fill(''));
+    blanks += cells.filter(c => !String(c).trim()).length;
+    rows.push(cells.map(c => String(c).trim().replace(/\|/g, '/')).join(' | '));
+  }
+  if (!rows.length) throw new Error('لا مخرجات لنقلها.');
+  return { rows, blanks };
+}
+export function transferStructured(lines, targetField, current = '', mode = 'append', max = 300) {
+  const cols = columnsOf(targetField[1] ?? targetField.label);
+  const { rows, blanks } = rowsForColumns(lines, Math.max(1, cols.length));
+  const base = String(current ?? '').split('\n').map(s => s.trim()).filter(Boolean);
+  const next = mode === 'replace' ? rows : [...base, ...rows];
+  if (next.length > max) throw new Error(`النتيجة أطول من ${max} سطر.`);
+  return { text: next.join('\n'), columns: cols, blanks, added: rows.length };
+}
+// Targets for a given source tool: related tools that accept pasted rows first, then the rest by id.
+export function transferCandidates(id, defs, catalogue) {
+  const accepts = d => d.fields.some(f => f[3] === 'multiline');
+  const rel = relatedTools(id, defs, catalogue, 400).map(r => r.id);
+  const byId = new Map(defs.map(d => [d.id, d]));
+  const first = rel.filter(i => byId.has(i) && accepts(byId.get(i)));
+  const seen = new Set(first);
+  const rest = defs.filter(d => d.id !== id && accepts(d) && !seen.has(d.id)).map(d => d.id).sort((a, b) => a - b);
+  return { related: first, others: rest };
+}

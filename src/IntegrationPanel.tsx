@@ -2,7 +2,7 @@ import React,{useMemo,useRef,useState} from 'react';
 import {Callout,FileButton,Group} from './ui';
 import {definitions} from './tool-engine.mjs';
 import {cats} from './data';
-import {buildCategoryIndex,decodeProfile,emptyProfile,encodeProfile,normalizeProfile,profileFill,relatedTools,transferTargets,transferToField} from './integration.mjs';
+import {buildCategoryIndex,decodeProfile,emptyProfile,encodeProfile,normalizeProfile,profileFill,relatedTools,transferCandidates,transferStructured,transferTargets} from './integration.mjs';
 import {noticeFor} from './sensitive.mjs';
 const KEY='setelbeit.household.v1';
 const index=buildCategoryIndex(cats);
@@ -14,11 +14,12 @@ export function SensitiveNotice({id}:{id:number}){
 }
 // Household profile + related tools + send output to another tool. All explicit, local, editable.
 export function IntegrationPanel({id,values,output,onValues,onOpen}:{id:number;values:Record<string,string>;output:string[];onValues:(v:Record<string,string>)=>void;onOpen:(id:number)=>void}){
- const [profile,setProfile]=useState<any>(emptyProfile()),[members,setMembers]=useState(''),[msg,setMsg]=useState(''),[target,setTarget]=useState(''),[preview,setPreview]=useState('');
+ const [profile,setProfile]=useState<any>(emptyProfile()),[members,setMembers]=useState(''),[msg,setMsg]=useState(''),[target,setTarget]=useState(''),[preview,setPreview]=useState(''),[note,setNote]=useState('');
  const file=useRef<HTMLInputElement>(null);
  const def:any=definitions.find((d:any)=>d.id===id);
  const related=useMemo(()=>relatedTools(id,definitions,cats,6),[id]);
  let fill:any={filled:[],skipped:[],values:{}};try{if(def)fill=profileFill(def,{...profile,members:members.split('\n').map((x:string)=>x.trim()).filter(Boolean)},values);}catch{/* typing in progress: the profile is validated on save and fill */}
+ const cand=useMemo(()=>transferCandidates(id,definitions,cats),[id]);
  const targetDef:any=target?definitions.find((d:any)=>d.id===Number(target)):null;
  const targets=targetDef?transferTargets(targetDef):[];
  function commit(next:any,text:string){try{setProfile(normalizeProfile(next));setMsg(text);}catch(e:any){setMsg('لم يحفظ: '+e.message);}}
@@ -29,7 +30,7 @@ export function IntegrationPanel({id,values,output,onValues,onOpen}:{id:number;v
  function remove(){try{localStorage.removeItem(KEY);}catch{}setProfile(emptyProfile());setMembers('');setMsg('حذفت الملف من هذا المتصفح. النسخ التي نزلتيها باقية عندك.');}
  function exportJson(){try{const blob=new Blob([encodeProfile(build())],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='household-profile.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}catch(e:any){setMsg('لم يصدّر: '+e.message);}}
  async function importJson(f?:File){if(!f)return;try{if(f.size>20000)throw new Error('الملف أكبر من 20 ك.ب.');const p=decodeProfile(await f.text());setProfile(p);setMembers(p.members.join('\n'));setMsg('استوردت الملف. راجعي الخانات.');}catch(e:any){setMsg('لم يستورد: '+e.message);}}
- function preparePreview(key:string){try{setPreview(transferToField(output,values[key]||'','append'));}catch(e:any){setPreview('');setMsg(e.message);}}
+ function preparePreview(key:string){try{const f=targetDef.fields.find((x:any)=>x[0]===key);const r=transferStructured(output,f,'','replace');setPreview(r.text);setNote(`أضيف ${r.added} صف بـ${r.columns.length} أعمدة (${r.columns.join('، ')}).`+(r.blanks?` ${r.blanks} خانة فاضية تحتاج تكتبيها أنتِ.`:''));}catch(e:any){setPreview('');setNote('');setMsg(e.message);}}
  return <Group label="ربط الأدوات" heading="ملف الأسرة والأدوات المرتبطة">
   <Callout title="بيانات اختيارية">لا يرسل شيء ولا يحفظ إلا بضغطك على حفظ. الملف يملأ خانات فارغة فقط ولا يغير ما كتبتيه.</Callout>
   <label className="set-field">تاريخ اليوم YYYY-MM-DD<input aria-label="تاريخ اليوم" value={profile.today} onChange={e=>setProfile({...profile,today:e.target.value})} inputMode="numeric" dir="ltr"/></label>
@@ -41,9 +42,9 @@ export function IntegrationPanel({id,values,output,onValues,onOpen}:{id:number;v
   {msg&&<div role="status" aria-live="polite"><Callout title="الحالة">{msg}</Callout></div>}
   {related.length>0&&<section><h3>أدوات مرتبطة</h3><ul>{related.map((r:any)=><li key={r.id}><FileButton onClick={()=>onOpen(r.id)}>{r.id} · {r.name}</FileButton> <span className="muted">{r.category}</span></li>)}</ul></section>}
   {output.length>0&&<section><h3>انقلي النتيجة إلى أداة أخرى</h3>
-   <label className="set-field">الأداة الهدف<select aria-label="الأداة الهدف" value={target} onChange={e=>{setTarget(e.target.value);setPreview('');}}><option value="">اختاري</option>{definitions.filter((d:any)=>d.id!==id&&transferTargets(d).length>0).sort((a:any,b:any)=>a.id-b.id).map((d:any)=><option key={d.id} value={d.id}>{d.id} · {index.get(d.id)?.name||'إضافة'}</option>)}</select></label>
+   <label className="set-field">الأداة الهدف<select aria-label="الأداة الهدف" value={target} onChange={e=>{setTarget(e.target.value);setPreview('');setNote('');}}><option value="">اختاري</option><optgroup label="أدوات مرتبطة">{cand.related.map((i:number)=><option key={i} value={i}>{i} · {index.get(i)?.name||'إضافة'}</option>)}</optgroup><optgroup label="كل الأدوات التي تقبل صفوفًا">{cand.others.map((i:number)=><option key={i} value={i}>{i} · {index.get(i)?.name||'إضافة'}</option>)}</optgroup></select></label>
    {targets.length>0&&<div className="set-actions">{targets.map((t:any)=><FileButton key={t.key} onClick={()=>preparePreview(t.key)}>أضيفي إلى: {t.label.split('|')[0]}</FileButton>)}</div>}
-   {preview&&<><Callout title="معاينة قبل النقل. النص يتحول لصف بخط | ويحتاج مراجعتك.">{preview.split('\n').map((l,i)=><div key={i}>{l}</div>)}</Callout><p className="muted">افتحي الأداة الهدف ثم الصقي المعاينة في الخانة. لا ينتقل شيء تلقائيًا.</p><FileButton onClick={()=>navigator.clipboard?.writeText(preview).then(()=>setMsg('نسخت المعاينة.'),()=>setMsg('تعذر النسخ، حددي النص يدويًا.'))}>نسخ المعاينة</FileButton><FileButton onClick={()=>onOpen(Number(target))}>افتحي الأداة الهدف</FileButton></>}
+   {preview&&<><p role="status" className="muted">{note}</p><Callout title="معاينة قبل النقل. النص يتحول لصف بخط | ويحتاج مراجعتك.">{preview.split('\n').map((l,i)=><div key={i}>{l}</div>)}</Callout><p className="muted">افتحي الأداة الهدف ثم الصقي المعاينة في الخانة. لا ينتقل شيء تلقائيًا.</p><FileButton onClick={()=>navigator.clipboard?.writeText(preview).then(()=>setMsg('نسخت المعاينة.'),()=>setMsg('تعذر النسخ، حددي النص يدويًا.'))}>نسخ المعاينة</FileButton><FileButton onClick={()=>onOpen(Number(target))}>افتحي الأداة الهدف</FileButton></>}
   </section>}
  </Group>;
 }

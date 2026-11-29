@@ -31,6 +31,17 @@ t('transfer limit',()=>bad(()=>I.transferToField(['a: 1'],Array(300).fill('x').j
 t('transfer empty',()=>bad(()=>I.transferToField([''],'' ),/لا مخرجات/));
 t('targets are multiline only',()=>{for(const d of definitions)for(const x of I.transferTargets(d))assert.ok(d.fields.find(f=>f[0]===x.key)[3]==='multiline');});
 t('real transfer runs a second tool',()=>{const a=definitions.find(d=>d.id===913),b=definitions.find(d=>I.transferTargets(d).some(x=>x.key==='rows')&&d.id!==913);const out=run(913,Object.fromEntries(a.fields.map(([k,,e])=>[k,e])));const v=Object.fromEntries(b.fields.map(([k,,e])=>[k,e]));const tx=I.transferTargets(b)[0];v[tx.key]=I.transferToField(out,'', 'replace');try{run(b.id,v);}catch(e){assert.ok(e.message.length>0);}});
+
+// structured transfer
+t('columnsOf',()=>assert.deepEqual(I.columnsOf('البند | السعر | ملاحظة'),['البند','السعر','ملاحظة']));
+t('2 cols',()=>assert.deepEqual(I.rowsForColumns(['خبز: 10'],2),{rows:['خبز | 10'],blanks:0}));
+t('3 cols pads and counts blanks',()=>assert.deepEqual(I.rowsForColumns(['خبز: 10','لبن'],3),{rows:['خبز | 10 | ','لبن |  | '],blanks:3}));
+t('1 col keeps name',()=>assert.deepEqual(I.rowsForColumns(['خبز: 10'],1).rows,['خبز']));
+t('colon inside value kept',()=>assert.equal(I.rowsForColumns(['وقت: 10:30'],2).rows[0],'وقت | 10:30'));
+t('bad n',()=>bad(()=>I.rowsForColumns(['a'],0),/الأعمدة/));
+t('structured respects target columns',()=>{const d=definitions.find(x=>x.id===913);const f=d.fields.find(x=>x[3]==='multiline');const r=I.transferStructured(['أ: ب'],f,'','replace');assert.equal(r.columns.length,I.columnsOf(f[1]).length);assert.ok(r.text.split(' | ').length===r.columns.length);});
+t('candidates: related first and all accept rows',()=>{const c=I.transferCandidates(121,definitions,cat);assert.ok(c.related.length>0);for(const i of [...c.related,...c.others])assert.ok(definitions.find(d=>d.id===i).fields.some(f=>f[3]==='multiline'));assert.ok(!c.related.includes(121)&&!c.others.includes(121));assert.equal(new Set([...c.related,...c.others]).size,c.related.length+c.others.length);});
+t('structured transfer then run for every accepting tool does not crash',()=>{let ran=0;for(const d of definitions){const f=d.fields.find(x=>x[3]==='multiline');if(!f)continue;const v=Object.fromEntries(d.fields.map(([k,,e])=>[k,e]));v[f[0]]=I.transferStructured(['صنف: 5','ملاحظة'],f,'','replace').text;try{run(d.id,v);}catch(e){assert.ok(typeof e.message==='string'&&e.message.length>0);}ran++;}assert.ok(ran>300,String(ran));});
 // sensitive
 t('domains valid',()=>{for(const [k,d] of Object.entries(S.DOMAINS)){assert.ok(d.lines.length>=2&&d.cats.every(c=>c>=1&&c<=50),k);assert.ok(!d.lines.join('').includes('—'));}});
 t('medical cats noticed',()=>{for(const c of S.DOMAINS.medical.cats){const id=cat.find(x=>x.n===c).ideas[0].n;assert.ok(S.noticeFor(id,idx).some(x=>x.domain==='medical'),String(c));}});

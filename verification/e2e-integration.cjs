@@ -29,9 +29,9 @@ const BASE=process.env.BASE||'http://127.0.0.1:4173';
   // transfer
   await p.selectOption('select[aria-label="اختاري الأداة"]','913');await p.getByRole('button',{name:'تجربة بمثال جاهز'}).click();await p.getByRole('button',{name:/احسبي أو جهزي/}).click();
   const sel=p.locator('select[aria-label="الأداة الهدف"]');ok(await sel.count()===1,`${w}: transfer selector after output`);
-  const opts=await sel.locator('option').evaluateAll(o=>o.map(x=>x.value).filter(Boolean));await sel.selectOption(opts[0]);
+  ok(await sel.locator('optgroup').count()===2,`${w}: grouped targets`);const opts=await sel.locator('option').evaluateAll(o=>o.map(x=>x.value).filter(Boolean));await sel.selectOption(opts[0]);
   await p.getByRole('button',{name:/أضيفي إلى/}).first().click();
-  ok((await p.getByText('معاينة قبل النقل').count())>0,`${w}: preview shown`);
+  ok((await p.getByText('معاينة قبل النقل').count())>0,`${w}: preview shown`);ok((await p.getByText(/أضيف \d+ صف/).count())>0,`${w}: column note shown`);
   const ov=await p.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);ok(ov<=0,`${w}: no horizontal overflow (${ov})`);
   ok(errs.length===0,`${w}: no console/page errors ${errs.slice(0,2).join('|')}`);ok(posts===0,`${w}: no POST requests`);
   if(w===390)await p.screenshot({path:'/tmp/lane2-390.png',fullPage:true});
