@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 12459,
-  "passed": 12459,
+  "tests": 12567,
+  "passed": 12567,
   "failed": [],
   "results": [
+    {
+      "name": "example-699",
+      "passed": true
+    },
+    {
+      "name": "missing-699",
+      "passed": true
+    },
     {
       "name": "example-751",
       "passed": true
@@ -49841,6 +49849,430 @@
     },
     {
       "name": "cash-daybook-uncounted-does-not-assume-match",
+      "passed": true
+    },
+    {
+      "name": "loyalty-default-cancelled-no-point",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-1",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-2",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-3",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-4",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-5",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-6",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-7",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-8",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-9",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-10",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-11",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-12",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-13",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-14",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-15",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-16",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-17",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-18",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-19",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-20",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-21",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-22",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-23",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-24",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-25",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-26",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-27",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-28",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-29",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-30",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-31",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-32",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-33",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-34",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-35",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-36",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-37",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-38",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-39",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-40",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-41",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-42",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-43",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-44",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-45",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-46",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-47",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-48",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-49",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-50",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-51",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-52",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-53",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-54",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-55",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-56",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-57",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-58",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-59",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-60",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-61",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-62",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-63",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-64",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-65",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-66",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-67",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-68",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-69",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-70",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-71",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-72",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-73",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-74",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-75",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-76",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-77",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-78",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-79",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-80",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-81",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-82",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-83",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-84",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-85",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-86",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-87",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-88",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-89",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-90",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-91",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-92",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-93",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-94",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-95",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-96",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-97",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-98",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-99",
+      "passed": true
+    },
+    {
+      "name": "loyalty-cycle-100",
+      "passed": true
+    },
+    {
+      "name": "loyalty-redemption-does-not-add-point",
+      "passed": true
+    },
+    {
+      "name": "loyalty-reject-E1 | A | 2026-11-01 | استبدال مكافأة | R1",
+      "passed": true
+    },
+    {
+      "name": "loyalty-reject-E1 | A | 2026-12-02 | طلب مكتمل مؤهل | O1",
+      "passed": true
+    },
+    {
+      "name": "loyalty-reject-E1 | A | 2026-11-01 | طلب مكتمل مؤهل | O1\nE2 | B | 2026-11-02 | طلب مكتمل مؤهل | O1",
+      "passed": true
+    },
+    {
+      "name": "loyalty-reject-E1 | A | 2026-11-01 | طلب مكتمل مؤهل | O1\nE2 | A | 2026-11-01 | استبدال مكافأة | R1",
       "passed": true
     }
   ]
