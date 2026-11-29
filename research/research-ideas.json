@@ -1,162 +1,180 @@
 [
-  {
-    "id": "R1",
-    "language": "ar",
-    "problem": "رمضان وروتين نوم الأطفال: أم تسأل كيف ترتب نوم أطفالها في رمضان بين المدرسة والدوام، والردود تنقل ساعة النوم تدريجيًا",
-    "source_url": "https://www.reddit.com/r/momsofsaudi/comments/1iwj8ud/%D8%B1%D9%85%D8%B6%D8%A7%D9%86_%D9%88%D8%A7%D9%84%D8%A7%D8%B7%D9%81%D8%A7%D9%84/",
-    "mapped_catalogue_ids": [
-      278
-    ],
-    "note": "momsofsaudi, 2025-02-23"
-  },
-  {
-    "id": "R2",
-    "language": "en",
-    "problem": "واجب منزلي لطفلة في سن البلوغ المبكر: صراع يومي، وتوقيت الواجب يختلف بين البيوت (فور العودة أو بعد العشاء)",
-    "source_url": "https://www.reddit.com/r/Parenting/comments/1rvoqyj/parents_of_tweens_what_does_your_after_school/",
-    "mapped_catalogue_ids": [
-      218,
-      207
-    ],
-    "note": "r/Parenting, 2026-03-16"
-  },
-  {
-    "id": "R3",
-    "language": "ar",
-    "problem": "أب في مصر: ابنه في ثانوية عامة يقضي وقته في النوم والموبايل رغم الدروس، وسؤال عن الترغيب مقابل الحزم",
-    "source_url": "https://www.reddit.com/r/Misr/comments/1f4t375/%D8%A7%D8%A8%D9%86%D9%8A_%D8%A8%D9%8A%D8%B6%D9%8A%D8%B9_%D9%85%D8%B3%D8%AA%D9%82%D8%A8%D9%84%D9%87/",
-    "mapped_catalogue_ids": [
-      207,
-      219
-    ],
-    "note": "r/Misr, 2024-08-30"
-  },
-  {
-    "id": "R4",
-    "language": "en",
-    "problem": "مهام مناسبة لطفلين 8 و5 سنوات والخوف من تحميلهم رعاية رضيع (الردود ترفض رعاية الصغار على طفل صغير)",
-    "source_url": "https://www.reddit.com/r/Parenting/comments/1relob0/what_are_some_appropriate_household_chores_for_an/",
-    "mapped_catalogue_ids": [
-      324,
-      355
-    ],
-    "note": "r/Parenting, 2026-02-25"
-  },
-  {
-    "id": "R5",
-    "language": "en",
-    "problem": "قائمة مهام لمراهق قريب من 13 في البحرين ومسألة المقابل المالي مقابل واجب",
-    "source_url": "https://www.reddit.com/r/Bahrain/comments/13egw68/teenager_household_chores/",
-    "mapped_catalogue_ids": [
-      262,
-      324
-    ],
-    "note": "r/Bahrain, 2023-05-11"
-  },
-  {
-    "id": "R6",
-    "language": "en",
-    "problem": "عدالة توزيع المهام بين مراهق وطفل أصغر: المراهق يحمل أكثر، والاقتراح تدوير المهام وجعل غير الرسمي رسميًا",
-    "source_url": "https://www.reddit.com/r/Parenting/comments/sxtjld/chore_equality_how_fair_do_chores_need_to_be/",
-    "mapped_catalogue_ids": [
-      322
-    ],
-    "note": "r/Parenting, 2022-02-21"
-  },
-  {
-    "id": "R7",
-    "language": "ar",
-    "problem": "أم تخاف من الجمع بين الوظيفة والأمومة وتعبها؛ الردود تنصح بتخفيف المثالية وتنظيم النوم والمساعدة",
-    "source_url": "https://www.reddit.com/r/momsofsaudi/comments/1ubxfg3/%D8%A7%D9%84%D9%85%D9%88%D8%B2%D8%A7%D9%86%D8%A9_%D8%A8%D9%8A%D9%86_%D8%A7%D9%84%D8%B9%D9%85%D9%84_%D9%88%D8%A7%D9%84%D8%A7%D9%85%D9%88%D9%85%D8%A9/",
-    "mapped_catalogue_ids": [
-      567
-    ],
-    "note": "momsofsaudi, 2026-06-21"
-  },
-  {
-    "id": "R8",
-    "language": "ar",
-    "problem": "كيف يكون الأب والأم عاملين والبيت نظيف والأكل والمذاكرة والتمارين ووقت للأهل؟ الردود: تنازلي عن المثالية",
-    "source_url": "https://www.reddit.com/r/Askmasr/comments/1nvccc0/%D8%B3%D8%A4%D8%A7%D9%84_%D9%84%D9%84%D8%A3%D8%A8%D9%87%D8%A7%D8%AA_%D9%88%D8%A7%D9%84%D8%A3%D9%85%D9%87%D8%A7%D8%AA/",
-    "mapped_catalogue_ids": [
-      567
-    ],
-    "note": "r/Askmasr, 2025-10-01"
-  },
-  {
-    "id": "R9",
-    "language": "en",
-    "problem": "أم تنسى أغراض نشاط ابنتها ويوم التصوير وتتزاحم مواعيد التوصيل؛ الحل المقترح خطة الليلة السابقة",
-    "source_url": "https://www.reddit.com/r/adhdwomen/comments/1wopvc2/parents_how_do_you_manage_your_kids_schedules_im/",
-    "mapped_catalogue_ids": [
-      203,
-      583
-    ],
-    "note": "r/adhdwomen, 2026-09-24"
-  },
-  {
-    "id": "R10",
-    "language": "ar",
-    "problem": "أم لرضيع عمره 7 أشهر لا تحافظ على ترتيب البيت؛ ردود: حصر اللعب في الصالة وإعادة ضبط سريعة آخر اليوم وتقليل المقتنيات",
-    "source_url": "https://www.reddit.com/r/momsofsaudi/comments/1wirchg/%D9%83%D9%8A%D9%81_%D8%AA%D8%AA%D8%B9%D8%A7%D9%8A%D8%B4%D9%88%D9%86_%D9%85%D8%B9_%D8%AD%D9%88%D8%B3%D8%A9_%D8%A7%D9%84%D8%B7%D9%81%D9%84/",
-    "mapped_catalogue_ids": [
-      345
-    ],
-    "note": "momsofsaudi, 2026-09-17 (tool 345 already built)"
-  },
-  {
-    "id": "R11",
-    "language": "ar",
-    "problem": "شابة تسأل عن تقسيم مهام البيت مع الزوج وهي تعمل 8 ساعات (قرأت بداية الموضوع فقط)",
-    "source_url": "https://www.reddit.com/r/deardairyi/comments/1vjm5wq/%D8%AA%D9%82%D8%B3%D9%8A%D9%85_%D9%85%D9%87%D8%A7%D9%85_%D8%A7%D9%84%D8%A8%D9%8A%D8%AA_%D9%85%D8%B9_%D8%A7%D9%84%D8%B2%D9%88%D8%AC/",
-    "mapped_catalogue_ids": [
-      322
-    ],
-    "note": "r/deardairyi, 2026-08-09"
-  },
-  {
-    "id": "R12",
-    "language": "ar",
-    "problem": "طالب يستيقظ 5 صباحًا ويرجع 6 ولا يجد طاقة للمذاكرة؛ ردود: نقل المذاكرة ليومين وسط الأسبوع (قرأت بداية الموضوع فقط)",
-    "source_url": "https://www.reddit.com/r/askegypt/comments/1g4h6rx/%D8%A7%D9%84%D9%85%D8%B0%D8%A7%D9%83%D8%B1%D8%A9_%D9%81%D9%8A_%D9%85%D8%B5%D8%B1/",
-    "mapped_catalogue_ids": [
-      219,
-      242
-    ],
-    "note": "r/askegypt, 2024-10-15"
-  },
-  {
-    "id": "R13",
-    "language": "ar",
-    "problem": "أم عاملة بوقت ضيق تشتكي أن أكل الغدا صار بطاطس ومكرونة فقط؛ ردود: أكلات سريعة متنوعة ومجمدات جاهزة (قرأت الموضوع وأعلى ردوده)",
-    "source_url": "https://www.reddit.com/r/Saudicook/comments/1xgd28n/%D8%A7%D9%8A%D8%B4_%D8%AA%D8%A3%D9%83%D9%84%D9%88%D9%86_%D8%B9%D9%8A%D8%A7%D9%84%D9%83%D9%85/",
-    "mapped_catalogue_ids": [
-      14,
-      13,
-      4
-    ],
-    "note": "r/Saudicook, 2026-10-26"
-  },
-  {
-    "id": "R14",
-    "language": "ar",
-    "problem": "أم لأكثر من طفلين تسأل كيف تتعامل مع اختلاف أذواقهم؛ ردود: قائمة ثابتة من الأكلات التي يحبها الجميع (قرأت بداية الموضوع وثلاثة ردود)",
-    "source_url": "https://www.reddit.com/r/momsofsaudi/comments/1xa3vzj/%D9%83%D9%8A%D9%81_%D8%AA%D8%B3%D9%88%D9%88%D9%86_%D9%85%D8%B9_%D8%AA%D9%86%D9%88%D8%B9_%D8%A7%D9%84%D8%A7%D8%B0%D9%88%D8%A7%D9%82/",
-    "mapped_catalogue_ids": [
-      15,
-      4
-    ],
-    "note": "r/momsofsaudi, 2026-10-19"
-  },
-  {
-    "id": "R15",
-    "language": "ar",
-    "problem": "طالب ثانوي يشكو أن سعر درس الرياضيات يبدأ من 600 جنيه تقريبًا بأربع حصص أسبوعيًا؛ ردود: حصتان أرخص وأقل إرهاقًا (قرأت الموضوع وستة ردود)",
-    "source_url": "https://www.reddit.com/r/EgyStudents/comments/1ucayfe/%D8%B7%D8%A8%D9%8A%D8%B9%D9%8A_%D8%A7%D9%84%D9%88%D8%B6%D8%B9_%D8%AF%D9%87/",
-    "mapped_catalogue_ids": [
-      241,
-      245
-    ],
-    "note": "r/EgyStudents, 2026-06-22"
-  }
+ {
+  "id": "R1",
+  "language": "ar",
+  "problem": "رمضان وروتين نوم الأطفال: أم تسأل كيف ترتب نوم أطفالها في رمضان بين المدرسة والدوام، والردود تنقل ساعة النوم تدريجيًا",
+  "source_url": "https://www.reddit.com/r/momsofsaudi/comments/1iwj8ud/%D8%B1%D9%85%D8%B6%D8%A7%D9%86_%D9%88%D8%A7%D9%84%D8%A7%D8%B7%D9%81%D8%A7%D9%84/",
+  "mapped_catalogue_ids": [
+   278
+  ],
+  "note": "momsofsaudi, 2025-02-23"
+ },
+ {
+  "id": "R2",
+  "language": "en",
+  "problem": "واجب منزلي لطفلة في سن البلوغ المبكر: صراع يومي، وتوقيت الواجب يختلف بين البيوت (فور العودة أو بعد العشاء)",
+  "source_url": "https://www.reddit.com/r/Parenting/comments/1rvoqyj/parents_of_tweens_what_does_your_after_school/",
+  "mapped_catalogue_ids": [
+   218,
+   207
+  ],
+  "note": "r/Parenting, 2026-03-16"
+ },
+ {
+  "id": "R3",
+  "language": "ar",
+  "problem": "أب في مصر: ابنه في ثانوية عامة يقضي وقته في النوم والموبايل رغم الدروس، وسؤال عن الترغيب مقابل الحزم",
+  "source_url": "https://www.reddit.com/r/Misr/comments/1f4t375/%D8%A7%D8%A8%D9%86%D9%8A_%D8%A8%D9%8A%D8%B6%D9%8A%D8%B9_%D9%85%D8%B3%D8%AA%D9%82%D8%A8%D9%84%D9%87/",
+  "mapped_catalogue_ids": [
+   207,
+   219
+  ],
+  "note": "r/Misr, 2024-08-30"
+ },
+ {
+  "id": "R4",
+  "language": "en",
+  "problem": "مهام مناسبة لطفلين 8 و5 سنوات والخوف من تحميلهم رعاية رضيع (الردود ترفض رعاية الصغار على طفل صغير)",
+  "source_url": "https://www.reddit.com/r/Parenting/comments/1relob0/what_are_some_appropriate_household_chores_for_an/",
+  "mapped_catalogue_ids": [
+   324,
+   355
+  ],
+  "note": "r/Parenting, 2026-02-25"
+ },
+ {
+  "id": "R5",
+  "language": "en",
+  "problem": "قائمة مهام لمراهق قريب من 13 في البحرين ومسألة المقابل المالي مقابل واجب",
+  "source_url": "https://www.reddit.com/r/Bahrain/comments/13egw68/teenager_household_chores/",
+  "mapped_catalogue_ids": [
+   262,
+   324
+  ],
+  "note": "r/Bahrain, 2023-05-11"
+ },
+ {
+  "id": "R6",
+  "language": "en",
+  "problem": "عدالة توزيع المهام بين مراهق وطفل أصغر: المراهق يحمل أكثر، والاقتراح تدوير المهام وجعل غير الرسمي رسميًا",
+  "source_url": "https://www.reddit.com/r/Parenting/comments/sxtjld/chore_equality_how_fair_do_chores_need_to_be/",
+  "mapped_catalogue_ids": [
+   322
+  ],
+  "note": "r/Parenting, 2022-02-21"
+ },
+ {
+  "id": "R7",
+  "language": "ar",
+  "problem": "أم تخاف من الجمع بين الوظيفة والأمومة وتعبها؛ الردود تنصح بتخفيف المثالية وتنظيم النوم والمساعدة",
+  "source_url": "https://www.reddit.com/r/momsofsaudi/comments/1ubxfg3/%D8%A7%D9%84%D9%85%D9%88%D8%B2%D8%A7%D9%86%D8%A9_%D8%A8%D9%8A%D9%86_%D8%A7%D9%84%D8%B9%D9%85%D9%84_%D9%88%D8%A7%D9%84%D8%A7%D9%85%D9%88%D9%85%D8%A9/",
+  "mapped_catalogue_ids": [
+   567
+  ],
+  "note": "momsofsaudi, 2026-06-21"
+ },
+ {
+  "id": "R8",
+  "language": "ar",
+  "problem": "كيف يكون الأب والأم عاملين والبيت نظيف والأكل والمذاكرة والتمارين ووقت للأهل؟ الردود: تنازلي عن المثالية",
+  "source_url": "https://www.reddit.com/r/Askmasr/comments/1nvccc0/%D8%B3%D8%A4%D8%A7%D9%84_%D9%84%D9%84%D8%A3%D8%A8%D9%87%D8%A7%D8%AA_%D9%88%D8%A7%D9%84%D8%A3%D9%85%D9%87%D8%A7%D8%AA/",
+  "mapped_catalogue_ids": [
+   567
+  ],
+  "note": "r/Askmasr, 2025-10-01"
+ },
+ {
+  "id": "R9",
+  "language": "en",
+  "problem": "أم تنسى أغراض نشاط ابنتها ويوم التصوير وتتزاحم مواعيد التوصيل؛ الحل المقترح خطة الليلة السابقة",
+  "source_url": "https://www.reddit.com/r/adhdwomen/comments/1wopvc2/parents_how_do_you_manage_your_kids_schedules_im/",
+  "mapped_catalogue_ids": [
+   203,
+   583
+  ],
+  "note": "r/adhdwomen, 2026-09-24"
+ },
+ {
+  "id": "R10",
+  "language": "ar",
+  "problem": "أم لرضيع عمره 7 أشهر لا تحافظ على ترتيب البيت؛ ردود: حصر اللعب في الصالة وإعادة ضبط سريعة آخر اليوم وتقليل المقتنيات",
+  "source_url": "https://www.reddit.com/r/momsofsaudi/comments/1wirchg/%D9%83%D9%8A%D9%81_%D8%AA%D8%AA%D8%B9%D8%A7%D9%8A%D8%B4%D9%88%D9%86_%D9%85%D8%B9_%D8%AD%D9%88%D8%B3%D8%A9_%D8%A7%D9%84%D8%B7%D9%81%D9%84/",
+  "mapped_catalogue_ids": [
+   345
+  ],
+  "note": "momsofsaudi, 2026-09-17 (tool 345 already built)"
+ },
+ {
+  "id": "R11",
+  "language": "ar",
+  "problem": "شابة تسأل عن تقسيم مهام البيت مع الزوج وهي تعمل 8 ساعات (قرأت بداية الموضوع فقط)",
+  "source_url": "https://www.reddit.com/r/deardairyi/comments/1vjm5wq/%D8%AA%D9%82%D8%B3%D9%8A%D9%85_%D9%85%D9%87%D8%A7%D9%85_%D8%A7%D9%84%D8%A8%D9%8A%D8%AA_%D9%85%D8%B9_%D8%A7%D9%84%D8%B2%D9%88%D8%AC/",
+  "mapped_catalogue_ids": [
+   322
+  ],
+  "note": "r/deardairyi, 2026-08-09"
+ },
+ {
+  "id": "R12",
+  "language": "ar",
+  "problem": "طالب يستيقظ 5 صباحًا ويرجع 6 ولا يجد طاقة للمذاكرة؛ ردود: نقل المذاكرة ليومين وسط الأسبوع (قرأت بداية الموضوع فقط)",
+  "source_url": "https://www.reddit.com/r/askegypt/comments/1g4h6rx/%D8%A7%D9%84%D9%85%D8%B0%D8%A7%D9%83%D8%B1%D8%A9_%D9%81%D9%8A_%D9%85%D8%B5%D8%B1/",
+  "mapped_catalogue_ids": [
+   219,
+   242
+  ],
+  "note": "r/askegypt, 2024-10-15"
+ },
+ {
+  "id": "R13",
+  "language": "ar",
+  "problem": "أم عاملة بوقت ضيق تشتكي أن أكل الغدا صار بطاطس ومكرونة فقط؛ ردود: أكلات سريعة متنوعة ومجمدات جاهزة (قرأت الموضوع وأعلى ردوده)",
+  "source_url": "https://www.reddit.com/r/Saudicook/comments/1xgd28n/%D8%A7%D9%8A%D8%B4_%D8%AA%D8%A3%D9%83%D9%84%D9%88%D9%86_%D8%B9%D9%8A%D8%A7%D9%84%D9%83%D9%85/",
+  "mapped_catalogue_ids": [
+   14,
+   13,
+   4
+  ],
+  "note": "r/Saudicook, 2026-10-26"
+ },
+ {
+  "id": "R14",
+  "language": "ar",
+  "problem": "أم لأكثر من طفلين تسأل كيف تتعامل مع اختلاف أذواقهم؛ ردود: قائمة ثابتة من الأكلات التي يحبها الجميع (قرأت بداية الموضوع وثلاثة ردود)",
+  "source_url": "https://www.reddit.com/r/momsofsaudi/comments/1xa3vzj/%D9%83%D9%8A%D9%81_%D8%AA%D8%B3%D9%88%D9%88%D9%86_%D9%85%D8%B9_%D8%AA%D9%86%D9%88%D8%B9_%D8%A7%D9%84%D8%A7%D8%B0%D9%88%D8%A7%D9%82/",
+  "mapped_catalogue_ids": [
+   15,
+   4
+  ],
+  "note": "r/momsofsaudi, 2026-10-19"
+ },
+ {
+  "id": "R15",
+  "language": "ar",
+  "problem": "طالب ثانوي يشكو أن سعر درس الرياضيات يبدأ من 600 جنيه تقريبًا بأربع حصص أسبوعيًا؛ ردود: حصتان أرخص وأقل إرهاقًا (قرأت الموضوع وستة ردود)",
+  "source_url": "https://www.reddit.com/r/EgyStudents/comments/1ucayfe/%D8%B7%D8%A8%D9%8A%D8%B9%D9%8A_%D8%A7%D9%84%D9%88%D8%B6%D8%B9_%D8%AF%D9%87/",
+  "mapped_catalogue_ids": [
+   241,
+   245
+  ],
+  "note": "r/EgyStudents, 2026-06-22"
+ },
+ {
+  "id": "R16",
+  "language": "en",
+  "problem": "Nightly homework battle with a child; what worked: hardest subject first, a 5-minute easy warm-up, and a fixed stop time (read the post and top comments)",
+  "source_url": "https://www.reddit.com/r/raisingkids/comments/1ublz1i/what_actually_ended_the_nightly_homework_battle/",
+  "mapped_catalogue_ids": [],
+  "mapped_extra_id": 1001,
+  "note": "r/raisingkids, 2026-06-21"
+ },
+ {
+  "id": "R17",
+  "language": "en",
+  "problem": "Parent in Kuwait asks for activities for visiting kids in summer heat; replies: early beach, playground after dark, indoor paid options (read the thread and replies)",
+  "source_url": "https://www.reddit.com/r/Kuwait/comments/1dbtzib/ideas_or_activities_for_kids/",
+  "mapped_catalogue_ids": [],
+  "mapped_extra_id": 1002,
+  "note": "r/Kuwait, 2024-06-09"
+ }
 ]
