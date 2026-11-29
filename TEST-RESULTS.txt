@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 17024,
-  "passed": 17024,
+  "tests": 17132,
+  "passed": 17132,
   "failed": [],
   "results": [
+    {
+      "name": "example-237",
+      "passed": true
+    },
+    {
+      "name": "missing-237",
+      "passed": true
+    },
     {
       "name": "example-897",
       "passed": true
@@ -68101,6 +68109,430 @@
     },
     {
       "name": "errand-distribution-reject-{\"people\":\"A | 60 | 0\\nA | 60 | 0\"}",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-0",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-1",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-2",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-3",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-4",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-5",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-6",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-7",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-8",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-9",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-10",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-11",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-12",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-13",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-14",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-15",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-16",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-17",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-18",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-19",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-20",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-21",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-22",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-23",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-24",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-25",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-26",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-27",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-28",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-29",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-30",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-31",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-32",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-33",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-34",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-35",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-36",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-37",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-38",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-39",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-40",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-41",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-42",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-43",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-44",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-45",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-46",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-47",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-48",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-49",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-50",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-51",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-52",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-53",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-54",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-55",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-56",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-57",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-58",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-59",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-60",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-61",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-62",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-63",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-64",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-65",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-66",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-67",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-68",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-69",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-70",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-71",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-72",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-73",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-74",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-75",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-76",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-77",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-78",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-79",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-80",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-81",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-82",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-83",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-84",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-85",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-86",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-87",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-88",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-89",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-90",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-91",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-92",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-93",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-94",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-95",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-96",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-97",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-98",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-99",
+      "passed": true
+    },
+    {
+      "name": "school-requests-stock-100",
+      "passed": true
+    },
+    {
+      "name": "school-request-due-first",
+      "passed": true
+    },
+    {
+      "name": "school-request-reject-{\"requests\":\"R | A | X | 1 | 2026-12-01 | 1 | نشط\"}",
+      "passed": true
+    },
+    {
+      "name": "school-request-reject-{\"requests\":\"R | A | P | 0 | 2026-12-01 | 1 | نشط\"}",
+      "passed": true
+    },
+    {
+      "name": "school-request-reject-{\"items\":\"P | ورق | ورقة | 1.5\"}",
+      "passed": true
+    },
+    {
+      "name": "school-request-reject-{\"requests\":\"R | A | P | 1 | 2026-02-30 | 1 | نشط\"}",
       "passed": true
     }
   ]
