@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 12349,
-  "passed": 12349,
+  "tests": 12459,
+  "passed": 12459,
   "failed": [],
   "results": [
+    {
+      "name": "example-751",
+      "passed": true
+    },
+    {
+      "name": "missing-751",
+      "passed": true
+    },
     {
       "name": "example-758",
       "passed": true
@@ -49401,6 +49409,438 @@
     },
     {
       "name": "quarter-report-zero-denominators",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-default-reconciles",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-0",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-1",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-2",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-3",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-4",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-5",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-6",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-7",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-8",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-9",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-10",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-11",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-12",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-13",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-14",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-15",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-16",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-17",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-18",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-19",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-20",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-21",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-22",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-23",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-24",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-25",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-26",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-27",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-28",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-29",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-30",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-31",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-32",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-33",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-34",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-35",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-36",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-37",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-38",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-39",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-40",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-41",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-42",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-43",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-44",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-45",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-46",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-47",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-48",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-49",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-50",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-51",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-52",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-53",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-54",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-55",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-56",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-57",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-58",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-59",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-60",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-61",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-62",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-63",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-64",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-65",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-66",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-67",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-68",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-69",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-70",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-71",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-72",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-73",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-74",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-75",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-76",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-77",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-78",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-79",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-80",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-81",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-82",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-83",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-84",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-85",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-86",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-87",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-88",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-89",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-90",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-91",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-92",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-93",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-94",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-95",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-96",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-97",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-98",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-99",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-cent-reconcile-100",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-reject-{\"month\":\"2026-13\"}",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-reject-{\"entries\":\"A | 2026-12-01 | قبض بيع | 1\"}",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-reject-{\"entries\":\"A | 2026-11-01 | قبض بيع | 0\"}",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-reject-{\"entries\":\"A | 2026-11-01 | قبض بيع | 0.001\"}",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-reject-{\"entries\":\"A | 2026-11-01 | قرض | 1\"}",
+      "passed": true
+    },
+    {
+      "name": "cash-daybook-uncounted-does-not-assume-match",
       "passed": true
     }
   ]
