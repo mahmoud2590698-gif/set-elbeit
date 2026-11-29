@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 23566,
-  "passed": 23566,
+  "tests": 23700,
+  "passed": 23700,
   "failed": [],
   "results": [
+    {
+      "name": "example-302",
+      "passed": true
+    },
+    {
+      "name": "missing-302",
+      "passed": true
+    },
     {
       "name": "example-331",
       "passed": true
@@ -94269,6 +94277,534 @@
     },
     {
       "name": "feast-oracle-2-2-2",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-1",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-2",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-3",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-4",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-5",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-6",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-7",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-8",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-9",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-10",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-11",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-12",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-13",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-14",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-15",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-16",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-17",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-18",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-19",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-20",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-21",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-22",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-23",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-24",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-25",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-26",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-27",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-28",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-29",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-30",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-31",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-32",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-33",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-34",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-35",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-36",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-37",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-38",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-39",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-40",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-41",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-42",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-43",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-44",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-45",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-46",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-47",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-48",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-49",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-50",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-51",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-52",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-53",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-54",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-55",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-56",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-57",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-58",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-59",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-60",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-61",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-62",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-63",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-64",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-65",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-66",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-67",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-68",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-69",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-70",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-71",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-72",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-73",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-74",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-75",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-76",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-77",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-78",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-79",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-80",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-81",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-82",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-83",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-84",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-85",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-86",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-87",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-88",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-89",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-90",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-91",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-92",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-93",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-94",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-95",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-96",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-97",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-98",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-99",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-100",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-101",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-102",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-103",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-104",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-105",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-106",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-107",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-108",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-109",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-110",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-111",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-112",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-113",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-114",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-115",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-116",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-117",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-118",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-119",
+      "passed": true
+    },
+    {
+      "name": "summer-daily-capacity-120",
+      "passed": true
+    },
+    {
+      "name": "summer-week-limit-1",
+      "passed": true
+    },
+    {
+      "name": "summer-week-limit-2",
+      "passed": true
+    },
+    {
+      "name": "summer-week-limit-3",
+      "passed": true
+    },
+    {
+      "name": "summer-week-limit-4",
+      "passed": true
+    },
+    {
+      "name": "summer-week-limit-5",
+      "passed": true
+    },
+    {
+      "name": "summer-week-limit-6",
+      "passed": true
+    },
+    {
+      "name": "summer-week-limit-7",
+      "passed": true
+    },
+    {
+      "name": "summer-reject-{\"targets\":\"1 | 2 | 3\"}",
+      "passed": true
+    },
+    {
+      "name": "summer-reject-{\"daily\":\"241\"}",
+      "passed": true
+    },
+    {
+      "name": "summer-reject-{\"activities\":\"A | أ | حركة | 10 | 8 | نعم\"}",
+      "passed": true
+    },
+    {
+      "name": "summer-reject-{\"activities\":\"A | أ | غير معروف | 10 | 1 | نعم\"}",
+      "passed": true
+    },
+    {
+      "name": "summer-review-gate",
       "passed": true
     }
   ]
