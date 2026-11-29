@@ -4,5 +4,6 @@ import { FileRouter, Routes, Route } from './ui';
 import { App } from './App';
 import { Validation } from './Validation';
 import './style.css';
+import './shell/design.css';
 
 createRoot(document.getElementById('root')!).render(<FileRouter><App /></FileRouter>);

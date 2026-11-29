@@ -1,8 +1,11 @@
 import React,{useState,useEffect,createContext,useContext} from 'react';
 const Location=createContext('/');
 export function FileRouter({children}:any){const [path,setPath]=useState(location.hash.slice(1)||'/');useEffect(()=>{const fn=()=>setPath(location.hash.slice(1)||'/');addEventListener('hashchange',fn);return()=>removeEventListener('hashchange',fn)},[]);return <Location.Provider value={path}>{children}</Location.Provider>}
-export function Routes({children}:any){const path=useContext(Location);return React.Children.toArray(children).find((c:any)=>c.props.path===path)||<p>الصفحة غير موجودة. <a href="#/">الرئيسية</a></p>}
-export function Route({element}:any){return element}
+function splitHash(path:string){const i=path.indexOf('?');return i<0?[path,'']:[path.slice(0,i),path.slice(i+1)];}
+function matchPath(pattern:string,path:string){const pp=pattern.split('/'),ap=path.split('/');if(pp.length!==ap.length)return null;const params:Record<string,string>={};for(let i=0;i<pp.length;i++){const seg=pp[i];if(seg.startsWith(':')){try{params[seg.slice(1)]=decodeURIComponent(ap[i]);}catch{return null;}}else if(seg!==ap[i])return null;}return params;}
+export function useHashQuery(){const path=useContext(Location);const [,q]=splitHash(path);return new URLSearchParams(q);}
+export function Routes({children}:any){const path=useContext(Location);const [clean]=splitHash(path);const kids=React.Children.toArray(children);const exact=kids.find((c:any)=>c.props.path===clean);if(exact)return exact;for(const c of kids as any[]){if(!c.props||!String(c.props.path).includes(':'))continue;const params=matchPath(c.props.path,clean);if(params)return React.cloneElement(c,{params});}return <p>الصفحة غير موجودة. <a href="#/">الرئيسية</a></p>}
+export function Route({element,params}:any){return params?React.cloneElement(element,{params}):element}
 export function Link({to,children}:any){return <a href={'#'+to}>{children}</a>}
 export function TextLink({href,children}:any){return <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>}
 export function FileCard({children,...props}:any){return <main className="page" lang={props.lang} dir={props.dir}>{children}</main>}

@@ -1,0 +1,462 @@
+/* design.css — product shell for ست البيت.
+   Arabic RTL first, mobile first. Loaded after style.css; only styles the
+   shell (classes prefixed seb-), so the workshop and engine output keep
+   their existing look. */
+
+:root {
+  --seb-bg: #faf5ef;
+  --seb-surface: #ffffff;
+  --seb-ink: #33272b;
+  --seb-muted: #7a6a70;
+  --seb-line: #eadfd6;
+  --seb-brand: #0e6e6b;
+  --seb-brand-deep: #0a5250;
+  --seb-brand-soft: #e0f0ee;
+  --seb-rose: #d6536d;
+  --seb-rose-soft: #fbe7ec;
+  --seb-gold: #b8811f;
+  --seb-gold-soft: #f8eed7;
+  --seb-radius: 18px;
+  --seb-shadow: 0 1px 2px rgba(51, 39, 43, .06), 0 6px 24px -12px rgba(51, 39, 43, .18);
+  --seb-maxw: 1080px;
+}
+
+.seb-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--seb-bg);
+  color: var(--seb-ink);
+  display: flex;
+  flex-direction: column;
+  font-family: Tahoma, "Segoe UI", system-ui, sans-serif;
+  line-height: 1.7;
+}
+
+/* ---------- app bar ---------- */
+.seb-appbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(250, 245, 239, .92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--seb-line);
+}
+.seb-appbar-in {
+  max-width: var(--seb-maxw);
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.seb-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--seb-ink);
+  font-weight: 700;
+  font-size: 1.15rem;
+  white-space: nowrap;
+  flex: none;
+}
+.seb-brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--seb-brand), var(--seb-brand-deep));
+  color: #fff;
+  font-size: 1.1rem;
+  box-shadow: var(--seb-shadow);
+  flex: none;
+}
+.seb-appbar nav {
+  margin-inline-start: auto;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  overflow-x: auto;
+  scrollbar-width: none;
+  min-width: 0;
+}
+.seb-appbar nav::-webkit-scrollbar { display: none; }
+.seb-shell, .seb-shell .seb-main { overflow-x: clip; }
+.seb-appbar nav a {
+  text-decoration: none;
+  color: var(--seb-muted);
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: .95rem;
+  white-space: nowrap;
+}
+.seb-appbar nav a:hover { background: var(--seb-brand-soft); color: var(--seb-brand-deep); }
+.seb-appbar nav a.active { color: var(--seb-brand-deep); font-weight: 700; background: var(--seb-brand-soft); }
+
+/* ---------- layout ---------- */
+.seb-main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--seb-maxw);
+  margin: 0 auto;
+  padding: 20px 16px 96px;
+}
+.seb-footer {
+  border-top: 1px solid var(--seb-line);
+  color: var(--seb-muted);
+  font-size: .85rem;
+  padding: 18px 16px 110px;
+  text-align: center;
+}
+.seb-section { margin: 28px 0; }
+.seb-section-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 12px;
+}
+.seb-section-head h2 { font-size: 1.15rem; margin: 0; }
+.seb-section-head .seb-hint { color: var(--seb-muted); font-size: .85rem; }
+
+/* ---------- hero ---------- */
+.seb-hero {
+  background: linear-gradient(160deg, var(--seb-brand) 0%, var(--seb-brand-deep) 70%);
+  color: #fff;
+  border-radius: 24px;
+  padding: 28px 22px;
+  box-shadow: var(--seb-shadow);
+  position: relative;
+  overflow: hidden;
+}
+.seb-hero::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: -60px;
+  top: -80px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .08);
+}
+.seb-hero h1 { margin: 0 0 6px; font-size: 1.7rem; }
+.seb-hero p { margin: 0 0 18px; opacity: .92; max-width: 46ch; }
+.seb-hero .seb-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+.seb-stat {
+  background: rgba(255, 255, 255, .12);
+  border: 1px solid rgba(255, 255, 255, .22);
+  border-radius: 14px;
+  padding: 8px 14px;
+  font-size: .85rem;
+}
+.seb-stat b { display: block; font-size: 1.25rem; }
+
+/* ---------- search ---------- */
+.seb-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--seb-surface);
+  border: 1.5px solid var(--seb-line);
+  border-radius: 999px;
+  padding: 4px 6px 4px 16px;
+  box-shadow: var(--seb-shadow);
+}
+.seb-search:focus-within { border-color: var(--seb-brand); }
+.seb-hero .seb-search { border: none; }
+.seb-search input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font: inherit;
+  color: var(--seb-ink);
+  padding: 10px 0;
+  min-width: 0;
+}
+.seb-search .seb-go {
+  border: none;
+  border-radius: 999px;
+  background: var(--seb-rose);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  padding: 10px 20px;
+  cursor: pointer;
+  flex: none;
+}
+.seb-search .seb-go:hover { background: #b8435c; }
+
+/* ---------- category grid ---------- */
+.seb-catgrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.seb-cat {
+  background: var(--seb-surface);
+  border: 1px solid var(--seb-line);
+  border-radius: var(--seb-radius);
+  padding: 14px;
+  text-decoration: none;
+  color: var(--seb-ink);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: var(--seb-shadow);
+  transition: transform .12s ease;
+}
+.seb-cat:hover { transform: translateY(-2px); }
+.seb-cat .seb-cat-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 1.25rem;
+  background: var(--seb-brand-soft);
+}
+.seb-cat h3 { margin: 0; font-size: .98rem; line-height: 1.5; }
+.seb-cat .seb-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--seb-line);
+  overflow: hidden;
+}
+.seb-cat .seb-progress i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--seb-brand), #38a39f);
+  border-radius: 999px;
+}
+.seb-cat .seb-cat-count { color: var(--seb-muted); font-size: .8rem; }
+
+/* ---------- tool cards ---------- */
+.seb-toolgrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+.seb-tool {
+  background: var(--seb-surface);
+  border: 1px solid var(--seb-line);
+  border-radius: var(--seb-radius);
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--seb-ink);
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  box-shadow: var(--seb-shadow);
+}
+.seb-tool:hover { border-color: var(--seb-brand); }
+.seb-tool .seb-tool-id {
+  flex: none;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 6px;
+  border-radius: 14px;
+  background: var(--seb-gold-soft);
+  color: var(--seb-gold);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: .95rem;
+}
+.seb-tool.built .seb-tool-id { background: var(--seb-brand-soft); color: var(--seb-brand-deep); }
+.seb-tool h3 { margin: 0 0 2px; font-size: 1rem; }
+.seb-tool p { margin: 0; color: var(--seb-muted); font-size: .85rem; }
+.seb-badge {
+  display: inline-block;
+  font-size: .72rem;
+  border-radius: 999px;
+  padding: 2px 10px;
+  margin-inline-start: 6px;
+  vertical-align: middle;
+}
+.seb-badge.ready { background: var(--seb-brand-soft); color: var(--seb-brand-deep); }
+.seb-badge.todo { background: var(--seb-line); color: var(--seb-muted); }
+.seb-badge.extra { background: var(--seb-rose-soft); color: var(--seb-rose); }
+
+/* ---------- chips & filters ---------- */
+.seb-chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 2px 10px;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+.seb-chip {
+  flex: none;
+  border: 1.5px solid var(--seb-line);
+  background: var(--seb-surface);
+  color: var(--seb-muted);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font: inherit;
+  font-size: .88rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.seb-chip.on {
+  background: var(--seb-brand);
+  border-color: var(--seb-brand);
+  color: #fff;
+  font-weight: 700;
+}
+
+/* ---------- tool page ---------- */
+.seb-toolhead {
+  background: var(--seb-surface);
+  border: 1px solid var(--seb-line);
+  border-radius: 24px;
+  padding: 20px;
+  box-shadow: var(--seb-shadow);
+}
+.seb-toolhead .seb-crumbs { font-size: .82rem; color: var(--seb-muted); margin-bottom: 8px; }
+.seb-toolhead .seb-crumbs a { color: var(--seb-brand); text-decoration: none; }
+.seb-toolhead h1 { margin: 0 0 6px; font-size: 1.35rem; }
+.seb-toolhead p { margin: 0; color: var(--seb-muted); }
+.seb-fav {
+  border: 1.5px solid var(--seb-line);
+  background: var(--seb-surface);
+  border-radius: 999px;
+  font: inherit;
+  padding: 8px 16px;
+  cursor: pointer;
+  color: var(--seb-muted);
+  white-space: nowrap;
+}
+.seb-fav.on { background: var(--seb-rose-soft); border-color: var(--seb-rose); color: var(--seb-rose); font-weight: 700; }
+.seb-toolhead-row { display: flex; align-items: flex-start; gap: 12px; }
+.seb-toolhead-row > div { flex: 1; min-width: 0; }
+
+.seb-panel {
+  background: var(--seb-surface);
+  border: 1px solid var(--seb-line);
+  border-radius: 24px;
+  padding: 20px;
+  box-shadow: var(--seb-shadow);
+  margin-top: 14px;
+}
+.seb-panel h2 { margin: 0 0 12px; font-size: 1.05rem; }
+
+.seb-note {
+  border-radius: 14px;
+  padding: 12px 16px;
+  font-size: .88rem;
+  margin: 12px 0;
+  border: 1px solid var(--seb-line);
+  background: var(--seb-gold-soft);
+  color: #6d5518;
+}
+.seb-note.saved { background: var(--seb-brand-soft); color: var(--seb-brand-deep); border-color: transparent; }
+.seb-note.danger { background: var(--seb-rose-soft); color: #9c3350; border-color: transparent; }
+
+.seb-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.seb-btn {
+  border: 1.5px solid var(--seb-line);
+  background: var(--seb-surface);
+  border-radius: 14px;
+  padding: 12px 20px;
+  font: inherit;
+  font-weight: 700;
+  color: var(--seb-ink);
+  cursor: pointer;
+  min-height: 48px;
+}
+.seb-btn:hover { border-color: var(--seb-brand); color: var(--seb-brand-deep); }
+.seb-btn.primary { background: var(--seb-brand); border-color: var(--seb-brand); color: #fff; }
+.seb-btn.primary:hover { background: var(--seb-brand-deep); }
+.seb-btn:disabled { opacity: .5; cursor: default; }
+
+.seb-output {
+  background: #fbfaf7;
+  border: 1.5px dashed var(--seb-line);
+  border-radius: 16px;
+  padding: 16px;
+  margin-top: 14px;
+}
+.seb-output p { margin: 0 0 8px; }
+.seb-empty {
+  text-align: center;
+  color: var(--seb-muted);
+  padding: 40px 16px;
+}
+.seb-empty .seb-empty-icon { font-size: 2rem; display: block; margin-bottom: 8px; }
+
+/* ---------- bottom nav (mobile) ---------- */
+.seb-bottomnav {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, .96);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid var(--seb-line);
+  display: flex;
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+}
+.seb-bottomnav a {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-decoration: none;
+  color: var(--seb-muted);
+  font-size: .72rem;
+  padding: 6px 4px;
+  border-radius: 12px;
+  min-height: 48px;
+  justify-content: center;
+}
+.seb-bottomnav a .seb-nav-icon { font-size: 1.2rem; line-height: 1; }
+.seb-bottomnav a.active { color: var(--seb-brand-deep); font-weight: 700; }
+.seb-bottomnav a.active .seb-nav-icon { transform: translateY(-1px); }
+
+/* ---------- larger screens ---------- */
+@media (min-width: 700px) {
+  .seb-catgrid { grid-template-columns: repeat(3, 1fr); }
+  .seb-toolgrid { grid-template-columns: repeat(2, 1fr); }
+  .seb-hero h1 { font-size: 2.1rem; }
+}
+@media (min-width: 1000px) {
+  .seb-catgrid { grid-template-columns: repeat(4, 1fr); }
+  .seb-toolgrid { grid-template-columns: repeat(3, 1fr); }
+  .seb-bottomnav { display: none; }
+  .seb-main { padding-bottom: 40px; }
+  .seb-footer { padding-bottom: 30px; }
+}
+@media (max-width: 999px) {
+  .seb-appbar nav a.seb-nav-wide { display: none; }
+}
+
+/* Arabic prose must not break mid-word (style.css sets p{overflow-wrap:anywhere}
+   for long URLs/dates; too aggressive inside the shell) */
+.seb-shell p, .seb-shell h1, .seb-shell h2, .seb-shell h3, .seb-shell strong, .seb-shell label {
+  overflow-wrap: normal;
+  word-break: keep-all;
+}
+.seb-shell .seb-output p { overflow-wrap: anywhere; }
+
+@media (max-width: 480px) {
+  .seb-toolhead-row { flex-direction: column; }
+  .seb-fav { align-self: flex-start; }
+}
+
+/* form elements inside tool pages inherit existing style.css look, but
+   keep comfortable tap targets */
+.seb-panel .set-field input,
+.seb-panel .set-field textarea,
+.seb-panel .set-field select {
+  font: inherit;
+  min-height: 44px;
+}

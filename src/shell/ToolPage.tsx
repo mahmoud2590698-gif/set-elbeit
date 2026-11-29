@@ -1,0 +1,262 @@
+// ToolPage.tsx — one clean, linkable page per tool: #/tool/:id.
+// The rendering logic mirrors src/Workshop.tsx (fields, special components,
+// output blocks) so behavior matches the tested workshop; blocks marked
+// SYNC-WITH-WORKSHOP must be re-checked against Workshop.tsx whenever main
+// advances (see scripts/sync-tool-meta.mjs for the data side).
+// Adds what the workshop lacks: a per-tool URL, autosaved on-device drafts,
+// favorites, and a back path into the library.
+import React from 'react';
+import { definitions, run, renewalCalendar } from '../tool-engine.mjs';
+import { FileButton, TextField, CopyButton, Paragraph, Callout } from '../ui';
+import { DraftControls } from '../DraftControls';
+import { JournalNotebook } from '../JournalNotebook';
+import { ListTemplates } from '../ListTemplates';
+import { RoomChecklist } from '../RoomChecklist';
+import { ClothingPalette } from '../ClothingPalette';
+import { AchievementTimeline } from '../AchievementTimeline';
+import { ActivityDraw } from '../ActivityDraw';
+import { CushionPattern } from '../CushionPattern';
+import { ProductPhoto } from '../ProductPhoto';
+import { CraftGallery } from '../CraftGallery';
+import { RepairPhotos } from '../RepairPhotos';
+import { DhikrCounter } from '../DhikrCounter';
+import { DesignNotebook } from '../DesignNotebook';
+import { PhotoWardrobe } from '../PhotoWardrobe';
+import { RoomTimer } from '../RoomTimer';
+import { FlashCards } from '../FlashCards';
+import { Worksheet } from '../Worksheet';
+import { FamilyQuiz } from '../FamilyQuiz';
+import { ArticleArchive } from '../ArticleArchive';
+import { WeeklyShopping } from '../WeeklyShopping';
+import { HomeworkBoard } from '../HomeworkBoard';
+import { HabitTracker } from '../HabitTracker';
+import { MealPlanner } from '../MealPlanner';
+import { SavingsVisuals } from '../SavingsVisuals';
+import { Shell } from './chrome';
+import { LIMITS, LTR_IDS } from './tool-meta';
+import { toolById } from './registry';
+import { clearDraft, getDraft, isFavorite, pushRecent, saveDraft, toggleFavorite } from './store';
+
+// SYNC-WITH-WORKSHOP: special components replacing the generic fields.
+const MAIN_SPECIALS: Record<number, React.ComponentType<{ values: any; onChange: (v: any) => void }>> = {
+  405: RepairPhotos,
+  800: DhikrCounter,
+  717: DesignNotebook,
+  381: PhotoWardrobe,
+  360: RoomTimer,
+  306: FamilyQuiz,
+  869: ArticleArchive,
+  85: WeeklyShopping,
+  202: HomeworkBoard,
+  269: HabitTracker,
+  1: MealPlanner,
+};
+// SYNC-WITH-WORKSHOP: components rendered in addition to the fields.
+const EXTRA_BLOCKS: Record<number, React.ComponentType<any>> = {
+  561: JournalNotebook,
+  88: ListTemplates,
+  710: ProductPhoto,
+  702: CraftGallery,
+};
+// SYNC-WITH-WORKSHOP: fields hidden because a special block owns them.
+const HIDDEN_FIELDS: Record<number, string[]> = { 702: ['photos'], 710: ['photo'] };
+// SYNC-WITH-WORKSHOP: output slices for copy-card tools.
+const COPY_SLICES: Record<number, [string, string]> = {
+  880: ['بداية بطاقة مراجعة للمشاركة اليدوية بعد مراجعتك:', 'نهاية بطاقة المراجعة.'],
+  711: ['بداية وصف القطعة للمراجعة والنسخ اليدوي فقط:', 'نهاية وصف القطعة.'],
+  606: ['بداية مسودة دعوة عامة للمراجعة والنسخ اليدوي فقط:', 'نهاية مسودة الدعوة.'],
+  700: ['بداية مسودة للعميل للمراجعة والنسخ اليدوي فقط:', 'نهاية مسودة العميل.'],
+};
+
+export function ToolPage({ params }: { params?: { id: string } }) {
+  const id = Number(params?.id);
+  const meta = toolById(id);
+  const def = (definitions as any[]).find(d => d.id === id);
+
+  if (!meta || !def) {
+    return (
+      <Shell active="tools">
+        <div className="seb-empty">
+          <span className="seb-empty-icon" aria-hidden="true">🧩</span>
+          {meta
+            ? `الأداة ${id} (${meta.name}) لم تنفذ بعد. حالتها الحقيقية في سجل الألف.`
+            : `لا توجد أداة برقم ${id}.`}
+          <div className="seb-actions" style={{ justifyContent: 'center' }}>
+            <a className="seb-btn" href="#/tools">تصفحي الأدوات الجاهزة</a>
+            <a className="seb-btn" href="#/catalogue">سجل الألف</a>
+          </div>
+        </div>
+      </Shell>
+    );
+  }
+  return <ToolRunner id={id} def={def} meta={meta} />;
+}
+
+function ToolRunner({ id, def, meta }: { id: number; def: any; meta: any }) {
+  const restored = React.useMemo(() => getDraft(id), [id]);
+  const [values, setValues] = React.useState<Record<string, string>>(() => restored?.inputs ?? {});
+  const [output, setOutput] = React.useState<string[]>([]);
+  const [error, setError] = React.useState('');
+  const [fav, setFav] = React.useState(() => isFavorite(id));
+  const [draftState, setDraftState] = React.useState<'idle' | 'saved' | 'blocked' | 'cleared'>(restored ? 'saved' : 'idle');
+  const saveTimer = React.useRef<number | undefined>(undefined);
+
+  React.useEffect(() => { pushRecent(id); }, [id]);
+
+  // Autosave: debounced, on-device only. Failure flips wording to honest
+  // "temporary" instead of pretending it saved.
+  React.useEffect(() => {
+    if (Object.keys(values).length === 0) return;
+    window.clearTimeout(saveTimer.current);
+    saveTimer.current = window.setTimeout(() => {
+      setDraftState(saveDraft(id, values) ? 'saved' : 'blocked');
+    }, 600);
+    return () => window.clearTimeout(saveTimer.current);
+  }, [values, id]);
+
+  function change(key: string, value: string) {
+    setValues({ ...values, [key]: value });
+    setOutput([]);
+    setError('');
+  }
+  function fillExample() {
+    setValues(Object.fromEntries(def.fields.map(([key, , example]: string[]) => [key, example])));
+    setOutput([]);
+    setError('');
+  }
+  function reset() {
+    setValues({});
+    setOutput([]);
+    setError('');
+    setDraftState(clearDraft(id) ? 'cleared' : 'idle');
+  }
+  function compute() {
+    try {
+      setOutput(run(id, values));
+      setError('');
+    } catch (e: any) {
+      setError(e.message);
+      setOutput([]);
+    }
+  }
+  function toggleFav() {
+    const r = toggleFavorite(id);
+    setFav(r.favorites.includes(id));
+  }
+
+  const ltr = LTR_IDS.includes(id);
+  const hidden = HIDDEN_FIELDS[id] || [];
+  const MainSpecial = MAIN_SPECIALS[id];
+  const ExtraBlock = EXTRA_BLOCKS[id];
+  const done = Number(String(values.completed || '').replace(/[٠-٩]/g, c => String(c.charCodeAt(0) - 1632)));
+  const slice = COPY_SLICES[id];
+  const copyText = slice ? output.slice(output.indexOf(slice[0]) + 1, output.indexOf(slice[1])) : output;
+
+  return (
+    <Shell active="tools">
+      <section className="seb-toolhead">
+        <p className="seb-crumbs">
+          <a href="#/tools">الأدوات</a>
+          {meta.catN > 0 && <> · <a href={`#/tools?cat=${meta.catN}`}>{meta.catTitle}</a></>}
+          {' '}· {id}
+        </p>
+        <div className="seb-toolhead-row">
+          <div>
+            <h1>{meta.name}</h1>
+            <p>{meta.detail}</p>
+          </div>
+          <button className={'seb-fav' + (fav ? ' on' : '')} onClick={toggleFav} aria-pressed={fav} aria-label={fav ? 'إزالة من المفضلة' : 'إضافة إلى المفضلة'}>
+            {fav ? '❤️ في المفضلة' : '☆ احفظيها'}
+          </button>
+        </div>
+        {meta.extra && <p className="seb-note">إضافة بحثية خارج الألف الأصلية.</p>}
+      </section>
+
+      <section className="seb-panel">
+        {LIMITS[id] && <Callout title="حدود هذه الوظيفة">{LIMITS[id]}</Callout>}
+        {ltr && (
+          <Paragraph>كل سجل في سطر مستقل، والأعمدة تفصلها |. يظهر حقل السجل من اليسار لليمين لتثبيت التاريخ وترتيب الأعمدة. مثال التاريخ: 2026-12-01.</Paragraph>
+        )}
+
+        {MainSpecial ? (
+          <MainSpecial values={values} onChange={(v: any) => { setValues(v); setOutput([]); setError(''); }} />
+        ) : (
+          <div className="set-fields">
+            {def.fields.filter(([key]: string[]) => !hidden.includes(key)).map(([key, label, example, type]: string[]) =>
+              type === 'multiline' ? (
+                <label className="set-field" key={key}>{label}
+                  <textarea
+                    dir={ltr ? 'ltr' : undefined}
+                    aria-label={label}
+                    value={ltr ? (values[key] ?? '').replace(/(\d{4}-\d{2}(?:-\d{2})?(?: \d{2}:\d{2})?|\d{2}:\d{2})/g, '⁦$1⁩') : (values[key] ?? '')}
+                    placeholder={example}
+                    onChange={e => change(key, e.target.value.replace(/[⁦⁩]/g, ''))}
+                    rows={4}
+                  />
+                </label>
+              ) : (
+                <TextField key={key} label={label} value={values[key] ?? ''} onChange={(v: string) => change(key, v)} placeholder={example} />
+              )
+            )}
+          </div>
+        )}
+
+        {ExtraBlock && <ExtraBlock values={values} onChange={(v: any) => { setValues(v); setOutput([]); setError(''); }} />}
+
+        <div className="seb-actions">
+          <button className="seb-btn" onClick={fillExample}>تجربة بمثال جاهز</button>
+          <button className="seb-btn primary" onClick={compute}>احسبي أو جهزي النص</button>
+          <button className="seb-btn" onClick={reset}>مسح المدخلات</button>
+        </div>
+
+        <p className={'seb-note' + (draftState === 'saved' ? ' saved' : draftState === 'blocked' ? ' danger' : '')} role="status">
+          {draftState === 'saved' && 'مسودتك محفوظة على هذا الجهاز فقط وتحدث تلقائيًا أثناء الكتابة. ليست خزنة مشفرة ولا مزامنة، وقد يمسحها المتصفح.'}
+          {draftState === 'blocked' && 'تعذر الحفظ التلقائي على هذا الجهاز (التخزين ممنوع أو ممتلئ). مدخلاتك مؤقتة وتضيع عند إغلاق الصفحة.'}
+          {draftState === 'cleared' && 'مسحت المدخلات والمسودة المحفوظة من هذا الجهاز.'}
+          {draftState === 'idle' && 'ما تكتبينه هنا يحفظ تلقائيًا كمسودة على هذا الجهاز فقط، ويمسح بزر «مسح المدخلات».'}
+        </p>
+
+        {id === 902 && output.length > 0 && (
+          <FileButton onClick={() => {
+            try {
+              const blob = new Blob([renewalCalendar(values)], { type: 'text/calendar;charset=utf-8' });
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.href = url;
+              a.download = 'renewals-local.ics';
+              a.click();
+              setTimeout(() => URL.revokeObjectURL(url), 1000);
+            } catch (e: any) { setError(e.message); }
+          }}>تنزيل تقويم ICS للاستيراد اليدوي</FileButton>
+        )}
+
+        <DraftControls key={id} id={id} values={values} onRestore={(v: any) => { setValues(v); setOutput([]); setError(''); }} />
+
+        {error && <div role="alert"><Callout title="راجعي المدخلات" tone="danger">{error}</Callout></div>}
+
+        {output.length > 0 && (
+          <section aria-live="polite" className="seb-output">
+            {id === 142 && (
+              <div className="set-progress">
+                <label htmlFor="weeks-progress">الأسابيع المعلّمة منتهية: {done} من52</label>
+                <progress id="weeks-progress" aria-label="تقدم الأسابيع المدخل يدويًا" max={52} value={done} />
+                <Paragraph>هذا تقدم الأسابيع فقط، وليس نسبة الأموال المودعة.</Paragraph>
+              </div>
+            )}
+            {id === 860 && <FlashCards values={values} />}
+            {id === 316 && <Worksheet values={values} />}
+            {id === 708 && <CushionPattern values={values} />}
+            {id === 310 && <ActivityDraw key={JSON.stringify(values)} values={values} />}
+            {id === 318 && <AchievementTimeline key={JSON.stringify(values)} values={values} />}
+            {id === 953 && <ClothingPalette values={values} />}
+            {id === 343 && <RoomChecklist key={JSON.stringify(values)} values={values} />}
+            <SavingsVisuals id={id} values={values} />
+            <h2 style={{ marginTop: 0 }}>النتيجة</h2>
+            {output.map((line, i) => <Paragraph key={i}>{line.replace(/(\d{4}-\d{2}(?:-\d{2})?(?: \d{2}:\d{2})?|\d{2}:\d{2})/g, '⁦$1⁩')}</Paragraph>)}
+            <CopyButton text={copyText.join('\n')} label="نسخ النتيجة للمراجعة" />
+          </section>
+        )}
+      </section>
+    </Shell>
+  );
+}
