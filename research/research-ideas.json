@@ -288,5 +288,14 @@
   ],
   "mapped_extra_id": 1013,
   "note": "r/Parenting, 2019-10-03"
+ },
+ {
+  "id": "R29",
+  "language": "en",
+  "problem": "People lose track of a monthly bill occasionally; replies: keep due dates in a list, set a reminder a few days before the due date, or get a month ahead (read the post and top comments, 36 of 48 shown)",
+  "source_url": "https://www.reddit.com/r/ynab/comments/12fo4il/best_way_to_track_bills/",
+  "mapped_catalogue_ids": [],
+  "mapped_extra_id": 1014,
+  "note": "r/ynab, 2023-04-08"
  }
 ]
