@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {parseAchievements,activityCandidates,run,number,definitions,makeBedtimeStory,flashPairs,swapMealDays,renewalCalendar,drawSavingsOrder,parseDesigns} from './src/tool-engine.mjs';
+import {clothingPalette,parseAchievements,activityCandidates,run,number,definitions,makeBedtimeStory,flashPairs,swapMealDays,renewalCalendar,drawSavingsOrder,parseDesigns} from './src/tool-engine.mjs';
 const results=[];function test(name,fn){try{fn();results.push({name,passed:true});}catch(e){results.push({name,passed:false,error:e.message});}}
 const defaults=id=>Object.fromEntries(definitions.find(d=>d.id===id).fields.map(([k,,v])=>[k,v]));
 for(const d of definitions){test(`example-${d.id}`,()=>{const out=run(d.id,defaults(d.id));assert.ok(out.length);assert.ok(out.every(v=>typeof v==='string'&&!v.includes('NaN')&&!v.includes('Infinity')));});test(`missing-${d.id}`,()=>assert.throws(()=>run(d.id,{})));}
@@ -1717,4 +1717,9 @@ test('channel-audit-source-required',()=>assert.throws(()=>run(874,{...defaults(
 
 for(let n=1;n<=100;n++)test('achievement-order-'+n,()=>{const rows=Array.from({length:n},(_,i)=>`M${i} | A | مهارة${i} | 2026-11-${String(24-i%24).padStart(2,'0')} | ملاحظة`).join('\n'),r=parseAchievements({asof:'2026-11-24',records:rows});assert.equal(r.length,n);for(let i=1;i<r.length;i++)assert.ok(r[i].day>=r[i-1].day);});
 for(const patch of [{records:'M | A | قراءة | 2026-11-25 | ملاحظة'},{records:'M | A | قراءة | 2026-11-01 | ملاحظة\nM | B | قراءة | 2026-11-02 | ملاحظة'},{records:'M | A | قراءة | 2026-11-01 | ملاحظة\nN | A | قراءة | 2026-11-01 | ملاحظة'}])test('achievement-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(318,{...defaults(318),...patch})));
+
+for(let n=0;n<=100;n++)test('palette-saturation-'+n,()=>{const r=clothingPalette({base:'FF0000',scheme:'متكامل',lightness:'50',saturation:String(n)});assert.equal(r.colors[1].hex,'#'+[Math.round(255*(1-n/100)/2),Math.round(255*(1+n/100)/2),Math.round(255*(1+n/100)/2)].map(v=>v.toString(16).padStart(2,'0')).join('').toUpperCase());});
+test('palette-triad-primaries',()=>assert.deepEqual(clothingPalette({base:'FF0000',scheme:'ثلاثي',lightness:'50',saturation:'100'}).colors.map(c=>c.hex),['#FF0000','#00FF00','#0000FF']));
+test('palette-grey-explicit',()=>assert.ok(clothingPalette({...defaults(953),base:'888888'}).achromatic));
+for(const patch of [{base:'fff'},{base:'<script>'},{lightness:'9'},{saturation:'101'},{scheme:'بارد'}])test('palette-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(953,{...defaults(953),...patch})));
 console.log(JSON.stringify({tests:results.length,passed:results.filter(r=>r.passed).length,failed:results.filter(r=>!r.passed),results},null,2));if(results.some(r=>!r.passed))process.exitCode=1;

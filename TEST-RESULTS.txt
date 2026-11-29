@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 24070,
-  "passed": 24070,
+  "tests": 24180,
+  "passed": 24180,
   "failed": [],
   "results": [
+    {
+      "name": "example-953",
+      "passed": true
+    },
+    {
+      "name": "missing-953",
+      "passed": true
+    },
     {
       "name": "example-318",
       "passed": true
@@ -96285,6 +96293,438 @@
     },
     {
       "name": "achievement-reject-{\"records\":\"M | A | قراءة | 2026-11-01 | ملاحظة\\nN | A | قراءة | 2026-11-01 | ملاحظة\"}",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-0",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-1",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-2",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-3",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-4",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-5",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-6",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-7",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-8",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-9",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-10",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-11",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-12",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-13",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-14",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-15",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-16",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-17",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-18",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-19",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-20",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-21",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-22",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-23",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-24",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-25",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-26",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-27",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-28",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-29",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-30",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-31",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-32",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-33",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-34",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-35",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-36",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-37",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-38",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-39",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-40",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-41",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-42",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-43",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-44",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-45",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-46",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-47",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-48",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-49",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-50",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-51",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-52",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-53",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-54",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-55",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-56",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-57",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-58",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-59",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-60",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-61",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-62",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-63",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-64",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-65",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-66",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-67",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-68",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-69",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-70",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-71",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-72",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-73",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-74",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-75",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-76",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-77",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-78",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-79",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-80",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-81",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-82",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-83",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-84",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-85",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-86",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-87",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-88",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-89",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-90",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-91",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-92",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-93",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-94",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-95",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-96",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-97",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-98",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-99",
+      "passed": true
+    },
+    {
+      "name": "palette-saturation-100",
+      "passed": true
+    },
+    {
+      "name": "palette-triad-primaries",
+      "passed": true
+    },
+    {
+      "name": "palette-grey-explicit",
+      "passed": true
+    },
+    {
+      "name": "palette-reject-{\"base\":\"fff\"}",
+      "passed": true
+    },
+    {
+      "name": "palette-reject-{\"base\":\"<script>\"}",
+      "passed": true
+    },
+    {
+      "name": "palette-reject-{\"lightness\":\"9\"}",
+      "passed": true
+    },
+    {
+      "name": "palette-reject-{\"saturation\":\"101\"}",
+      "passed": true
+    },
+    {
+      "name": "palette-reject-{\"scheme\":\"بارد\"}",
       "passed": true
     }
   ]
