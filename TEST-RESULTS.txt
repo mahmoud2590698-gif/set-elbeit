@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 26685,
-  "passed": 26685,
+  "tests": 26790,
+  "passed": 26790,
   "failed": [],
   "results": [
+    {
+      "name": "example-620",
+      "passed": true
+    },
+    {
+      "name": "missing-620",
+      "passed": true
+    },
     {
       "name": "example-824",
       "passed": true
@@ -106745,6 +106753,418 @@
     },
     {
       "name": "course-resume-reject-{\"minutes\":\"0\"}",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-1",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-2",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-3",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-4",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-5",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-6",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-7",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-8",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-9",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-10",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-11",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-12",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-13",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-14",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-15",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-16",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-17",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-18",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-19",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-20",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-21",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-22",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-23",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-24",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-25",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-26",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-27",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-28",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-29",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-30",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-31",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-32",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-33",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-34",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-35",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-36",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-37",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-38",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-39",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-40",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-41",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-42",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-43",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-44",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-45",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-46",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-47",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-48",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-49",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-50",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-51",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-52",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-53",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-54",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-55",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-56",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-57",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-58",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-59",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-60",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-61",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-62",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-63",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-64",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-65",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-66",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-67",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-68",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-69",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-70",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-71",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-72",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-73",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-74",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-75",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-76",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-77",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-78",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-79",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-80",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-81",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-82",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-83",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-84",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-85",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-86",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-87",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-88",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-89",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-90",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-91",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-92",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-93",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-94",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-95",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-96",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-97",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-98",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-99",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-direction-100",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-reject-{\"events\":\"E | A | 2026-12-01 | هم | مناسبة | نعم | مجهول | مجهول\"}",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-reject-{\"events\":\"E | A | 2026-11-01 | نحن | مناسبة | نعم | لا | 0\"}",
+      "passed": true
+    },
+    {
+      "name": "family-occasion-reject-{\"events\":\"E | X | 2026-11-01 | هم | مناسبة | نعم | نعم | 1\"}",
       "passed": true
     }
   ]
