@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 13069,
-  "passed": 13069,
+  "tests": 13177,
+  "passed": 13177,
   "failed": [],
   "results": [
+    {
+      "name": "example-400",
+      "passed": true
+    },
+    {
+      "name": "missing-400",
+      "passed": true
+    },
     {
       "name": "example-700",
       "passed": true
@@ -52281,6 +52289,430 @@
     },
     {
       "name": "event-quote-reject-{\"reference\":\"\"}",
+      "passed": true
+    },
+    {
+      "name": "declutter-default-prepared-not-exited",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-0",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-1",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-2",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-3",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-4",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-5",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-6",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-7",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-8",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-9",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-10",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-11",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-12",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-13",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-14",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-15",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-16",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-17",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-18",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-19",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-20",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-21",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-22",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-23",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-24",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-25",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-26",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-27",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-28",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-29",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-30",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-31",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-32",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-33",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-34",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-35",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-36",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-37",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-38",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-39",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-40",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-41",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-42",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-43",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-44",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-45",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-46",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-47",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-48",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-49",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-50",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-51",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-52",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-53",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-54",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-55",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-56",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-57",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-58",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-59",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-60",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-61",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-62",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-63",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-64",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-65",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-66",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-67",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-68",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-69",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-70",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-71",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-72",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-73",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-74",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-75",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-76",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-77",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-78",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-79",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-80",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-81",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-82",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-83",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-84",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-85",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-86",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-87",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-88",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-89",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-90",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-91",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-92",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-93",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-94",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-95",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-96",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-97",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-98",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-99",
+      "passed": true
+    },
+    {
+      "name": "declutter-independent-buckets-100",
+      "passed": true
+    },
+    {
+      "name": "declutter-reject-{\"asof\":\"2026-01-01\"}",
+      "passed": true
+    },
+    {
+      "name": "declutter-reject-{\"days\":\"2026-12-02 | درجA | بيع تم | 1\"}",
+      "passed": true
+    },
+    {
+      "name": "declutter-reject-{\"zones\":\"A\\nA\"}",
+      "passed": true
+    },
+    {
+      "name": "declutter-reject-{\"days\":\"2026-12-01 | درجA | نية | 1\"}",
       "passed": true
     }
   ]
