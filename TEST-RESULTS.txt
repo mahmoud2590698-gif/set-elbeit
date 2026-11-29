@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 25286,
-  "passed": 25286,
+  "tests": 25393,
+  "passed": 25393,
   "failed": [],
   "results": [
+    {
+      "name": "example-561",
+      "passed": true
+    },
+    {
+      "name": "missing-561",
+      "passed": true
+    },
     {
       "name": "example-593",
       "passed": true
@@ -101149,6 +101157,426 @@
     },
     {
       "name": "shift-care-reject-{\"care\":\"C | A | N1 | 2026-11-23 12:00 | 2026-11-23 13:00 | ربما\"}",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-1",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-2",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-3",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-4",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-5",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-6",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-7",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-8",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-9",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-10",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-11",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-12",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-13",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-14",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-15",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-16",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-17",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-18",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-19",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-20",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-21",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-22",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-23",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-24",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-25",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-26",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-27",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-28",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-29",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-30",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-31",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-32",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-33",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-34",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-35",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-36",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-37",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-38",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-39",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-40",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-41",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-42",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-43",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-44",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-45",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-46",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-47",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-48",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-49",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-50",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-51",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-52",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-53",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-54",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-55",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-56",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-57",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-58",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-59",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-60",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-61",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-62",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-63",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-64",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-65",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-66",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-67",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-68",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-69",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-70",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-71",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-72",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-73",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-74",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-75",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-76",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-77",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-78",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-79",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-80",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-81",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-82",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-83",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-84",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-85",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-86",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-87",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-88",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-89",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-90",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-91",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-92",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-93",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-94",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-95",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-96",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-97",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-98",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-99",
+      "passed": true
+    },
+    {
+      "name": "journal-preserve-text-100",
+      "passed": true
+    },
+    {
+      "name": "journal-reject-{\"title\":\"\"}",
+      "passed": true
+    },
+    {
+      "name": "journal-reject-{\"entry\":\"\"}",
+      "passed": true
+    },
+    {
+      "name": "journal-reject-{\"title\":\"أأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأ\"}",
+      "passed": true
+    },
+    {
+      "name": "journal-reject-{\"entry\":\"أأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأأ",
+      "passed": true
+    },
+    {
+      "name": "journal-reject-{\"date\":\"2026-02-30\"}",
       "passed": true
     }
   ]

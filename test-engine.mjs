@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {parseListTemplates,roomChecklist,clothingPalette,parseAchievements,activityCandidates,run,number,definitions,makeBedtimeStory,flashPairs,swapMealDays,renewalCalendar,drawSavingsOrder,parseDesigns} from './src/tool-engine.mjs';
+import {journalPage,parseListTemplates,roomChecklist,clothingPalette,parseAchievements,activityCandidates,run,number,definitions,makeBedtimeStory,flashPairs,swapMealDays,renewalCalendar,drawSavingsOrder,parseDesigns} from './src/tool-engine.mjs';
 const results=[];function test(name,fn){try{fn();results.push({name,passed:true});}catch(e){results.push({name,passed:false,error:e.message});}}
 const defaults=id=>Object.fromEntries(definitions.find(d=>d.id===id).fields.map(([k,,v])=>[k,v]));
 for(const d of definitions){test(`example-${d.id}`,()=>{const out=run(d.id,defaults(d.id));assert.ok(out.length);assert.ok(out.every(v=>typeof v==='string'&&!v.includes('NaN')&&!v.includes('Infinity')));});test(`missing-${d.id}`,()=>assert.throws(()=>run(d.id,{})));}
@@ -1766,4 +1766,7 @@ test('template-round-trip',()=>assert.deepEqual(parseListTemplates(JSON.stringif
 for(let n=1;n<=59;n++)test('shift-care-intersection-'+n,()=>{const r=run(593,{start:'2026-11-23',adults:'A',shifts:`S | A | 2026-11-23 12:00 | 2026-11-23 12:${String(n).padStart(2,'0')}`,needs:'N | G | 2026-11-23 12:00 | 2026-11-23 13:00',care:'C | A | N | 2026-11-23 12:00 | 2026-11-23 13:00 | نعم'});assert.ok(r.some(v=>v.startsWith('N /')&&v.includes(`فجوة ${n}.`)));});
 test('shift-care-double-booked',()=>{const r=run(593,{start:'2026-11-23',adults:'A',shifts:'S | A | 2026-11-23 08:00 | 2026-11-23 09:00',needs:'N | G | 2026-11-23 12:00 | 2026-11-23 13:00\nM | H | 2026-11-23 12:00 | 2026-11-23 13:00',care:'C | A | N | 2026-11-23 12:00 | 2026-11-23 13:00 | نعم\nD | A | M | 2026-11-23 12:00 | 2026-11-23 13:00 | نعم'});assert.ok(r.some(v=>v.includes('مجموع فجوات الاحتياجات 120')));});
 for(const patch of [{adults:'A\nA'},{shifts:'S | Z | 2026-11-23 12:00 | 2026-11-23 13:00'},{needs:'N | G | 2026-11-23 13:00 | 2026-11-23 12:00'},{care:'C | A | N1 | 2026-11-23 12:00 | 2026-11-23 13:00 | ربما'}])test('shift-care-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(593,{...defaults(593),...patch})));
+
+for(let n=1;n<=100;n++)test('journal-preserve-text-'+n,()=>{const entry=('سطر '+n+'\n').repeat(n).trim(),r=journalPage({date:'2026-11-24',title:'عنوان',entry});assert.equal(r.entry,entry);assert.ok(!run(561,{date:'2026-11-24',title:'عنوان',entry}).some(v=>v===entry));});
+for(const patch of [{title:''},{entry:''},{title:'أ'.repeat(101)},{entry:'أ'.repeat(10001)},{date:'2026-02-30'}])test('journal-reject-'+JSON.stringify(patch).slice(0,150),()=>assert.throws(()=>journalPage({...defaults(561),...patch})));
 console.log(JSON.stringify({tests:results.length,passed:results.filter(r=>r.passed).length,failed:results.filter(r=>!r.passed),results},null,2));if(results.some(r=>!r.passed))process.exitCode=1;
