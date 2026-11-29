@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 16494,
-  "passed": 16494,
+  "tests": 16602,
+  "passed": 16602,
   "failed": [],
   "results": [
+    {
+      "name": "example-605",
+      "passed": true
+    },
+    {
+      "name": "missing-605",
+      "passed": true
+    },
     {
       "name": "example-97",
       "passed": true
@@ -65981,6 +65989,430 @@
     },
     {
       "name": "warranty-reject-{\"claims\":\"X | A | 2026-11-01 | 2026-10-01 | مغلق | 0\"}",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-1",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-2",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-3",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-4",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-5",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-6",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-7",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-8",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-9",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-10",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-11",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-12",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-13",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-14",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-15",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-16",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-17",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-18",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-19",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-20",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-21",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-22",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-23",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-24",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-25",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-26",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-27",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-28",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-29",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-30",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-31",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-32",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-33",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-34",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-35",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-36",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-37",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-38",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-39",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-40",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-41",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-42",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-43",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-44",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-45",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-46",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-47",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-48",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-49",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-50",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-51",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-52",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-53",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-54",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-55",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-56",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-57",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-58",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-59",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-60",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-61",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-62",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-63",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-64",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-65",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-66",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-67",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-68",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-69",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-70",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-71",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-72",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-73",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-74",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-75",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-76",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-77",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-78",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-79",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-80",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-81",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-82",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-83",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-84",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-85",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-86",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-87",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-88",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-89",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-90",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-91",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-92",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-93",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-94",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-95",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-96",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-97",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-98",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-99",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-100",
+      "passed": true
+    },
+    {
+      "name": "received-gift-cash-cents-101",
+      "passed": true
+    },
+    {
+      "name": "received-gift-filter",
+      "passed": true
+    },
+    {
+      "name": "received-gift-reject-{\"occasion\":\"مجهول\"}",
+      "passed": true
+    },
+    {
+      "name": "received-gift-reject-{\"gifts\":\"G | O1 | F | 2026-12-01 | عيني | شيء | 100 | تم\"}",
+      "passed": true
+    },
+    {
+      "name": "received-gift-reject-{\"gifts\":\"G | O1 | F | 2026-12-01 | نقد | شيء | 0 | تم\"}",
+      "passed": true
+    },
+    {
+      "name": "received-gift-reject-{\"gifts\":\"G | O1 | F | 2026-02-30 | عيني | شيء | لا ينطبق | تم\"}",
       "passed": true
     }
   ]
