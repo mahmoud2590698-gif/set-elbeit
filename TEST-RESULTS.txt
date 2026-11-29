@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 20258,
-  "passed": 20258,
+  "tests": 20366,
+  "passed": 20366,
   "failed": [],
   "results": [
+    {
+      "name": "example-662",
+      "passed": true
+    },
+    {
+      "name": "missing-662",
+      "passed": true
+    },
     {
       "name": "example-666",
       "passed": true
@@ -81037,6 +81045,430 @@
     },
     {
       "name": "decision-reject-{\"options\":\"X | بديل | 1 | \"}",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-0",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-1",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-2",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-3",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-4",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-5",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-6",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-7",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-8",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-9",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-10",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-11",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-12",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-13",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-14",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-15",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-16",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-17",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-18",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-19",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-20",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-21",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-22",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-23",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-24",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-25",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-26",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-27",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-28",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-29",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-30",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-31",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-32",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-33",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-34",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-35",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-36",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-37",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-38",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-39",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-40",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-41",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-42",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-43",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-44",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-45",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-46",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-47",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-48",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-49",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-50",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-51",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-52",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-53",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-54",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-55",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-56",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-57",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-58",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-59",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-60",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-61",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-62",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-63",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-64",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-65",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-66",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-67",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-68",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-69",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-70",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-71",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-72",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-73",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-74",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-75",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-76",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-77",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-78",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-79",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-80",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-81",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-82",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-83",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-84",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-85",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-86",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-87",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-88",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-89",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-90",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-91",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-92",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-93",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-94",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-95",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-96",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-97",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-98",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-99",
+      "passed": true
+    },
+    {
+      "name": "mental-load-stages-100",
+      "passed": true
+    },
+    {
+      "name": "load-unaccepted-not-allocated",
+      "passed": true
+    },
+    {
+      "name": "mental-load-reject-{\"month\":\"2026-13\"}",
+      "passed": true
+    },
+    {
+      "name": "mental-load-reject-{\"people\":\"A | 1\\nA | 1\"}",
+      "passed": true
+    },
+    {
+      "name": "mental-load-reject-{\"duties\":\"D | مهمة | X | 1 | A | 1 | A | 1 | أكد الجميع | 2026-12\"}",
+      "passed": true
+    },
+    {
+      "name": "mental-load-reject-{\"duties\":\"D | مهمة | A | 1 | A | 1 | A | 1 | أكد الجميع | 2027-01\"}",
       "passed": true
     }
   ]
