@@ -3,10 +3,90 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 27437,
-  "passed": 27437,
+  "tests": 27513,
+  "passed": 27513,
   "failed": [],
   "results": [
+    {
+      "name": "example-219",
+      "passed": true
+    },
+    {
+      "name": "missing-219",
+      "passed": true
+    },
+    {
+      "name": "example-242",
+      "passed": true
+    },
+    {
+      "name": "missing-242",
+      "passed": true
+    },
+    {
+      "name": "example-330",
+      "passed": true
+    },
+    {
+      "name": "missing-330",
+      "passed": true
+    },
+    {
+      "name": "example-271",
+      "passed": true
+    },
+    {
+      "name": "missing-271",
+      "passed": true
+    },
+    {
+      "name": "example-290",
+      "passed": true
+    },
+    {
+      "name": "missing-290",
+      "passed": true
+    },
+    {
+      "name": "example-846",
+      "passed": true
+    },
+    {
+      "name": "missing-846",
+      "passed": true
+    },
+    {
+      "name": "example-802",
+      "passed": true
+    },
+    {
+      "name": "missing-802",
+      "passed": true
+    },
+    {
+      "name": "example-214",
+      "passed": true
+    },
+    {
+      "name": "missing-214",
+      "passed": true
+    },
+    {
+      "name": "example-256",
+      "passed": true
+    },
+    {
+      "name": "missing-256",
+      "passed": true
+    },
+    {
+      "name": "example-244",
+      "passed": true
+    },
+    {
+      "name": "missing-244",
+      "passed": true
+    },
     {
       "name": "example-278",
       "passed": true
@@ -109753,6 +109833,230 @@
     },
     {
       "name": "pickup-583-totals",
+      "passed": true
+    },
+    {
+      "name": "hs-219-weights",
+      "passed": true
+    },
+    {
+      "name": "hs-219-weeks",
+      "passed": true
+    },
+    {
+      "name": "hs-219-per-week",
+      "passed": true
+    },
+    {
+      "name": "hs-219-all-done",
+      "passed": true
+    },
+    {
+      "name": "hs-219-exam-past",
+      "passed": true
+    },
+    {
+      "name": "hs-219-done-over",
+      "passed": true
+    },
+    {
+      "name": "hs-219-diff4",
+      "passed": true
+    },
+    {
+      "name": "hs-219-under-week",
+      "passed": true
+    },
+    {
+      "name": "hs-242-clash-drive",
+      "passed": true
+    },
+    {
+      "name": "hs-242-no-drive-ok",
+      "passed": true
+    },
+    {
+      "name": "hs-242-diff-day",
+      "passed": true
+    },
+    {
+      "name": "hs-242-same-child",
+      "passed": true
+    },
+    {
+      "name": "hs-242-gap-enough",
+      "passed": true
+    },
+    {
+      "name": "hs-242-bad-time",
+      "passed": true
+    },
+    {
+      "name": "hs-242-bad-flag",
+      "passed": true
+    },
+    {
+      "name": "hs-330-counts",
+      "passed": true
+    },
+    {
+      "name": "hs-330-remaining",
+      "passed": true
+    },
+    {
+      "name": "hs-330-vague",
+      "passed": true
+    },
+    {
+      "name": "hs-330-bad-status",
+      "passed": true
+    },
+    {
+      "name": "hs-330-two-owners",
+      "passed": true
+    },
+    {
+      "name": "hs-271-rotates",
+      "passed": true
+    },
+    {
+      "name": "hs-271-fewer-slots",
+      "passed": true
+    },
+    {
+      "name": "hs-271-more-slots",
+      "passed": true
+    },
+    {
+      "name": "hs-271-dup-kid",
+      "passed": true
+    },
+    {
+      "name": "hs-271-bad-day",
+      "passed": true
+    },
+    {
+      "name": "hs-290-over",
+      "passed": true
+    },
+    {
+      "name": "hs-290-within",
+      "passed": true
+    },
+    {
+      "name": "hs-290-times",
+      "passed": true
+    },
+    {
+      "name": "hs-290-midnight",
+      "passed": true
+    },
+    {
+      "name": "hs-290-bad-kind",
+      "passed": true
+    },
+    {
+      "name": "hs-846-no-consecutive",
+      "passed": true
+    },
+    {
+      "name": "hs-846-too-many",
+      "passed": true
+    },
+    {
+      "name": "hs-846-rest",
+      "passed": true
+    },
+    {
+      "name": "hs-846-single-blocked",
+      "passed": true
+    },
+    {
+      "name": "hs-846-dup-topic",
+      "passed": true
+    },
+    {
+      "name": "hs-802-due",
+      "passed": true
+    },
+    {
+      "name": "hs-802-today",
+      "passed": true
+    },
+    {
+      "name": "hs-802-upcoming",
+      "passed": true
+    },
+    {
+      "name": "hs-802-done",
+      "passed": true
+    },
+    {
+      "name": "hs-802-bad-offsets",
+      "passed": true
+    },
+    {
+      "name": "hs-802-future",
+      "passed": true
+    },
+    {
+      "name": "hs-214-days",
+      "passed": true
+    },
+    {
+      "name": "hs-214-over",
+      "passed": true
+    },
+    {
+      "name": "hs-214-under",
+      "passed": true
+    },
+    {
+      "name": "hs-214-all-rest",
+      "passed": true
+    },
+    {
+      "name": "hs-214-bad-rest",
+      "passed": true
+    },
+    {
+      "name": "hs-256-avg",
+      "passed": true
+    },
+    {
+      "name": "hs-256-change",
+      "passed": true
+    },
+    {
+      "name": "hs-256-single",
+      "passed": true
+    },
+    {
+      "name": "hs-256-bad-score",
+      "passed": true
+    },
+    {
+      "name": "hs-256-bad-month",
+      "passed": true
+    },
+    {
+      "name": "hs-244-order",
+      "passed": true
+    },
+    {
+      "name": "hs-244-flag",
+      "passed": true
+    },
+    {
+      "name": "hs-244-above-target",
+      "passed": true
+    },
+    {
+      "name": "hs-244-over100",
+      "passed": true
+    },
+    {
+      "name": "hs-244-no-decision",
       "passed": true
     }
   ]
