@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 18028,
-  "passed": 18028,
+  "tests": 18058,
+  "passed": 18058,
   "failed": [],
   "results": [
+    {
+      "name": "example-880",
+      "passed": true
+    },
+    {
+      "name": "missing-880",
+      "passed": true
+    },
     {
       "name": "example-405",
       "passed": true
@@ -72117,6 +72125,118 @@
     },
     {
       "name": "repair-photo-reject-{\"note\":\"\"}",
+      "passed": true
+    },
+    {
+      "name": "forward-check-state-{\"authority\":\"نعم\",\"match\":\"مطابق\",\"fresh\":\"راجعت\",\"published\":\"2026-11-01\"}",
+      "passed": true
+    },
+    {
+      "name": "forward-check-state-{\"authority\":\"نعم\",\"match\":\"مطابق\",\"fresh\":\"راجعت\",\"published\":\"مجهول\"}",
+      "passed": true
+    },
+    {
+      "name": "forward-check-state-{\"authority\":\"نعم\",\"match\":\"مطابق\",\"fresh\":\"لم أراجع\",\"published\":\"2026-11-01\"}",
+      "passed": true
+    },
+    {
+      "name": "forward-check-state-{\"authority\":\"نعم\",\"match\":\"مطابق\",\"fresh\":\"لم أراجع\",\"published\":\"مجهول\"}",
+      "passed": true
+    },
+    {
+      "name": "forward-check-state-{\"authority\":\"نعم\",\"match\":\"مخالف\",\"fresh\":\"راجعت\",\"published\":\"2026-11-01\"}",
+      "passed": true
+    },
+    {
+      "name": "forward-check-state-{\"authority\":\"نعم\",\"match\":\"مخالف\",\"fresh\":\"راجعت\",\"published\":\"مجهول\"}",
+      "passed": true
+    },
+    {
+      "name": "forward-check-state-{\"authority\":\"نعم\",\"match\":\"مخالف\",\"fresh\":\"لم أراجع\",\"published\":\"2026-11-01\"}",
+      "passed": true
+    },
+    {
+      "name": "forward-check-state-{\"authority\":\"نعم\",\"match\":\"مخالف\",\"fresh\":\"لم أراجع\",\"published\":\"مجهول\"}",
+      "passed": true
+    },
+    {
+      "name": "forward-check-state-{\"authority\":\"نعم\",\"match\":\"غير واضح\",\"fresh\":\"راجعت\",\"published\":\"2026-11-01\"}",
+      "passed": true
+    },
+    {
+      "name": "forward-check-state-{\"authority\":\"نعم\",\"match\":\"غير واضح\",\"fresh\":\"راجعت\",\"published\":\"مجهول\"}",
+      "passed": true
+    },
+    {
+      "name": "forward-check-state-{\"authority\":\"نعم\",\"match\":\"غير واضح\",\"fresh\":\"لم أراجع\",\"published\":\"2026-11-01\"}",
+      "passed": true
+    },
+    {
+      "name": "forward-check-state-{\"authority\":\"نعم\",\"match\":\"غير واضح\",\"fresh\":\"لم أراجع\",\"published\":\"مجهول\"}",
+      "passed": true
+    },
+    {
+      "name": "forward-check-state-{\"authority\":\"لم يتحقق\",\"match\":\"مطابق\",\"fresh\":\"راجعت\",\"published\":\"2026-11-01\"}",
+      "passed": true
+    },
+    {
+      "name": "forward-check-state-{\"authority\":\"لم يتحقق\",\"match\":\"مطابق\",\"fresh\":\"راجعت\",\"published\":\"مجهول\"}",
+      "passed": true
+    },
+    {
+      "name": "forward-check-state-{\"authority\":\"لم يتحقق\",\"match\":\"مطابق\",\"fresh\":\"لم أراجع\",\"published\":\"2026-11-01\"}",
+      "passed": true
+    },
+    {
+      "name": "forward-check-state-{\"authority\":\"لم يتحقق\",\"match\":\"مطابق\",\"fresh\":\"لم أراجع\",\"published\":\"مجهول\"}",
+      "passed": true
+    },
+    {
+      "name": "forward-check-state-{\"authority\":\"لم يتحقق\",\"match\":\"مخالف\",\"fresh\":\"راجعت\",\"published\":\"2026-11-01\"}",
+      "passed": true
+    },
+    {
+      "name": "forward-check-state-{\"authority\":\"لم يتحقق\",\"match\":\"مخالف\",\"fresh\":\"راجعت\",\"published\":\"مجهول\"}",
+      "passed": true
+    },
+    {
+      "name": "forward-check-state-{\"authority\":\"لم يتحقق\",\"match\":\"مخالف\",\"fresh\":\"لم أراجع\",\"published\":\"2026-11-01\"}",
+      "passed": true
+    },
+    {
+      "name": "forward-check-state-{\"authority\":\"لم يتحقق\",\"match\":\"مخالف\",\"fresh\":\"لم أراجع\",\"published\":\"مجهول\"}",
+      "passed": true
+    },
+    {
+      "name": "forward-check-state-{\"authority\":\"لم يتحقق\",\"match\":\"غير واضح\",\"fresh\":\"راجعت\",\"published\":\"2026-11-01\"}",
+      "passed": true
+    },
+    {
+      "name": "forward-check-state-{\"authority\":\"لم يتحقق\",\"match\":\"غير واضح\",\"fresh\":\"راجعت\",\"published\":\"مجهول\"}",
+      "passed": true
+    },
+    {
+      "name": "forward-check-state-{\"authority\":\"لم يتحقق\",\"match\":\"غير واضح\",\"fresh\":\"لم أراجع\",\"published\":\"2026-11-01\"}",
+      "passed": true
+    },
+    {
+      "name": "forward-check-state-{\"authority\":\"لم يتحقق\",\"match\":\"غير واضح\",\"fresh\":\"لم أراجع\",\"published\":\"مجهول\"}",
+      "passed": true
+    },
+    {
+      "name": "forward-check-reject-{\"source\":\"javascript:alert(1)\"}",
+      "passed": true
+    },
+    {
+      "name": "forward-check-reject-{\"published\":\"2026-12-02\"}",
+      "passed": true
+    },
+    {
+      "name": "forward-check-reject-{\"authority\":\"نعم\"}",
+      "passed": true
+    },
+    {
+      "name": "forward-check-reject-{\"source\":\"https://user:pass@example.com/\"}",
       "passed": true
     }
   ]
