@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 12567,
-  "passed": 12567,
+  "tests": 12676,
+  "passed": 12676,
   "failed": [],
   "results": [
+    {
+      "name": "example-696",
+      "passed": true
+    },
+    {
+      "name": "missing-696",
+      "passed": true
+    },
     {
       "name": "example-699",
       "passed": true
@@ -50273,6 +50281,434 @@
     },
     {
       "name": "loyalty-reject-E1 | A | 2026-11-01 | طلب مكتمل مؤهل | O1\nE2 | A | 2026-11-01 | استبدال مكافأة | R1",
+      "passed": true
+    },
+    {
+      "name": "popular-products-default-metrics-diverge",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-0",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-1",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-2",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-3",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-4",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-5",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-6",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-7",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-8",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-9",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-10",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-11",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-12",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-13",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-14",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-15",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-16",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-17",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-18",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-19",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-20",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-21",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-22",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-23",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-24",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-25",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-26",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-27",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-28",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-29",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-30",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-31",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-32",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-33",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-34",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-35",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-36",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-37",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-38",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-39",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-40",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-41",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-42",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-43",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-44",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-45",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-46",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-47",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-48",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-49",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-50",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-51",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-52",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-53",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-54",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-55",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-56",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-57",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-58",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-59",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-60",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-61",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-62",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-63",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-64",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-65",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-66",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-67",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-68",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-69",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-70",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-71",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-72",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-73",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-74",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-75",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-76",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-77",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-78",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-79",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-80",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-81",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-82",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-83",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-84",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-85",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-86",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-87",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-88",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-89",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-90",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-91",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-92",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-93",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-94",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-95",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-96",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-97",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-98",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-99",
+      "passed": true
+    },
+    {
+      "name": "popular-products-net-100",
+      "passed": true
+    },
+    {
+      "name": "popular-products-reject-{\"end\":\"2026-10-01\"}",
+      "passed": true
+    },
+    {
+      "name": "popular-products-reject-{\"rows\":\"O | 2026-11-01 | A | مكتمل | 1 | 2 | 1 | 0\"}",
+      "passed": true
+    },
+    {
+      "name": "popular-products-reject-{\"rows\":\"O | 2026-11-01 | A | مكتمل | 1 | 0 | 1 | 2\"}",
+      "passed": true
+    },
+    {
+      "name": "popular-products-reject-{\"rows\":\"O | 2026-11-01 | A | مكتمل | 1 | 0 | 1 | 0\\nO | 2026-11-02 | B | مكتمل | 1 | 0 | 1 | 0\"}",
+      "passed": true
+    },
+    {
+      "name": "popular-products-empty-period-no-winner",
       "passed": true
     }
   ]
