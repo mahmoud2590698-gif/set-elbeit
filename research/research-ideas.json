@@ -324,5 +324,14 @@
   "mapped_catalogue_ids": [],
   "mapped_extra_id": 1017,
   "note": "r/saudiarabia, 2025-04-21"
+ },
+ {
+  "id": "R33",
+  "language": "ar",
+  "problem": "A person asks for an easy way to log monthly household spending split by food, transport and bills so each month shows how much was spent on what; replies suggest spreadsheets and budgeting apps, stressing easy entry (read the post and 8 top comments of 9 reported)",
+  "source_url": "https://www.reddit.com/r/PersonalFinanceEgypt/comments/1m8a9zd/%D8%A7%D8%AF%D8%A7%D8%B1%D9%87_%D9%85%D8%B5%D8%A7%D8%B1%D9%8A%D9%81_%D8%A7%D9%84%D8%A8%D9%8A%D8%AA/",
+  "mapped_catalogue_ids": [],
+  "mapped_extra_id": 1018,
+  "note": "r/PersonalFinanceEgypt, 2025-07-24"
  }
 ]
