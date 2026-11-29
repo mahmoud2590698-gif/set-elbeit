@@ -3,10 +3,90 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 27360,
-  "passed": 27360,
+  "tests": 27437,
+  "passed": 27437,
   "failed": [],
   "results": [
+    {
+      "name": "example-278",
+      "passed": true
+    },
+    {
+      "name": "missing-278",
+      "passed": true
+    },
+    {
+      "name": "example-218",
+      "passed": true
+    },
+    {
+      "name": "missing-218",
+      "passed": true
+    },
+    {
+      "name": "example-249",
+      "passed": true
+    },
+    {
+      "name": "missing-249",
+      "passed": true
+    },
+    {
+      "name": "example-207",
+      "passed": true
+    },
+    {
+      "name": "missing-207",
+      "passed": true
+    },
+    {
+      "name": "example-324",
+      "passed": true
+    },
+    {
+      "name": "missing-324",
+      "passed": true
+    },
+    {
+      "name": "example-322",
+      "passed": true
+    },
+    {
+      "name": "missing-322",
+      "passed": true
+    },
+    {
+      "name": "example-262",
+      "passed": true
+    },
+    {
+      "name": "missing-262",
+      "passed": true
+    },
+    {
+      "name": "example-567",
+      "passed": true
+    },
+    {
+      "name": "missing-567",
+      "passed": true
+    },
+    {
+      "name": "example-203",
+      "passed": true
+    },
+    {
+      "name": "missing-203",
+      "passed": true
+    },
+    {
+      "name": "example-583",
+      "passed": true
+    },
+    {
+      "name": "missing-583",
+      "passed": true
+    },
     {
       "name": "example-5",
       "passed": true
@@ -109445,6 +109525,234 @@
     },
     {
       "name": "bought-55-inconsistent",
+      "passed": true
+    },
+    {
+      "name": "bed-278-back-timing",
+      "passed": true
+    },
+    {
+      "name": "bed-278-steps-count",
+      "passed": true
+    },
+    {
+      "name": "bed-278-later",
+      "passed": true
+    },
+    {
+      "name": "bed-278-same",
+      "passed": true
+    },
+    {
+      "name": "bed-278-before-midnight",
+      "passed": true
+    },
+    {
+      "name": "bed-278-bad-time",
+      "passed": true
+    },
+    {
+      "name": "bed-278-last-step-clamped",
+      "passed": true
+    },
+    {
+      "name": "focus-218-blocks",
+      "passed": true
+    },
+    {
+      "name": "focus-218-long-rest",
+      "passed": true
+    },
+    {
+      "name": "focus-218-short-session",
+      "passed": true
+    },
+    {
+      "name": "focus-218-midnight",
+      "passed": true
+    },
+    {
+      "name": "focus-218-zero-session",
+      "passed": true
+    },
+    {
+      "name": "focus-218-totals",
+      "passed": true
+    },
+    {
+      "name": "sib-249-sequential",
+      "passed": true
+    },
+    {
+      "name": "sib-249-independent-parallel",
+      "passed": true
+    },
+    {
+      "name": "sib-249-overflow",
+      "passed": true
+    },
+    {
+      "name": "sib-249-end-before-start",
+      "passed": true
+    },
+    {
+      "name": "sib-249-dup",
+      "passed": true
+    },
+    {
+      "name": "study-207-streak",
+      "passed": true
+    },
+    {
+      "name": "study-207-gap",
+      "passed": true
+    },
+    {
+      "name": "study-207-missed-today",
+      "passed": true
+    },
+    {
+      "name": "study-207-dup",
+      "passed": true
+    },
+    {
+      "name": "study-207-no-minutes-when-not-done",
+      "passed": true
+    },
+    {
+      "name": "study-207-future",
+      "passed": true
+    },
+    {
+      "name": "age-324-care-gate",
+      "passed": true
+    },
+    {
+      "name": "age-324-min-age",
+      "passed": true
+    },
+    {
+      "name": "age-324-supervision-label",
+      "passed": true
+    },
+    {
+      "name": "age-324-nobody",
+      "passed": true
+    },
+    {
+      "name": "age-324-held-note",
+      "passed": true
+    },
+    {
+      "name": "age-324-bad-flag",
+      "passed": true
+    },
+    {
+      "name": "share-322-percent",
+      "passed": true
+    },
+    {
+      "name": "share-322-unknown-member",
+      "passed": true
+    },
+    {
+      "name": "share-322-zero-member",
+      "passed": true
+    },
+    {
+      "name": "share-322-equal-no-gap-note",
+      "passed": true
+    },
+    {
+      "name": "share-322-dup-member",
+      "passed": true
+    },
+    {
+      "name": "stars-262-reward",
+      "passed": true
+    },
+    {
+      "name": "stars-262-all",
+      "passed": true
+    },
+    {
+      "name": "stars-262-unknown-behavior",
+      "passed": true
+    },
+    {
+      "name": "stars-262-bad-date",
+      "passed": true
+    },
+    {
+      "name": "stars-262-no-money-claim",
+      "passed": true
+    },
+    {
+      "name": "time-567-fits",
+      "passed": true
+    },
+    {
+      "name": "time-567-short",
+      "passed": true
+    },
+    {
+      "name": "time-567-all-fixed",
+      "passed": true
+    },
+    {
+      "name": "time-567-over-168",
+      "passed": true
+    },
+    {
+      "name": "time-567-fixed-over",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-203-day-next",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-203-dedupe",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-203-special-only-tomorrow",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-203-empty",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-203-bad-day",
+      "passed": true
+    },
+    {
+      "name": "tomorrow-203-sorted",
+      "passed": true
+    },
+    {
+      "name": "pickup-583-balance",
+      "passed": true
+    },
+    {
+      "name": "pickup-583-no-overlap",
+      "passed": true
+    },
+    {
+      "name": "pickup-583-clash-both",
+      "passed": true
+    },
+    {
+      "name": "pickup-583-bad-owner",
+      "passed": true
+    },
+    {
+      "name": "pickup-583-one-parent",
+      "passed": true
+    },
+    {
+      "name": "pickup-583-totals",
       "passed": true
     }
   ]
