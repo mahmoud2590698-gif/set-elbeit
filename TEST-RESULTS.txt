@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 12676,
-  "passed": 12676,
+  "tests": 12784,
+  "passed": 12784,
   "failed": [],
   "results": [
+    {
+      "name": "example-691",
+      "passed": true
+    },
+    {
+      "name": "missing-691",
+      "passed": true
+    },
     {
       "name": "example-696",
       "passed": true
@@ -50709,6 +50717,430 @@
     },
     {
       "name": "popular-products-empty-period-no-winner",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-default-last-trip-whole",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-1",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-2",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-3",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-4",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-5",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-6",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-7",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-8",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-9",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-10",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-11",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-12",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-13",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-14",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-15",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-16",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-17",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-18",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-19",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-20",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-21",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-22",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-23",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-24",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-25",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-26",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-27",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-28",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-29",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-30",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-31",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-32",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-33",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-34",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-35",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-36",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-37",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-38",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-39",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-40",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-41",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-42",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-43",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-44",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-45",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-46",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-47",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-48",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-49",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-50",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-51",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-52",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-53",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-54",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-55",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-56",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-57",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-58",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-59",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-60",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-61",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-62",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-63",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-64",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-65",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-66",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-67",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-68",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-69",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-70",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-71",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-72",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-73",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-74",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-75",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-76",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-77",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-78",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-79",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-80",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-81",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-82",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-83",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-84",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-85",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-86",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-87",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-88",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-89",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-90",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-91",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-92",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-93",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-94",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-95",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-96",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-97",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-98",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-99",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-capacity-ceiling-100",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-pickup-no-collected-fee",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-reject-{\"orders\":\"0\"}",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-reject-{\"offers\":\"A | لكل طلب | 1 | 2 | 0 | 0 | 0 | 0\"}",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-reject-{\"offers\":\"A | استلام عميل | 1 | 1 | 0 | 0 | 0 | 0\"}",
+      "passed": true
+    },
+    {
+      "name": "delivery-options-reject-{\"collected\":\"0.001\"}",
       "passed": true
     }
   ]
