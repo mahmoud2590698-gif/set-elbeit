@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 11168,
-  "passed": 11168,
+  "tests": 11239,
+  "passed": 11239,
   "failed": [],
   "results": [
+    {
+      "name": "example-759",
+      "passed": true
+    },
+    {
+      "name": "missing-759",
+      "passed": true
+    },
     {
       "name": "example-922",
       "passed": true
@@ -44677,6 +44685,282 @@
     },
     {
       "name": "provider-experience-cutoff-and-zero",
+      "passed": true
+    },
+    {
+      "name": "production-time-default",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-0",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-1",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-2",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-3",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-4",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-5",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-6",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-7",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-8",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-9",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-10",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-11",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-12",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-13",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-14",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-15",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-16",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-17",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-18",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-19",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-20",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-21",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-22",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-23",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-24",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-25",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-26",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-27",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-28",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-29",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-30",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-31",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-32",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-33",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-34",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-35",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-36",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-37",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-38",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-39",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-40",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-41",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-42",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-43",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-44",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-45",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-46",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-47",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-48",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-49",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-50",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-51",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-52",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-53",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-54",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-55",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-56",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-57",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-58",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-59",
+      "passed": true
+    },
+    {
+      "name": "production-time-subtract-60",
+      "passed": true
+    },
+    {
+      "name": "production-time-reject-B | 2026-11-01 | 09:00 | 10:00 | 61",
+      "passed": true
+    },
+    {
+      "name": "production-time-reject-B | 2026-11-01 | 10:00 | 09:00 | 0",
+      "passed": true
+    },
+    {
+      "name": "production-time-reject-B | 2026-11-01 | 24:00 | 23:00 | 0",
+      "passed": true
+    },
+    {
+      "name": "production-time-reject-B | 2026-11-01 | 09:00 | 10:00 | 0\nC | 2026-11-01 | 09:59 | 11:00 | 0",
+      "passed": true
+    },
+    {
+      "name": "production-time-reject-Z | 2026-11-01 | 09:00 | 10:00 | 0",
+      "passed": true
+    },
+    {
+      "name": "production-time-weighted-not-mean-and-missing",
+      "passed": true
+    },
+    {
+      "name": "production-time-zero-output-time-retained",
       "passed": true
     }
   ]
