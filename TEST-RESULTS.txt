@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 18166,
-  "passed": 18166,
+  "tests": 18274,
+  "passed": 18274,
   "failed": [],
   "results": [
+    {
+      "name": "example-686",
+      "passed": true
+    },
+    {
+      "name": "missing-686",
+      "passed": true
+    },
     {
       "name": "example-226",
       "passed": true
@@ -72669,6 +72677,430 @@
     },
     {
       "name": "school-basket-reject-{\"quotes\":\"X | P | 1 | 1 | نعم\"}",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-1",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-2",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-3",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-4",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-5",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-6",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-7",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-8",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-9",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-10",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-11",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-12",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-13",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-14",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-15",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-16",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-17",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-18",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-19",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-20",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-21",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-22",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-23",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-24",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-25",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-26",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-27",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-28",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-29",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-30",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-31",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-32",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-33",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-34",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-35",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-36",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-37",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-38",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-39",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-40",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-41",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-42",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-43",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-44",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-45",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-46",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-47",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-48",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-49",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-50",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-51",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-52",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-53",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-54",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-55",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-56",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-57",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-58",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-59",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-60",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-61",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-62",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-63",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-64",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-65",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-66",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-67",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-68",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-69",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-70",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-71",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-72",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-73",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-74",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-75",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-76",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-77",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-78",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-79",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-80",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-81",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-82",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-83",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-84",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-85",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-86",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-87",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-88",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-89",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-90",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-91",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-92",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-93",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-94",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-95",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-96",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-97",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-98",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-99",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-100",
+      "passed": true
+    },
+    {
+      "name": "production-days-work-boundary-101",
+      "passed": true
+    },
+    {
+      "name": "production-storage-delivery-inclusive",
+      "passed": true
+    },
+    {
+      "name": "production-days-reject-{\"days\":\"2026-12-01 | 1 | 1\\n2026-12-03 | 1 | 1\"}",
+      "passed": true
+    },
+    {
+      "name": "production-days-reject-{\"orders\":\"A | 2026-11-30 | 2026-12-01 | 1 | 1\"}",
+      "passed": true
+    },
+    {
+      "name": "production-days-reject-{\"orders\":\"A | 2026-12-02 | 2026-12-01 | 1 | 1\"}",
+      "passed": true
+    },
+    {
+      "name": "production-days-reject-{\"days\":\"2026-12-01 | 601 | 1\"}",
       "passed": true
     }
   ]
