@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 14601,
-  "passed": 14601,
+  "tests": 14710,
+  "passed": 14710,
   "failed": [],
   "results": [
+    {
+      "name": "example-776",
+      "passed": true
+    },
+    {
+      "name": "missing-776",
+      "passed": true
+    },
     {
       "name": "example-883",
       "passed": true
@@ -58409,6 +58417,434 @@
     },
     {
       "name": "transport-ledger-reject-{\"logs\":\"A | 2026-12-01 | سوق | باص | 1 | 1 | 0\\nA | 2026-12-02 | سوق | باص | 1 | 1 | 0\"}",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-1",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-2",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-3",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-4",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-5",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-6",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-7",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-8",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-9",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-10",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-11",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-12",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-13",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-14",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-15",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-16",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-17",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-18",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-19",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-20",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-21",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-22",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-23",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-24",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-25",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-26",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-27",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-28",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-29",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-30",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-31",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-32",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-33",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-34",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-35",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-36",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-37",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-38",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-39",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-40",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-41",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-42",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-43",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-44",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-45",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-46",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-47",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-48",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-49",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-50",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-51",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-52",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-53",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-54",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-55",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-56",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-57",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-58",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-59",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-60",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-61",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-62",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-63",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-64",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-65",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-66",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-67",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-68",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-69",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-70",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-71",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-72",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-73",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-74",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-75",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-76",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-77",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-78",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-79",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-80",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-81",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-82",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-83",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-84",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-85",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-86",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-87",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-88",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-89",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-90",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-91",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-92",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-93",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-94",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-95",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-96",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-97",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-98",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-99",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-100",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-stock-conservation-101",
+      "passed": true
+    },
+    {
+      "name": "eid-withdrawn-delivery-retained",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-reject-{\"stock\":\"0\"}",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-reject-{\"reserve\":\"21\"}",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-reject-{\"families\":\"A | 3 | 4 | 1 | نشط\"}",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-reject-{\"families\":\"A | 30 | 21 | 1 | نشط\"}",
+      "passed": true
+    },
+    {
+      "name": "eid-gift-reject-{\"families\":\"A | 3 | 0 | 1 | نشط\\nA | 2 | 0 | 2 | نشط\"}",
       "passed": true
     }
   ]
