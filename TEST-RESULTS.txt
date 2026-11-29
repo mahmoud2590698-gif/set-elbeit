@@ -3,10 +3,90 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 27293,
-  "passed": 27293,
+  "tests": 27360,
+  "passed": 27360,
   "failed": [],
   "results": [
+    {
+      "name": "example-5",
+      "passed": true
+    },
+    {
+      "name": "missing-5",
+      "passed": true
+    },
+    {
+      "name": "example-28",
+      "passed": true
+    },
+    {
+      "name": "missing-28",
+      "passed": true
+    },
+    {
+      "name": "example-11",
+      "passed": true
+    },
+    {
+      "name": "missing-11",
+      "passed": true
+    },
+    {
+      "name": "example-19",
+      "passed": true
+    },
+    {
+      "name": "missing-19",
+      "passed": true
+    },
+    {
+      "name": "example-22",
+      "passed": true
+    },
+    {
+      "name": "missing-22",
+      "passed": true
+    },
+    {
+      "name": "example-35",
+      "passed": true
+    },
+    {
+      "name": "missing-35",
+      "passed": true
+    },
+    {
+      "name": "example-51",
+      "passed": true
+    },
+    {
+      "name": "missing-51",
+      "passed": true
+    },
+    {
+      "name": "example-30",
+      "passed": true
+    },
+    {
+      "name": "missing-30",
+      "passed": true
+    },
+    {
+      "name": "example-43",
+      "passed": true
+    },
+    {
+      "name": "missing-43",
+      "passed": true
+    },
+    {
+      "name": "example-55",
+      "passed": true
+    },
+    {
+      "name": "missing-55",
+      "passed": true
+    },
     {
       "name": "example-346",
       "passed": true
@@ -109177,6 +109257,194 @@
     },
     {
       "name": "late-14-bad-flag",
+      "passed": true
+    },
+    {
+      "name": "lunch-5-avoid",
+      "passed": true
+    },
+    {
+      "name": "lunch-5-no-repeat-in-gap",
+      "passed": true
+    },
+    {
+      "name": "lunch-5-too-few",
+      "passed": true
+    },
+    {
+      "name": "lunch-5-unknown-child",
+      "passed": true
+    },
+    {
+      "name": "lunch-5-all-avoided",
+      "passed": true
+    },
+    {
+      "name": "lunch-5-cost",
+      "passed": true
+    },
+    {
+      "name": "econ-28-diff",
+      "passed": true
+    },
+    {
+      "name": "econ-28-zero-premium",
+      "passed": true
+    },
+    {
+      "name": "econ-28-higher",
+      "passed": true
+    },
+    {
+      "name": "econ-28-per-serving",
+      "passed": true
+    },
+    {
+      "name": "econ-28-zero-servings",
+      "passed": true
+    },
+    {
+      "name": "big-11-split",
+      "passed": true
+    },
+    {
+      "name": "big-11-over-limit",
+      "passed": true
+    },
+    {
+      "name": "big-11-kg",
+      "passed": true
+    },
+    {
+      "name": "big-11-ceil",
+      "passed": true
+    },
+    {
+      "name": "big-11-bad-flag",
+      "passed": true
+    },
+    {
+      "name": "share-19-fairness",
+      "passed": true
+    },
+    {
+      "name": "share-19-one-house",
+      "passed": true
+    },
+    {
+      "name": "share-19-total",
+      "passed": true
+    },
+    {
+      "name": "share-19-dup-dish",
+      "passed": true
+    },
+    {
+      "name": "share-19-all-assigned",
+      "passed": true
+    },
+    {
+      "name": "sub-22-scale",
+      "passed": true
+    },
+    {
+      "name": "sub-22-none",
+      "passed": true
+    },
+    {
+      "name": "sub-22-zero-ratio",
+      "passed": true
+    },
+    {
+      "name": "sub-22-exact-name",
+      "passed": true
+    },
+    {
+      "name": "freeze-35-expired",
+      "passed": true
+    },
+    {
+      "name": "freeze-35-no",
+      "passed": true
+    },
+    {
+      "name": "freeze-35-month-clamp",
+      "passed": true
+    },
+    {
+      "name": "freeze-35-future",
+      "passed": true
+    },
+    {
+      "name": "freeze-35-ok",
+      "passed": true
+    },
+    {
+      "name": "batch-51-factor",
+      "passed": true
+    },
+    {
+      "name": "batch-51-warn-large",
+      "passed": true
+    },
+    {
+      "name": "batch-51-zero",
+      "passed": true
+    },
+    {
+      "name": "batch-51-shrink",
+      "passed": true
+    },
+    {
+      "name": "marinade-30-late",
+      "passed": true
+    },
+    {
+      "name": "marinade-30-ok",
+      "passed": true
+    },
+    {
+      "name": "marinade-30-bad-time",
+      "passed": true
+    },
+    {
+      "name": "marinade-30-before-midnight",
+      "passed": true
+    },
+    {
+      "name": "marinade-30-half-hour",
+      "passed": true
+    },
+    {
+      "name": "pantry-43-buy",
+      "passed": true
+    },
+    {
+      "name": "pantry-43-enough",
+      "passed": true
+    },
+    {
+      "name": "pantry-43-zero-members",
+      "passed": true
+    },
+    {
+      "name": "pantry-43-total",
+      "passed": true
+    },
+    {
+      "name": "bought-55-latest",
+      "passed": true
+    },
+    {
+      "name": "bought-55-missing",
+      "passed": true
+    },
+    {
+      "name": "bought-55-future",
+      "passed": true
+    },
+    {
+      "name": "bought-55-inconsistent",
       "passed": true
     }
   ]
