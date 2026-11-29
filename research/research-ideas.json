@@ -196,5 +196,43 @@
   "mapped_catalogue_ids": [],
   "mapped_extra_id": 1004,
   "note": "r/homemaking, 2025-10-21"
+ },
+ {
+  "id": "R20",
+  "language": "en",
+  "problem": "7-year-old dawdles on school mornings; replies: wake earlier with a calm buffer, prepare everything the night before, enough sleep (read the post and top comments)",
+  "source_url": "https://www.reddit.com/r/Parenting/comments/1tuoc34/how_do_i_get_my_7yearold_to_stop_dawdling_in_the/",
+  "mapped_catalogue_ids": [],
+  "mapped_extra_id": 1005,
+  "note": "r/Parenting, 2026-06-02"
+ },
+ {
+  "id": "R21",
+  "language": "en",
+  "problem": "Newcomer in Sharjah worried about a high summer AC bill; replies: typical monthly bills at different daily AC hours, ceiling fan, thermostat settings (read the post and the top comments)",
+  "source_url": "https://www.reddit.com/r/Sharjah/comments/1e0k5wb/how_to_use_ac_so_that_its_bill_doesnt_cost_me_a/",
+  "mapped_catalogue_ids": [
+   120
+  ],
+  "mapped_extra_id": 1006,
+  "note": "r/Sharjah, 2024-07-11"
+ },
+ {
+  "id": "R22",
+  "language": "en",
+  "problem": "Freezer fills with leftovers and half bags and nothing is tracked; replies: label with date, door whiteboard list, category shelves, weekly review (read the post and top comments)",
+  "source_url": "https://www.reddit.com/r/MealPrepSunday/comments/1if2d1f/how_do_you_stay_on_top_of_what_is_stored_in_your/",
+  "mapped_catalogue_ids": [],
+  "mapped_extra_id": 1007,
+  "note": "r/MealPrepSunday, 2025-02-01"
+ },
+ {
+  "id": "R23",
+  "language": "en",
+  "problem": "Parents compare back-to-school spending per child; replies: set a per-child budget and tell the child spent and left, reuse last year's backpack and supplies (read the post and top comments)",
+  "source_url": "https://www.reddit.com/r/Parenting/comments/1epylqz/how_much_are_you_spending_on_backtoschool/",
+  "mapped_catalogue_ids": [],
+  "mapped_extra_id": 1008,
+  "note": "r/Parenting, 2024-08-11"
  }
 ]
