@@ -277,5 +277,16 @@
   ],
   "mapped_extra_id": 1012,
   "note": "r/Divorce, 2025-07-27"
+ },
+ {
+  "id": "R28",
+  "language": "en",
+  "problem": "Parents want kids chores divided in a way everyone agrees is fair: sit down together, split tasks by who minds which least, write it in a shared sheet on the fridge, with bonus chores (read the post and top comments, 4 of 8 shown)",
+  "source_url": "https://www.reddit.com/r/Parenting/comments/dcv5mw/chore_rotations/",
+  "mapped_catalogue_ids": [
+   975
+  ],
+  "mapped_extra_id": 1013,
+  "note": "r/Parenting, 2019-10-03"
  }
 ]
