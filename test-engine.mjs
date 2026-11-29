@@ -1571,4 +1571,8 @@ for(let n=0;n<=100;n++)for(const down of [false,true])test('annual-family-direct
 test('annual-family-no-reading',()=>assert.ok(run(669,defaults(669)).some(v=>v.includes('G3: لم يسجل قياس'))));
 test('annual-family-stale',()=>assert.ok(run(669,{...defaults(669),asof:'4'}).some(v=>v.includes('لا قياس للشهر الحالي'))));
 for(const patch of [{asof:'13'},{goals:'G | هدف | وحدة | 10 | 10 | 12'},{reviews:'G1 | 4 | 1'},{reviews:'G1 | 1 | 1\nG1 | 1 | 2'},{reviews:'X | 1 | 1'}])test('annual-family-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(669,{...defaults(669),...patch})));
+
+for(let n=1;n<=60;n++)test('visit-question-minutes-'+n,()=>{const r=run(196,{visit:'موعد',minutes:String(n),questions:'A | سؤالي أ | 1 | 20 | لم يسأل | لم يسجل\nB | سؤالي ب | 2 | 20 | متابعة | ملاحظة\nC | سؤالي ج | 3 | 20 | لم يسأل | لم يسجل'});assert.ok(r.includes(`خطة المناقشة ${Math.floor(n/20)*20} من ${n} دقيقة بتقديرك. نحافظ على ترتيب الأولوية؛ إذا لم يتسع سؤال يتأجل هو وما بعده بدل القفز عنه.`));});
+test('question-prefix-not-skip',()=>{const r=run(196,{visit:'موعد',minutes:'10',questions:'A | سؤالي أ | 1 | 20 | لم يسأل | لم يسجل\nB | سؤالي ب | 2 | 1 | لم يسأل | لم يسجل'});assert.ok(r.some(v=>v.startsWith('لم يتسع تقديريًا B')));});
+for(const patch of [{minutes:'61'},{questions:'A | سؤال | 1 | 1 | أجيب | لم يسجل'},{questions:'A | سؤال | 1 | 1 | لم يسأل | لم يسجل\nA | سؤال | 2 | 1 | لم يسأل | لم يسجل'},{questions:'A | سؤال | 0 | 1 | لم يسأل | لم يسجل'}])test('question-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(196,{...defaults(196),...patch})));
 console.log(JSON.stringify({tests:results.length,passed:results.filter(r=>r.passed).length,failed:results.filter(r=>!r.passed),results},null,2));if(results.some(r=>!r.passed))process.exitCode=1;
