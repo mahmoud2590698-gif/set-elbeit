@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 13485,
-  "passed": 13485,
+  "tests": 13592,
+  "passed": 13592,
   "failed": [],
   "results": [
+    {
+      "name": "example-798",
+      "passed": true
+    },
+    {
+      "name": "missing-798",
+      "passed": true
+    },
     {
       "name": "example-839",
       "passed": true
@@ -53945,6 +53953,426 @@
     },
     {
       "name": "weekly-review-reject-A | مهمة | ألغي | 5 | 5 | ترحيل | 1",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-default-provenance-separated",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-1",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-2",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-3",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-4",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-5",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-6",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-7",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-8",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-9",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-10",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-11",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-12",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-13",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-14",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-15",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-16",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-17",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-18",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-19",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-20",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-21",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-22",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-23",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-24",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-25",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-26",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-27",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-28",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-29",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-30",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-31",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-32",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-33",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-34",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-35",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-36",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-37",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-38",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-39",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-40",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-41",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-42",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-43",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-44",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-45",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-46",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-47",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-48",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-49",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-50",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-51",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-52",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-53",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-54",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-55",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-56",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-57",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-58",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-59",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-60",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-61",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-62",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-63",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-64",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-65",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-66",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-67",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-68",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-69",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-70",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-71",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-72",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-73",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-74",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-75",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-76",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-77",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-78",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-79",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-80",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-81",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-82",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-83",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-84",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-85",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-86",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-87",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-88",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-89",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-90",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-91",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-92",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-93",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-94",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-95",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-96",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-97",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-98",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-99",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-group-count-100",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-reject-{\"end\":\"2026-01-01\"}",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-reject-{\"notes\":\"N | 2026-11-01 | عنوان | فكرة | تأمل | لا خطوة | جربت\"}",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-reject-{\"notes\":\"N | 2026-11-01 | عنوان | فكرة | تأمل | خطوة | لا إجراء\"}",
+      "passed": true
+    },
+    {
+      "name": "sermon-notes-reject-{\"notes\":\"N | 2026-02-30 | عنوان | فكرة | تأمل | لا خطوة | لا إجراء\"}",
       "passed": true
     }
   ]
