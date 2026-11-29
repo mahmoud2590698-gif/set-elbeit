@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 18925,
-  "passed": 18925,
+  "tests": 19034,
+  "passed": 19034,
   "failed": [],
   "results": [
+    {
+      "name": "example-429",
+      "passed": true
+    },
+    {
+      "name": "missing-429",
+      "passed": true
+    },
     {
       "name": "example-428",
       "passed": true
@@ -75705,6 +75713,434 @@
     },
     {
       "name": "plan-cycle-reject-{\"plans\":\"P | نت | 2026-12-01 | 2026-12-31 | GB | 0 | 10\"}",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-1",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-2",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-3",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-4",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-5",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-6",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-7",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-8",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-9",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-10",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-11",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-12",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-13",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-14",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-15",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-16",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-17",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-18",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-19",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-20",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-21",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-22",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-23",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-24",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-25",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-26",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-27",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-28",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-29",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-30",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-31",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-32",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-33",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-34",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-35",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-36",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-37",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-38",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-39",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-40",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-41",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-42",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-43",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-44",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-45",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-46",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-47",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-48",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-49",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-50",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-51",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-52",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-53",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-54",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-55",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-56",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-57",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-58",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-59",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-60",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-61",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-62",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-63",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-64",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-65",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-66",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-67",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-68",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-69",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-70",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-71",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-72",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-73",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-74",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-75",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-76",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-77",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-78",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-79",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-80",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-81",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-82",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-83",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-84",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-85",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-86",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-87",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-88",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-89",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-90",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-91",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-92",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-93",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-94",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-95",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-96",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-97",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-98",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-99",
+      "passed": true
+    },
+    {
+      "name": "outage-union-minute-100",
+      "passed": true
+    },
+    {
+      "name": "outage-default-union",
+      "passed": true
+    },
+    {
+      "name": "outage-ongoing-clip",
+      "passed": true
+    },
+    {
+      "name": "outage-reject-{\"asof\":\"2026-12-01T00:00\"}",
+      "passed": true
+    },
+    {
+      "name": "outage-reject-{\"logs\":\"E | كهرباء | 2026-12-01T12:00 | 2026-12-01T11:00\"}",
+      "passed": true
+    },
+    {
+      "name": "outage-reject-{\"logs\":\"E | كهرباء | 2026-12-01T12:00 | 2026-12-03T11:00\"}",
+      "passed": true
+    },
+    {
+      "name": "outage-reject-{\"logs\":\"E | غاز | 2026-12-01T12:00 | 2026-12-01T13:00\"}",
+      "passed": true
+    },
+    {
+      "name": "outage-reject-{\"logs\":\"E | مياه | 2026-02-30T10:00 | 2026-12-01T13:00\"}",
       "passed": true
     }
   ]
