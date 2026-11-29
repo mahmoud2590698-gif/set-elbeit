@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 20214,
-  "passed": 20214,
+  "tests": 20258,
+  "passed": 20258,
   "failed": [],
   "results": [
+    {
+      "name": "example-666",
+      "passed": true
+    },
+    {
+      "name": "missing-666",
+      "passed": true
+    },
     {
       "name": "example-661",
       "passed": true
@@ -80861,6 +80869,174 @@
     },
     {
       "name": "couple-time-reject-{\"slots\":\"A | 5 | 20:00 | 18:00 | أ | أكد\"}",
+      "passed": true
+    },
+    {
+      "name": "couple-decision-opinions-0-0",
+      "passed": true
+    },
+    {
+      "name": "couple-decision-opinions-0-1",
+      "passed": true
+    },
+    {
+      "name": "couple-decision-opinions-0-2",
+      "passed": true
+    },
+    {
+      "name": "couple-decision-opinions-0-3",
+      "passed": true
+    },
+    {
+      "name": "couple-decision-opinions-0-4",
+      "passed": true
+    },
+    {
+      "name": "couple-decision-opinions-0-5",
+      "passed": true
+    },
+    {
+      "name": "couple-decision-opinions-1-0",
+      "passed": true
+    },
+    {
+      "name": "couple-decision-opinions-1-1",
+      "passed": true
+    },
+    {
+      "name": "couple-decision-opinions-1-2",
+      "passed": true
+    },
+    {
+      "name": "couple-decision-opinions-1-3",
+      "passed": true
+    },
+    {
+      "name": "couple-decision-opinions-1-4",
+      "passed": true
+    },
+    {
+      "name": "couple-decision-opinions-1-5",
+      "passed": true
+    },
+    {
+      "name": "couple-decision-opinions-2-0",
+      "passed": true
+    },
+    {
+      "name": "couple-decision-opinions-2-1",
+      "passed": true
+    },
+    {
+      "name": "couple-decision-opinions-2-2",
+      "passed": true
+    },
+    {
+      "name": "couple-decision-opinions-2-3",
+      "passed": true
+    },
+    {
+      "name": "couple-decision-opinions-2-4",
+      "passed": true
+    },
+    {
+      "name": "couple-decision-opinions-2-5",
+      "passed": true
+    },
+    {
+      "name": "couple-decision-opinions-3-0",
+      "passed": true
+    },
+    {
+      "name": "couple-decision-opinions-3-1",
+      "passed": true
+    },
+    {
+      "name": "couple-decision-opinions-3-2",
+      "passed": true
+    },
+    {
+      "name": "couple-decision-opinions-3-3",
+      "passed": true
+    },
+    {
+      "name": "couple-decision-opinions-3-4",
+      "passed": true
+    },
+    {
+      "name": "couple-decision-opinions-3-5",
+      "passed": true
+    },
+    {
+      "name": "couple-decision-opinions-4-0",
+      "passed": true
+    },
+    {
+      "name": "couple-decision-opinions-4-1",
+      "passed": true
+    },
+    {
+      "name": "couple-decision-opinions-4-2",
+      "passed": true
+    },
+    {
+      "name": "couple-decision-opinions-4-3",
+      "passed": true
+    },
+    {
+      "name": "couple-decision-opinions-4-4",
+      "passed": true
+    },
+    {
+      "name": "couple-decision-opinions-4-5",
+      "passed": true
+    },
+    {
+      "name": "couple-decision-opinions-5-0",
+      "passed": true
+    },
+    {
+      "name": "couple-decision-opinions-5-1",
+      "passed": true
+    },
+    {
+      "name": "couple-decision-opinions-5-2",
+      "passed": true
+    },
+    {
+      "name": "couple-decision-opinions-5-3",
+      "passed": true
+    },
+    {
+      "name": "couple-decision-opinions-5-4",
+      "passed": true
+    },
+    {
+      "name": "couple-decision-opinions-5-5",
+      "passed": true
+    },
+    {
+      "name": "decision-unknown-excluded",
+      "passed": true
+    },
+    {
+      "name": "decision-veto",
+      "passed": true
+    },
+    {
+      "name": "decision-reject-{\"criteria\":\"C | معيار | 0 | 1 | 0\"}",
+      "passed": true
+    },
+    {
+      "name": "decision-reject-{\"scores\":\"X | C1 | 6 | 5\"}",
+      "passed": true
+    },
+    {
+      "name": "decision-reject-{\"scores\":\"X | C1 | 1 | 2\\nX | C1 | 1 | 2\"}",
+      "passed": true
+    },
+    {
+      "name": "decision-reject-{\"options\":\"X | بديل | 1 | \"}",
       "passed": true
     }
   ]
