@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 18815,
-  "passed": 18815,
+  "tests": 18925,
+  "passed": 18925,
   "failed": [],
   "results": [
+    {
+      "name": "example-428",
+      "passed": true
+    },
+    {
+      "name": "missing-428",
+      "passed": true
+    },
     {
       "name": "example-411",
       "passed": true
@@ -75265,6 +75273,438 @@
     },
     {
       "name": "location-reject-{\"reviews\":\"W | A | 2026-11-25\\nW | A | 2026-11-26\"}",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-0",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-1",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-2",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-3",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-4",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-5",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-6",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-7",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-8",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-9",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-10",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-11",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-12",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-13",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-14",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-15",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-16",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-17",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-18",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-19",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-20",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-21",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-22",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-23",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-24",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-25",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-26",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-27",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-28",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-29",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-30",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-31",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-32",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-33",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-34",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-35",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-36",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-37",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-38",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-39",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-40",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-41",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-42",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-43",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-44",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-45",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-46",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-47",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-48",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-49",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-50",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-51",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-52",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-53",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-54",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-55",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-56",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-57",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-58",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-59",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-60",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-61",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-62",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-63",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-64",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-65",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-66",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-67",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-68",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-69",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-70",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-71",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-72",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-73",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-74",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-75",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-76",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-77",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-78",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-79",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-80",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-81",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-82",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-83",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-84",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-85",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-86",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-87",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-88",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-89",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-90",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-91",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-92",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-93",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-94",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-95",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-96",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-97",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-98",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-99",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-consumption-100",
+      "passed": true
+    },
+    {
+      "name": "plan-unread-not-zero",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-reject-{\"readings\":\"R | P1 | 2026-12-11 | 10\"}",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-reject-{\"readings\":\"R | P1 | 2026-11-30 | 10\"}",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-reject-{\"readings\":\"R | P1 | 2026-12-01 | 20\\nT | P1 | 2026-12-02 | 10\"}",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-reject-{\"readings\":\"R | P1 | 2026-12-01 | 20\\nT | P1 | 2026-12-01 | 20\"}",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-reject-{\"plans\":\"P | نت | 2026-12-01 | 2026-12-31 | MB | 100 | 10\"}",
+      "passed": true
+    },
+    {
+      "name": "plan-cycle-reject-{\"plans\":\"P | نت | 2026-12-01 | 2026-12-31 | GB | 0 | 10\"}",
       "passed": true
     }
   ]
