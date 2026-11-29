@@ -3,10 +3,90 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 27162,
-  "passed": 27162,
+  "tests": 27226,
+  "passed": 27226,
   "failed": [],
   "results": [
+    {
+      "name": "example-57",
+      "passed": true
+    },
+    {
+      "name": "missing-57",
+      "passed": true
+    },
+    {
+      "name": "example-41",
+      "passed": true
+    },
+    {
+      "name": "missing-41",
+      "passed": true
+    },
+    {
+      "name": "example-630",
+      "passed": true
+    },
+    {
+      "name": "missing-630",
+      "passed": true
+    },
+    {
+      "name": "example-613",
+      "passed": true
+    },
+    {
+      "name": "missing-613",
+      "passed": true
+    },
+    {
+      "name": "example-616",
+      "passed": true
+    },
+    {
+      "name": "missing-616",
+      "passed": true
+    },
+    {
+      "name": "example-62",
+      "passed": true
+    },
+    {
+      "name": "missing-62",
+      "passed": true
+    },
+    {
+      "name": "example-355",
+      "passed": true
+    },
+    {
+      "name": "missing-355",
+      "passed": true
+    },
+    {
+      "name": "example-352",
+      "passed": true
+    },
+    {
+      "name": "missing-352",
+      "passed": true
+    },
+    {
+      "name": "example-54",
+      "passed": true
+    },
+    {
+      "name": "missing-54",
+      "passed": true
+    },
+    {
+      "name": "example-68",
+      "passed": true
+    },
+    {
+      "name": "missing-68",
+      "passed": true
+    },
     {
       "name": "example-341",
       "passed": true
@@ -108653,6 +108733,182 @@
     },
     {
       "name": "home-628-dup",
+      "passed": true
+    },
+    {
+      "name": "cyl-57-avg",
+      "passed": true
+    },
+    {
+      "name": "cyl-57-single-date",
+      "passed": true
+    },
+    {
+      "name": "cyl-57-future",
+      "passed": true
+    },
+    {
+      "name": "cyl-57-dup-date",
+      "passed": true
+    },
+    {
+      "name": "cyl-57-overdue",
+      "passed": true
+    },
+    {
+      "name": "fridge-41-expired",
+      "passed": true
+    },
+    {
+      "name": "fridge-41-today-soon",
+      "passed": true
+    },
+    {
+      "name": "fridge-41-unknown",
+      "passed": true
+    },
+    {
+      "name": "fridge-41-bad-date",
+      "passed": true
+    },
+    {
+      "name": "wed-630-unknown-nonzero",
+      "passed": true
+    },
+    {
+      "name": "wed-630-overpaid",
+      "passed": true
+    },
+    {
+      "name": "wed-630-over-budget",
+      "passed": true
+    },
+    {
+      "name": "wed-630-no-claim-with-unknown",
+      "passed": true
+    },
+    {
+      "name": "wed-630-cents",
+      "passed": true
+    },
+    {
+      "name": "wed-630-estimate-paid-warning",
+      "passed": true
+    },
+    {
+      "name": "fam-613-fulfilled-not-pending",
+      "passed": true
+    },
+    {
+      "name": "fam-613-pending",
+      "passed": true
+    },
+    {
+      "name": "fam-613-far",
+      "passed": true
+    },
+    {
+      "name": "fam-613-bad-flag",
+      "passed": true
+    },
+    {
+      "name": "work-616-annual-wrap",
+      "passed": true
+    },
+    {
+      "name": "work-616-leap-day",
+      "passed": true
+    },
+    {
+      "name": "work-616-today",
+      "passed": true
+    },
+    {
+      "name": "work-616-once-past",
+      "passed": true
+    },
+    {
+      "name": "guest-62-ceil",
+      "passed": true
+    },
+    {
+      "name": "guest-62-exact-pack",
+      "passed": true
+    },
+    {
+      "name": "guest-62-margin",
+      "passed": true
+    },
+    {
+      "name": "guest-62-zero-size",
+      "passed": true
+    },
+    {
+      "name": "guest-62-per-head",
+      "passed": true
+    },
+    {
+      "name": "kids-355-age-gate",
+      "passed": true
+    },
+    {
+      "name": "kids-355-balance",
+      "passed": true
+    },
+    {
+      "name": "kids-355-supervision-label",
+      "passed": true
+    },
+    {
+      "name": "kids-355-dup-kid",
+      "passed": true
+    },
+    {
+      "name": "air-352-month-gate",
+      "passed": true
+    },
+    {
+      "name": "air-352-bad-month",
+      "passed": true
+    },
+    {
+      "name": "air-352-dup-month",
+      "passed": true
+    },
+    {
+      "name": "air-352-allowed-now",
+      "passed": true
+    },
+    {
+      "name": "emerg-54-need",
+      "passed": true
+    },
+    {
+      "name": "emerg-54-expiry",
+      "passed": true
+    },
+    {
+      "name": "emerg-54-enough",
+      "passed": true
+    },
+    {
+      "name": "emerg-54-zero-people",
+      "passed": true
+    },
+    {
+      "name": "eid-68-unknown-not-ready",
+      "passed": true
+    },
+    {
+      "name": "eid-68-bad-state",
+      "passed": true
+    },
+    {
+      "name": "eid-68-dup-item",
+      "passed": true
+    },
+    {
+      "name": "eid-68-total",
       "passed": true
     }
   ]
