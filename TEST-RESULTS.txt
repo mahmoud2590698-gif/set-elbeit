@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 10548,
-  "passed": 10548,
+  "tests": 10858,
+  "passed": 10858,
   "failed": [],
   "results": [
+    {
+      "name": "example-737",
+      "passed": true
+    },
+    {
+      "name": "missing-737",
+      "passed": true
+    },
     {
       "name": "example-767",
       "passed": true
@@ -42197,6 +42205,1238 @@
     },
     {
       "name": "fasting-counter-independent-50",
+      "passed": true
+    },
+    {
+      "name": "lapsed-default-only-A-internal",
+      "passed": true
+    },
+    {
+      "name": "lapsed-reject-{\"threshold\":\"731\"}",
+      "passed": true
+    },
+    {
+      "name": "lapsed-reject-{\"customers\":\"A | نعم\"}",
+      "passed": true
+    },
+    {
+      "name": "lapsed-reject-{\"orders\":\"O | A | 2026-11-24 | مكتمل\"}",
+      "passed": true
+    },
+    {
+      "name": "lapsed-reject-{\"orders\":\"O | X | 2026-11-01 | مكتمل\"}",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-0-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-0-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-0-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-1-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-1-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-1-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-2-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-2-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-2-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-3-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-3-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-3-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-4-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-4-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-4-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-5-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-5-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-5-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-6-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-6-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-6-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-7-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-7-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-7-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-8-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-8-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-8-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-9-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-9-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-9-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-10-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-10-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-10-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-11-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-11-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-11-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-12-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-12-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-12-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-13-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-13-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-13-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-14-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-14-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-14-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-15-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-15-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-15-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-16-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-16-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-16-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-17-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-17-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-17-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-18-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-18-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-18-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-19-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-19-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-19-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-20-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-20-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-20-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-21-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-21-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-21-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-22-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-22-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-22-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-23-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-23-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-23-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-24-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-24-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-24-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-25-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-25-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-25-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-26-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-26-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-26-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-27-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-27-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-27-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-28-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-28-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-28-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-29-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-29-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-29-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-30-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-30-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-30-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-31-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-31-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-31-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-32-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-32-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-32-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-33-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-33-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-33-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-34-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-34-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-34-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-35-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-35-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-35-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-36-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-36-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-36-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-37-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-37-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-37-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-38-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-38-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-38-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-39-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-39-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-39-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-40-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-40-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-40-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-41-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-41-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-41-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-42-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-42-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-42-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-43-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-43-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-43-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-44-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-44-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-44-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-45-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-45-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-45-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-46-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-46-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-46-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-47-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-47-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-47-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-48-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-48-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-48-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-49-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-49-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-49-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-50-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-50-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-50-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-51-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-51-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-51-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-52-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-52-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-52-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-53-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-53-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-53-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-54-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-54-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-54-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-55-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-55-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-55-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-56-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-56-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-56-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-57-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-57-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-57-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-58-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-58-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-58-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-59-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-59-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-59-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-60-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-60-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-60-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-61-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-61-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-61-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-62-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-62-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-62-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-63-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-63-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-63-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-64-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-64-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-64-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-65-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-65-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-65-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-66-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-66-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-66-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-67-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-67-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-67-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-68-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-68-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-68-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-69-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-69-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-69-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-70-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-70-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-70-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-71-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-71-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-71-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-72-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-72-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-72-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-73-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-73-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-73-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-74-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-74-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-74-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-75-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-75-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-75-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-76-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-76-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-76-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-77-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-77-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-77-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-78-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-78-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-78-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-79-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-79-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-79-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-80-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-80-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-80-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-81-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-81-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-81-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-82-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-82-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-82-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-83-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-83-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-83-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-84-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-84-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-84-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-85-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-85-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-85-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-86-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-86-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-86-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-87-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-87-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-87-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-88-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-88-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-88-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-89-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-89-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-89-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-90-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-90-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-90-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-91-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-91-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-91-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-92-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-92-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-92-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-93-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-93-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-93-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-94-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-94-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-94-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-95-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-95-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-95-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-96-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-96-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-96-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-97-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-97-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-97-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-98-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-98-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-98-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-99-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-99-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-99-غير معلوم",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-100-تسمح بمراجعة تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-100-لا تواصل",
+      "passed": true
+    },
+    {
+      "name": "lapsed-independent-gate-100-غير معلوم",
       "passed": true
     }
   ]
