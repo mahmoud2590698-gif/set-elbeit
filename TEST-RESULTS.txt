@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 11813,
-  "passed": 11813,
+  "tests": 11923,
+  "passed": 11923,
   "failed": [],
   "results": [
+    {
+      "name": "example-749",
+      "passed": true
+    },
+    {
+      "name": "missing-749",
+      "passed": true
+    },
     {
       "name": "example-741",
       "passed": true
@@ -47257,6 +47265,438 @@
     },
     {
       "name": "margin-leaks-reject-{\"orders\":\"A | 10 | 0 | 0 | 0 | 0 | 0 | 0\\nA | 10 | 0 | 0 | 0 | 0 | 0 | 0\"}",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-default-excludes-unclassified",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-0",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-1",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-2",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-3",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-4",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-5",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-6",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-7",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-8",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-9",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-10",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-11",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-12",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-13",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-14",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-15",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-16",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-17",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-18",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-19",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-20",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-21",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-22",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-23",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-24",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-25",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-26",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-27",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-28",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-29",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-30",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-31",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-32",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-33",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-34",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-35",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-36",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-37",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-38",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-39",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-40",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-41",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-42",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-43",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-44",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-45",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-46",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-47",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-48",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-49",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-50",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-51",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-52",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-53",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-54",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-55",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-56",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-57",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-58",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-59",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-60",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-61",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-62",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-63",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-64",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-65",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-66",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-67",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-68",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-69",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-70",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-71",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-72",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-73",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-74",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-75",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-76",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-77",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-78",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-79",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-80",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-81",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-82",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-83",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-84",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-85",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-86",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-87",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-88",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-89",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-90",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-91",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-92",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-93",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-94",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-95",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-96",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-97",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-98",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-99",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-linear-100",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-reject-{\"base\":\"0\"}",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-reject-{\"target\":\"1.5\"}",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-reject-{\"costs\":\"F | ثابت | 1 | 1\"}",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-reject-{\"costs\":\"V | متغير | 1 | 1\"}",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-reject-{\"costs\":\"F | مختلط | 0.001 | 1\"}",
+      "passed": true
+    },
+    {
+      "name": "fixed-variable-all-unknown-remain-visible",
       "passed": true
     }
   ]
