@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 18274,
-  "passed": 18274,
+  "tests": 18382,
+  "passed": 18382,
   "failed": [],
   "results": [
+    {
+      "name": "example-684",
+      "passed": true
+    },
+    {
+      "name": "missing-684",
+      "passed": true
+    },
     {
       "name": "example-686",
       "passed": true
@@ -73101,6 +73109,430 @@
     },
     {
       "name": "production-days-reject-{\"days\":\"2026-12-01 | 601 | 1\"}",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-0",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-1",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-2",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-3",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-4",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-5",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-6",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-7",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-8",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-9",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-10",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-11",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-12",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-13",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-14",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-15",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-16",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-17",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-18",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-19",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-20",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-21",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-22",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-23",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-24",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-25",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-26",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-27",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-28",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-29",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-30",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-31",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-32",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-33",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-34",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-35",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-36",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-37",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-38",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-39",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-40",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-41",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-42",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-43",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-44",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-45",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-46",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-47",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-48",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-49",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-50",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-51",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-52",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-53",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-54",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-55",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-56",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-57",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-58",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-59",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-60",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-61",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-62",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-63",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-64",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-65",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-66",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-67",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-68",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-69",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-70",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-71",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-72",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-73",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-74",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-75",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-76",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-77",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-78",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-79",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-80",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-81",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-82",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-83",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-84",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-85",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-86",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-87",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-88",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-89",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-90",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-91",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-92",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-93",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-94",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-95",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-96",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-97",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-98",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-99",
+      "passed": true
+    },
+    {
+      "name": "business-stock-milli-100",
+      "passed": true
+    },
+    {
+      "name": "business-stock-home-excluded",
+      "passed": true
+    },
+    {
+      "name": "business-stock-reject-{\"lots\":\"L | F | 1.0001 | مجهول | متاح | مشروع\"}",
+      "passed": true
+    },
+    {
+      "name": "business-stock-reject-{\"lots\":\"L | X | 1 | مجهول | متاح | مشروع\"}",
+      "passed": true
+    },
+    {
+      "name": "business-stock-reject-{\"lots\":\"L | F | 1 | 2026-02-30 | متاح | مشروع\"}",
+      "passed": true
+    },
+    {
+      "name": "business-stock-reject-{\"needs\":\"F | كجم | 1\\nF | كجم | 2\"}",
       "passed": true
     }
   ]
