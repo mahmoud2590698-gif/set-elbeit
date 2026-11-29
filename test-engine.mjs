@@ -1566,4 +1566,9 @@ for(let n=0;n<=100;n++)test('outbag-stock-'+n,()=>{const r=run(895,{date:'2026-1
 for(const expiry of ['مجهول','2026-11-30'])test('outbag-expiry-'+expiry,()=>assert.ok(run(895,{date:'2026-12-01',capacity:'1000',needs:'A | غرض | 1 | 10 | لازم',stock:`L | A | 1 | ${expiry} | جاهز`}).some(v=>v.includes('منها لازم 1'))));
 test('outbag-weight-unknown',()=>assert.ok(run(895,{date:'2026-12-01',capacity:'1000',needs:'A | غرض | 1 | مجهول | لازم',stock:'L | A | 1 | لا ينطبق | جاهز'}).some(v=>v.includes('لا نحكم أن الوزن داخل الحد'))));
 for(const patch of [{capacity:'0'},{needs:'A | غرض | 21 | 10 | لازم'},{stock:'L | X | 1 | لا ينطبق | جاهز'},{stock:'L | W | 1 | 2026-02-30 | جاهز'}])test('outbag-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(895,{...defaults(895),...patch})));
+
+for(let n=0;n<=100;n++)for(const down of [false,true])test('annual-family-direction-'+n+'-'+down,()=>{const r=run(669,{year:'2027',asof:'3',goals:`G | هدف | وحدة | ${down?100:0} | ${down?0:100} | 12`,reviews:`G | 3 | ${down?100-n:n}`});assert.ok(r.some(v=>v.includes('تقدم اتجاهي غير محصور '+new Intl.NumberFormat('ar-EG',{minimumFractionDigits:2,maximumFractionDigits:2}).format(n)+'٪')));});
+test('annual-family-no-reading',()=>assert.ok(run(669,defaults(669)).some(v=>v.includes('G3: لم يسجل قياس'))));
+test('annual-family-stale',()=>assert.ok(run(669,{...defaults(669),asof:'4'}).some(v=>v.includes('لا قياس للشهر الحالي'))));
+for(const patch of [{asof:'13'},{goals:'G | هدف | وحدة | 10 | 10 | 12'},{reviews:'G1 | 4 | 1'},{reviews:'G1 | 1 | 1\nG1 | 1 | 2'},{reviews:'X | 1 | 1'}])test('annual-family-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(669,{...defaults(669),...patch})));
 console.log(JSON.stringify({tests:results.length,passed:results.filter(r=>r.passed).length,failed:results.filter(r=>!r.passed),results},null,2));if(results.some(r=>!r.passed))process.exitCode=1;

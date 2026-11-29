@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 19693,
-  "passed": 19693,
+  "tests": 19904,
+  "passed": 19904,
   "failed": [],
   "results": [
+    {
+      "name": "example-669",
+      "passed": true
+    },
+    {
+      "name": "missing-669",
+      "passed": true
+    },
     {
       "name": "example-895",
       "passed": true
@@ -78777,6 +78785,842 @@
     },
     {
       "name": "outbag-reject-{\"stock\":\"L | W | 1 | 2026-02-30 | جاهز\"}",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-0-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-0-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-1-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-1-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-2-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-2-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-3-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-3-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-4-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-4-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-5-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-5-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-6-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-6-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-7-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-7-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-8-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-8-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-9-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-9-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-10-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-10-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-11-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-11-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-12-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-12-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-13-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-13-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-14-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-14-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-15-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-15-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-16-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-16-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-17-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-17-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-18-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-18-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-19-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-19-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-20-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-20-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-21-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-21-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-22-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-22-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-23-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-23-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-24-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-24-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-25-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-25-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-26-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-26-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-27-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-27-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-28-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-28-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-29-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-29-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-30-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-30-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-31-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-31-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-32-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-32-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-33-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-33-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-34-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-34-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-35-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-35-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-36-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-36-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-37-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-37-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-38-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-38-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-39-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-39-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-40-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-40-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-41-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-41-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-42-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-42-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-43-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-43-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-44-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-44-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-45-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-45-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-46-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-46-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-47-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-47-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-48-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-48-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-49-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-49-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-50-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-50-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-51-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-51-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-52-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-52-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-53-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-53-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-54-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-54-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-55-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-55-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-56-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-56-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-57-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-57-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-58-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-58-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-59-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-59-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-60-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-60-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-61-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-61-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-62-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-62-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-63-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-63-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-64-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-64-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-65-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-65-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-66-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-66-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-67-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-67-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-68-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-68-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-69-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-69-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-70-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-70-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-71-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-71-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-72-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-72-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-73-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-73-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-74-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-74-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-75-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-75-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-76-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-76-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-77-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-77-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-78-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-78-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-79-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-79-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-80-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-80-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-81-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-81-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-82-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-82-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-83-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-83-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-84-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-84-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-85-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-85-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-86-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-86-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-87-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-87-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-88-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-88-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-89-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-89-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-90-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-90-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-91-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-91-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-92-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-92-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-93-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-93-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-94-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-94-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-95-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-95-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-96-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-96-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-97-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-97-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-98-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-98-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-99-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-99-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-100-false",
+      "passed": true
+    },
+    {
+      "name": "annual-family-direction-100-true",
+      "passed": true
+    },
+    {
+      "name": "annual-family-no-reading",
+      "passed": true
+    },
+    {
+      "name": "annual-family-stale",
+      "passed": true
+    },
+    {
+      "name": "annual-family-reject-{\"asof\":\"13\"}",
+      "passed": true
+    },
+    {
+      "name": "annual-family-reject-{\"goals\":\"G | هدف | وحدة | 10 | 10 | 12\"}",
+      "passed": true
+    },
+    {
+      "name": "annual-family-reject-{\"reviews\":\"G1 | 4 | 1\"}",
+      "passed": true
+    },
+    {
+      "name": "annual-family-reject-{\"reviews\":\"G1 | 1 | 1\\nG1 | 1 | 2\"}",
+      "passed": true
+    },
+    {
+      "name": "annual-family-reject-{\"reviews\":\"X | 1 | 1\"}",
       "passed": true
     }
   ]
