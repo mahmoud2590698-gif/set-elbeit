@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 21335,
-  "passed": 21335,
+  "tests": 21443,
+  "passed": 21443,
   "failed": [],
   "results": [
+    {
+      "name": "example-234",
+      "passed": true
+    },
+    {
+      "name": "missing-234",
+      "passed": true
+    },
     {
       "name": "example-223",
       "passed": true
@@ -85345,6 +85353,430 @@
     },
     {
       "name": "school-start-reject-{\"items\":\"A | زي | غرض | 1.001 | 2027-08 | مطلوب\"}",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-0",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-1",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-2",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-3",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-4",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-5",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-6",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-7",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-8",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-9",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-10",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-11",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-12",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-13",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-14",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-15",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-16",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-17",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-18",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-19",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-20",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-21",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-22",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-23",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-24",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-25",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-26",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-27",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-28",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-29",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-30",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-31",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-32",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-33",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-34",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-35",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-36",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-37",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-38",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-39",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-40",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-41",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-42",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-43",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-44",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-45",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-46",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-47",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-48",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-49",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-50",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-51",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-52",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-53",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-54",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-55",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-56",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-57",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-58",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-59",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-60",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-61",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-62",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-63",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-64",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-65",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-66",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-67",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-68",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-69",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-70",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-71",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-72",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-73",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-74",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-75",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-76",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-77",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-78",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-79",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-80",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-81",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-82",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-83",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-84",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-85",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-86",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-87",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-88",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-89",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-90",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-91",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-92",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-93",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-94",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-95",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-96",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-97",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-98",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-99",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-version-cent-100",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-pending-retains",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-no-jump-pending",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-reject-{\"plans\":\"V | A | أصل | 2026-12-01 | 1.001 | أسبوع | نطاق | شرط | وافق | وافق\"}",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-reject-{\"plans\":\"V | A | X | 2026-12-01 | 1 | أسبوع | نطاق | شرط | وافق | وافق\"}",
+      "passed": true
+    },
+    {
+      "name": "teen-allowance-reject-{\"plans\":\"V1 | A | أصل | 2026-11-01 | 100 | أسبوع | مصروف شخصي حسب نقاشنا | نراجع مع تغير التكلفة | وافق | وافق\\nV2 | A | V1 | 2026-12-01 | 120 | أسبوع | النطاق السابق كما راجعناه | نراجع الشهر القادم | وافق | لم يحسم\\nV3 | A | V1 | 2026-12-01 | 200 | أسبوع | نطاق | شرط | وافق | وافق\"}",
       "passed": true
     }
   ]
