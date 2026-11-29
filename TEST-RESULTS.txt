@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 12120,
-  "passed": 12120,
+  "tests": 12189,
+  "passed": 12189,
   "failed": [],
   "results": [
+    {
+      "name": "example-743",
+      "passed": true
+    },
+    {
+      "name": "missing-743",
+      "passed": true
+    },
     {
       "name": "example-750",
       "passed": true
@@ -48485,6 +48493,274 @@
     },
     {
       "name": "service-pricing-zero-does-not-invent-margin",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-default-normalized-not-shipping",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-0",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-1",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-2",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-3",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-4",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-5",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-6",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-7",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-8",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-9",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-10",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-11",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-12",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-13",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-14",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-15",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-16",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-17",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-18",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-19",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-20",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-21",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-22",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-23",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-24",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-25",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-26",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-27",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-28",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-29",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-30",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-31",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-32",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-33",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-34",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-35",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-36",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-37",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-38",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-39",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-40",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-41",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-42",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-43",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-44",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-45",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-46",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-47",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-48",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-49",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-50",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-51",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-52",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-53",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-54",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-55",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-56",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-57",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-58",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-59",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-age-inclusive-60",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-zero-median",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-reject-{\"quotes\":\"Q | A | 2026-12-02 | 1 | 1 | 0 | وصف | قابل للمقارنة\"}",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-reject-{\"quotes\":\"Q | A | 2026-12-01 | 0 | 1 | 0 | وصف | قابل للمقارنة\"}",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-reject-{\"mine\":\"0.001\"}",
+      "passed": true
+    },
+    {
+      "name": "market-comparison-reject-{\"age\":\"366\"}",
       "passed": true
     }
   ]
