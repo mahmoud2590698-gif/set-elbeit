@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 17745,
-  "passed": 17745,
+  "tests": 17853,
+  "passed": 17853,
   "failed": [],
   "results": [
+    {
+      "name": "example-995",
+      "passed": true
+    },
+    {
+      "name": "missing-995",
+      "passed": true
+    },
     {
       "name": "example-652",
       "passed": true
@@ -70985,6 +70993,430 @@
     },
     {
       "name": "oral-note-reject-A | 2026-12-01 | T | وصف | ملاحظة طرف واحد | X | لا يوجد",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-0",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-1",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-2",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-3",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-4",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-5",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-6",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-7",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-8",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-9",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-10",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-11",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-12",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-13",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-14",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-15",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-16",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-17",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-18",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-19",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-20",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-21",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-22",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-23",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-24",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-25",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-26",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-27",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-28",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-29",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-30",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-31",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-32",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-33",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-34",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-35",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-36",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-37",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-38",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-39",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-40",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-41",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-42",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-43",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-44",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-45",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-46",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-47",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-48",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-49",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-50",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-51",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-52",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-53",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-54",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-55",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-56",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-57",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-58",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-59",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-60",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-61",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-62",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-63",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-64",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-65",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-66",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-67",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-68",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-69",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-70",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-71",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-72",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-73",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-74",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-75",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-76",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-77",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-78",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-79",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-80",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-81",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-82",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-83",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-84",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-85",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-86",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-87",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-88",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-89",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-90",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-91",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-92",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-93",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-94",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-95",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-96",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-97",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-98",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-99",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-budget-boundary-100",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-min-score-first",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-reject-{\"activities\":\"X | نشاط | 30 | 1 | 5,5\"}",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-reject-{\"minutes\":\"29\"}",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-reject-{\"activities\":\"X | نشاط | 30 | 1 | 6,1,1\"}",
+      "passed": true
+    },
+    {
+      "name": "teen-trip-reject-{\"members\":\"A\\nA\"}",
       "passed": true
     }
   ]
