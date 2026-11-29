@@ -1,8 +1,20 @@
+
+> set-elbeit-handoff@0.1.0 test
+> node test-engine.mjs && node test-drafts.mjs
+
 {
-  "tests": 11059,
-  "passed": 11059,
+  "tests": 11168,
+  "passed": 11168,
   "failed": [],
   "results": [
+    {
+      "name": "example-922",
+      "passed": true
+    },
+    {
+      "name": "missing-922",
+      "passed": true
+    },
     {
       "name": "example-911",
       "passed": true
@@ -44237,6 +44249,434 @@
     },
     {
       "name": "contracts-cancelled-type-isolation",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-default-unknown-not-zero",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-1",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-2",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-3",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-4",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-5",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-6",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-7",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-8",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-9",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-10",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-11",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-12",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-13",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-14",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-15",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-16",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-17",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-18",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-19",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-20",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-21",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-22",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-23",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-24",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-25",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-26",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-27",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-28",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-29",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-30",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-31",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-32",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-33",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-34",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-35",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-36",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-37",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-38",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-39",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-40",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-41",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-42",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-43",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-44",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-45",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-46",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-47",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-48",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-49",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-50",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-51",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-52",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-53",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-54",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-55",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-56",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-57",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-58",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-59",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-60",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-61",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-62",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-63",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-64",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-65",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-66",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-67",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-68",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-69",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-70",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-71",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-72",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-73",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-74",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-75",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-76",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-77",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-78",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-79",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-80",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-81",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-82",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-83",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-84",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-85",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-86",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-87",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-88",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-89",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-90",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-91",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-92",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-93",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-94",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-95",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-96",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-97",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-98",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-99",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-median-100",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-reject-{\"visits\":\"V | P | 2026-11-01 | 1441 | 0 | 1 | 1\"}",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-reject-{\"visits\":\"V | P | 2026-11-01 | 0 | 0 | 0 | 1\"}",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-reject-{\"visits\":\"V | P | 2026-11-01 | 0 | 0 | 1.5 | 1\"}",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-reject-{\"visits\":\"V | P | 2026-02-30 | 0 | 0 | 1 | 1\"}",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-reject-{\"visits\":\"V | P | 2026-11-01 | 0 | 0 | 1 | 1\\nV | Q | 2026-11-02 | 0 | 0 | 1 | 1\"}",
+      "passed": true
+    },
+    {
+      "name": "provider-experience-cutoff-and-zero",
       "passed": true
     }
   ]
