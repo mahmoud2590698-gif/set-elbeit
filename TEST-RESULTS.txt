@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 25677,
-  "passed": 25677,
+  "tests": 25787,
+  "passed": 25787,
   "failed": [],
   "results": [
+    {
+      "name": "example-626",
+      "passed": true
+    },
+    {
+      "name": "missing-626",
+      "passed": true
+    },
     {
       "name": "example-622",
       "passed": true
@@ -102713,6 +102721,438 @@
     },
     {
       "name": "wedding-reject-{\"payments\":\"P | H | 2026-11-01 | دفع | 1 | لا\\nR | H | 2026-11-02 | رد | 2 | P\"}",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-1",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-2",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-3",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-4",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-5",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-6",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-7",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-8",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-9",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-10",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-11",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-12",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-13",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-14",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-15",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-16",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-17",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-18",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-19",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-20",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-21",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-22",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-23",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-24",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-25",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-26",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-27",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-28",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-29",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-30",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-31",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-32",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-33",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-34",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-35",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-36",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-37",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-38",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-39",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-40",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-41",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-42",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-43",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-44",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-45",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-46",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-47",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-48",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-49",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-50",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-51",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-52",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-53",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-54",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-55",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-56",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-57",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-58",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-59",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-60",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-61",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-62",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-63",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-64",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-65",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-66",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-67",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-68",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-69",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-70",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-71",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-72",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-73",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-74",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-75",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-76",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-77",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-78",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-79",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-80",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-81",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-82",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-83",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-84",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-85",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-86",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-87",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-88",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-89",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-90",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-91",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-92",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-93",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-94",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-95",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-96",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-97",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-98",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-99",
+      "passed": true
+    },
+    {
+      "name": "two-family-cent-split-100",
+      "passed": true
+    },
+    {
+      "name": "two-family-tie-first",
+      "passed": true
+    },
+    {
+      "name": "two-family-reject-{\"families\":\"أ | أ\"}",
+      "passed": true
+    },
+    {
+      "name": "two-family-reject-{\"items\":\"X | بند | 10 | 0 | 0 | مؤكد\"}",
+      "passed": true
+    },
+    {
+      "name": "two-family-reject-{\"items\":\"X | بند | 10 | 1.5 | 1 | مؤكد\"}",
+      "passed": true
+    },
+    {
+      "name": "two-family-reject-{\"paid\":\"P | D | الأول | 1\"}",
+      "passed": true
+    },
+    {
+      "name": "two-family-reject-{\"paid\":\"P | H | ثالث | 1\"}",
+      "passed": true
+    },
+    {
+      "name": "two-family-reject-{\"paid\":\"P | H | الأول | 0.001\"}",
+      "passed": true
+    },
+    {
+      "name": "two-family-no-netting",
       "passed": true
     }
   ]
