@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {activityCandidates,run,number,definitions,makeBedtimeStory,flashPairs,swapMealDays,renewalCalendar,drawSavingsOrder,parseDesigns} from './src/tool-engine.mjs';
+import {parseAchievements,activityCandidates,run,number,definitions,makeBedtimeStory,flashPairs,swapMealDays,renewalCalendar,drawSavingsOrder,parseDesigns} from './src/tool-engine.mjs';
 const results=[];function test(name,fn){try{fn();results.push({name,passed:true});}catch(e){results.push({name,passed:false,error:e.message});}}
 const defaults=id=>Object.fromEntries(definitions.find(d=>d.id===id).fields.map(([k,,v])=>[k,v]));
 for(const d of definitions){test(`example-${d.id}`,()=>{const out=run(d.id,defaults(d.id));assert.ok(out.length);assert.ok(out.every(v=>typeof v==='string'&&!v.includes('NaN')&&!v.includes('Infinity')));});test(`missing-${d.id}`,()=>assert.throws(()=>run(d.id,{})));}
@@ -1714,4 +1714,7 @@ for(const patch of [{season:'ربيع'},{boxes:'B | 1001 | نعم'},{garments:'G
 for(let mask=0;mask<128;mask++)test('channel-audit-coverage-'+mask,()=>{const criteria=['هوية الكاتب','مصدر الادعاء','تاريخ وسياق','فصل الرأي','إعلان ومصلحة','تصحيح الأخطاء','لغة وضغط'],n=criteria.filter((_,i)=>mask&(1<<i)).length,checks=criteria.map((c,i)=>`${c} | ${mask&(1<<i)?'متحقق | https://example.org/item-a':'لم يفحص | لا'} | ملاحظة`).join('\n'),r=run(874,{...defaults(874),checks});assert.ok(r.some(v=>v.includes(`تغطية فحص المعايير ${n} من7`)));});
 for(const patch of [{sample:'http://example.org/a'},{sample:'https://u:p@example.org/a'},{sample:'https://example.org/a\nhttps://example.org/a'},{checks:'هوية الكاتب | متحقق | https://example.org/item-a | ملاحظة'}])test('channel-audit-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(874,{...defaults(874),...patch})));
 test('channel-audit-source-required',()=>assert.throws(()=>run(874,{...defaults(874),checks:defaults(874).checks.replace('https://example.org/item-a | اسم','https://unlisted.example/a | اسم')})));
+
+for(let n=1;n<=100;n++)test('achievement-order-'+n,()=>{const rows=Array.from({length:n},(_,i)=>`M${i} | A | مهارة${i} | 2026-11-${String(24-i%24).padStart(2,'0')} | ملاحظة`).join('\n'),r=parseAchievements({asof:'2026-11-24',records:rows});assert.equal(r.length,n);for(let i=1;i<r.length;i++)assert.ok(r[i].day>=r[i-1].day);});
+for(const patch of [{records:'M | A | قراءة | 2026-11-25 | ملاحظة'},{records:'M | A | قراءة | 2026-11-01 | ملاحظة\nM | B | قراءة | 2026-11-02 | ملاحظة'},{records:'M | A | قراءة | 2026-11-01 | ملاحظة\nN | A | قراءة | 2026-11-01 | ملاحظة'}])test('achievement-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(318,{...defaults(318),...patch})));
 console.log(JSON.stringify({tests:results.length,passed:results.filter(r=>r.passed).length,failed:results.filter(r=>!r.passed),results},null,2));if(results.some(r=>!r.passed))process.exitCode=1;
