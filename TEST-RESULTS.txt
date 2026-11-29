@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 17679,
-  "passed": 17679,
+  "tests": 17745,
+  "passed": 17745,
   "failed": [],
   "results": [
+    {
+      "name": "example-652",
+      "passed": true
+    },
+    {
+      "name": "missing-652",
+      "passed": true
+    },
     {
       "name": "example-332",
       "passed": true
@@ -70721,6 +70729,262 @@
     },
     {
       "name": "role-swap-reject-{\"tasks\":\"T | مهمة | A | 0 | B\"}",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-1",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-2",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-3",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-4",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-5",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-6",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-7",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-8",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-9",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-10",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-11",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-12",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-13",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-14",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-15",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-16",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-17",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-18",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-19",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-20",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-21",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-22",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-23",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-24",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-25",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-26",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-27",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-28",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-29",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-30",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-31",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-32",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-33",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-34",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-35",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-36",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-37",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-38",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-39",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-40",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-41",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-42",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-43",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-44",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-45",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-46",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-47",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-48",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-49",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-50",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-51",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-52",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-53",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-54",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-55",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-56",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-57",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-58",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-59",
+      "passed": true
+    },
+    {
+      "name": "oral-note-revision-chain-60",
+      "passed": true
+    },
+    {
+      "name": "oral-note-multiple-roots-not-merged",
+      "passed": true
+    },
+    {
+      "name": "oral-note-reject-A | 2026-12-01 | T | وصف | ملاحظة طرف واحد | A | لا يوجد",
+      "passed": true
+    },
+    {
+      "name": "oral-note-reject-A | 2026-12-02 | T | وصف | ملاحظة طرف واحد | لا يوجد | لا يوجد",
+      "passed": true
+    },
+    {
+      "name": "oral-note-reject-A | 2026-12-01 | T | وصف | ملاحظة طرف واحد | X | لا يوجد",
       "passed": true
     }
   ]
