@@ -1,0 +1,12 @@
+{
+  "checks": [
+    "answer-clears-output",
+    "add-team",
+    "incomplete-no-winner",
+    "update-scores",
+    "delete-team",
+    "round-reset",
+    "bank-change-clears"
+  ],
+  "errors": []
+}

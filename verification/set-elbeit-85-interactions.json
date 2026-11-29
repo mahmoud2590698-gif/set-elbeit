@@ -1,0 +1,10 @@
+{
+  "checks": [
+    "clone-edit-does-not-change-template",
+    "add-delete-week-only",
+    "cancel-replacement-preserves-week",
+    "confirmed-week-reset-copies-template-unchecked",
+    "check-updates-summary"
+  ],
+  "errors": []
+}

@@ -1,0 +1,14 @@
+{
+  "checks": [
+    "add",
+    "pointer-draw",
+    "undo",
+    "download",
+    "delete",
+    "import-not-before-confirm",
+    "confirmed-import",
+    "roundtrip",
+    "reject-import"
+  ],
+  "errors": []
+}

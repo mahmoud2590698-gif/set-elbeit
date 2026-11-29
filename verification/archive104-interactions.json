@@ -1,0 +1,12 @@
+{
+  "checks": [
+    "search",
+    "topic",
+    "add",
+    "reject-scheme-preserve-edit",
+    "repair-invalid-edit",
+    "delete-clears-output",
+    "reload-clears"
+  ],
+  "errors": []
+}

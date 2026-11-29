@@ -1,0 +1,59 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//SetElBeit//Local renewal planner//AR
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:43-prep-20261001@setelbeit.local
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20260901
+DTEND;VALUE=DATE:20260902
+SUMMARY:تحضير: وثيقة ج
+DESCRIPTION:تاريخ يدوي للمراجعة فقط، لا شرط ر
+ سمي أو تأكيد صلاحية.
+END:VEVENT
+BEGIN:VEVENT
+UID:43-expiry-20261001@setelbeit.local
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20261001
+DTEND;VALUE=DATE:20261002
+SUMMARY:انتهاء مدخل: وثيقة ج
+DESCRIPTION:تاريخ يدوي للمراجعة فقط، لا شرط ر
+ سمي أو تأكيد صلاحية.
+END:VEVENT
+BEGIN:VEVENT
+UID:42-prep-20261215@setelbeit.local
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20261115
+DTEND;VALUE=DATE:20261116
+SUMMARY:تحضير: وثيقة ب
+DESCRIPTION:تاريخ يدوي للمراجعة فقط، لا شرط ر
+ سمي أو تأكيد صلاحية.
+END:VEVENT
+BEGIN:VEVENT
+UID:42-expiry-20261215@setelbeit.local
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+SUMMARY:انتهاء مدخل: وثيقة ب
+DESCRIPTION:تاريخ يدوي للمراجعة فقط، لا شرط ر
+ سمي أو تأكيد صلاحية.
+END:VEVENT
+BEGIN:VEVENT
+UID:41-prep-20270331@setelbeit.local
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:تحضير: وثيقة أ
+DESCRIPTION:تاريخ يدوي للمراجعة فقط، لا شرط ر
+ سمي أو تأكيد صلاحية.
+END:VEVENT
+BEGIN:VEVENT
+UID:41-expiry-20270331@setelbeit.local
+DTSTAMP:20000101T000000Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:انتهاء مدخل: وثيقة أ
+DESCRIPTION:تاريخ يدوي للمراجعة فقط، لا شرط ر
+ سمي أو تأكيد صلاحية.
+END:VEVENT
+END:VCALENDAR

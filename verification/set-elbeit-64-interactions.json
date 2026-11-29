@@ -1,0 +1,11 @@
+{
+  "checks": [
+    "homework-done-updates-pending",
+    "homework-add-edit",
+    "homework-delete-clears-result",
+    "habit-calendar-check-and-future-block",
+    "habit-earlier-asof-can-uncheck-old-marks",
+    "habit-month-change-clears-and-leap-calendar"
+  ],
+  "errors": []
+}

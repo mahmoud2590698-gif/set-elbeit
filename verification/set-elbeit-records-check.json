@@ -1,0 +1,19 @@
+{
+  "checkedAt": "2026-11-23T14:58:13.106Z",
+  "checks": [
+    "example:124:320",
+    "example:133:320",
+    "example:124:390",
+    "example:133:390",
+    "example:124:1280",
+    "example:133:1280",
+    "saved-reload-explicit-restore",
+    "download",
+    "download-import-roundtrip",
+    "invalid-record-stale-result",
+    "reject-wrong-import-unchanged",
+    "confirmed-delete-and-cancel",
+    "blocked-storage-calculation-still-works"
+  ],
+  "errors": []
+}

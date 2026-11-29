@@ -1,0 +1,12 @@
+{
+  "checkedAt": "2026-11-23T20:36:12.530Z",
+  "checks": [
+    "example:381:320",
+    "stale-missing-reset:381:320",
+    "example:381:390",
+    "stale-missing-reset:381:390",
+    "example:381:1280",
+    "stale-missing-reset:381:1280"
+  ],
+  "errors": []
+}

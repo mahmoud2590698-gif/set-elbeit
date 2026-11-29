@@ -1,0 +1,7 @@
+import React from 'react';
+import {isoDay} from './tool-engine.mjs';
+export function HabitTracker({values,onChange}:any){
+ let count=0;try{if(/^\d{4}-\d{2}$/.test(values.month||'')){isoDay(values.month+'-01');count=new Date(Date.UTC(Number(values.month.slice(0,4)),Number(values.month.slice(5,7)),0)).getUTCDate()}}catch{}
+ const marked=new Set(String(values.completed||'').split(',').filter(Boolean));
+ return <div><div className="set-fields">{[['habit','العادة الواحدة'],['month','الشهر YYYY-MM'],['asof','تاريخ المراجعة YYYY-MM-DD']].map(([key,label])=><label className="set-field" key={key}>{label}<input aria-label={label} value={values[key]||''} onChange={e=>onChange({...values,[key]:e.target.value,...(key==='month'?{completed:''}:{})})}/></label>)}</div><p>علّمي الأيام المنجزة بالفعل. تغيير الشهر يمسح العلامات لتجنب نقلها إلى شهر آخر. لا مقارنة أطفال ولا حكم صحي أو سلوكي.</p><fieldset><legend>أيام الشهر المنجزة يدويًا</legend><div className="set-habit-days">{Array.from({length:count},(_,i)=>{const day=String(i+1),date=values.month+'-'+day.padStart(2,'0'),future=date>String(values.asof||'');return <label className="set-check" key={day}><input type="checkbox" disabled={future&&!marked.has(day)} checked={marked.has(day)} aria-label={'اليوم '+day} onChange={e=>{const next=new Set(marked);e.target.checked?next.add(day):next.delete(day);onChange({...values,completed:[...next].sort((a,b)=>Number(a)-Number(b)).join(',')})}}/>{day}</label>})}</div>{!count&&<p>اكتبي شهرًا صحيحًا لعرض الأيام.</p>}</fieldset></div>
+}

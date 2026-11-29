@@ -1,0 +1,30 @@
+{
+  "checkedAt": "2026-11-23T15:12:59.131Z",
+  "checks": [
+    "example:4:320",
+    "stale-missing-reset:4:320",
+    "example:69:320",
+    "stale-missing-reset:69:320",
+    "example:90:320",
+    "stale-missing-reset:90:320",
+    "example:102:320",
+    "stale-missing-reset:102:320",
+    "example:4:390",
+    "stale-missing-reset:4:390",
+    "example:69:390",
+    "stale-missing-reset:69:390",
+    "example:90:390",
+    "stale-missing-reset:90:390",
+    "example:102:390",
+    "stale-missing-reset:102:390",
+    "example:4:1280",
+    "stale-missing-reset:4:1280",
+    "example:69:1280",
+    "stale-missing-reset:69:1280",
+    "example:90:1280",
+    "stale-missing-reset:90:1280",
+    "example:102:1280",
+    "stale-missing-reset:102:1280"
+  ],
+  "errors": []
+}

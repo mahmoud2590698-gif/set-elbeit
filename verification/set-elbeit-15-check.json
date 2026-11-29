@@ -1,0 +1,127 @@
+{
+  "checkedAt": "2026-11-23T14:52:10.593Z",
+  "examples": 45,
+  "focusedChecks": [
+    {
+      "id": 127,
+      "width": 320,
+      "example": true,
+      "missing": true,
+      "clearStale": true,
+      "reset": true
+    },
+    {
+      "id": 135,
+      "width": 320,
+      "example": true,
+      "missing": true,
+      "clearStale": true,
+      "reset": true
+    },
+    {
+      "id": 142,
+      "width": 320,
+      "example": true,
+      "missing": true,
+      "clearStale": true,
+      "reset": true
+    },
+    {
+      "id": 148,
+      "width": 320,
+      "example": true,
+      "missing": true,
+      "clearStale": true,
+      "reset": true
+    },
+    {
+      "id": 152,
+      "width": 320,
+      "example": true,
+      "missing": true,
+      "clearStale": true,
+      "reset": true
+    },
+    {
+      "id": 127,
+      "width": 390,
+      "example": true,
+      "missing": true,
+      "clearStale": true,
+      "reset": true
+    },
+    {
+      "id": 135,
+      "width": 390,
+      "example": true,
+      "missing": true,
+      "clearStale": true,
+      "reset": true
+    },
+    {
+      "id": 142,
+      "width": 390,
+      "example": true,
+      "missing": true,
+      "clearStale": true,
+      "reset": true
+    },
+    {
+      "id": 148,
+      "width": 390,
+      "example": true,
+      "missing": true,
+      "clearStale": true,
+      "reset": true
+    },
+    {
+      "id": 152,
+      "width": 390,
+      "example": true,
+      "missing": true,
+      "clearStale": true,
+      "reset": true
+    },
+    {
+      "id": 127,
+      "width": 1280,
+      "example": true,
+      "missing": true,
+      "clearStale": true,
+      "reset": true
+    },
+    {
+      "id": 135,
+      "width": 1280,
+      "example": true,
+      "missing": true,
+      "clearStale": true,
+      "reset": true
+    },
+    {
+      "id": 142,
+      "width": 1280,
+      "example": true,
+      "missing": true,
+      "clearStale": true,
+      "reset": true
+    },
+    {
+      "id": 148,
+      "width": 1280,
+      "example": true,
+      "missing": true,
+      "clearStale": true,
+      "reset": true
+    },
+    {
+      "id": 152,
+      "width": 1280,
+      "example": true,
+      "missing": true,
+      "clearStale": true,
+      "reset": true
+    }
+  ],
+  "errors": []
+}

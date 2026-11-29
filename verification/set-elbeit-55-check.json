@@ -1,0 +1,17 @@
+{
+  "checks": [
+    "seven-days:320",
+    "swap-preserves-and-clears:320",
+    "missing-and-reset:320",
+    "deleted-favorite-rejected:320",
+    "seven-days:390",
+    "swap-preserves-and-clears:390",
+    "missing-and-reset:390",
+    "deleted-favorite-rejected:390",
+    "seven-days:1280",
+    "swap-preserves-and-clears:1280",
+    "missing-and-reset:1280",
+    "deleted-favorite-rejected:1280"
+  ],
+  "errors": []
+}

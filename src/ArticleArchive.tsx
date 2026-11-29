@@ -1,0 +1,14 @@
+import React,{useState} from 'react';
+import {parseArticleArchive,filterArticles} from './tool-engine.mjs';
+export function ArticleArchive({values,onChange}:any){
+ const [notice,setNotice]=useState('');let rows:any[]=[];let error='';try{const raw=JSON.parse(values.archive||'[]');if(!Array.isArray(raw)||raw.length>100||raw.some(r=>!r||['title','url','topic','note'].some(k=>typeof r[k]!=='string')))throw new Error('راجعي بنية JSON.');rows=raw;try{parseArticleArchive(values.archive||'[]')}catch(e:any){error=e.message}}catch(e:any){error=e.message}
+ 
+ const filtered=filterArticles(rows,values.query||'',values.topic||'الكل');const topics=[...new Set(rows.map(r=>r.topic))];
+ return <div><p>أضيفي روابط تجريبية فقط. لا تفتح الصفحة أي رابط ولا تحفظ المقال. الحذف بلا تراجع والمدخلات مؤقتة، انسخي النتيجة للمراجعة قبل الخروج.</p>
+ <label className="set-field">بحث في الأرشيف<input aria-label="بحث في الأرشيف" value={values.query||''} onChange={e=>onChange({...values,query:e.target.value})}/></label>
+ <label className="set-field">فلتر الموضوع<select aria-label="فلتر الموضوع" value={values.topic||'الكل'} onChange={e=>onChange({...values,topic:e.target.value})}><option>الكل</option>{topics.map(t=><option key={t}>{t}</option>)}</select></label>
+ <p role="status">عدد الروابط {rows.length}، المعروض {filtered.length}. {notice}{error&&'راجعي الأرشيف: '+error}</p>
+ {filtered.map(row=>{const i=rows.indexOf(row);return <fieldset key={i} className="set-homework"><legend>رابط{i+1}</legend>{[['title','عنوان الرابط'],['url','عنوان HTTPS'],['topic','موضوع الرابط'],['note','ملاحظة الرابط']].map(([key,label])=><label key={key} className="set-field">{label}<input dir={key==='url'?'ltr':undefined} aria-label={label+' '+(i+1)} value={row[key]} onChange={e=>{let raw;try{raw=JSON.parse(values.archive||'[]')}catch{return}raw[i][key]=e.target.value;onChange({...values,archive:JSON.stringify(raw),topic:'الكل'});}}/></label>)}<button onClick={()=>{setNotice('حذف الرابط.');onChange({...values,archive:JSON.stringify(rows.filter((_,j)=>j!==i)),topic:'الكل'});}}>حذف رابط{i+1}</button></fieldset>})}
+ <button disabled={rows.length>=100} onClick={()=>{let n=rows.length+1;while(rows.some(r=>r.url===`https://example.com/article-${n}`))n++;const next=[...rows,{title:`رابط تجريبي ${n}`,url:`https://example.com/article-${n}`,topic:'غير مصنف',note:''}];onChange({...values,archive:JSON.stringify(next),topic:'الكل',query:''});setNotice('أضيف مثال، عدلي حقوله.');}}>إضافة رابط تجريبي ثم تعديله</button>
+ <details><summary>تحرير JSON أو إصلاح خطأ الإدخال</summary><label className="set-field">بيانات الأرشيف JSON<textarea dir="ltr" aria-label="بيانات الأرشيف JSON" rows={6} value={values.archive||'[]'} onChange={e=>onChange({...values,archive:e.target.value,topic:'الكل'})}/></label><p>أصلحي بنية JSON هنا إن تعذر عرضها. خطأ التحقق لا يحذف بيانات الإدخال.</p></details></div>
+}

@@ -1,0 +1,12 @@
+{
+  "checks": [
+    "no-answer-before-word",
+    "wrong-no-match",
+    "right-disabled",
+    "completed",
+    "reset",
+    "editing-hides-stale-game",
+    "edited-game"
+  ],
+  "errors": []
+}

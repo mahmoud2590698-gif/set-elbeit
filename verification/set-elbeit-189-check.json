@@ -1,0 +1,15 @@
+{
+  "checkedAt": "2026-11-23T22:47:57.237Z",
+  "checks": [
+    "example:902:320",
+    "ics-download:320",
+    "stale-missing-reset:902:320",
+    "example:902:390",
+    "ics-download:390",
+    "stale-missing-reset:902:390",
+    "example:902:1280",
+    "ics-download:1280",
+    "stale-missing-reset:902:1280"
+  ],
+  "errors": []
+}
