@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 13177,
-  "passed": 13177,
+  "tests": 13309,
+  "passed": 13309,
   "failed": [],
   "results": [
+    {
+      "name": "example-386",
+      "passed": true
+    },
+    {
+      "name": "missing-386",
+      "passed": true
+    },
     {
       "name": "example-400",
       "passed": true
@@ -52713,6 +52721,526 @@
     },
     {
       "name": "declutter-reject-{\"days\":\"2026-12-01 | درجA | نية | 1\"}",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-default-intersections",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-0-0-0-0",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-1-0-0-0",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-1-0-1-0",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-1-1-0-0",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-1-1-1-1",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-2-0-0-0",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-2-0-1-0",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-2-0-2-0",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-2-1-0-0",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-2-1-1-0",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-2-1-1-1",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-2-1-2-1",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-2-2-0-0",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-2-2-1-1",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-2-2-2-2",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-3-0-0-0",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-3-0-1-0",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-3-0-2-0",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-3-0-3-0",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-3-1-0-0",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-3-1-1-0",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-3-1-1-1",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-3-1-2-0",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-3-1-2-1",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-3-1-3-1",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-3-2-0-0",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-3-2-1-0",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-3-2-1-1",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-3-2-2-1",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-3-2-2-2",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-3-2-3-2",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-3-3-0-0",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-3-3-1-1",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-3-3-2-2",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-3-3-3-3",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-4-0-0-0",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-4-0-1-0",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-4-0-2-0",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-4-0-3-0",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-4-0-4-0",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-4-1-0-0",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-4-1-1-0",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-4-1-1-1",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-4-1-2-0",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-4-1-2-1",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-4-1-3-0",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-4-1-3-1",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-4-1-4-1",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-4-2-0-0",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-4-2-1-0",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-4-2-1-1",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-4-2-2-0",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-4-2-2-1",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-4-2-2-2",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-4-2-3-1",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-4-2-3-2",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-4-2-4-2",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-4-3-0-0",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-4-3-1-0",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-4-3-1-1",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-4-3-2-1",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-4-3-2-2",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-4-3-3-2",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-4-3-3-3",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-4-3-4-3",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-4-4-0-0",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-4-4-1-1",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-4-4-2-2",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-4-4-3-3",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-4-4-4-4",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-5-0-0-0",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-5-0-1-0",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-5-0-2-0",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-5-0-3-0",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-5-0-4-0",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-5-0-5-0",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-5-1-0-0",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-5-1-1-0",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-5-1-1-1",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-5-1-2-0",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-5-1-2-1",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-5-1-3-0",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-5-1-3-1",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-5-1-4-0",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-5-1-4-1",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-5-1-5-1",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-5-2-0-0",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-5-2-1-0",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-5-2-1-1",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-5-2-2-0",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-5-2-2-1",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-5-2-2-2",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-5-2-3-0",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-5-2-3-1",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-5-2-3-2",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-5-2-4-1",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-5-2-4-2",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-5-2-5-2",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-5-3-0-0",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-5-3-1-0",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-5-3-1-1",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-5-3-2-0",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-5-3-2-1",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-5-3-2-2",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-5-3-3-1",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-5-3-3-2",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-5-3-3-3",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-5-3-4-2",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-5-3-4-3",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-5-3-5-3",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-5-4-0-0",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-5-4-1-0",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-5-4-1-1",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-5-4-2-1",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-5-4-2-2",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-5-4-3-2",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-5-4-3-3",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-5-4-4-3",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-5-4-4-4",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-5-4-5-4",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-5-5-0-0",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-5-5-1-1",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-5-5-2-2",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-5-5-3-3",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-5-5-4-4",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-sets-5-5-5-5",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-reject-A | صيف | احتفاظ | 5 | 4 | 4 | 0",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-reject-A | صيف | احتفاظ | 5 | 2 | 1 | 2",
+      "passed": true
+    },
+    {
+      "name": "seasonal-wardrobe-reject-A | صيف | احتفاظ | 1 | 2 | 0 | 0",
       "passed": true
     }
   ]
