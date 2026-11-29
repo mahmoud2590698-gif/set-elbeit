@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 19583,
-  "passed": 19583,
+  "tests": 19693,
+  "passed": 19693,
   "failed": [],
   "results": [
+    {
+      "name": "example-895",
+      "passed": true
+    },
+    {
+      "name": "missing-895",
+      "passed": true
+    },
     {
       "name": "example-889",
       "passed": true
@@ -78337,6 +78345,438 @@
     },
     {
       "name": "office-day-reject-{\"travel\":\"H | A | 10\\nH | A | 20\"}",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-0",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-1",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-2",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-3",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-4",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-5",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-6",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-7",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-8",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-9",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-10",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-11",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-12",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-13",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-14",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-15",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-16",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-17",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-18",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-19",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-20",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-21",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-22",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-23",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-24",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-25",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-26",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-27",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-28",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-29",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-30",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-31",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-32",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-33",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-34",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-35",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-36",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-37",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-38",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-39",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-40",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-41",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-42",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-43",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-44",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-45",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-46",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-47",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-48",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-49",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-50",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-51",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-52",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-53",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-54",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-55",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-56",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-57",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-58",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-59",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-60",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-61",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-62",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-63",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-64",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-65",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-66",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-67",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-68",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-69",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-70",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-71",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-72",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-73",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-74",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-75",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-76",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-77",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-78",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-79",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-80",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-81",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-82",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-83",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-84",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-85",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-86",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-87",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-88",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-89",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-90",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-91",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-92",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-93",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-94",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-95",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-96",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-97",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-98",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-99",
+      "passed": true
+    },
+    {
+      "name": "outbag-stock-100",
+      "passed": true
+    },
+    {
+      "name": "outbag-expiry-مجهول",
+      "passed": true
+    },
+    {
+      "name": "outbag-expiry-2026-11-30",
+      "passed": true
+    },
+    {
+      "name": "outbag-weight-unknown",
+      "passed": true
+    },
+    {
+      "name": "outbag-reject-{\"capacity\":\"0\"}",
+      "passed": true
+    },
+    {
+      "name": "outbag-reject-{\"needs\":\"A | غرض | 21 | 10 | لازم\"}",
+      "passed": true
+    },
+    {
+      "name": "outbag-reject-{\"stock\":\"L | X | 1 | لا ينطبق | جاهز\"}",
+      "passed": true
+    },
+    {
+      "name": "outbag-reject-{\"stock\":\"L | W | 1 | 2026-02-30 | جاهز\"}",
       "passed": true
     }
   ]
