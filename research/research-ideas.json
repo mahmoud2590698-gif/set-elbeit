@@ -306,5 +306,14 @@
   "mapped_catalogue_ids": [],
   "mapped_extra_id": 1015,
   "note": "r/Parenting, 2017-09-14"
+ },
+ {
+  "id": "R31",
+  "language": "en",
+  "problem": "A family planning a move asks what their five biggest monthly expenses are; replies list rent, school fees, groceries, utilities, domestic help, activities and money sent home, and say amounts vary by lifestyle (read the post and 31 top comments of 85 reported)",
+  "source_url": "https://www.reddit.com/r/dubai/comments/17ub89g/families_with_children_whats_your_5_biggest/",
+  "mapped_catalogue_ids": [],
+  "mapped_extra_id": 1016,
+  "note": "r/dubai, 2023-11-13"
  }
 ]
