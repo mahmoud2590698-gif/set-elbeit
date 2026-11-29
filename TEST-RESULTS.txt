@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 24180,
-  "passed": 24180,
+  "tests": 24336,
+  "passed": 24336,
   "failed": [],
   "results": [
+    {
+      "name": "example-101",
+      "passed": true
+    },
+    {
+      "name": "missing-101",
+      "passed": true
+    },
     {
       "name": "example-953",
       "passed": true
@@ -96725,6 +96733,622 @@
     },
     {
       "name": "palette-reject-{\"scheme\":\"بارد\"}",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-1",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-2",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-3",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-4",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-5",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-6",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-7",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-8",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-9",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-10",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-11",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-12",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-13",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-14",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-15",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-16",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-17",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-18",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-19",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-20",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-21",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-22",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-23",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-24",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-25",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-26",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-27",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-28",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-29",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-30",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-31",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-32",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-33",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-34",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-35",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-36",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-37",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-38",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-39",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-40",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-41",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-42",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-43",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-44",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-45",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-46",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-47",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-48",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-49",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-50",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-51",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-52",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-53",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-54",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-55",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-56",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-57",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-58",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-59",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-60",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-61",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-62",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-63",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-64",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-65",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-66",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-67",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-68",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-69",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-70",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-71",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-72",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-73",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-74",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-75",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-76",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-77",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-78",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-79",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-80",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-81",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-82",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-83",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-84",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-85",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-86",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-87",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-88",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-89",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-90",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-91",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-92",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-93",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-94",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-95",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-96",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-97",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-98",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-99",
+      "passed": true
+    },
+    {
+      "name": "price-diary-normalize-100",
+      "passed": true
+    },
+    {
+      "name": "price-diary-median-1",
+      "passed": true
+    },
+    {
+      "name": "price-diary-median-2",
+      "passed": true
+    },
+    {
+      "name": "price-diary-median-3",
+      "passed": true
+    },
+    {
+      "name": "price-diary-median-4",
+      "passed": true
+    },
+    {
+      "name": "price-diary-median-5",
+      "passed": true
+    },
+    {
+      "name": "price-diary-median-6",
+      "passed": true
+    },
+    {
+      "name": "price-diary-median-7",
+      "passed": true
+    },
+    {
+      "name": "price-diary-median-8",
+      "passed": true
+    },
+    {
+      "name": "price-diary-median-9",
+      "passed": true
+    },
+    {
+      "name": "price-diary-median-10",
+      "passed": true
+    },
+    {
+      "name": "price-diary-median-11",
+      "passed": true
+    },
+    {
+      "name": "price-diary-median-12",
+      "passed": true
+    },
+    {
+      "name": "price-diary-median-13",
+      "passed": true
+    },
+    {
+      "name": "price-diary-median-14",
+      "passed": true
+    },
+    {
+      "name": "price-diary-median-15",
+      "passed": true
+    },
+    {
+      "name": "price-diary-median-16",
+      "passed": true
+    },
+    {
+      "name": "price-diary-median-17",
+      "passed": true
+    },
+    {
+      "name": "price-diary-median-18",
+      "passed": true
+    },
+    {
+      "name": "price-diary-median-19",
+      "passed": true
+    },
+    {
+      "name": "price-diary-median-20",
+      "passed": true
+    },
+    {
+      "name": "price-diary-median-21",
+      "passed": true
+    },
+    {
+      "name": "price-diary-median-22",
+      "passed": true
+    },
+    {
+      "name": "price-diary-median-23",
+      "passed": true
+    },
+    {
+      "name": "price-diary-median-24",
+      "passed": true
+    },
+    {
+      "name": "price-diary-median-25",
+      "passed": true
+    },
+    {
+      "name": "price-diary-median-26",
+      "passed": true
+    },
+    {
+      "name": "price-diary-median-27",
+      "passed": true
+    },
+    {
+      "name": "price-diary-median-28",
+      "passed": true
+    },
+    {
+      "name": "price-diary-median-29",
+      "passed": true
+    },
+    {
+      "name": "price-diary-median-30",
+      "passed": true
+    },
+    {
+      "name": "price-diary-median-31",
+      "passed": true
+    },
+    {
+      "name": "price-diary-median-32",
+      "passed": true
+    },
+    {
+      "name": "price-diary-median-33",
+      "passed": true
+    },
+    {
+      "name": "price-diary-median-34",
+      "passed": true
+    },
+    {
+      "name": "price-diary-median-35",
+      "passed": true
+    },
+    {
+      "name": "price-diary-median-36",
+      "passed": true
+    },
+    {
+      "name": "price-diary-median-37",
+      "passed": true
+    },
+    {
+      "name": "price-diary-median-38",
+      "passed": true
+    },
+    {
+      "name": "price-diary-median-39",
+      "passed": true
+    },
+    {
+      "name": "price-diary-median-40",
+      "passed": true
+    },
+    {
+      "name": "price-diary-median-41",
+      "passed": true
+    },
+    {
+      "name": "price-diary-median-42",
+      "passed": true
+    },
+    {
+      "name": "price-diary-median-43",
+      "passed": true
+    },
+    {
+      "name": "price-diary-median-44",
+      "passed": true
+    },
+    {
+      "name": "price-diary-median-45",
+      "passed": true
+    },
+    {
+      "name": "price-diary-median-46",
+      "passed": true
+    },
+    {
+      "name": "price-diary-median-47",
+      "passed": true
+    },
+    {
+      "name": "price-diary-median-48",
+      "passed": true
+    },
+    {
+      "name": "price-diary-median-49",
+      "passed": true
+    },
+    {
+      "name": "price-diary-median-50",
+      "passed": true
+    },
+    {
+      "name": "price-diary-reject-{\"quotes\":\"A | G1 | 2026-11-25 | S | 1 | 1\"}",
+      "passed": true
+    },
+    {
+      "name": "price-diary-reject-{\"quotes\":\"A | G1 | 2026-11-01 | S | 1 | 0\"}",
+      "passed": true
+    },
+    {
+      "name": "price-diary-reject-{\"quotes\":\"A | G1 | 2026-11-01 | S | 1 | 1\\nB | G1 | 2026-11-01 | S | 2 | 1\"}",
+      "passed": true
+    },
+    {
+      "name": "price-diary-reject-{\"goods\":\"G0 | سلعة | كجم\\nG1 | سلعة | كجم\\nG2 | سلعة | كجم\\nG3 | سلعة | كجم\\nG4 | سلعة | كجم\\nG5 | سلعة | كجم\\nG6 | سلعة | كجم\\nG7 | سلعة | كجم\\nG8 | سلعة | كجم\\nG9 | سلعة | كجم\\nG10 | سلعة | كجم\\nG11 | سلعة | كجم\\nG12 | سلعة | كجم\\nG13 | سلعة | كجم\\nG14 | سلعة | كجم\\nG15 | سلعة | كجم\\nG16 | سلعة | كجم\\nG17 | سلعة | كجم\\nG18 | سلعة | كجم\\nG19 | سلعة | كجم\\nG20 | سلعة | كجم\"}",
       "passed": true
     }
   ]
