@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 14271,
-  "passed": 14271,
+  "tests": 14381,
+  "passed": 14381,
   "failed": [],
   "results": [
+    {
+      "name": "example-713",
+      "passed": true
+    },
+    {
+      "name": "missing-713",
+      "passed": true
+    },
     {
       "name": "example-949",
       "passed": true
@@ -57089,6 +57097,438 @@
     },
     {
       "name": "care-budget-reject-{\"cap\":\"1.001\"}",
+      "passed": true
+    },
+    {
+      "name": "craft-season-calendar-month-clamp",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-1",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-2",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-3",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-4",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-5",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-6",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-7",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-8",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-9",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-10",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-11",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-12",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-13",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-14",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-15",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-16",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-17",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-18",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-19",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-20",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-21",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-22",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-23",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-24",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-25",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-26",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-27",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-28",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-29",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-30",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-31",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-32",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-33",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-34",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-35",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-36",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-37",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-38",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-39",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-40",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-41",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-42",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-43",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-44",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-45",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-46",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-47",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-48",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-49",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-50",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-51",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-52",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-53",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-54",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-55",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-56",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-57",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-58",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-59",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-60",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-61",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-62",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-63",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-64",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-65",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-66",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-67",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-68",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-69",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-70",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-71",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-72",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-73",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-74",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-75",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-76",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-77",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-78",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-79",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-80",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-81",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-82",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-83",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-84",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-85",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-86",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-87",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-88",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-89",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-90",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-91",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-92",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-93",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-94",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-95",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-96",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-97",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-98",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-99",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-100",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reverse-capacity-101",
+      "passed": true
+    },
+    {
+      "name": "craft-season-blocked-reserve",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reject-{\"capacity\":\"0\"}",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reject-{\"event\":\"2026-11-01\"}",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reject-{\"buffer\":\"31\"}",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reject-{\"blocked\":\"2027-01-28\\n2027-01-28\"}",
+      "passed": true
+    },
+    {
+      "name": "craft-season-reject-{\"stages\":\"A | أول | 10\\nA | آخر | 20\"}",
       "passed": true
     }
   ]
