@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 20040,
-  "passed": 20040,
+  "tests": 20214,
+  "passed": 20214,
   "failed": [],
   "results": [
+    {
+      "name": "example-661",
+      "passed": true
+    },
+    {
+      "name": "missing-661",
+      "passed": true
+    },
     {
       "name": "example-199",
       "passed": true
@@ -80165,6 +80173,694 @@
     },
     {
       "name": "school-health-reject-{\"events\":\"E1 | A | كشف مدرسي | 2026-12-05 | 09:00 | مخطط | وافق | 2026-12-02 | نشرة\"}",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-15",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-16",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-17",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-18",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-19",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-20",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-21",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-22",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-23",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-24",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-25",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-26",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-27",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-28",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-29",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-30",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-31",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-32",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-33",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-34",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-35",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-36",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-37",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-38",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-39",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-40",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-41",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-42",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-43",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-44",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-45",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-46",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-47",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-48",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-49",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-50",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-51",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-52",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-53",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-54",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-55",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-56",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-57",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-58",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-59",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-60",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-61",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-62",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-63",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-64",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-65",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-66",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-67",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-68",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-69",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-70",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-71",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-72",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-73",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-74",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-75",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-76",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-77",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-78",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-79",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-80",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-81",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-82",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-83",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-84",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-85",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-86",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-87",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-88",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-89",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-90",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-91",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-92",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-93",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-94",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-95",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-96",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-97",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-98",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-99",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-100",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-101",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-102",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-103",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-104",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-105",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-106",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-107",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-108",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-109",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-110",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-111",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-112",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-113",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-114",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-115",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-116",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-117",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-118",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-119",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-120",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-121",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-122",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-123",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-124",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-125",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-126",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-127",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-128",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-129",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-130",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-131",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-132",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-133",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-134",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-135",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-136",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-137",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-138",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-139",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-140",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-141",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-142",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-143",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-144",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-145",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-146",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-147",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-148",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-149",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-150",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-151",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-152",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-153",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-154",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-155",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-156",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-157",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-158",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-159",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-160",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-161",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-162",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-163",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-164",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-165",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-166",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-167",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-168",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-169",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-170",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-171",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-172",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-173",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-174",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-175",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-176",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-177",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-178",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-179",
+      "passed": true
+    },
+    {
+      "name": "couple-time-duration-180",
+      "passed": true
+    },
+    {
+      "name": "couple-time-unconfirmed-care",
+      "passed": true
+    },
+    {
+      "name": "couple-time-adjacent-merged",
+      "passed": true
+    },
+    {
+      "name": "couple-time-reject-{\"duration\":\"14\"}",
+      "passed": true
+    },
+    {
+      "name": "couple-time-reject-{\"care\":\"ربما\"}",
+      "passed": true
+    },
+    {
+      "name": "couple-time-reject-{\"slots\":\"A | 7 | 18:00 | 20:00 | أ | أكد\"}",
+      "passed": true
+    },
+    {
+      "name": "couple-time-reject-{\"slots\":\"A | 5 | 20:00 | 18:00 | أ | أكد\"}",
       "passed": true
     }
   ]
