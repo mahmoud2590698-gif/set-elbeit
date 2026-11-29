@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 13660,
-  "passed": 13660,
+  "tests": 13768,
+  "passed": 13768,
   "failed": [],
   "results": [
+    {
+      "name": "example-800",
+      "passed": true
+    },
+    {
+      "name": "missing-800",
+      "passed": true
+    },
     {
       "name": "example-912",
       "passed": true
@@ -54645,6 +54653,430 @@
     },
     {
       "name": "power-register-reject-P | A | B | رسمي حسب إدخالك | 2026-01-01 | مجهول | لا إلغاء مسجل | S,S",
+      "passed": true
+    },
+    {
+      "name": "dhikr-default-unknown-not-zero",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-0",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-1",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-2",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-3",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-4",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-5",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-6",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-7",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-8",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-9",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-10",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-11",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-12",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-13",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-14",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-15",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-16",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-17",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-18",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-19",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-20",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-21",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-22",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-23",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-24",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-25",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-26",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-27",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-28",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-29",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-30",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-31",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-32",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-33",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-34",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-35",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-36",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-37",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-38",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-39",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-40",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-41",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-42",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-43",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-44",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-45",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-46",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-47",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-48",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-49",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-50",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-51",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-52",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-53",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-54",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-55",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-56",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-57",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-58",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-59",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-60",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-61",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-62",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-63",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-64",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-65",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-66",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-67",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-68",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-69",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-70",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-71",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-72",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-73",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-74",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-75",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-76",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-77",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-78",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-79",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-80",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-81",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-82",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-83",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-84",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-85",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-86",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-87",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-88",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-89",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-90",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-91",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-92",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-93",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-94",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-95",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-96",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-97",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-98",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-99",
+      "passed": true
+    },
+    {
+      "name": "dhikr-personal-target-100",
+      "passed": true
+    },
+    {
+      "name": "dhikr-reject-{\"history\":\"2026-12-01 | 1\"}",
+      "passed": true
+    },
+    {
+      "name": "dhikr-reject-{\"history\":\"2026-11-24 | 1\"}",
+      "passed": true
+    },
+    {
+      "name": "dhikr-reject-{\"count\":\"1.5\"}",
+      "passed": true
+    },
+    {
+      "name": "dhikr-reject-{\"goal\":\"0\"}",
       "passed": true
     }
   ]
