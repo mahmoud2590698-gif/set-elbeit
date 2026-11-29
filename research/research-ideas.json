@@ -266,5 +266,16 @@
   ],
   "mapped_extra_id": 1011,
   "note": "r/newborns, 2026-07-20"
+ },
+ {
+  "id": "R27",
+  "language": "en",
+  "problem": "Separated parents with an agreed split of child expenses want a shared, neat record and a clear who-owes-whom total each period; replies: spreadsheet by date, amount and item; monthly net; define what counts as a child expense (read the post and top comments)",
+  "source_url": "https://www.reddit.com/r/Divorce/comments/1malq1x/coparenting_expense_tracking/",
+  "mapped_catalogue_ids": [
+   645
+  ],
+  "mapped_extra_id": 1012,
+  "note": "r/Divorce, 2025-07-27"
  }
 ]
