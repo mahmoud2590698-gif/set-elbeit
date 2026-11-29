@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 13768,
-  "passed": 13768,
+  "tests": 13877,
+  "passed": 13877,
   "failed": [],
   "results": [
+    {
+      "name": "example-931",
+      "passed": true
+    },
+    {
+      "name": "missing-931",
+      "passed": true
+    },
     {
       "name": "example-800",
       "passed": true
@@ -55077,6 +55085,434 @@
     },
     {
       "name": "dhikr-reject-{\"goal\":\"0\"}",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-default",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-0",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-1",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-2",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-3",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-4",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-5",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-6",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-7",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-8",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-9",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-10",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-11",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-12",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-13",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-14",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-15",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-16",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-17",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-18",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-19",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-20",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-21",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-22",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-23",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-24",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-25",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-26",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-27",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-28",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-29",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-30",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-31",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-32",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-33",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-34",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-35",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-36",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-37",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-38",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-39",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-40",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-41",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-42",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-43",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-44",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-45",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-46",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-47",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-48",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-49",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-50",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-51",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-52",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-53",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-54",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-55",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-56",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-57",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-58",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-59",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-60",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-61",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-62",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-63",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-64",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-65",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-66",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-67",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-68",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-69",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-70",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-71",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-72",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-73",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-74",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-75",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-76",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-77",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-78",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-79",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-80",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-81",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-82",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-83",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-84",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-85",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-86",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-87",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-88",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-89",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-90",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-91",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-92",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-93",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-94",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-95",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-96",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-97",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-98",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-99",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-coverage-100",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-reject-C | A | 2026-01-01 | آخر | 100 | 101 | 0",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-reject-C | A | 2026-01-01 | آخر | 100 | 20 | 81",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-reject-C | A | 2026-02-30 | آخر | 1 | 0 | 0",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-reject-C | A | 2026-01-01 | آخر | 0.001 | 0 | 0",
+      "passed": true
+    },
+    {
+      "name": "annual-care-cost-outside-year",
       "passed": true
     }
   ]
