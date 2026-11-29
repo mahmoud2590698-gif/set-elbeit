@@ -1653,4 +1653,9 @@ for(const patch of [{contracts:'C1 | A | 2999'},{payments:'R | C1 | 2026-12-01 |
 
 for(let n=50;n<=150;n++)test('product-photo-brightness-'+n,()=>assert.ok(run(710,{...defaults(710),light:String(n)})[0].includes('سطوع '+n+'٪')));
 for(const patch of [{light:'49'},{light:'151'},{ratio:'دائري'},{photo:'رفع'}])test('product-photo-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(710,{...defaults(710),...patch})));
+
+for(let n=0;n<=95;n++)test('craft-margin-'+n,()=>{const r=run(701,{materials:'أ | 1 | 0',minutes:'0',hour:'0',overhead:'0',margin:String(n),offer:'1'}),price=Math.ceil(10000/(100-n)-1e-7);assert.ok(r.some(v=>v.startsWith('حد السعر')&&v.includes(new Intl.NumberFormat('ar-EG',{minimumFractionDigits:2,maximumFractionDigits:2}).format(price/100))));assert.ok(price*(100-n)+1e-8>=10000);assert.ok(price===0||(price-1)*(100-n)<10000);});
+for(let n=0;n<=100;n++)test('craft-waste-'+n,()=>{const r=run(701,{materials:`أ | 1 | ${n}`,minutes:'0',hour:'0',overhead:'0',margin:'0',offer:'0'});assert.ok(r.some(v=>v.includes('تكلفة القطعة '+new Intl.NumberFormat('ar-EG',{minimumFractionDigits:2,maximumFractionDigits:2}).format((100+n)/100))));});
+for(const patch of [{margin:'96'},{materials:'أ | 1 | 101'},{materials:'أ | 1 | 0\nأ | 2 | 0'},{hour:'0.001'},{minutes:'60001'},{materials:'أ | 0 | 0',minutes:'0',overhead:'0'}])test('craft-price-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(701,{...defaults(701),...patch})));
+test('craft-labor-round',()=>assert.ok(run(701,{...defaults(701),materials:'أ | 1 | 0',minutes:'1',hour:'1',overhead:'0',margin:'0',offer:'0'}).some(v=>v.includes('تكلفة القطعة ١٫٠٢'))));
 console.log(JSON.stringify({tests:results.length,passed:results.filter(r=>r.passed).length,failed:results.filter(r=>!r.passed),results},null,2));if(results.some(r=>!r.passed))process.exitCode=1;

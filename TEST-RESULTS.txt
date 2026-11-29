@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 21878,
-  "passed": 21878,
+  "tests": 22084,
+  "passed": 22084,
   "failed": [],
   "results": [
+    {
+      "name": "example-701",
+      "passed": true
+    },
+    {
+      "name": "missing-701",
+      "passed": true
+    },
     {
       "name": "example-710",
       "passed": true
@@ -87517,6 +87525,822 @@
     },
     {
       "name": "product-photo-reject-{\"photo\":\"رفع\"}",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-0",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-1",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-2",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-3",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-4",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-5",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-6",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-7",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-8",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-9",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-10",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-11",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-12",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-13",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-14",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-15",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-16",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-17",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-18",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-19",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-20",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-21",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-22",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-23",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-24",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-25",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-26",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-27",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-28",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-29",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-30",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-31",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-32",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-33",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-34",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-35",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-36",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-37",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-38",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-39",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-40",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-41",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-42",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-43",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-44",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-45",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-46",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-47",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-48",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-49",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-50",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-51",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-52",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-53",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-54",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-55",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-56",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-57",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-58",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-59",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-60",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-61",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-62",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-63",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-64",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-65",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-66",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-67",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-68",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-69",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-70",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-71",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-72",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-73",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-74",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-75",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-76",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-77",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-78",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-79",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-80",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-81",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-82",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-83",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-84",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-85",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-86",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-87",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-88",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-89",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-90",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-91",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-92",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-93",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-94",
+      "passed": true
+    },
+    {
+      "name": "craft-margin-95",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-0",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-1",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-2",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-3",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-4",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-5",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-6",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-7",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-8",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-9",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-10",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-11",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-12",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-13",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-14",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-15",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-16",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-17",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-18",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-19",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-20",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-21",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-22",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-23",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-24",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-25",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-26",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-27",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-28",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-29",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-30",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-31",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-32",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-33",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-34",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-35",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-36",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-37",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-38",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-39",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-40",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-41",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-42",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-43",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-44",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-45",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-46",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-47",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-48",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-49",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-50",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-51",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-52",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-53",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-54",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-55",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-56",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-57",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-58",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-59",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-60",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-61",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-62",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-63",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-64",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-65",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-66",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-67",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-68",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-69",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-70",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-71",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-72",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-73",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-74",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-75",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-76",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-77",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-78",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-79",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-80",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-81",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-82",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-83",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-84",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-85",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-86",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-87",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-88",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-89",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-90",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-91",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-92",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-93",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-94",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-95",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-96",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-97",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-98",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-99",
+      "passed": true
+    },
+    {
+      "name": "craft-waste-100",
+      "passed": true
+    },
+    {
+      "name": "craft-price-reject-{\"margin\":\"96\"}",
+      "passed": true
+    },
+    {
+      "name": "craft-price-reject-{\"materials\":\"أ | 1 | 101\"}",
+      "passed": true
+    },
+    {
+      "name": "craft-price-reject-{\"materials\":\"أ | 1 | 0\\nأ | 2 | 0\"}",
+      "passed": true
+    },
+    {
+      "name": "craft-price-reject-{\"hour\":\"0.001\"}",
+      "passed": true
+    },
+    {
+      "name": "craft-price-reject-{\"minutes\":\"60001\"}",
+      "passed": true
+    },
+    {
+      "name": "craft-price-reject-{\"materials\":\"أ | 0 | 0\",\"minutes\":\"0\",\"overhead\":\"0\"}",
+      "passed": true
+    },
+    {
+      "name": "craft-labor-round",
       "passed": true
     }
   ]
