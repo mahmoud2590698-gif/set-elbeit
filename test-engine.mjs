@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {roomChecklist,clothingPalette,parseAchievements,activityCandidates,run,number,definitions,makeBedtimeStory,flashPairs,swapMealDays,renewalCalendar,drawSavingsOrder,parseDesigns} from './src/tool-engine.mjs';
+import {parseListTemplates,roomChecklist,clothingPalette,parseAchievements,activityCandidates,run,number,definitions,makeBedtimeStory,flashPairs,swapMealDays,renewalCalendar,drawSavingsOrder,parseDesigns} from './src/tool-engine.mjs';
 const results=[];function test(name,fn){try{fn();results.push({name,passed:true});}catch(e){results.push({name,passed:false,error:e.message});}}
 const defaults=id=>Object.fromEntries(definitions.find(d=>d.id===id).fields.map(([k,,v])=>[k,v]));
 for(const d of definitions){test(`example-${d.id}`,()=>{const out=run(d.id,defaults(d.id));assert.ok(out.length);assert.ok(out.every(v=>typeof v==='string'&&!v.includes('NaN')&&!v.includes('Infinity')));});test(`missing-${d.id}`,()=>assert.throws(()=>run(d.id,{})));}
@@ -1758,4 +1758,8 @@ for(const patch of [{items:'I | E1 | أ | 1 | 1 | مطلوب | 1'},{items:'I | E
 for(let n=1;n<=100;n++)test('fuel-trip-distance-'+n,()=>{const r=run(111,{...defaults(111),distance:String(n),trip:'ذهاب وعودة',consumption:'10',fuel:'2',parking:'0',wear:'0'});assert.ok(r.some(v=>v.includes('وقود حسابي '+(n/5).toFixed(3)+' لتر')));const f=new Intl.NumberFormat('ar-EG',{minimumFractionDigits:2,maximumFractionDigits:2}).format(n*0.4);assert.ok(r.some(v=>v.includes('تكلفة نقدية مدخلة '+f)));});
 test('fuel-trip-scope-gate',()=>assert.ok(run(111,defaults(111)).some(v=>v.startsWith('Q2:')&&v.includes('غير مقارن'))));
 for(const patch of [{checked:'2026-11-25'},{distance:'0.01'},{consumption:'101'},{trip:'مجهول'},{quotes:'Q | 1 | ربما'}])test('fuel-trip-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(111,{...defaults(111),...patch})));
+
+for(let n=1;n<=100;n++)test('template-factor-'+n,()=>assert.ok(run(88,{...defaults(88),factor:String(n)}).some(v=>v.includes(`دفتر يختاره المستخدم: ${n*2} قطعة`))));
+for(const bad of ['{}','[]','[{"id":"a","name":"أ","items":[]}]','[{"id":"a","name":"أ","items":[{"name":"ب","unit":"قطعة","quantity":-1}]}]','[{"id":"a","name":"أ","items":[{"name":"ب","unit":"قطعة","quantity":1}],"extra":true}]'])test('template-reject-'+bad,()=>assert.throws(()=>parseListTemplates(bad)));
+test('template-round-trip',()=>assert.deepEqual(parseListTemplates(JSON.stringify(parseListTemplates(defaults(88).templates))),parseListTemplates(defaults(88).templates)));
 console.log(JSON.stringify({tests:results.length,passed:results.filter(r=>r.passed).length,failed:results.filter(r=>!r.passed),results},null,2));if(results.some(r=>!r.passed))process.exitCode=1;

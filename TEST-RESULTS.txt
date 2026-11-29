@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 25112,
-  "passed": 25112,
+  "tests": 25220,
+  "passed": 25220,
   "failed": [],
   "results": [
+    {
+      "name": "example-88",
+      "passed": true
+    },
+    {
+      "name": "missing-88",
+      "passed": true
+    },
     {
       "name": "example-111",
       "passed": true
@@ -100453,6 +100461,430 @@
     },
     {
       "name": "fuel-trip-reject-{\"quotes\":\"Q | 1 | ربما\"}",
+      "passed": true
+    },
+    {
+      "name": "template-factor-1",
+      "passed": true
+    },
+    {
+      "name": "template-factor-2",
+      "passed": true
+    },
+    {
+      "name": "template-factor-3",
+      "passed": true
+    },
+    {
+      "name": "template-factor-4",
+      "passed": true
+    },
+    {
+      "name": "template-factor-5",
+      "passed": true
+    },
+    {
+      "name": "template-factor-6",
+      "passed": true
+    },
+    {
+      "name": "template-factor-7",
+      "passed": true
+    },
+    {
+      "name": "template-factor-8",
+      "passed": true
+    },
+    {
+      "name": "template-factor-9",
+      "passed": true
+    },
+    {
+      "name": "template-factor-10",
+      "passed": true
+    },
+    {
+      "name": "template-factor-11",
+      "passed": true
+    },
+    {
+      "name": "template-factor-12",
+      "passed": true
+    },
+    {
+      "name": "template-factor-13",
+      "passed": true
+    },
+    {
+      "name": "template-factor-14",
+      "passed": true
+    },
+    {
+      "name": "template-factor-15",
+      "passed": true
+    },
+    {
+      "name": "template-factor-16",
+      "passed": true
+    },
+    {
+      "name": "template-factor-17",
+      "passed": true
+    },
+    {
+      "name": "template-factor-18",
+      "passed": true
+    },
+    {
+      "name": "template-factor-19",
+      "passed": true
+    },
+    {
+      "name": "template-factor-20",
+      "passed": true
+    },
+    {
+      "name": "template-factor-21",
+      "passed": true
+    },
+    {
+      "name": "template-factor-22",
+      "passed": true
+    },
+    {
+      "name": "template-factor-23",
+      "passed": true
+    },
+    {
+      "name": "template-factor-24",
+      "passed": true
+    },
+    {
+      "name": "template-factor-25",
+      "passed": true
+    },
+    {
+      "name": "template-factor-26",
+      "passed": true
+    },
+    {
+      "name": "template-factor-27",
+      "passed": true
+    },
+    {
+      "name": "template-factor-28",
+      "passed": true
+    },
+    {
+      "name": "template-factor-29",
+      "passed": true
+    },
+    {
+      "name": "template-factor-30",
+      "passed": true
+    },
+    {
+      "name": "template-factor-31",
+      "passed": true
+    },
+    {
+      "name": "template-factor-32",
+      "passed": true
+    },
+    {
+      "name": "template-factor-33",
+      "passed": true
+    },
+    {
+      "name": "template-factor-34",
+      "passed": true
+    },
+    {
+      "name": "template-factor-35",
+      "passed": true
+    },
+    {
+      "name": "template-factor-36",
+      "passed": true
+    },
+    {
+      "name": "template-factor-37",
+      "passed": true
+    },
+    {
+      "name": "template-factor-38",
+      "passed": true
+    },
+    {
+      "name": "template-factor-39",
+      "passed": true
+    },
+    {
+      "name": "template-factor-40",
+      "passed": true
+    },
+    {
+      "name": "template-factor-41",
+      "passed": true
+    },
+    {
+      "name": "template-factor-42",
+      "passed": true
+    },
+    {
+      "name": "template-factor-43",
+      "passed": true
+    },
+    {
+      "name": "template-factor-44",
+      "passed": true
+    },
+    {
+      "name": "template-factor-45",
+      "passed": true
+    },
+    {
+      "name": "template-factor-46",
+      "passed": true
+    },
+    {
+      "name": "template-factor-47",
+      "passed": true
+    },
+    {
+      "name": "template-factor-48",
+      "passed": true
+    },
+    {
+      "name": "template-factor-49",
+      "passed": true
+    },
+    {
+      "name": "template-factor-50",
+      "passed": true
+    },
+    {
+      "name": "template-factor-51",
+      "passed": true
+    },
+    {
+      "name": "template-factor-52",
+      "passed": true
+    },
+    {
+      "name": "template-factor-53",
+      "passed": true
+    },
+    {
+      "name": "template-factor-54",
+      "passed": true
+    },
+    {
+      "name": "template-factor-55",
+      "passed": true
+    },
+    {
+      "name": "template-factor-56",
+      "passed": true
+    },
+    {
+      "name": "template-factor-57",
+      "passed": true
+    },
+    {
+      "name": "template-factor-58",
+      "passed": true
+    },
+    {
+      "name": "template-factor-59",
+      "passed": true
+    },
+    {
+      "name": "template-factor-60",
+      "passed": true
+    },
+    {
+      "name": "template-factor-61",
+      "passed": true
+    },
+    {
+      "name": "template-factor-62",
+      "passed": true
+    },
+    {
+      "name": "template-factor-63",
+      "passed": true
+    },
+    {
+      "name": "template-factor-64",
+      "passed": true
+    },
+    {
+      "name": "template-factor-65",
+      "passed": true
+    },
+    {
+      "name": "template-factor-66",
+      "passed": true
+    },
+    {
+      "name": "template-factor-67",
+      "passed": true
+    },
+    {
+      "name": "template-factor-68",
+      "passed": true
+    },
+    {
+      "name": "template-factor-69",
+      "passed": true
+    },
+    {
+      "name": "template-factor-70",
+      "passed": true
+    },
+    {
+      "name": "template-factor-71",
+      "passed": true
+    },
+    {
+      "name": "template-factor-72",
+      "passed": true
+    },
+    {
+      "name": "template-factor-73",
+      "passed": true
+    },
+    {
+      "name": "template-factor-74",
+      "passed": true
+    },
+    {
+      "name": "template-factor-75",
+      "passed": true
+    },
+    {
+      "name": "template-factor-76",
+      "passed": true
+    },
+    {
+      "name": "template-factor-77",
+      "passed": true
+    },
+    {
+      "name": "template-factor-78",
+      "passed": true
+    },
+    {
+      "name": "template-factor-79",
+      "passed": true
+    },
+    {
+      "name": "template-factor-80",
+      "passed": true
+    },
+    {
+      "name": "template-factor-81",
+      "passed": true
+    },
+    {
+      "name": "template-factor-82",
+      "passed": true
+    },
+    {
+      "name": "template-factor-83",
+      "passed": true
+    },
+    {
+      "name": "template-factor-84",
+      "passed": true
+    },
+    {
+      "name": "template-factor-85",
+      "passed": true
+    },
+    {
+      "name": "template-factor-86",
+      "passed": true
+    },
+    {
+      "name": "template-factor-87",
+      "passed": true
+    },
+    {
+      "name": "template-factor-88",
+      "passed": true
+    },
+    {
+      "name": "template-factor-89",
+      "passed": true
+    },
+    {
+      "name": "template-factor-90",
+      "passed": true
+    },
+    {
+      "name": "template-factor-91",
+      "passed": true
+    },
+    {
+      "name": "template-factor-92",
+      "passed": true
+    },
+    {
+      "name": "template-factor-93",
+      "passed": true
+    },
+    {
+      "name": "template-factor-94",
+      "passed": true
+    },
+    {
+      "name": "template-factor-95",
+      "passed": true
+    },
+    {
+      "name": "template-factor-96",
+      "passed": true
+    },
+    {
+      "name": "template-factor-97",
+      "passed": true
+    },
+    {
+      "name": "template-factor-98",
+      "passed": true
+    },
+    {
+      "name": "template-factor-99",
+      "passed": true
+    },
+    {
+      "name": "template-factor-100",
+      "passed": true
+    },
+    {
+      "name": "template-reject-{}",
+      "passed": true
+    },
+    {
+      "name": "template-reject-[]",
+      "passed": true
+    },
+    {
+      "name": "template-reject-[{\"id\":\"a\",\"name\":\"أ\",\"items\":[]}]",
+      "passed": true
+    },
+    {
+      "name": "template-reject-[{\"id\":\"a\",\"name\":\"أ\",\"items\":[{\"name\":\"ب\",\"unit\":\"قطعة\",\"quantity\":-1}]}]",
+      "passed": true
+    },
+    {
+      "name": "template-reject-[{\"id\":\"a\",\"name\":\"أ\",\"items\":[{\"name\":\"ب\",\"unit\":\"قطعة\",\"quantity\":1}],\"extra\":true}]",
+      "passed": true
+    },
+    {
+      "name": "template-round-trip",
       "passed": true
     }
   ]
