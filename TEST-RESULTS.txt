@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 18015,
-  "passed": 18015,
+  "tests": 18028,
+  "passed": 18028,
   "failed": [],
   "results": [
+    {
+      "name": "example-405",
+      "passed": true
+    },
+    {
+      "name": "missing-405",
+      "passed": true
+    },
     {
       "name": "example-915",
       "passed": true
@@ -72065,6 +72073,50 @@
     },
     {
       "name": "office-wait-reject-{\"logs\":\"A | O1 | S1 | 2026-11-22 | 09:00 | 601 | تمت\"}",
+      "passed": true
+    },
+    {
+      "name": "repair-photo-combinations-نعمنعمنعم",
+      "passed": true
+    },
+    {
+      "name": "repair-photo-combinations-نعمنعملا",
+      "passed": true
+    },
+    {
+      "name": "repair-photo-combinations-نعملانعم",
+      "passed": true
+    },
+    {
+      "name": "repair-photo-combinations-نعملالا",
+      "passed": true
+    },
+    {
+      "name": "repair-photo-combinations-لانعمنعم",
+      "passed": true
+    },
+    {
+      "name": "repair-photo-combinations-لانعملا",
+      "passed": true
+    },
+    {
+      "name": "repair-photo-combinations-لالانعم",
+      "passed": true
+    },
+    {
+      "name": "repair-photo-combinations-لالالا",
+      "passed": true
+    },
+    {
+      "name": "repair-photo-reject-{\"afterDate\":\"2026-11-19\"}",
+      "passed": true
+    },
+    {
+      "name": "repair-photo-reject-{\"beforePhoto\":\"ربما\"}",
+      "passed": true
+    },
+    {
+      "name": "repair-photo-reject-{\"note\":\"\"}",
       "passed": true
     }
   ]
