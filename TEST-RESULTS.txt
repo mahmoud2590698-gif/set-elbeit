@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 16387,
-  "passed": 16387,
+  "tests": 16494,
+  "passed": 16494,
   "failed": [],
   "results": [
+    {
+      "name": "example-97",
+      "passed": true
+    },
+    {
+      "name": "missing-97",
+      "passed": true
+    },
     {
       "name": "example-327",
       "passed": true
@@ -65553,6 +65561,426 @@
     },
     {
       "name": "worker-plan-reject-{\"tasks\":\"A | مهمة | 1 | | لا يوجد\"}",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-0",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-1",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-2",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-3",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-4",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-5",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-6",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-7",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-8",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-9",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-10",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-11",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-12",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-13",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-14",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-15",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-16",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-17",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-18",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-19",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-20",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-21",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-22",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-23",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-24",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-25",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-26",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-27",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-28",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-29",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-30",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-31",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-32",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-33",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-34",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-35",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-36",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-37",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-38",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-39",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-40",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-41",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-42",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-43",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-44",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-45",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-46",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-47",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-48",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-49",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-50",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-51",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-52",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-53",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-54",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-55",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-56",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-57",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-58",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-59",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-60",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-61",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-62",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-63",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-64",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-65",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-66",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-67",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-68",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-69",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-70",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-71",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-72",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-73",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-74",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-75",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-76",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-77",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-78",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-79",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-80",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-81",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-82",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-83",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-84",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-85",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-86",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-87",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-88",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-89",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-90",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-91",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-92",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-93",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-94",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-95",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-96",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-97",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-98",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-99",
+      "passed": true
+    },
+    {
+      "name": "warranty-expiry-days-100",
+      "passed": true
+    },
+    {
+      "name": "warranty-reject-{\"devices\":\"A | جهاز | 2027-01-01 | مجهول | غير متاح\"}",
+      "passed": true
+    },
+    {
+      "name": "warranty-reject-{\"devices\":\"A | جهاز | 2026-01-01 | 2025-01-01 | غير متاح\"}",
+      "passed": true
+    },
+    {
+      "name": "warranty-reject-{\"claims\":\"X | A | 2026-11-01 | لم يرجع | مغلق | 0\"}",
+      "passed": true
+    },
+    {
+      "name": "warranty-reject-{\"claims\":\"X | A | 2026-11-01 | 2026-10-01 | مغلق | 0\"}",
       "passed": true
     }
   ]
