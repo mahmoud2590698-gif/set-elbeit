@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 23700,
-  "passed": 23700,
+  "tests": 23830,
+  "passed": 23830,
   "failed": [],
   "results": [
+    {
+      "name": "example-366",
+      "passed": true
+    },
+    {
+      "name": "missing-366",
+      "passed": true
+    },
     {
       "name": "example-302",
       "passed": true
@@ -94805,6 +94813,518 @@
     },
     {
       "name": "summer-review-gate",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-1",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-2",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-3",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-4",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-5",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-6",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-7",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-8",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-9",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-10",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-11",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-12",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-13",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-14",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-15",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-16",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-17",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-18",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-19",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-20",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-21",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-22",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-23",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-24",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-25",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-26",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-27",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-28",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-29",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-30",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-31",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-32",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-33",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-34",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-35",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-36",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-37",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-38",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-39",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-40",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-41",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-42",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-43",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-44",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-45",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-46",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-47",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-48",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-49",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-50",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-51",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-52",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-53",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-54",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-55",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-56",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-57",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-58",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-59",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-60",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-61",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-62",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-63",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-64",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-65",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-66",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-67",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-68",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-69",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-70",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-71",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-72",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-73",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-74",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-75",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-76",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-77",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-78",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-79",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-80",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-81",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-82",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-83",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-84",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-85",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-86",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-87",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-88",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-89",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-90",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-91",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-92",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-93",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-94",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-95",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-96",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-97",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-98",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-99",
+      "passed": true
+    },
+    {
+      "name": "season-box-capacity-100",
+      "passed": true
+    },
+    {
+      "name": "season-gates-نعم-نعم-نعم-نعم",
+      "passed": true
+    },
+    {
+      "name": "season-gates-نعم-نعم-نعم-لا",
+      "passed": true
+    },
+    {
+      "name": "season-gates-نعم-نعم-لا-نعم",
+      "passed": true
+    },
+    {
+      "name": "season-gates-نعم-نعم-لا-لا",
+      "passed": true
+    },
+    {
+      "name": "season-gates-نعم-لا-نعم-نعم",
+      "passed": true
+    },
+    {
+      "name": "season-gates-نعم-لا-نعم-لا",
+      "passed": true
+    },
+    {
+      "name": "season-gates-نعم-لا-لا-نعم",
+      "passed": true
+    },
+    {
+      "name": "season-gates-نعم-لا-لا-لا",
+      "passed": true
+    },
+    {
+      "name": "season-gates-نعم-مجهول-نعم-نعم",
+      "passed": true
+    },
+    {
+      "name": "season-gates-نعم-مجهول-نعم-لا",
+      "passed": true
+    },
+    {
+      "name": "season-gates-نعم-مجهول-لا-نعم",
+      "passed": true
+    },
+    {
+      "name": "season-gates-نعم-مجهول-لا-لا",
+      "passed": true
+    },
+    {
+      "name": "season-gates-لا-نعم-نعم-نعم",
+      "passed": true
+    },
+    {
+      "name": "season-gates-لا-نعم-نعم-لا",
+      "passed": true
+    },
+    {
+      "name": "season-gates-لا-نعم-لا-نعم",
+      "passed": true
+    },
+    {
+      "name": "season-gates-لا-نعم-لا-لا",
+      "passed": true
+    },
+    {
+      "name": "season-gates-لا-لا-نعم-نعم",
+      "passed": true
+    },
+    {
+      "name": "season-gates-لا-لا-نعم-لا",
+      "passed": true
+    },
+    {
+      "name": "season-gates-لا-لا-لا-نعم",
+      "passed": true
+    },
+    {
+      "name": "season-gates-لا-لا-لا-لا",
+      "passed": true
+    },
+    {
+      "name": "season-gates-لا-مجهول-نعم-نعم",
+      "passed": true
+    },
+    {
+      "name": "season-gates-لا-مجهول-نعم-لا",
+      "passed": true
+    },
+    {
+      "name": "season-gates-لا-مجهول-لا-نعم",
+      "passed": true
+    },
+    {
+      "name": "season-gates-لا-مجهول-لا-لا",
+      "passed": true
+    },
+    {
+      "name": "season-best-fit",
+      "passed": true
+    },
+    {
+      "name": "season-reject-{\"season\":\"ربيع\"}",
+      "passed": true
+    },
+    {
+      "name": "season-reject-{\"boxes\":\"B | 1001 | نعم\"}",
+      "passed": true
+    },
+    {
+      "name": "season-reject-{\"garments\":\"G | أ | صيف | 1 | نعم | ربما | لا | نعم\"}",
       "passed": true
     }
   ]
