@@ -342,5 +342,14 @@
   "mapped_catalogue_ids": [],
   "mapped_extra_id": 1019,
   "note": "r/SaudiForSaudis, 2025-08-07"
+ },
+ {
+  "id": "R35",
+  "language": "ar",
+  "problem": "A person asks where families buy monthly household supplies (cooperative society, hypermarkets, wholesale stores, online) and replies say they split items across shops by price and buy cleaning items and kitchen rolls in bulk to save over months (post plus 10 top comments of 15 reported)",
+  "source_url": "https://www.reddit.com/r/Emiratis/comments/168wqkv/%D8%A3%D8%BA%D8%B1%D8%A7%D8%B6_%D8%A7%D9%84%D8%A8%D9%8A%D8%AA_%D8%A7%D9%84%D8%B4%D9%87%D8%B1%D9%8A%D8%A9/",
+  "mapped_catalogue_ids": [],
+  "mapped_extra_id": 1020,
+  "note": "r/Emiratis, 2023-09-03"
  }
 ]
