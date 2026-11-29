@@ -124,5 +124,39 @@
       242
     ],
     "note": "r/askegypt, 2024-10-15"
+  },
+  {
+    "id": "R13",
+    "language": "ar",
+    "problem": "أم عاملة بوقت ضيق تشتكي أن أكل الغدا صار بطاطس ومكرونة فقط؛ ردود: أكلات سريعة متنوعة ومجمدات جاهزة (قرأت الموضوع وأعلى ردوده)",
+    "source_url": "https://www.reddit.com/r/Saudicook/comments/1xgd28n/%D8%A7%D9%8A%D8%B4_%D8%AA%D8%A3%D9%83%D9%84%D9%88%D9%86_%D8%B9%D9%8A%D8%A7%D9%84%D9%83%D9%85/",
+    "mapped_catalogue_ids": [
+      14,
+      13,
+      4
+    ],
+    "note": "r/Saudicook, 2026-10-26"
+  },
+  {
+    "id": "R14",
+    "language": "ar",
+    "problem": "أم لأكثر من طفلين تسأل كيف تتعامل مع اختلاف أذواقهم؛ ردود: قائمة ثابتة من الأكلات التي يحبها الجميع (قرأت بداية الموضوع وثلاثة ردود)",
+    "source_url": "https://www.reddit.com/r/momsofsaudi/comments/1xa3vzj/%D9%83%D9%8A%D9%81_%D8%AA%D8%B3%D9%88%D9%88%D9%86_%D9%85%D8%B9_%D8%AA%D9%86%D9%88%D8%B9_%D8%A7%D9%84%D8%A7%D8%B0%D9%88%D8%A7%D9%82/",
+    "mapped_catalogue_ids": [
+      15,
+      4
+    ],
+    "note": "r/momsofsaudi, 2026-10-19"
+  },
+  {
+    "id": "R15",
+    "language": "ar",
+    "problem": "طالب ثانوي يشكو أن سعر درس الرياضيات يبدأ من 600 جنيه تقريبًا بأربع حصص أسبوعيًا؛ ردود: حصتان أرخص وأقل إرهاقًا (قرأت الموضوع وستة ردود)",
+    "source_url": "https://www.reddit.com/r/EgyStudents/comments/1ucayfe/%D8%B7%D8%A8%D9%8A%D8%B9%D9%8A_%D8%A7%D9%84%D9%88%D8%B6%D8%B9_%D8%AF%D9%87/",
+    "mapped_catalogue_ids": [
+      241,
+      245
+    ],
+    "note": "r/EgyStudents, 2026-06-22"
   }
 ]
