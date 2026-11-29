@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 16818,
-  "passed": 16818,
+  "tests": 16916,
+  "passed": 16916,
   "failed": [],
   "results": [
+    {
+      "name": "example-927",
+      "passed": true
+    },
+    {
+      "name": "missing-927",
+      "passed": true
+    },
     {
       "name": "example-131",
       "passed": true
@@ -67277,6 +67285,390 @@
     },
     {
       "name": "priority-filter-reject-{\"target\":\"1.001\"}",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-0",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-1",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-2",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-3",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-4",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-5",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-6",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-7",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-8",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-9",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-10",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-11",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-12",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-13",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-14",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-15",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-16",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-17",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-18",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-19",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-20",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-21",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-22",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-23",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-24",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-25",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-26",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-27",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-28",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-29",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-30",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-31",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-32",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-33",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-34",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-35",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-36",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-37",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-38",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-39",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-40",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-41",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-42",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-43",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-44",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-45",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-46",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-47",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-48",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-49",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-50",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-51",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-52",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-53",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-54",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-55",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-56",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-57",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-58",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-59",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-60",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-61",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-62",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-63",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-64",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-65",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-66",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-67",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-68",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-69",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-70",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-71",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-72",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-73",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-74",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-75",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-76",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-77",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-78",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-79",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-80",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-81",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-82",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-83",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-84",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-85",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-86",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-87",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-88",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-89",
+      "passed": true
+    },
+    {
+      "name": "lab-price-age-90",
+      "passed": true
+    },
+    {
+      "name": "lab-price-incomplete-not-cheapest",
+      "passed": true
+    },
+    {
+      "name": "lab-price-reject-{\"codes\":\"T1\\nT1\"}",
+      "passed": true
+    },
+    {
+      "name": "lab-price-reject-{\"offers\":\"A | 2026-12-02 | 1 | 0 | T1 | نعم\"}",
+      "passed": true
+    },
+    {
+      "name": "lab-price-reject-{\"offers\":\"A | 2026-12-01 | 1 | 0 | T1,T1 | نعم\"}",
+      "passed": true
+    },
+    {
+      "name": "lab-price-reject-{\"maxage\":\"91\"}",
       "passed": true
     }
   ]
