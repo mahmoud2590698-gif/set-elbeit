@@ -3,10 +3,90 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 27513,
-  "passed": 27513,
+  "tests": 27584,
+  "passed": 27584,
   "failed": [],
   "results": [
+    {
+      "name": "example-267",
+      "passed": true
+    },
+    {
+      "name": "missing-267",
+      "passed": true
+    },
+    {
+      "name": "example-337",
+      "passed": true
+    },
+    {
+      "name": "missing-337",
+      "passed": true
+    },
+    {
+      "name": "example-12",
+      "passed": true
+    },
+    {
+      "name": "missing-12",
+      "passed": true
+    },
+    {
+      "name": "example-16",
+      "passed": true
+    },
+    {
+      "name": "missing-16",
+      "passed": true
+    },
+    {
+      "name": "example-17",
+      "passed": true
+    },
+    {
+      "name": "missing-17",
+      "passed": true
+    },
+    {
+      "name": "example-72",
+      "passed": true
+    },
+    {
+      "name": "missing-72",
+      "passed": true
+    },
+    {
+      "name": "example-220",
+      "passed": true
+    },
+    {
+      "name": "missing-220",
+      "passed": true
+    },
+    {
+      "name": "example-241",
+      "passed": true
+    },
+    {
+      "name": "missing-241",
+      "passed": true
+    },
+    {
+      "name": "example-243",
+      "passed": true
+    },
+    {
+      "name": "missing-243",
+      "passed": true
+    },
+    {
+      "name": "example-229",
+      "passed": true
+    },
+    {
+      "name": "missing-229",
+      "passed": true
+    },
     {
       "name": "example-219",
       "passed": true
@@ -110057,6 +110137,210 @@
     },
     {
       "name": "hs-244-no-decision",
+      "passed": true
+    },
+    {
+      "name": "hs-267-chair-rotates",
+      "passed": true
+    },
+    {
+      "name": "hs-267-no-task",
+      "passed": true
+    },
+    {
+      "name": "hs-267-all-have",
+      "passed": true
+    },
+    {
+      "name": "hs-267-unknown-member",
+      "passed": true
+    },
+    {
+      "name": "hs-267-one-member",
+      "passed": true
+    },
+    {
+      "name": "hs-337-top",
+      "passed": true
+    },
+    {
+      "name": "hs-337-thanked",
+      "passed": true
+    },
+    {
+      "name": "hs-337-sum",
+      "passed": true
+    },
+    {
+      "name": "hs-337-bad-flag",
+      "passed": true
+    },
+    {
+      "name": "hs-337-bad-min",
+      "passed": true
+    },
+    {
+      "name": "hs-12-off",
+      "passed": true
+    },
+    {
+      "name": "hs-12-skill-limit",
+      "passed": true
+    },
+    {
+      "name": "hs-12-no-consecutive",
+      "passed": true
+    },
+    {
+      "name": "hs-12-note",
+      "passed": true
+    },
+    {
+      "name": "hs-12-none-ok",
+      "passed": true
+    },
+    {
+      "name": "hs-12-one-dish",
+      "passed": true
+    },
+    {
+      "name": "hs-16-next",
+      "passed": true
+    },
+    {
+      "name": "hs-16-wrap",
+      "passed": true
+    },
+    {
+      "name": "hs-16-one-form",
+      "passed": true
+    },
+    {
+      "name": "hs-16-unknown-last",
+      "passed": true
+    },
+    {
+      "name": "hs-16-dup-form",
+      "passed": true
+    },
+    {
+      "name": "hs-17-pantry",
+      "passed": true
+    },
+    {
+      "name": "hs-17-time",
+      "passed": true
+    },
+    {
+      "name": "hs-17-max4",
+      "passed": true
+    },
+    {
+      "name": "hs-17-none",
+      "passed": true
+    },
+    {
+      "name": "hs-17-shortfall",
+      "passed": true
+    },
+    {
+      "name": "hs-72-avail",
+      "passed": true
+    },
+    {
+      "name": "hs-72-cover",
+      "passed": true
+    },
+    {
+      "name": "hs-72-time-limit",
+      "passed": true
+    },
+    {
+      "name": "hs-72-missing",
+      "passed": true
+    },
+    {
+      "name": "hs-72-tidy-over",
+      "passed": true
+    },
+    {
+      "name": "hs-220-avg",
+      "passed": true
+    },
+    {
+      "name": "hs-220-early",
+      "passed": true
+    },
+    {
+      "name": "hs-220-last-note",
+      "passed": true
+    },
+    {
+      "name": "hs-220-no-trips",
+      "passed": true
+    },
+    {
+      "name": "hs-220-bad-time",
+      "passed": true
+    },
+    {
+      "name": "hs-241-totals",
+      "passed": true
+    },
+    {
+      "name": "hs-241-income",
+      "passed": true
+    },
+    {
+      "name": "hs-241-no-income",
+      "passed": true
+    },
+    {
+      "name": "hs-241-bad-months",
+      "passed": true
+    },
+    {
+      "name": "hs-241-neg-price",
+      "passed": true
+    },
+    {
+      "name": "hs-243-avg",
+      "passed": true
+    },
+    {
+      "name": "hs-243-order",
+      "passed": true
+    },
+    {
+      "name": "hs-243-few",
+      "passed": true
+    },
+    {
+      "name": "hs-243-bad-score",
+      "passed": true
+    },
+    {
+      "name": "hs-243-no-verdict",
+      "passed": true
+    },
+    {
+      "name": "hs-229-total",
+      "passed": true
+    },
+    {
+      "name": "hs-229-over",
+      "passed": true
+    },
+    {
+      "name": "hs-229-rotate",
+      "passed": true
+    },
+    {
+      "name": "hs-229-few-items",
+      "passed": true
+    },
+    {
+      "name": "hs-229-dup",
       "passed": true
     }
   ]
