@@ -1832,4 +1832,8 @@ for(const patch of [{events:'E | A | 2026-12-01 | هم | مناسبة | نعم |
 for(let n=1;n<=100;n++)test('birth-favors-pack-round-'+n,()=>{const packs=Math.ceil(Math.max(0,n-10)/20),r=run(618,{...defaults(618),guests:String(n),reserve:'0',contents:'B | كيس | 1 | 10 | 20 | 100'});assert.ok(r.some(v=>v.startsWith('B /')&&v.includes('شراء مقترح '+packs+'عبوة')&&v.includes('فائض بعد التجميع '+(10+packs*20-n))));});
 test('birth-favors-no-fractional-worker-pooling',()=>assert.ok(run(618,{...defaults(618),guests:'1',reserve:'0',assembly:'2',people:'A | أ | 1\nB | ب | 1'}).some(v=>v.includes('غير موزع 1'))));
 for(const patch of [{guests:'0',reserve:'0'},{assembly:'0'},{contents:'B | كيس | 1 | 0 | 0 | 10'},{people:'A | أ | 1.5'}])test('birth-favors-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(618,{...defaults(618),...patch})));
+
+for(let n=1;n<=100;n++)test('new-mother-visitor-cap-'+n,()=>{const r=run(615,{...defaults(615),maxguests:String(n),visitors:'V1 | أ | 2 | 15:00 | 16:00 | نعم\nV2 | ب | 2 | 15:30 | 16:30 | نعم'});assert.equal(r.some(v=>v.startsWith('تجاوز حدك')),n<4);assert.ok(r.some(v=>v.includes('ذروة 4زائر')));});
+test('new-mother-touching-visits',()=>assert.ok(run(615,{...defaults(615),maxguests:'2',visitors:'V1 | أ | 2 | 15:00 | 16:00 | نعم\nV2 | ب | 2 | 16:00 | 17:00 | نعم'}).some(v=>v.includes('ذروة 2زائر'))));
+for(const patch of [{visitdate:'2026-11-23'},{visitors:'V | أ | 1 | 16:00 | 15:00 | نعم'},{maxguests:'0'}])test('new-mother-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(615,{...defaults(615),...patch})));
 console.log(JSON.stringify({tests:results.length,passed:results.filter(r=>r.passed).length,failed:results.filter(r=>!r.passed),results},null,2));if(results.some(r=>!r.passed))process.exitCode=1;

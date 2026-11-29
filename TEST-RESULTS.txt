@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 26897,
-  "passed": 26897,
+  "tests": 27003,
+  "passed": 27003,
   "failed": [],
   "results": [
+    {
+      "name": "example-615",
+      "passed": true
+    },
+    {
+      "name": "missing-615",
+      "passed": true
+    },
     {
       "name": "example-618",
       "passed": true
@@ -107593,6 +107601,422 @@
     },
     {
       "name": "birth-favors-reject-{\"people\":\"A | أ | 1.5\"}",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-1",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-2",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-3",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-4",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-5",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-6",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-7",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-8",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-9",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-10",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-11",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-12",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-13",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-14",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-15",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-16",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-17",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-18",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-19",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-20",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-21",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-22",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-23",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-24",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-25",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-26",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-27",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-28",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-29",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-30",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-31",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-32",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-33",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-34",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-35",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-36",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-37",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-38",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-39",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-40",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-41",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-42",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-43",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-44",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-45",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-46",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-47",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-48",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-49",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-50",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-51",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-52",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-53",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-54",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-55",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-56",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-57",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-58",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-59",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-60",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-61",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-62",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-63",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-64",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-65",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-66",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-67",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-68",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-69",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-70",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-71",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-72",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-73",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-74",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-75",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-76",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-77",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-78",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-79",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-80",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-81",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-82",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-83",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-84",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-85",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-86",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-87",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-88",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-89",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-90",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-91",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-92",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-93",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-94",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-95",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-96",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-97",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-98",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-99",
+      "passed": true
+    },
+    {
+      "name": "new-mother-visitor-cap-100",
+      "passed": true
+    },
+    {
+      "name": "new-mother-touching-visits",
+      "passed": true
+    },
+    {
+      "name": "new-mother-reject-{\"visitdate\":\"2026-11-23\"}",
+      "passed": true
+    },
+    {
+      "name": "new-mother-reject-{\"visitors\":\"V | أ | 1 | 16:00 | 15:00 | نعم\"}",
+      "passed": true
+    },
+    {
+      "name": "new-mother-reject-{\"maxguests\":\"0\"}",
       "passed": true
     }
   ]
