@@ -3,10 +3,26 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 10381,
-  "passed": 10381,
+  "tests": 10548,
+  "passed": 10548,
   "failed": [],
   "results": [
+    {
+      "name": "example-767",
+      "passed": true
+    },
+    {
+      "name": "missing-767",
+      "passed": true
+    },
+    {
+      "name": "example-763",
+      "passed": true
+    },
+    {
+      "name": "missing-763",
+      "passed": true
+    },
     {
       "name": "example-763",
       "passed": true
@@ -41529,6 +41545,658 @@
     },
     {
       "name": "charity-partial-cent-100",
+      "passed": true
+    },
+    {
+      "name": "charity-monthly-no-drift-pause",
+      "passed": true
+    },
+    {
+      "name": "charity-reject-{\"months\":\"25\"}",
+      "passed": true
+    },
+    {
+      "name": "charity-reject-{\"payments\":\"E | A | 2026-10 | 2026-11-01 | 1 | إثبات\"}",
+      "passed": true
+    },
+    {
+      "name": "charity-reject-{\"payments\":\"E | A | 2026-08 | 2026-08-31 | 101 | إثبات\"}",
+      "passed": true
+    },
+    {
+      "name": "charity-reject-{\"payments\":\"E | A | 2026-08 | 2026-11-24 | 1 | إثبات\"}",
+      "passed": true
+    },
+    {
+      "name": "charity-reject-{\"pauses\":\"A | 2026-10-01 | 2026-10-31\\nA | 2026-10-15 | 2026-11-01\"}",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-1",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-2",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-3",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-4",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-5",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-6",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-7",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-8",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-9",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-10",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-11",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-12",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-13",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-14",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-15",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-16",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-17",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-18",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-19",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-20",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-21",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-22",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-23",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-24",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-25",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-26",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-27",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-28",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-29",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-30",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-31",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-32",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-33",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-34",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-35",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-36",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-37",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-38",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-39",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-40",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-41",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-42",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-43",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-44",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-45",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-46",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-47",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-48",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-49",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-50",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-51",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-52",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-53",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-54",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-55",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-56",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-57",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-58",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-59",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-60",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-61",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-62",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-63",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-64",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-65",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-66",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-67",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-68",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-69",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-70",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-71",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-72",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-73",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-74",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-75",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-76",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-77",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-78",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-79",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-80",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-81",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-82",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-83",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-84",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-85",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-86",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-87",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-88",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-89",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-90",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-91",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-92",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-93",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-94",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-95",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-96",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-97",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-98",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-99",
+      "passed": true
+    },
+    {
+      "name": "charity-partial-cent-100",
+      "passed": true
+    },
+    {
+      "name": "fasting-counter-intent-not-complete",
+      "passed": true
+    },
+    {
+      "name": "fasting-counter-reject-{\"days\":\"E | A | 2026-11-24 | تم\"}",
+      "passed": true
+    },
+    {
+      "name": "fasting-counter-reject-{\"days\":\"E | A | 2026-11-01 | تم\\nF | B | 2026-11-01 | تم\"}",
+      "passed": true
+    },
+    {
+      "name": "fasting-counter-reject-{\"days\":\"E | A | 2026-11-01 | تم\\nF | A | 2026-11-01 | نية فقط\"}",
+      "passed": true
+    },
+    {
+      "name": "fasting-counter-reject-{\"targets\":\"A | أ | 0\",\"days\":\"E | A | 2026-11-01 | تم\"}",
+      "passed": true
+    },
+    {
+      "name": "fasting-counter-reject-{\"days\":\"E | C | 2026-11-01 | تم\"}",
+      "passed": true
+    },
+    {
+      "name": "fasting-counter-independent-0",
+      "passed": true
+    },
+    {
+      "name": "fasting-counter-independent-1",
+      "passed": true
+    },
+    {
+      "name": "fasting-counter-independent-2",
+      "passed": true
+    },
+    {
+      "name": "fasting-counter-independent-3",
+      "passed": true
+    },
+    {
+      "name": "fasting-counter-independent-4",
+      "passed": true
+    },
+    {
+      "name": "fasting-counter-independent-5",
+      "passed": true
+    },
+    {
+      "name": "fasting-counter-independent-6",
+      "passed": true
+    },
+    {
+      "name": "fasting-counter-independent-7",
+      "passed": true
+    },
+    {
+      "name": "fasting-counter-independent-8",
+      "passed": true
+    },
+    {
+      "name": "fasting-counter-independent-9",
+      "passed": true
+    },
+    {
+      "name": "fasting-counter-independent-10",
+      "passed": true
+    },
+    {
+      "name": "fasting-counter-independent-11",
+      "passed": true
+    },
+    {
+      "name": "fasting-counter-independent-12",
+      "passed": true
+    },
+    {
+      "name": "fasting-counter-independent-13",
+      "passed": true
+    },
+    {
+      "name": "fasting-counter-independent-14",
+      "passed": true
+    },
+    {
+      "name": "fasting-counter-independent-15",
+      "passed": true
+    },
+    {
+      "name": "fasting-counter-independent-16",
+      "passed": true
+    },
+    {
+      "name": "fasting-counter-independent-17",
+      "passed": true
+    },
+    {
+      "name": "fasting-counter-independent-18",
+      "passed": true
+    },
+    {
+      "name": "fasting-counter-independent-19",
+      "passed": true
+    },
+    {
+      "name": "fasting-counter-independent-20",
+      "passed": true
+    },
+    {
+      "name": "fasting-counter-independent-21",
+      "passed": true
+    },
+    {
+      "name": "fasting-counter-independent-22",
+      "passed": true
+    },
+    {
+      "name": "fasting-counter-independent-23",
+      "passed": true
+    },
+    {
+      "name": "fasting-counter-independent-24",
+      "passed": true
+    },
+    {
+      "name": "fasting-counter-independent-25",
+      "passed": true
+    },
+    {
+      "name": "fasting-counter-independent-26",
+      "passed": true
+    },
+    {
+      "name": "fasting-counter-independent-27",
+      "passed": true
+    },
+    {
+      "name": "fasting-counter-independent-28",
+      "passed": true
+    },
+    {
+      "name": "fasting-counter-independent-29",
+      "passed": true
+    },
+    {
+      "name": "fasting-counter-independent-30",
+      "passed": true
+    },
+    {
+      "name": "fasting-counter-independent-31",
+      "passed": true
+    },
+    {
+      "name": "fasting-counter-independent-32",
+      "passed": true
+    },
+    {
+      "name": "fasting-counter-independent-33",
+      "passed": true
+    },
+    {
+      "name": "fasting-counter-independent-34",
+      "passed": true
+    },
+    {
+      "name": "fasting-counter-independent-35",
+      "passed": true
+    },
+    {
+      "name": "fasting-counter-independent-36",
+      "passed": true
+    },
+    {
+      "name": "fasting-counter-independent-37",
+      "passed": true
+    },
+    {
+      "name": "fasting-counter-independent-38",
+      "passed": true
+    },
+    {
+      "name": "fasting-counter-independent-39",
+      "passed": true
+    },
+    {
+      "name": "fasting-counter-independent-40",
+      "passed": true
+    },
+    {
+      "name": "fasting-counter-independent-41",
+      "passed": true
+    },
+    {
+      "name": "fasting-counter-independent-42",
+      "passed": true
+    },
+    {
+      "name": "fasting-counter-independent-43",
+      "passed": true
+    },
+    {
+      "name": "fasting-counter-independent-44",
+      "passed": true
+    },
+    {
+      "name": "fasting-counter-independent-45",
+      "passed": true
+    },
+    {
+      "name": "fasting-counter-independent-46",
+      "passed": true
+    },
+    {
+      "name": "fasting-counter-independent-47",
+      "passed": true
+    },
+    {
+      "name": "fasting-counter-independent-48",
+      "passed": true
+    },
+    {
+      "name": "fasting-counter-independent-49",
+      "passed": true
+    },
+    {
+      "name": "fasting-counter-independent-50",
       "passed": true
     }
   ]
