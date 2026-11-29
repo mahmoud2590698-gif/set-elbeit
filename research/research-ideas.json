@@ -255,5 +255,16 @@
   ],
   "mapped_extra_id": 1010,
   "note": "r/AgingParents, 2024-05-24"
+ },
+ {
+  "id": "R26",
+  "language": "en",
+  "problem": "New parents compare alternating feeds with fixed night shifts so each gets a long unbroken sleep; replies: one on duty until a set hour then switch, earplugs, separate rooms (read the post and top comments)",
+  "source_url": "https://www.reddit.com/r/newborns/comments/1v1h7rj/alternating_night_feeds_vs_6_hour_shifts/",
+  "mapped_catalogue_ids": [
+   493
+  ],
+  "mapped_extra_id": 1011,
+  "note": "r/newborns, 2026-07-20"
  }
 ]
