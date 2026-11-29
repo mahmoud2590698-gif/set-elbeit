@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 13877,
-  "passed": 13877,
+  "tests": 13985,
+  "passed": 13985,
   "failed": [],
   "results": [
+    {
+      "name": "example-938",
+      "passed": true
+    },
+    {
+      "name": "missing-938",
+      "passed": true
+    },
     {
       "name": "example-931",
       "passed": true
@@ -55513,6 +55521,430 @@
     },
     {
       "name": "annual-care-cost-outside-year",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-default-consent-breaks",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-0",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-1",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-2",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-3",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-4",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-5",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-6",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-7",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-8",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-9",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-10",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-11",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-12",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-13",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-14",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-15",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-16",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-17",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-18",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-19",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-20",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-21",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-22",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-23",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-24",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-25",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-26",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-27",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-28",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-29",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-30",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-31",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-32",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-33",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-34",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-35",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-36",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-37",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-38",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-39",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-40",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-41",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-42",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-43",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-44",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-45",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-46",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-47",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-48",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-49",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-50",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-51",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-52",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-53",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-54",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-55",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-56",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-57",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-58",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-59",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-60",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-61",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-62",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-63",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-64",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-65",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-66",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-67",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-68",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-69",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-70",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-71",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-72",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-73",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-74",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-75",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-76",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-77",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-78",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-79",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-80",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-81",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-82",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-83",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-84",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-85",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-86",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-87",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-88",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-89",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-90",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-91",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-92",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-93",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-94",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-95",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-96",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-97",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-98",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-99",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-minute-cap-100",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-reject-{\"window\":\"18:00 | 16:00\"}",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-reject-{\"requests\":\"A | 16:00 | 18:00 | 0 | وافق المريض لهذه المجموعة\"}",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-reject-{\"requests\":\"A | 24:00 | 18:00 | 1 | لم يوافق\"}",
+      "passed": true
+    },
+    {
+      "name": "patient-visits-reject-{\"gap\":\"121\"}",
       "passed": true
     }
   ]
