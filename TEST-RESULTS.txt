@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 26440,
-  "passed": 26440,
+  "tests": 26577,
+  "passed": 26577,
   "failed": [],
   "results": [
+    {
+      "name": "example-608",
+      "passed": true
+    },
+    {
+      "name": "missing-608",
+      "passed": true
+    },
     {
       "name": "example-631",
       "passed": true
@@ -105765,6 +105773,546 @@
     },
     {
       "name": "venue-review-reject-{\"checks\":\"A | C | نعم | 2026-11-20 | مرجع\\nA | C | لا | 2026-11-20 | آخر\"}",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-1",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-2",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-3",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-4",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-5",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-6",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-7",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-8",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-9",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-10",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-11",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-12",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-13",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-14",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-15",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-16",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-17",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-18",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-19",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-20",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-21",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-22",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-23",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-24",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-25",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-26",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-27",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-28",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-29",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-30",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-31",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-32",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-33",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-34",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-35",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-36",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-37",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-38",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-39",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-40",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-41",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-42",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-43",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-44",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-45",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-46",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-47",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-48",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-49",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-50",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-51",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-52",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-53",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-54",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-55",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-56",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-57",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-58",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-59",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-60",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-61",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-62",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-63",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-64",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-65",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-66",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-67",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-68",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-69",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-70",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-71",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-72",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-73",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-74",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-75",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-76",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-77",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-78",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-79",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-80",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-81",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-82",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-83",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-84",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-85",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-86",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-87",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-88",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-89",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-90",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-91",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-92",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-93",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-94",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-95",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-96",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-97",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-98",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-99",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-return-budget-100",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-unaccepted-excluded",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-reject-{\"end\":\"09:00\"}",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-reject-{\"legs\":\"بيت | A | 10 | 1\"}",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-reject-{\"visits\":\"بيت | قريب | 5 | 30 | 10:00 | 15:00 | نعم\"}",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-reject-{\"visits\":\"A | قريب | 5 | 30 | 10:00 | 10:00 | نعم\"}",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-independent-oracle-1",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-independent-oracle-2",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-independent-oracle-3",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-independent-oracle-4",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-independent-oracle-5",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-independent-oracle-6",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-independent-oracle-7",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-independent-oracle-8",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-independent-oracle-9",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-independent-oracle-10",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-independent-oracle-11",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-independent-oracle-12",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-independent-oracle-13",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-independent-oracle-14",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-independent-oracle-15",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-independent-oracle-16",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-independent-oracle-17",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-independent-oracle-18",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-independent-oracle-19",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-independent-oracle-20",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-independent-oracle-21",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-independent-oracle-22",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-independent-oracle-23",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-independent-oracle-24",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-independent-oracle-25",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-independent-oracle-26",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-independent-oracle-27",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-independent-oracle-28",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-independent-oracle-29",
+      "passed": true
+    },
+    {
+      "name": "eid-visit-independent-oracle-30",
       "passed": true
     }
   ]
