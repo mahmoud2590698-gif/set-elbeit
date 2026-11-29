@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 16170,
-  "passed": 16170,
+  "tests": 16278,
+  "passed": 16278,
   "failed": [],
   "results": [
+    {
+      "name": "example-603",
+      "passed": true
+    },
+    {
+      "name": "missing-603",
+      "passed": true
+    },
     {
       "name": "example-609",
       "passed": true
@@ -64685,6 +64693,430 @@
     },
     {
       "name": "eid-envelope-bruteforce-3-3-3-20",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-0",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-1",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-2",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-3",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-4",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-5",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-6",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-7",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-8",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-9",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-10",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-11",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-12",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-13",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-14",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-15",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-16",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-17",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-18",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-19",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-20",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-21",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-22",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-23",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-24",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-25",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-26",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-27",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-28",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-29",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-30",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-31",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-32",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-33",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-34",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-35",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-36",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-37",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-38",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-39",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-40",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-41",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-42",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-43",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-44",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-45",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-46",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-47",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-48",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-49",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-50",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-51",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-52",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-53",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-54",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-55",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-56",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-57",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-58",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-59",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-60",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-61",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-62",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-63",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-64",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-65",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-66",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-67",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-68",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-69",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-70",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-71",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-72",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-73",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-74",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-75",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-76",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-77",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-78",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-79",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-80",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-81",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-82",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-83",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-84",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-85",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-86",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-87",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-88",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-89",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-90",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-91",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-92",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-93",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-94",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-95",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-96",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-97",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-98",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-99",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-shortfall-100",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-purchase-month-substitution",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-reject-{\"year\":\"1999\"}",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-reject-{\"events\":\"A | 2026-12-01 | 1 | مخطط | 0 | لا يوجد\"}",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-reject-{\"events\":\"A | 2027-01-01 | 1 | اشتريت | 1 | 2027-01-02\"}",
+      "passed": true
+    },
+    {
+      "name": "year-gifts-reject-{\"events\":\"A | 2027-01-01 | 1 | مخطط | 1 | لا يوجد\"}",
       "passed": true
     }
   ]
