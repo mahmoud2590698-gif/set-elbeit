@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 23830,
-  "passed": 23830,
+  "tests": 23965,
+  "passed": 23965,
   "failed": [],
   "results": [
+    {
+      "name": "example-874",
+      "passed": true
+    },
+    {
+      "name": "missing-874",
+      "passed": true
+    },
     {
       "name": "example-366",
       "passed": true
@@ -95325,6 +95333,538 @@
     },
     {
       "name": "season-reject-{\"garments\":\"G | أ | صيف | 1 | نعم | ربما | لا | نعم\"}",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-0",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-1",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-2",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-3",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-4",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-5",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-6",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-7",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-8",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-9",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-10",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-11",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-12",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-13",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-14",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-15",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-16",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-17",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-18",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-19",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-20",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-21",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-22",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-23",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-24",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-25",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-26",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-27",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-28",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-29",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-30",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-31",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-32",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-33",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-34",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-35",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-36",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-37",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-38",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-39",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-40",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-41",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-42",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-43",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-44",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-45",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-46",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-47",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-48",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-49",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-50",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-51",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-52",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-53",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-54",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-55",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-56",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-57",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-58",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-59",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-60",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-61",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-62",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-63",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-64",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-65",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-66",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-67",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-68",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-69",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-70",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-71",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-72",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-73",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-74",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-75",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-76",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-77",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-78",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-79",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-80",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-81",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-82",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-83",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-84",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-85",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-86",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-87",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-88",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-89",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-90",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-91",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-92",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-93",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-94",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-95",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-96",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-97",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-98",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-99",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-100",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-101",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-102",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-103",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-104",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-105",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-106",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-107",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-108",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-109",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-110",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-111",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-112",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-113",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-114",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-115",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-116",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-117",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-118",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-119",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-120",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-121",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-122",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-123",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-124",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-125",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-126",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-coverage-127",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-reject-{\"sample\":\"http://example.org/a\"}",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-reject-{\"sample\":\"https://u:p@example.org/a\"}",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-reject-{\"sample\":\"https://example.org/a\\nhttps://example.org/a\"}",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-reject-{\"checks\":\"هوية الكاتب | متحقق | https://example.org/item-a | ملاحظة\"}",
+      "passed": true
+    },
+    {
+      "name": "channel-audit-source-required",
       "passed": true
     }
   ]
