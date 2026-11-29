@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 20655,
-  "passed": 20655,
+  "tests": 20763,
+  "passed": 20763,
   "failed": [],
   "results": [
+    {
+      "name": "example-683",
+      "passed": true
+    },
+    {
+      "name": "missing-683",
+      "passed": true
+    },
     {
       "name": "example-892",
       "passed": true
@@ -82625,6 +82633,430 @@
     },
     {
       "name": "absence-reject-{\"duties\":\"D | مهمة | 1 | لم يحدد | أكد\"}",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-1",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-2",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-3",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-4",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-5",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-6",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-7",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-8",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-9",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-10",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-11",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-12",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-13",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-14",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-15",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-16",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-17",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-18",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-19",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-20",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-21",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-22",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-23",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-24",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-25",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-26",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-27",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-28",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-29",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-30",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-31",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-32",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-33",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-34",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-35",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-36",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-37",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-38",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-39",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-40",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-41",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-42",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-43",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-44",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-45",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-46",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-47",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-48",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-49",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-50",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-51",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-52",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-53",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-54",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-55",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-56",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-57",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-58",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-59",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-60",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-61",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-62",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-63",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-64",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-65",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-66",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-67",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-68",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-69",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-70",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-71",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-72",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-73",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-74",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-75",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-76",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-77",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-78",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-79",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-80",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-81",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-82",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-83",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-84",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-85",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-86",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-87",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-88",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-89",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-90",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-91",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-92",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-93",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-94",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-95",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-96",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-97",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-98",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-99",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-whole-order-100",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-cutoff-minute",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-cancelled-free",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-reject-{\"orders\":\"O | 2026-12-04T12:00 | نشط | A:1\"}",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-reject-{\"orders\":\"O | 2026-12-02T12:00 | نشط | A:1,A:2\"}",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-reject-{\"orders\":\"O | 2026-12-02T12:00 | نشط | Z:1\"}",
+      "passed": true
+    },
+    {
+      "name": "weekly-menu-reject-{\"cutoff\":\"2026-02-30T12:00\"}",
       "passed": true
     }
   ]
