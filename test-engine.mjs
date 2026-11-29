@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {run,number,definitions,makeBedtimeStory,flashPairs,swapMealDays,renewalCalendar,drawSavingsOrder,parseDesigns} from './src/tool-engine.mjs';
+import {activityCandidates,run,number,definitions,makeBedtimeStory,flashPairs,swapMealDays,renewalCalendar,drawSavingsOrder,parseDesigns} from './src/tool-engine.mjs';
 const results=[];function test(name,fn){try{fn();results.push({name,passed:true});}catch(e){results.push({name,passed:false,error:e.message});}}
 const defaults=id=>Object.fromEntries(definitions.find(d=>d.id===id).fields.map(([k,,v])=>[k,v]));
 for(const d of definitions){test(`example-${d.id}`,()=>{const out=run(d.id,defaults(d.id));assert.ok(out.length);assert.ok(out.every(v=>typeof v==='string'&&!v.includes('NaN')&&!v.includes('Infinity')));});test(`missing-${d.id}`,()=>assert.throws(()=>run(d.id,{})));}
@@ -1667,4 +1667,8 @@ for(let n=0;n<=100;n++)test('sport-attendance-'+n,()=>{const rows=Array.from({le
 for(let n=0;n<=100;n++)test('sport-progress-'+n,()=>{const r=run(311,{...defaults(311),measures:`S1 | زمن | 2026-11-27 | ${n} | ثانية | أصغر\nS1 | زمن | 2026-11-23 | 50 | ثانية | أصغر`});assert.ok(r.some(v=>v.includes('فرق عددي '+(n-50).toFixed(2))&&v.includes(n<50?'في الاتجاه المختار':n>50?'عكس الاتجاه المختار':'بلا تغير')));});
 for(const patch of [{sessions:'V | S1 | 2026-11-30 | 60 | حضر | 60'},{sessions:'V | S1 | 2026-11-23 | 60 | غاب | 1'},{sessions:'V | S1 | 2026-11-23 | 1441 | حضر | 0'},{measures:'S1 | زمن | 2026-11-23 | 1 | ثانية | أصغر\nS1 | زمن | 2026-11-24 | 2 | دقيقة | أصغر'},{measures:'S1 | زمن | 2026-11-23 | 1 | ثانية | أصغر\nS1 | زمن | 2026-11-23 | 2 | ثانية | أصغر'}])test('sport-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(311,{...defaults(311),...patch})));
 test('sport-no-decisions',()=>assert.ok(run(311,{...defaults(311),sessions:'V | S1 | 2026-11-23 | 60 | قادم | 0'}).some(v=>v.includes('غير معرفة لعدم جلسات محسومة'))));
+
+for(let time=1;time<=240;time++)test('activity-time-'+time,()=>{const r=activityCandidates({...defaults(310),minutes:String(time)}).filter(v=>!v.reasons.length);assert.equal(r.length,Number(time>=10)+Number(time>=15)+Number(time>=20));});
+for(const place of ['طاولة','أرضية','كلاهما'])test('activity-place-'+place,()=>assert.equal(activityCandidates({...defaults(310),place}).filter(r=>!r.reasons.length).length,place==='طاولة'?2:place==='أرضية'?1:3));
+for(const patch of [{minutes:'241'},{place:'خارج'},{activities:'A | أ | 5 | طاولة | نعم | نعم\nA | ب | 5 | طاولة | نعم | نعم'},{activities:'A | أ | 0 | طاولة | نعم | نعم'},{activities:'A | أ | 5 | طاولة | ربما | نعم'}])test('activity-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(310,{...defaults(310),...patch})));
 console.log(JSON.stringify({tests:results.length,passed:results.filter(r=>r.passed).length,failed:results.filter(r=>!r.passed),results},null,2));if(results.some(r=>!r.passed))process.exitCode=1;
