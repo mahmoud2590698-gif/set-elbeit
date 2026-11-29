@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 12784,
-  "passed": 12784,
+  "tests": 12893,
+  "passed": 12893,
   "failed": [],
   "results": [
+    {
+      "name": "example-697",
+      "passed": true
+    },
+    {
+      "name": "missing-697",
+      "passed": true
+    },
     {
       "name": "example-691",
       "passed": true
@@ -51141,6 +51149,434 @@
     },
     {
       "name": "delivery-options-reject-{\"collected\":\"0.001\"}",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-default",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-0",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-1",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-2",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-3",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-4",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-5",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-6",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-7",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-8",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-9",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-10",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-11",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-12",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-13",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-14",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-15",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-16",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-17",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-18",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-19",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-20",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-21",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-22",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-23",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-24",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-25",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-26",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-27",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-28",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-29",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-30",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-31",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-32",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-33",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-34",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-35",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-36",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-37",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-38",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-39",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-40",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-41",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-42",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-43",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-44",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-45",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-46",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-47",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-48",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-49",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-50",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-51",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-52",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-53",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-54",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-55",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-56",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-57",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-58",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-59",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-60",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-61",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-62",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-63",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-64",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-65",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-66",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-67",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-68",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-69",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-70",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-71",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-72",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-73",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-74",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-75",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-76",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-77",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-78",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-79",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-80",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-81",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-82",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-83",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-84",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-85",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-86",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-87",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-88",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-89",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-90",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-91",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-92",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-93",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-94",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-95",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-96",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-97",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-98",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-99",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-cent-conservation-100",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-reject-{\"revenue\":\"1\"}",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-reject-{\"participants\":\"A | 1 | 50\\nB | 1 | 49\"}",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-reject-{\"costs\":\"C | Z | 1\"}",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-reject-{\"costs\":\"C | A | 1001\"}",
+      "passed": true
+    },
+    {
+      "name": "partner-settlement-reject-{\"receipts\":\"R | صندوق | 999\"}",
       "passed": true
     }
   ]
