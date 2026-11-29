@@ -187,5 +187,14 @@
   ],
   "mapped_extra_id": 1003,
   "note": "r/mealprep, 2026-08-19"
+ },
+ {
+  "id": "R19",
+  "language": "en",
+  "problem": "How to assign chores fairly to several kids and keep them done; replies: split by age, weekly rotating zones, next week's owner checks the work (read the post and the top comments)",
+  "source_url": "https://www.reddit.com/r/homemaking/comments/1oca93y/how_do_you_keep_track_of_and_assign_chores_to_kids/",
+  "mapped_catalogue_ids": [],
+  "mapped_extra_id": 1004,
+  "note": "r/homemaking, 2025-10-21"
  }
 ]
