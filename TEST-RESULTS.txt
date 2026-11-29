@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 21227,
-  "passed": 21227,
+  "tests": 21335,
+  "passed": 21335,
   "failed": [],
   "results": [
+    {
+      "name": "example-223",
+      "passed": true
+    },
+    {
+      "name": "missing-223",
+      "passed": true
+    },
     {
       "name": "example-221",
       "passed": true
@@ -84913,6 +84921,430 @@
     },
     {
       "name": "school-cash-reject-{\"cash\":\"P | A | 2026-12-01 | سلم | 0\"}",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-0",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-1",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-2",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-3",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-4",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-5",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-6",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-7",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-8",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-9",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-10",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-11",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-12",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-13",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-14",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-15",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-16",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-17",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-18",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-19",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-20",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-21",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-22",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-23",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-24",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-25",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-26",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-27",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-28",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-29",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-30",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-31",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-32",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-33",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-34",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-35",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-36",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-37",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-38",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-39",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-40",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-41",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-42",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-43",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-44",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-45",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-46",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-47",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-48",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-49",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-50",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-51",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-52",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-53",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-54",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-55",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-56",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-57",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-58",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-59",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-60",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-61",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-62",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-63",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-64",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-65",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-66",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-67",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-68",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-69",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-70",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-71",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-72",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-73",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-74",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-75",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-76",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-77",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-78",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-79",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-80",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-81",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-82",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-83",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-84",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-85",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-86",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-87",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-88",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-89",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-90",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-91",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-92",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-93",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-94",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-95",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-96",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-97",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-98",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-99",
+      "passed": true
+    },
+    {
+      "name": "school-start-prefix-cent-100",
+      "passed": true
+    },
+    {
+      "name": "school-start-early-deadline",
+      "passed": true
+    },
+    {
+      "name": "school-start-reject-{\"start\":\"2027-13\"}",
+      "passed": true
+    },
+    {
+      "name": "school-start-reject-{\"items\":\"A | زي | غرض | 1 | 2027-05 | مطلوب\"}",
+      "passed": true
+    },
+    {
+      "name": "school-start-reject-{\"items\":\"A | زي | غرض | 1 | 2028-06 | مطلوب\"}",
+      "passed": true
+    },
+    {
+      "name": "school-start-reject-{\"items\":\"A | زي | غرض | 1.001 | 2027-08 | مطلوب\"}",
       "passed": true
     }
   ]
