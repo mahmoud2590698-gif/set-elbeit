@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 26790,
-  "passed": 26790,
+  "tests": 26897,
+  "passed": 26897,
   "failed": [],
   "results": [
+    {
+      "name": "example-618",
+      "passed": true
+    },
+    {
+      "name": "missing-618",
+      "passed": true
+    },
     {
       "name": "example-620",
       "passed": true
@@ -107165,6 +107173,426 @@
     },
     {
       "name": "family-occasion-reject-{\"events\":\"E | X | 2026-11-01 | هم | مناسبة | نعم | نعم | 1\"}",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-1",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-2",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-3",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-4",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-5",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-6",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-7",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-8",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-9",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-10",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-11",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-12",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-13",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-14",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-15",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-16",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-17",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-18",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-19",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-20",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-21",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-22",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-23",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-24",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-25",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-26",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-27",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-28",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-29",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-30",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-31",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-32",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-33",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-34",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-35",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-36",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-37",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-38",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-39",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-40",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-41",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-42",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-43",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-44",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-45",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-46",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-47",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-48",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-49",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-50",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-51",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-52",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-53",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-54",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-55",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-56",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-57",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-58",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-59",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-60",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-61",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-62",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-63",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-64",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-65",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-66",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-67",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-68",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-69",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-70",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-71",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-72",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-73",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-74",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-75",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-76",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-77",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-78",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-79",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-80",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-81",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-82",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-83",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-84",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-85",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-86",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-87",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-88",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-89",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-90",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-91",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-92",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-93",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-94",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-95",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-96",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-97",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-98",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-99",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-pack-round-100",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-no-fractional-worker-pooling",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-reject-{\"guests\":\"0\",\"reserve\":\"0\"}",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-reject-{\"assembly\":\"0\"}",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-reject-{\"contents\":\"B | كيس | 1 | 0 | 0 | 10\"}",
+      "passed": true
+    },
+    {
+      "name": "birth-favors-reject-{\"people\":\"A | أ | 1.5\"}",
       "passed": true
     }
   ]
