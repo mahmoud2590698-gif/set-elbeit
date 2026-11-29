@@ -3,10 +3,90 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 27226,
-  "passed": 27226,
+  "tests": 27293,
+  "passed": 27293,
   "failed": [],
   "results": [
+    {
+      "name": "example-346",
+      "passed": true
+    },
+    {
+      "name": "missing-346",
+      "passed": true
+    },
+    {
+      "name": "example-53",
+      "passed": true
+    },
+    {
+      "name": "missing-53",
+      "passed": true
+    },
+    {
+      "name": "example-76",
+      "passed": true
+    },
+    {
+      "name": "missing-76",
+      "passed": true
+    },
+    {
+      "name": "example-44",
+      "passed": true
+    },
+    {
+      "name": "missing-44",
+      "passed": true
+    },
+    {
+      "name": "example-639",
+      "passed": true
+    },
+    {
+      "name": "missing-639",
+      "passed": true
+    },
+    {
+      "name": "example-625",
+      "passed": true
+    },
+    {
+      "name": "missing-625",
+      "passed": true
+    },
+    {
+      "name": "example-58",
+      "passed": true
+    },
+    {
+      "name": "missing-58",
+      "passed": true
+    },
+    {
+      "name": "example-3",
+      "passed": true
+    },
+    {
+      "name": "missing-3",
+      "passed": true
+    },
+    {
+      "name": "example-13",
+      "passed": true
+    },
+    {
+      "name": "missing-13",
+      "passed": true
+    },
+    {
+      "name": "example-14",
+      "passed": true
+    },
+    {
+      "name": "missing-14",
+      "passed": true
+    },
     {
       "name": "example-57",
       "passed": true
@@ -108909,6 +108989,194 @@
     },
     {
       "name": "eid-68-total",
+      "passed": true
+    },
+    {
+      "name": "post-346-totals",
+      "passed": true
+    },
+    {
+      "name": "post-346-bad-phase",
+      "passed": true
+    },
+    {
+      "name": "post-346-dup",
+      "passed": true
+    },
+    {
+      "name": "shop-53-latest-trip-before-due",
+      "passed": true
+    },
+    {
+      "name": "shop-53-urgent",
+      "passed": true
+    },
+    {
+      "name": "shop-53-past-trip",
+      "passed": true
+    },
+    {
+      "name": "shop-53-due-on-trip-day",
+      "passed": true
+    },
+    {
+      "name": "meat-76-ceil",
+      "passed": true
+    },
+    {
+      "name": "meat-76-sum-100",
+      "passed": true
+    },
+    {
+      "name": "meat-76-month-clamp",
+      "passed": true
+    },
+    {
+      "name": "meat-76-year-roll",
+      "passed": true
+    },
+    {
+      "name": "meat-76-bag-too-big",
+      "passed": true
+    },
+    {
+      "name": "save-44-months",
+      "passed": true
+    },
+    {
+      "name": "save-44-short-of-month",
+      "passed": true
+    },
+    {
+      "name": "save-44-already",
+      "passed": true
+    },
+    {
+      "name": "save-44-rounding",
+      "passed": true
+    },
+    {
+      "name": "save-44-past-date",
+      "passed": true
+    },
+    {
+      "name": "save-44-month-end",
+      "passed": true
+    },
+    {
+      "name": "gifts-639-net",
+      "passed": true
+    },
+    {
+      "name": "gifts-639-bad-dir",
+      "passed": true
+    },
+    {
+      "name": "gifts-639-cents",
+      "passed": true
+    },
+    {
+      "name": "gifts-639-no-debt-claim",
+      "passed": true
+    },
+    {
+      "name": "warranty-625-expired",
+      "passed": true
+    },
+    {
+      "name": "warranty-625-soon-no-invoice",
+      "passed": true
+    },
+    {
+      "name": "warranty-625-month-clamp",
+      "passed": true
+    },
+    {
+      "name": "warranty-625-none",
+      "passed": true
+    },
+    {
+      "name": "warranty-625-future-buy",
+      "passed": true
+    },
+    {
+      "name": "pantry-58-cumulative",
+      "passed": true
+    },
+    {
+      "name": "pantry-58-order",
+      "passed": true
+    },
+    {
+      "name": "pantry-58-bad-month",
+      "passed": true
+    },
+    {
+      "name": "pantry-58-exact",
+      "passed": true
+    },
+    {
+      "name": "menu-3-optimal",
+      "passed": true
+    },
+    {
+      "name": "menu-3-tie-cheaper",
+      "passed": true
+    },
+    {
+      "name": "menu-3-infeasible",
+      "passed": true
+    },
+    {
+      "name": "menu-3-count-too-high",
+      "passed": true
+    },
+    {
+      "name": "menu-3-bad-pref",
+      "passed": true
+    },
+    {
+      "name": "menu-3-exact-budget",
+      "passed": true
+    },
+    {
+      "name": "month-13-free-days",
+      "passed": true
+    },
+    {
+      "name": "month-13-gap-respected",
+      "passed": true
+    },
+    {
+      "name": "month-13-not-enough-dishes",
+      "passed": true
+    },
+    {
+      "name": "month-13-bad-weekday",
+      "passed": true
+    },
+    {
+      "name": "month-13-weekday-correct",
+      "passed": true
+    },
+    {
+      "name": "late-14-quick-only",
+      "passed": true
+    },
+    {
+      "name": "late-14-not-enough-quick",
+      "passed": true
+    },
+    {
+      "name": "late-14-fewer-dishes",
+      "passed": true
+    },
+    {
+      "name": "late-14-longest-first",
+      "passed": true
+    },
+    {
+      "name": "late-14-bad-flag",
       "passed": true
     }
   ]
