@@ -3,10 +3,18 @@
 > node test-engine.mjs && node test-drafts.mjs
 
 {
-  "tests": 26006,
-  "passed": 26006,
+  "tests": 26114,
+  "passed": 26114,
   "failed": [],
   "results": [
+    {
+      "name": "example-829",
+      "passed": true
+    },
+    {
+      "name": "missing-829",
+      "passed": true
+    },
     {
       "name": "example-623",
       "passed": true
@@ -104029,6 +104037,430 @@
     },
     {
       "name": "occasion-quote-reject-{\"quotes\":\"A | أ | 1.001 | 0 | 0 | 0 | 100 | نعم | مكان\"}",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-0",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-1",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-2",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-3",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-4",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-5",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-6",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-7",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-8",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-9",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-10",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-11",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-12",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-13",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-14",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-15",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-16",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-17",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-18",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-19",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-20",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-21",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-22",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-23",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-24",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-25",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-26",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-27",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-28",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-29",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-30",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-31",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-32",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-33",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-34",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-35",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-36",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-37",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-38",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-39",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-40",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-41",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-42",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-43",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-44",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-45",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-46",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-47",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-48",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-49",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-50",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-51",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-52",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-53",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-54",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-55",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-56",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-57",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-58",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-59",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-60",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-61",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-62",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-63",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-64",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-65",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-66",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-67",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-68",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-69",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-70",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-71",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-72",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-73",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-74",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-75",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-76",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-77",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-78",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-79",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-80",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-81",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-82",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-83",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-84",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-85",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-86",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-87",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-88",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-89",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-90",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-91",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-92",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-93",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-94",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-95",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-96",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-97",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-98",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-99",
+      "passed": true
+    },
+    {
+      "name": "monthly-three-goal-direction-100",
+      "passed": true
+    },
+    {
+      "name": "monthly-goals-latest-not-sum",
+      "passed": true
+    },
+    {
+      "name": "monthly-goals-reject-{\"asof\":\"2026-12-01\"}",
+      "passed": true
+    },
+    {
+      "name": "monthly-goals-reject-{\"observations\":\"P | شخصي | 2026-11-25 | 5 | تسجيل\"}",
+      "passed": true
+    },
+    {
+      "name": "monthly-goals-reject-{\"observations\":\"P | شخصي | 2026-11-01 | 5 | تسجيل\\nQ | شخصي | 2026-11-01 | 6 | تسجيل\"}",
+      "passed": true
+    },
+    {
+      "name": "monthly-goals-reject-{\"goals\":\"صحي | هدف | وحدة | 1 | 1 | زيادة\"}",
       "passed": true
     }
   ]
