@@ -20,3 +20,4 @@
 
 - R16 (r/raisingkids, 2026-06-21): nightly homework battle; hardest first, 5-minute easy warm-up, fixed stop time. Read post and top comments. Source: https://www.reddit.com/r/raisingkids/comments/1ublz1i/what_actually_ended_the_nightly_homework_battle/ . Built as research extra 1001.
 - R17 (r/Kuwait, 2024-06-09): activities for visiting kids in summer heat; early beach, playground after dark, indoor paid. Read thread and replies. Source: https://www.reddit.com/r/Kuwait/comments/1dbtzib/ideas_or_activities_for_kids/ . Built as research extra 1002.
+- R18 (r/mealprep, 2026-08-19): grocery spend swings with protein prices; average over weeks, stockpile, per-protein price ceiling. Read post and top comments. Source: https://www.reddit.com/r/mealprep/comments/1vsh1pt/how_do_you_actually_keep_your_grocery_budget/ . Built as research extra 1003.

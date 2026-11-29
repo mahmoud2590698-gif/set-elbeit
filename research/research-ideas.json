@@ -176,5 +176,16 @@
   "mapped_catalogue_ids": [],
   "mapped_extra_id": 1002,
   "note": "r/Kuwait, 2024-06-09"
+ },
+ {
+  "id": "R18",
+  "language": "en",
+  "problem": "Weekly grocery spend swings with protein prices; replies: average over weeks, stockpile when cheap, set a price ceiling per protein (read the post and top comments)",
+  "source_url": "https://www.reddit.com/r/mealprep/comments/1vsh1pt/how_do_you_actually_keep_your_grocery_budget/",
+  "mapped_catalogue_ids": [
+   98
+  ],
+  "mapped_extra_id": 1003,
+  "note": "r/mealprep, 2026-08-19"
  }
 ]
