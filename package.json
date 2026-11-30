@@ -7,7 +7,7 @@
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1",
-    "test": "node test-engine.mjs && node test-drafts.mjs && node test-integration.mjs && node qa/test-integrity.mjs",
+    "test": "node test-engine.mjs && node test-drafts.mjs && node test-integration.mjs && node test-segments.mjs && node qa/test-integrity.mjs",
     "audit": "node verification/audit-ledger.mjs && node verification/audit-sensitive-wording.mjs"
   },
   "dependencies": {

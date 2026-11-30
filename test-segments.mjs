@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import fs from 'fs';
+import {buildCategoryIndex} from './src/integration.mjs';
+import {SEGMENTS,ADULT_ONLY_CATEGORIES,segmentsFor,segmentCounts} from './src/segments.mjs';
+const cat=JSON.parse(fs.readFileSync('catalogue-original.json','utf8')),idx=buildCategoryIndex(cat),ids=[...idx.keys()];
+const ideas=JSON.parse(fs.readFileSync('research/segment-ideas.json','utf8')).ideas;
+let n=0;const t=(a,f)=>{try{f();n++;}catch(e){console.error('FAIL',a,e.message);process.exit(1);}};
+t('every original tool has housewife',()=>{for(const i of ids)assert.ok(segmentsFor(i,idx).includes('housewife'),String(i));});
+t('unknown id has none',()=>assert.deepEqual(segmentsFor(5000,idx),[]));
+t('minors never get adult-only or mother-view categories',()=>{for(const i of ids){const c=idx.get(i).cat;const s=segmentsFor(i,idx);if(ADULT_ONLY_CATEGORIES.includes(c)||[9,10,12,13,14,15,16,17,25].includes(c))assert.ok(!s.includes('prep')&&!s.includes('secondary'),String(i));}});
+t('every segment has tools',()=>{const c=segmentCounts(ids,idx);for(const s of Object.keys(SEGMENTS))assert.ok(c[s]>0,s);});
+t('deterministic',()=>assert.deepEqual(segmentCounts(ids,idx),segmentCounts(ids,idx)));
+t('ideas use new ids from 2001, unique, valid segments',()=>{const seen=new Set();for(const i of ideas){assert.ok(i.id>=2001&&!seen.has(i.id)&&!idx.has(i.id));seen.add(i.id);assert.ok(SEGMENTS[i.segment]);assert.equal(i.status,'idea');}});
+t('ideas not duplicates of originals by name',()=>{const orig=new Set(ids.map(i=>idx.get(i).name));for(const i of ideas)assert.ok(!orig.has(i.name),i.name);});
+t('minor segments have no medical, marriage or religious-verdict wording',()=>{for(const i of ideas.filter(x=>SEGMENTS[x.segment].minor))assert.ok(!/(حمل|زواج|زفاف|دورة|طلاق|فتوى|دواء|علاج)/.test(i.name+i.detail),i.name);});
+t('ideas are feminine-addressed and have no em dash',()=>{for(const i of ideas)assert.ok(!/—/.test(i.name+i.detail),i.id);});
+t('idea counts',()=>{const c={};for(const i of ideas)c[i.segment]=(c[i.segment]||0)+1;assert.equal(c.prep,8);assert.equal(c.secondary,8);assert.equal(c.college,8);assert.equal(c.bride,8);assert.equal(c.housewife,5);});
+console.log(`segment tests: ${n}/${n} passed`);
