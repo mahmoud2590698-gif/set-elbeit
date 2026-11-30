@@ -1,0 +1,4 @@
+scripts/shots/
+node_modules/playwright/
+node_modules/playwright-core/
+node_modules/.bin/playwright*
