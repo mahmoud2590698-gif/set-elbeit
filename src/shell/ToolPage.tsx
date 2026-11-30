@@ -9,6 +9,7 @@ import React from 'react';
 import { definitions, run, renewalCalendar } from '../tool-engine.mjs';
 import { FileButton, TextField, CopyButton, Paragraph, Callout } from '../ui';
 import { DraftControls } from '../DraftControls';
+import { MiniSaasPanel } from '../MiniSaasPanel';
 import { JournalNotebook } from '../JournalNotebook';
 import { ListTemplates } from '../ListTemplates';
 import { RoomChecklist } from '../RoomChecklist';
@@ -67,6 +68,55 @@ const COPY_SLICES: Record<number, [string, string]> = {
   606: ['بداية مسودة دعوة عامة للمراجعة والنسخ اليدوي فقط:', 'نهاية مسودة الدعوة.'],
   700: ['بداية مسودة للعميل للمراجعة والنسخ اليدوي فقط:', 'نهاية مسودة العميل.'],
 };
+
+// OutputActions — print / share / download for a finished result.
+// Everything is on-device: print uses the browser dialog, share uses the
+// system share sheet when available and falls back to copying, download
+// saves a plain-text file. Nothing is uploaded anywhere.
+function OutputActions({ id, name, text }: { id: number; name: string; text: string }) {
+  const [status, setStatus] = React.useState('');
+  async function share() {
+    const payload = { title: `ست البيت — ${name}`, text };
+    try {
+      if ((navigator as any).share) {
+        await (navigator as any).share(payload);
+        setStatus('تمت المشاركة');
+        return;
+      }
+      throw new Error('no-share');
+    } catch (e: any) {
+      if (e && e.name === 'AbortError') { setStatus(''); return; }
+      try {
+        await navigator.clipboard.writeText(text);
+        setStatus('المشاركة غير متاحة هنا، فنسخنا النتيجة بدلًا منها');
+      } catch {
+        setStatus('تعذرت المشاركة والنسخ التلقائي، حددي النص وانسخيه يدويًا');
+      }
+    }
+  }
+  function download() {
+    try {
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `set-elbeit-${id}.txt`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setStatus('نزلت النتيجة كملف نصي على جهازك');
+    } catch {
+      setStatus('تعذر التنزيل على هذا المتصفح');
+    }
+  }
+  return (
+    <>
+      <button type="button" className="seb-btn" onClick={() => window.print()}>🖨️ طباعة النتيجة</button>
+      <button type="button" className="seb-btn" onClick={share}>📤 مشاركة</button>
+      <button type="button" className="seb-btn" onClick={download}>⬇️ تنزيل كملف</button>
+      <span role="status" className="seb-hint">{status}</span>
+    </>
+  );
+}
 
 export function ToolPage({ params }: { params?: { id: string } }) {
   const id = Number(params?.id);
@@ -231,6 +281,7 @@ function ToolRunner({ id, def, meta }: { id: number; def: any; meta: any }) {
         )}
 
         <DraftControls key={id} id={id} values={values} onRestore={(v: any) => { setValues(v); setOutput([]); setError(''); }} />
+        <MiniSaasPanel key={'ms' + id} id={id} values={values} output={output} onRestore={(v: any, o: any) => { setValues(v); setOutput(o || []); setError(''); }} />
 
         {error && <div role="alert"><Callout title="راجعي المدخلات" tone="danger">{error}</Callout></div>}
 
@@ -253,7 +304,10 @@ function ToolRunner({ id, def, meta }: { id: number; def: any; meta: any }) {
             <SavingsVisuals id={id} values={values} />
             <h2 style={{ marginTop: 0 }}>النتيجة</h2>
             {output.map((line, i) => <Paragraph key={i}>{line.replace(/(\d{4}-\d{2}(?:-\d{2})?(?: \d{2}:\d{2})?|\d{2}:\d{2})/g, '⁦$1⁩')}</Paragraph>)}
-            <CopyButton text={copyText.join('\n')} label="نسخ النتيجة للمراجعة" />
+            <div className="seb-actions seb-output-actions">
+              <CopyButton text={copyText.join('\n')} label="نسخ النتيجة للمراجعة" />
+              <OutputActions id={id} name={meta.name} text={copyText.join('\n')} />
+            </div>
           </section>
         )}
       </section>

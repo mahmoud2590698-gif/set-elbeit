@@ -1,7 +1,54 @@
 // chrome.tsx — shared frame for the product shell: app bar, bottom
 // navigation, footer, search box and tool cards.
 import React from 'react';
-import { ToolMeta } from './registry';
+import { ToolMeta, searchTools } from './registry';
+
+const INSTALL_DISMISS_KEY = 'seb.install.dismissed.v1';
+
+// InstallBanner — MiniSaaS install affordance. Appears only when the
+// browser actually offers installation (beforeinstallprompt) and the
+// app is not already running standalone; dismissing is remembered on
+// this device only. No fake button when the browser offers nothing.
+export function InstallBanner() {
+  const [prompt, setPrompt] = React.useState<any>(null);
+  const [gone, setGone] = React.useState(() => {
+    try { return localStorage.getItem(INSTALL_DISMISS_KEY) === '1'; } catch { return false; }
+  });
+  React.useEffect(() => {
+    if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return;
+    const onPrompt = (e: any) => { e.preventDefault(); setPrompt(e); };
+    const onInstalled = () => setPrompt(null);
+    window.addEventListener('beforeinstallprompt', onPrompt);
+    window.addEventListener('appinstalled', onInstalled);
+    return () => {
+      window.removeEventListener('beforeinstallprompt', onPrompt);
+      window.removeEventListener('appinstalled', onInstalled);
+    };
+  }, []);
+  if (!prompt || gone) return null;
+  function dismiss() {
+    setGone(true);
+    try { localStorage.setItem(INSTALL_DISMISS_KEY, '1'); } catch { /* storage blocked: banner just hides for this view */ }
+  }
+  async function install() {
+    try {
+      await prompt.prompt();
+      const choice = await prompt.userChoice;
+      if (choice && choice.outcome === 'accepted') setPrompt(null); else dismiss();
+    } catch { dismiss(); }
+  }
+  return (
+    <div className="seb-install" role="region" aria-label="تثبيت التطبيق">
+      <span className="seb-install-icon" aria-hidden="true">🏠</span>
+      <div className="seb-install-text">
+        <strong>ثبّتي «ست البيت» على شاشتك الرئيسية</strong>
+        <span>تفتح كتطبيق، وتشتغل حتى من غير إنترنت، وبياناتك على جهازك.</span>
+      </div>
+      <button className="seb-btn primary" onClick={install}>تثبيت</button>
+      <button className="seb-install-x" onClick={dismiss} aria-label="إغلاق تنبيه التثبيت">✕</button>
+    </div>
+  );
+}
 
 export function navigate(to: string) {
   location.hash = '#' + to;
@@ -25,6 +72,7 @@ export function Shell({ children, active }: { children: React.ReactNode; active:
         </div>
       </header>
       <main className="seb-main">{children}</main>
+      <InstallBanner />
       <footer className="seb-footer">
         ست البيت · نماذج أولية تعمل محليًا على جهازك · لا حسابات ولا إرسال ولا مزامنة
       </footer>
@@ -48,23 +96,86 @@ export function Shell({ children, active }: { children: React.ReactNode; active:
 
 export function SearchBox({ initial = '', autoFocus = false, big = false }: { initial?: string; autoFocus?: boolean; big?: boolean }) {
   const [q, setQ] = React.useState(initial);
+  const [open, setOpen] = React.useState(false);
+  const [hi, setHi] = React.useState(-1);
+  const trimmed = q.trim();
+  // Instant results: computed on every keystroke from the local registry —
+  // no network, no debounce needed at this catalog size.
+  const matches = React.useMemo(() => (trimmed ? searchTools(trimmed) : []), [trimmed]);
+  const ready = matches.filter(t => t.built);
+  const suggestions = ready.slice(0, 6);
+  const showList = open && trimmed.length > 0;
+
+  function goResults() {
+    setOpen(false);
+    navigate('/tools' + (trimmed ? '?q=' + encodeURIComponent(trimmed) : ''));
+  }
+  function goTool(id: number) {
+    setOpen(false);
+    navigate('/tool/' + id);
+  }
   function submit(e: React.FormEvent) {
     e.preventDefault();
-    navigate('/tools' + (q.trim() ? '?q=' + encodeURIComponent(q.trim()) : ''));
+    if (showList && hi >= 0 && hi < suggestions.length) { goTool(suggestions[hi].id); return; }
+    goResults();
+  }
+  function onKeyDown(e: React.KeyboardEvent) {
+    if (!showList) return;
+    if (e.key === 'ArrowDown') { e.preventDefault(); setHi(h => Math.min(h + 1, suggestions.length - 1)); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); setHi(h => Math.max(h - 1, -1)); }
+    else if (e.key === 'Escape') { setOpen(false); setHi(-1); }
   }
   return (
-    <form className="seb-search" role="search" onSubmit={submit} aria-label="البحث في الأدوات">
-      <input
-        type="search"
-        value={q}
-        onChange={e => setQ(e.target.value)}
-        placeholder="ابحثي باسم الأداة أو رقمها أو موضوعها…"
-        aria-label="ابحثي في الأدوات"
-        autoFocus={autoFocus}
-        style={big ? { fontSize: '1.05rem' } : undefined}
-      />
-      <button className="seb-go" type="submit">بحث</button>
-    </form>
+    <div className="seb-search-wrap">
+      <form className="seb-search" role="search" onSubmit={submit} aria-label="البحث في الأدوات">
+        <input
+          type="search"
+          value={q}
+          onChange={e => { setQ(e.target.value); setOpen(true); setHi(-1); }}
+          onFocus={() => setOpen(true)}
+          onBlur={() => window.setTimeout(() => setOpen(false), 150)}
+          onKeyDown={onKeyDown}
+          placeholder="ابحثي باسم الأداة أو رقمها أو موضوعها…"
+          aria-label="ابحثي في الأدوات"
+          aria-expanded={showList}
+          aria-controls="seb-suggest-list"
+          autoFocus={autoFocus}
+          style={big ? { fontSize: '1.05rem' } : undefined}
+        />
+        <button className="seb-go" type="submit">بحث</button>
+      </form>
+      {showList && (
+        <div className="seb-suggest" id="seb-suggest-list" role="listbox" aria-label="نتائج فورية">
+          {suggestions.length === 0 ? (
+            <p className="seb-suggest-empty">
+              {matches.length > 0
+                ? 'لا أدوات جاهزة مطابقة بعد — النتائج موجودة كأفكار لم تنفذ.'
+                : 'لا نتائج مطابقة. جربي كلمة أعم أو رقم الأداة.'}
+            </p>
+          ) : (
+            suggestions.map((t, i) => (
+              <button
+                key={t.id}
+                type="button"
+                role="option"
+                aria-selected={i === hi}
+                className={'seb-suggest-item' + (i === hi ? ' hi' : '')}
+                onMouseDown={e => { e.preventDefault(); goTool(t.id); }}
+                onMouseEnter={() => setHi(i)}
+              >
+                <span className="seb-suggest-name">{t.name}</span>
+                <span className="seb-suggest-cat">{t.catTitle}</span>
+              </button>
+            ))
+          )}
+          {matches.length > 0 && (
+            <button type="button" className="seb-suggest-all" onMouseDown={e => { e.preventDefault(); goResults(); }}>
+              عرض كل النتائج ({matches.length})
+            </button>
+          )}
+        </div>
+      )}
+    </div>
   );
 }
 

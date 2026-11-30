@@ -7,3 +7,12 @@ import './style.css';
 import './shell/design.css';
 
 createRoot(document.getElementById('root')!).render(<FileRouter><App /></FileRouter>);
+
+// Offline support (MiniSaaS): register the service worker in production
+// builds only, after load, and never let a failure reach the user — the
+// app works fully without it, it just will not open offline yet.
+if ((import.meta as any).env?.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => { /* offline mode unavailable; app unaffected */ });
+  });
+}
