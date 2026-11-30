@@ -86,3 +86,20 @@ export function storedBytes(): number {
     return 0;
   }
 }
+
+// Export / import of one tool's inputs as a JSON file (same envelope as the saved draft).
+export function draftToText(id: number, inputs: Record<string, string>): string {
+  const env: DraftEnvelope = { schema: 'seb.autosave.v1', toolId: id, savedAt: new Date().toISOString(), inputs };
+  return JSON.stringify(env);
+}
+
+export function parseDraftText(text: string, id: number): Record<string, string> {
+  let v: any;
+  try { v = JSON.parse(text); } catch { throw new Error('ليس ملف JSON'); }
+  if (!v || v.schema !== 'seb.autosave.v1') throw new Error('ليس ملف مدخلات من ست البيت');
+  if (v.toolId !== id) throw new Error('الملف لأداة أخرى');
+  if (!v.inputs || typeof v.inputs !== 'object' || Array.isArray(v.inputs)) throw new Error('المدخلات ناقصة');
+  const out: Record<string, string> = {};
+  for (const [k, val] of Object.entries(v.inputs)) { if (typeof val !== 'string') throw new Error('قيمة غير نصية'); out[k] = val; }
+  return out;
+}
