@@ -6,6 +6,7 @@ import { Validation } from './Validation';
 import './style.css';
 import './shell/fonts.css';
 import './shell/design.css';
+import './shell/navigation-overrides.css';
 
 createRoot(document.getElementById('root')!).render(<FileRouter><App /></FileRouter>);
 
