@@ -551,3 +551,15 @@ html { font-size: 14px; }
   .seb-panel, .seb-output { box-shadow: none; border: none; }
   body { background: #fff; }
 }
+
+/* optional save + row forms */
+.seb-save { margin-top: 1rem; padding: .9rem 1rem; border: 1px solid var(--seb-line, #ddd); border-radius: 12px; }
+.seb-save h2 { margin: 0 0 .4rem; font-size: 1.05rem; }
+.seb-rows { border: 1px solid var(--seb-line, #ddd); border-radius: 12px; padding: .7rem; margin: 0 0 .8rem; min-width: 0; }
+.seb-rows legend { font-weight: 600; padding: 0 .4rem; max-width: 100%; overflow-wrap: anywhere; }
+.seb-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); gap: .5rem; align-items: end; padding: .6rem 0; border-top: 1px dashed var(--seb-line, #ddd); }
+.seb-row:first-of-type { border-top: 0; }
+.seb-row-n { grid-column: 1 / -1; font-size: .8rem; opacity: .7; }
+.seb-cell { display: flex; flex-direction: column; gap: .2rem; min-width: 0; font-size: .85rem; }
+.seb-cell input, .seb-cell select { width: 100%; min-width: 0; box-sizing: border-box; min-height: 44px; font: inherit; padding: .4rem .5rem; }
+.seb-row-del { min-height: 44px; }

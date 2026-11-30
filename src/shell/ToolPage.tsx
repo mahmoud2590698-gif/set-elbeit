@@ -8,7 +8,12 @@
 import React from 'react';
 import { definitions, run, renewalCalendar } from '../tool-engine.mjs';
 import { FileButton, TextField, CopyButton, Paragraph, Callout } from '../ui';
-import { DraftControls } from '../DraftControls';
+import { SensitiveNotice, IntegrationPanel } from '../IntegrationPanel';
+import { noticeFor } from '../sensitive.mjs';
+import { cats } from '../data';
+import { buildCategoryIndex } from '../integration.mjs';
+import { LocalSave } from './LocalSave';
+import { RowsField, isRowsField } from './RowsField';
 import { MiniSaasPanel } from '../MiniSaasPanel';
 import { JournalNotebook } from '../JournalNotebook';
 import { ListTemplates } from '../ListTemplates';
@@ -36,7 +41,9 @@ import { SavingsVisuals } from '../SavingsVisuals';
 import { Shell } from './chrome';
 import { LIMITS, LTR_IDS } from './tool-meta';
 import { toolById } from './registry';
-import { clearDraft, getDraft, isFavorite, pushRecent, saveDraft, toggleFavorite } from './store';
+import { isFavorite, pushRecent, toggleFavorite } from './store';
+
+const CAT_INDEX = buildCategoryIndex(cats);
 
 // SYNC-WITH-WORKSHOP: special components replacing the generic fields.
 const MAIN_SPECIALS: Record<number, React.ComponentType<{ values: any; onChange: (v: any) => void }>> = {
@@ -143,26 +150,12 @@ export function ToolPage({ params }: { params?: { id: string } }) {
 }
 
 function ToolRunner({ id, def, meta }: { id: number; def: any; meta: any }) {
-  const restored = React.useMemo(() => getDraft(id), [id]);
-  const [values, setValues] = React.useState<Record<string, string>>(() => restored?.inputs ?? {});
+  const [values, setValues] = React.useState<Record<string, string>>({});
   const [output, setOutput] = React.useState<string[]>([]);
   const [error, setError] = React.useState('');
   const [fav, setFav] = React.useState(() => isFavorite(id));
-  const [draftState, setDraftState] = React.useState<'idle' | 'saved' | 'blocked' | 'cleared'>(restored ? 'saved' : 'idle');
-  const saveTimer = React.useRef<number | undefined>(undefined);
 
   React.useEffect(() => { pushRecent(id); }, [id]);
-
-  // Autosave: debounced, on-device only. Failure flips wording to honest
-  // "temporary" instead of pretending it saved.
-  React.useEffect(() => {
-    if (Object.keys(values).length === 0) return;
-    window.clearTimeout(saveTimer.current);
-    saveTimer.current = window.setTimeout(() => {
-      setDraftState(saveDraft(id, values) ? 'saved' : 'blocked');
-    }, 600);
-    return () => window.clearTimeout(saveTimer.current);
-  }, [values, id]);
 
   function change(key: string, value: string) {
     setValues({ ...values, [key]: value });
@@ -178,7 +171,6 @@ function ToolRunner({ id, def, meta }: { id: number; def: any; meta: any }) {
     setValues({});
     setOutput([]);
     setError('');
-    setDraftState(clearDraft(id) ? 'cleared' : 'idle');
   }
   function compute() {
     try {
@@ -223,9 +215,10 @@ function ToolRunner({ id, def, meta }: { id: number; def: any; meta: any }) {
       </section>
 
       <section className="seb-panel">
+        <SensitiveNotice id={id} />
         {LIMITS[id] && <Callout title="حدود هذه الوظيفة">{LIMITS[id]}</Callout>}
         {ltr && (
-          <Paragraph>كل سجل في سطر مستقل، والأعمدة تفصلها |. يظهر حقل السجل من اليسار لليمين لتثبيت التاريخ وترتيب الأعمدة. مثال التاريخ: 2026-12-01.</Paragraph>
+          <Paragraph>كل سجل في سطر مستقل بأعمدته. التاريخ بصيغة 2026-12-01 والوقت 09:00.</Paragraph>
         )}
 
         {MainSpecial ? (
@@ -233,7 +226,9 @@ function ToolRunner({ id, def, meta }: { id: number; def: any; meta: any }) {
         ) : (
           <div className="set-fields">
             {def.fields.filter(([key]: string[]) => !hidden.includes(key)).map(([key, label, example, type]: string[]) =>
-              type === 'multiline' ? (
+              type === 'multiline' && isRowsField(label) ? (
+                <RowsField key={key} fieldKey={key} label={label} example={example} value={values[key] ?? ''} onChange={(v: string) => change(key, v)} />
+              ) : type === 'multiline' ? (
                 <label className="set-field" key={key}>{label}
                   <textarea
                     dir={ltr ? 'ltr' : undefined}
@@ -256,15 +251,10 @@ function ToolRunner({ id, def, meta }: { id: number; def: any; meta: any }) {
         <div className="seb-actions">
           <button className="seb-btn" onClick={fillExample}>تجربة بمثال جاهز</button>
           <button className="seb-btn primary" onClick={compute}>احسبي أو جهزي النص</button>
-          <button className="seb-btn" onClick={reset}>مسح المدخلات</button>
+          <button className="seb-btn" onClick={reset}>مسح المدخلات من الشاشة</button>
         </div>
 
-        <p className={'seb-note' + (draftState === 'saved' ? ' saved' : draftState === 'blocked' ? ' danger' : '')} role="status">
-          {draftState === 'saved' && 'مسودتك محفوظة على هذا الجهاز فقط وتحدث تلقائيًا أثناء الكتابة. ليست خزنة مشفرة ولا مزامنة، وقد يمسحها المتصفح.'}
-          {draftState === 'blocked' && 'تعذر الحفظ التلقائي على هذا الجهاز (التخزين ممنوع أو ممتلئ). مدخلاتك مؤقتة وتضيع عند إغلاق الصفحة.'}
-          {draftState === 'cleared' && 'مسحت المدخلات والمسودة المحفوظة من هذا الجهاز.'}
-          {draftState === 'idle' && 'ما تكتبينه هنا يحفظ تلقائيًا كمسودة على هذا الجهاز فقط، ويمسح بزر «مسح المدخلات».'}
-        </p>
+        <LocalSave key={'ls' + id} id={id} values={values} sensitive={noticeFor(id, CAT_INDEX).length > 0} onRestore={(v: any) => { setValues(v); setOutput([]); setError(''); }} />
 
         {id === 902 && output.length > 0 && (
           <FileButton onClick={() => {
@@ -280,7 +270,6 @@ function ToolRunner({ id, def, meta }: { id: number; def: any; meta: any }) {
           }}>تنزيل تقويم ICS للاستيراد اليدوي</FileButton>
         )}
 
-        <DraftControls key={id} id={id} values={values} onRestore={(v: any) => { setValues(v); setOutput([]); setError(''); }} />
         <MiniSaasPanel key={'ms' + id} id={id} values={values} output={output} onRestore={(v: any, o: any) => { setValues(v); setOutput(o || []); setError(''); }} />
 
         {error && <div role="alert"><Callout title="راجعي المدخلات" tone="danger">{error}</Callout></div>}
@@ -310,6 +299,8 @@ function ToolRunner({ id, def, meta }: { id: number; def: any; meta: any }) {
             </div>
           </section>
         )}
+
+        <IntegrationPanel id={id} values={values} output={output} onValues={(v: any) => { setValues(v); setOutput([]); setError(''); }} onOpen={(n: number) => { window.location.hash = '#/tool/' + n; }} />
       </section>
     </Shell>
   );
