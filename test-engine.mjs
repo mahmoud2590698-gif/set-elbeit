@@ -289,7 +289,7 @@ test('center-one-not-comparison',()=>assert.throws(()=>run(252,{options:'أ | 1 
 test('center-overbound',()=>assert.throws(()=>run(252,{options:'أ | 1 | 101 | 1 | 1 | 1\nب | 1 | 1 | 1 | 1 | 1'})));
 test('center-duplicate',()=>assert.throws(()=>run(252,{options:'أ | 1 | 1 | 1 | 1 | 1\nأ | 1 | 1 | 1 | 1 | 1'})));
 test('tutor-prepay',()=>assert.match(run(253,defaults(253))[0],/رصيد مقدم ٢٠٠٫٠٠، يغطي 2 حصة/));
-test('tutor-arrears',()=>assert.match(run(253,defaults(253))[1],/عليك متأخر ١٠٠٫٠٠/));
+test('tutor-arrears',()=>assert.match(run(253,defaults(253))[1],/عليكِ متأخر ١٠٠٫٠٠/));
 test('tutor-partial-credit',()=>assert.match(run(253,{tutors:'أ | 100 | 250',sessions:'أ | 2026-11-01 | 1'})[0],/يغطي 1 حصة كاملة ويبقى ٥٠٫٠٠/));
 test('tutor-duplicate-day',()=>assert.throws(()=>run(253,{tutors:'أ | 100 | 250',sessions:'أ | 2026-11-01 | 1\nأ | 2026-11-01 | 1'})));
 test('tutor-unknown',()=>assert.throws(()=>run(253,{tutors:'أ | 100 | 250',sessions:'ب | 2026-11-01 | 1'})));
