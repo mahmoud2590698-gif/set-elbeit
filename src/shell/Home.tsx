@@ -5,6 +5,7 @@ import { Shell, SearchBox, ToolCard, SectionHead } from './chrome';
 import { builtCount, catViews, extraBuiltCount, toolById } from './registry';
 import { getFavorites, getRecents } from './store';
 import { SEGMENTS, segmentCounts } from './segments';
+import { dueCount } from './notebook-store';
 
 export function Home() {
   const built = builtCount();
@@ -12,6 +13,7 @@ export function Home() {
   const favs = getFavorites().map(toolById).filter(Boolean) as any[];
   const recents = getRecents().map(toolById).filter((t: any) => t && t.built) as any[];
   const cats = catViews();
+  const due = dueCount();
 
   return (
     <Shell active="home">
@@ -24,6 +26,14 @@ export function Home() {
           <span className="seb-stat"><b>1000</b>الهدف الكامل بأرقامه</span>
           {extras > 0 && <span className="seb-stat"><b>{extras}</b>إضافات بحثية</span>}
         </div>
+      </section>
+
+      <section className="seb-section" aria-label="لا تكرريها">
+        <a className="seb-cat" href="#/notebook" style={{ display: 'block' }}>
+          <span className="seb-cat-icon" aria-hidden="true">📓</span>
+          <h3>لا تكرريها · استفيدي من أخطائك</h3>
+          <span className="seb-cat-count">{due > 0 ? `${due} ملاحظة حان موعد مراجعتها` : 'سجلي درسك بصوتك أو بالكتابة، واختاري يوم المراجعة.'}</span>
+        </a>
       </section>
 
       {favs.length > 0 && (

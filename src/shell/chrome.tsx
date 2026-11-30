@@ -54,7 +54,7 @@ export function navigate(to: string) {
   location.hash = '#' + to;
 }
 
-export function Shell({ children, active }: { children: React.ReactNode; active: 'home' | 'tools' | 'favs' | 'plan' | 'none' }) {
+export function Shell({ children, active }: { children: React.ReactNode; active: 'home' | 'tools' | 'favs' | 'plan' | 'notebook' | 'none' }) {
   return (
     <div className="seb-shell" lang="ar" dir="rtl">
       <header className="seb-appbar">
@@ -67,6 +67,7 @@ export function Shell({ children, active }: { children: React.ReactNode; active:
             <a href="#/" className={active === 'home' ? 'active' : ''}>الرئيسية</a>
             <a href="#/tools" className={active === 'tools' ? 'active' : ''}>الأدوات</a>
             <a href="#/tools?fav=1" className={active === 'favs' ? 'active' : ''}>المفضلة</a>
+            <a href="#/notebook" className={'seb-nav-wide' + (active === 'notebook' ? ' active' : '')}>لا تكرريها</a>
             <a href="#/plan" className={'seb-nav-wide' + (active === 'plan' ? ' active' : '')}>خطة الألف</a>
           </nav>
         </div>
@@ -85,6 +86,9 @@ export function Shell({ children, active }: { children: React.ReactNode; active:
         </a>
         <a href="#/tools?fav=1" className={active === 'favs' ? 'active' : ''} aria-current={active === 'favs' ? 'page' : undefined}>
           <span className="seb-nav-icon" aria-hidden="true">❤️</span>المفضلة
+        </a>
+        <a href="#/notebook" className={active === 'notebook' ? 'active' : ''} aria-current={active === 'notebook' ? 'page' : undefined}>
+          <span className="seb-nav-icon" aria-hidden="true">📓</span>لا تكرريها
         </a>
         <a href="#/plan" className={active === 'plan' ? 'active' : ''} aria-current={active === 'plan' ? 'page' : undefined}>
           <span className="seb-nav-icon" aria-hidden="true">🧭</span>الخطة
