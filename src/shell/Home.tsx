@@ -4,6 +4,7 @@ import React from 'react';
 import { Shell, SearchBox, ToolCard, SectionHead } from './chrome';
 import { builtCount, catViews, extraBuiltCount, toolById } from './registry';
 import { getFavorites, getRecents } from './store';
+import { SEGMENTS, segmentCounts } from './segments';
 
 export function Home() {
   const built = builtCount();
@@ -38,6 +39,23 @@ export function Home() {
           <div className="seb-toolgrid">{recents.slice(0, 3).map(t => <ToolCard key={t.id} tool={t} />)}</div>
         </section>
       )}
+
+      <section className="seb-section" aria-label="لمن؟">
+        <SectionHead title="مين أنتِ؟ اختاري طريقك" hint="أدوات تناسب مرحلتك" />
+        <div className="seb-catgrid">
+          {SEGMENTS.map(x => {
+            const c = segmentCounts(x.key);
+            return (
+              <a key={x.key} className="seb-cat" href={`#/tools?aud=${x.key}`}>
+                <span className="seb-cat-icon" aria-hidden="true">{x.icon}</span>
+                <h3>{x.title}</h3>
+                <span className="seb-cat-count">{x.blurb}</span>
+                <span className="seb-cat-count">{c.total} أداة مقترحة، منها {c.built} جاهزة للتجربة</span>
+              </a>
+            );
+          })}
+        </div>
+      </section>
 
       <section className="seb-section" aria-label="الأقسام">
         <SectionHead title="الأقسام" hint={`${cats.length} قسمًا`} />
