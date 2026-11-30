@@ -1,0 +1,254 @@
+{
+  "candidates": 107,
+  "byForm": {
+    "سجل": 92,
+    "حمل": 3,
+    "جهز": 2,
+    "شارك": 1,
+    "راجع": 7,
+    "جرب": 1,
+    "حدد": 1
+  },
+  "sample": [
+    {
+      "file": "src/tool-definitions.mjs",
+      "line": 131,
+      "form": "سجل",
+      "text": "سجل أيامك: تاريخ YYYY-MM-DD | تمرنتِ: نعم أو لا"
+    },
+    {
+      "file": "src/tool-definitions.mjs",
+      "line": 154,
+      "form": "سجل",
+      "text": "سجل ملاحظاتك: التاريخ | ملاحظتك بكلماتك | منتج جديد استخدمتِه أو - | استمرت كام "
+    },
+    {
+      "file": "src/tool-definitions.mjs",
+      "line": 156,
+      "form": "سجل",
+      "text": "سجل أكلك: التاريخ | المجموعة | حصص أكلتِها"
+    },
+    {
+      "file": "src/tool-definitions.mjs",
+      "line": 165,
+      "form": "حمل",
+      "text": "2026-11-15 | دكتور النسا | مراجعة جرح وسونار\\n2026-12-10 | دكتور النسا | استشارة"
+    },
+    {
+      "file": "src/tool-definitions.mjs",
+      "line": 165,
+      "form": "حمل",
+      "text": "هل ينفع حمل طبيعي المرة الجاية؟\\nما الفحوصات المطلوبة قبل الحمل؟\\nهل أحتاج مثبتا"
+    },
+    {
+      "file": "src/tool-definitions.mjs",
+      "line": 267,
+      "form": "جهز",
+      "text": "الشخص | الدواء كما كتبتِه | الكمية | جهز؟ نعم أو لا"
+    },
+    {
+      "file": "src/tool-definitions.mjs",
+      "line": 347,
+      "form": "شارك",
+      "text": "التاريخ YYYY-MM-DD | النشاط | من شارك (أسماء بفاصلة)"
+    },
+    {
+      "file": "src/tool-definitions.mjs",
+      "line": 809,
+      "form": "راجع",
+      "text": "رمز بند فريد | رمز غرفة | وصف مهمة يراجعها بالغ | الحالة: لم يبدأ أو تم أو معلق "
+    },
+    {
+      "file": "src/tool-definitions.mjs",
+      "line": 899,
+      "form": "راجع",
+      "text": "P1 | مراجعة خطة الأسرة مع المسؤول | A | راجع\\nP2 | تحديث وسيلة تواصل الجهة من مص"
+    },
+    {
+      "file": "src/tool-definitions.mjs",
+      "line": 1039,
+      "form": "سجل",
+      "text": "مرجع سجل فريد | مرجع بند | تاريخ | تم أو نية فقط أو ألغي"
+    },
+    {
+      "file": "src/tool-definitions.mjs",
+      "line": 1058,
+      "form": "سجل",
+      "text": "رصيد مخصص حاليًا بعد كل ما سجل فعليًا، نفس العملة"
+    },
+    {
+      "file": "src/tool-definitions.mjs",
+      "line": 1076,
+      "form": "سجل",
+      "text": "تاريخ مراجعة سجل المقاسات YYYY-MM-DD"
+    },
+    {
+      "file": "src/tool-definitions.mjs",
+      "line": 1150,
+      "form": "سجل",
+      "text": "تخصص محدد أو الكل، يطابق سجل الأسماء حرفيًا"
+    },
+    {
+      "file": "src/tool-definitions.mjs",
+      "line": 1248,
+      "form": "سجل",
+      "text": "الصنف | الخامة | كمية بنفس وحدة سجل الخامة"
+    },
+    {
+      "file": "src/tool-engine-recent.mjs",
+      "line": 39,
+      "form": "سجل",
+      "text": "سجل تجارب شخصية فقط حتى "
+    },
+    {
+      "file": "src/tool-engine-recent.mjs",
+      "line": 63,
+      "form": "سجل",
+      "text": "سجل فريد بتاريخ غير مستقبلي وموضوع ووصف حتى300 حرف وحالة صحيحة."
+    },
+    {
+      "file": "src/tool-engine-recent.mjs",
+      "line": 63,
+      "form": "سجل",
+      "text": "حتى100 سجل."
+    },
+    {
+      "file": "src/tool-engine-recent.mjs",
+      "line": 63,
+      "form": "سجل",
+      "text": "السجل السابق معروف بنفس الموضوع وأقدم أو أسبق في سطور اليوم نفسه، ولا يستبدله أك"
+    },
+    {
+      "file": "src/tool-engine-recent.mjs",
+      "line": 91,
+      "form": "سجل",
+      "text": "سجل مناسبات عائلة ممتدة من إدخالك. لا نقترح مبلغ واجب ولا نحكم على أحد، فقط ما ل"
+    },
+    {
+      "file": "src/tool-engine-recent.mjs",
+      "line": 103,
+      "form": "سجل",
+      "text": "حتى300سجل."
+    },
+    {
+      "file": "src/tool-engine-recent.mjs",
+      "line": 103,
+      "form": "سجل",
+      "text": "سجل قيم مناسبات سجلتِها بنفسك لكل شخص. ليس ميزان دين ولا توصية بمبلغ."
+    },
+    {
+      "file": "src/tool-engine-recent.mjs",
+      "line": 119,
+      "form": "سجل",
+      "text": "تنبيه: المتبقي أكبر من المشترى في آخر سجل، راجعي الأرقام."
+    },
+    {
+      "file": "src/tool-engine-recent.mjs",
+      "line": 124,
+      "form": "سجل",
+      "text": "حتى400سجل."
+    },
+    {
+      "file": "src/tool-engine-recent.mjs",
+      "line": 127,
+      "form": "سجل",
+      "text": "حتى30سلوكًا و10مكافآت و400سجل."
+    },
+    {
+      "file": "src/tool-engine-recent.mjs",
+      "line": 149,
+      "form": "سجل",
+      "text": "حتى400سجل و20سائقًا."
+    },
+    {
+      "file": "src/tool-engine-recent.mjs",
+      "line": 157,
+      "form": "سجل",
+      "text": "سجل اتفاق دروس لمراجعته مع الطرفين. ليس عقدًا ولا استشارة قانونية."
+    },
+    {
+      "file": "src/tool-engine-recent.mjs",
+      "line": 162,
+      "form": "سجل",
+      "text": "حتى200سجل."
+    },
+    {
+      "file": "src/tool-engine-recent.mjs",
+      "line": 190,
+      "form": "جرب",
+      "text": "}.`);if(un.length)out.push(`لم تُجرب: ${un.map(r=>r.n).join("
+    },
+    {
+      "file": "src/tool-engine-recent.mjs",
+      "line": 197,
+      "form": "سجل",
+      "text": "هدف موجب وحتى200سجل."
+    },
+    {
+      "file": "src/tool-engine-recent.mjs",
+      "line": 222,
+      "form": "راجع",
+      "text": "تُراجع الاتفاقات بعد شهر وتتعدل بالتراضي."
+    },
+    {
+      "file": "src/tool-engine-recent.mjs",
+      "line": 240,
+      "form": "سجل",
+      "text": "لا تحويل أموال ولا ربط بنك؛ سجل فقط."
+    },
+    {
+      "file": "src/tool-engine-recent.mjs",
+      "line": 266,
+      "form": "سجل",
+      "text": "سجل نوبات لتعرضيه على الطبيب؛ لا تشخيص ولا تفسير."
+    },
+    {
+      "file": "src/tool-engine-recent.mjs",
+      "line": 271,
+      "form": "سجل",
+      "text": "سجل أسنان من تسجيلك أنتِ؛ لا نذكر جداول تبديل ولا مواعيد زيارة."
+    },
+    {
+      "file": "src/tool-engine-recent.mjs",
+      "line": 296,
+      "form": "سجل",
+      "text": "سجل ملاحظاتك بتواريخها لتعرضيه على الطبيب؛ لا نفسر ولا نشخص."
+    },
+    {
+      "file": "src/tool-engine-recent.mjs",
+      "line": 301,
+      "form": "سجل",
+      "text": "سجل أدوية عند اللزوم لتحديث الإخوة وعرضه على الطبيب؛ لا نحدد جرعة ولا حدًا."
+    },
+    {
+      "file": "src/tool-engine-recent.mjs",
+      "line": 308,
+      "form": "سجل",
+      "text": "سجل أعراض من تسجيلك وتقديرك أنتِ لعرضه على الطبيبة؛ لا تفسير ولا تشخيص."
+    },
+    {
+      "file": "src/tool-engine-recent.mjs",
+      "line": 322,
+      "form": "سجل",
+      "text": "سجل أرقامك أنتِ فقط؛ ليس حكمًا قانونيًا ولا نحسب فوائد."
+    },
+    {
+      "file": "src/tool-engine-recent.mjs",
+      "line": 323,
+      "form": "سجل",
+      "text": "سجل وقائع من تسجيلك أنتِ؛ لا حكم ولا استنتاج."
+    },
+    {
+      "file": "src/tool-engine-recent.mjs",
+      "line": 334,
+      "form": "سجل",
+      "text": "سجل عطائك من تسجيلك أنتِ؛ لا نحدد مبلغًا."
+    },
+    {
+      "file": "src/tool-engine-recent.mjs",
+      "line": 336,
+      "form": "سجل",
+      "text": "سجل طلباتك كما أدخلتِها؛ لا ترسل رسائل ولا تحصّل مبالغ."
+    }
+  ]
+}
