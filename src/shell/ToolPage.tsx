@@ -146,7 +146,7 @@ export function ToolPage({ params }: { params?: { id: string } }) {
       </Shell>
     );
   }
-  return <ToolRunner id={id} def={def} meta={meta} />;
+  return <ToolRunner key={id} id={id} def={def} meta={meta} />;
 }
 
 function ToolRunner({ id, def, meta }: { id: number; def: any; meta: any }) {
