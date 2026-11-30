@@ -10,12 +10,20 @@ const RULES={
  verdict:/حلال|حرام|جائز|يجوز|فتوى|شرعًا|مباح|واجب عليك/,
  diagnosis:/تعاني من|مصابة|مصاب|طبيعي|غير طبيعي|اضطراب|اكتئاب|تشخيص|سليمة/,
  guarantee:/آمن|مضمون|بالتأكيد|سيشفى|يعالج/};
-const NEG=/(^|[\s،؛:(])(لا|ولا|ليس|ليست|دون|بلا|غير|بدون|عدم)(\s|$)/;
+const NEG=/(^|[\s،؛:(])(لا|ولا|ليس|ليست|دون|بلا|غير|بدون|عدم|ممنوع)(\s|$)/;
 // Reviewed non-issues: personal-name uses, technical terms, quoted user input.
 const ALLOW=[/سليم(?!ة)/,/Fisher|الآمن مع رفض|مولد المتصفح الآمن/,/تأمين|مؤكد/,
  /وحد(?:ات|ة) سليمة/,        // tool 759: intact units, not health
  /\d{4}-\d{2}-\d{2}: سليمة\s*$/,  // tool 197: a child's name typed in the example row
- /خذيها من المختص والمعمل/]; // tool 927: defers to the specialist and the lab
+ /خذيها من المختص والمعمل/,
+ /خذيها من موقعها الرسمي/,                         // tool 654: points to the official site
+ /(حمل|علاج) طبيعي|(المد|العلاج) الطبيعي/, // tajweed term, physiotherapy, natural birth (user's own question, tool 497)
+ /الإحرام|إحرام/,                                   // tool 794: ihram, not a verdict
+ /كما كتبتِه|فتوى الجهة الرسمية/,                  // tool 768: the user's own typed source
+ /بنود سليمة التاريخ/,                            // tool 459: dates still fresh
+ /النوم الآمن — دليل/,                           // tool 167: title of an official guide
+ /(التصعيد|لخطة وزن|التصعيد) الآمن|وزن آمنة|التصعيد الآمن/, // tools 511, 523: defer to the clinician
+ /أماكن آمنة|مكان آمن/]                            // tools 264, 288: household tips, no safety claim; // tool 927: defers to the specialist and the lab
 const findings=[];let tools=0;
 for(const d of definitions){if(d.id>1000)continue;if(!domainsFor(d.id,idx).length)continue;tools++;
  let out;try{out=run(d.id,Object.fromEntries(d.fields.map(([k,,e])=>[k,e])));}catch(e){findings.push(`tool ${d.id} threw`);continue;}

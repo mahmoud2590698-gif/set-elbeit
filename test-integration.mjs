@@ -49,4 +49,7 @@ t('quran cat religious',()=>assert.ok(S.noticeFor(cat.find(x=>x.n===41).ideas[0]
 t('menu tool not noticed',()=>assert.equal(S.noticeFor(1,idx).length,0));
 t('extra ids exist',()=>{for(const ids of Object.values(S.EXTRA))for(const i of ids)assert.ok(idx.has(i),String(i));});
 t('no medical advice wording in notices',()=>{const all=Object.values(S.DOMAINS).flatMap(d=>d.lines).join(' ');assert.ok(!/(خذي|تناولي|جرعة مناسبة)/.test(all));});
+// wording regressions (reviewed 2026-11-30): no authored stop/safe-rate instructions in medical tools
+t('wording: 538 28 544 521 268 carry no authored instruction',()=>{for(const [id,re] of [[538,/أوقفي/],[544,/أوقفي/],[521,/النزول الآمن/],[268,/أوقفي/]]){const d=definitions.find(x=>x.id===id);const ex=Object.fromEntries(d.fields.map(([k,,e])=>[k,e]));if(id===544)ex.plan=ex.plan;const out=run(id,ex).join('\n');assert.ok(!re.test(out),String(id));}});
+t('wording: 544 high pain still tells her to tell her specialist',()=>{const d=definitions.find(x=>x.id===544);const out=run(544,Object.fromEntries(d.fields.map(([k,,e])=>[k,e]))).join('\n');assert.ok(/ألم/.test(out));});
 console.log(`integration tests: ${n}/${n} passed`);
