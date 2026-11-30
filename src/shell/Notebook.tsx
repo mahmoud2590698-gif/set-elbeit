@@ -81,7 +81,20 @@ export function Notebook() {
   }
 
   async function remove(id: string) {
-    await deleteNote(id); setNotes(getNotes());
+    setStatus('جارٍ حذف الملاحظة من هذا الجهاز…');
+    const result = await deleteNote(id);
+    const current = getNotes();
+    const stillPresent = current.some(n => n.id === id);
+    setNotes(current);
+    if (stillPresent || !result.noteDeleted) {
+      setStatus(stillPresent
+        ? 'تعذر حذف الملاحظة؛ ما زالت موجودة على هذا الجهاز.'
+        : 'تعذر تأكيد حذف الملاحظة. راجعي قائمة الملاحظات قبل الاعتماد على الحذف.');
+      return;
+    }
+    setStatus(result.audioDeleted
+      ? 'حُذفت الملاحظة من هذا الجهاز.'
+      : 'حُذفت الملاحظة النصية، لكن تعذر تأكيد حذف التسجيل الصوتي من هذا الجهاز.');
   }
   function reviewed(id: string) { markReviewed(id); setNotes(getNotes()); }
   function ics(n: Note) {
