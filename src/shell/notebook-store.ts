@@ -58,10 +58,22 @@ export function setReviewOn(id: string, reviewOn: string): boolean {
   return save(getNotes().map(n => (n.id === id ? { ...n, reviewOn, reviewed: false } : n)));
 }
 
-export async function deleteNote(id: string): Promise<boolean> {
-  const ok = save(getNotes().filter(n => n.id !== id));
-  await deleteAudio(id);
-  return ok;
+export interface DeleteNoteResult {
+  noteDeleted: boolean;
+  audioDeleted: boolean;
+}
+
+export async function deleteNote(id: string): Promise<DeleteNoteResult> {
+  const notes = getNotes();
+  const note = notes.find(n => n.id === id);
+  if (!note) return { noteDeleted: false, audioDeleted: false };
+
+  const saved = save(notes.filter(n => n.id !== id));
+  const noteDeleted = saved && !getNotes().some(n => n.id === id);
+  if (!noteDeleted) return { noteDeleted: false, audioDeleted: false };
+
+  const audioDeleted = note.hasAudio ? await deleteAudio(id) : true;
+  return { noteDeleted: true, audioDeleted };
 }
 
 function openDb(): Promise<IDBDatabase> {
@@ -97,15 +109,25 @@ export async function getAudio(id: string): Promise<Blob | null> {
   } catch { return null; }
 }
 
-export async function deleteAudio(id: string): Promise<void> {
+export async function deleteAudio(id: string): Promise<boolean> {
   try {
     const db = await openDb();
-    await new Promise<void>(res => {
-      const tx = db.transaction('audio', 'readwrite');
-      tx.objectStore('audio').delete(id);
-      tx.oncomplete = tx.onerror = tx.onabort = () => res();
+    return await new Promise<boolean>(res => {
+      let settled = false;
+      const finish = (ok: boolean) => {
+        if (settled) return;
+        settled = true;
+        db.close();
+        res(ok);
+      };
+      try {
+        const tx = db.transaction('audio', 'readwrite');
+        tx.objectStore('audio').delete(id);
+        tx.oncomplete = () => finish(true);
+        tx.onerror = tx.onabort = () => finish(false);
+      } catch { finish(false); }
     });
-  } catch { /* ignore */ }
+  } catch { return false; }
 }
 
 // One all-day calendar event for a review date, for manual import.
