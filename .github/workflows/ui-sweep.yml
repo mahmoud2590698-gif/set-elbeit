@@ -5,13 +5,13 @@ on:
       from_id:
         description: First tool id to check
         required: true
-        type: number
-        default: 1
+        type: string
+        default: '1'
       to_id:
         description: Last tool id to check
         required: true
-        type: number
-        default: 800
+        type: string
+        default: '800'
 permissions:
   contents: read
 jobs:
