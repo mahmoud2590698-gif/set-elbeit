@@ -662,15 +662,6 @@ test('collection-sorted-dates',()=>assert.deepEqual(run(723,defaults(723)),run(7
 for(const [name,v] of [['refund-before-payment',{payments:'X | A1 | 2026-11-17 | رد | 1'}],['future',{payments:'X | A1 | 2026-11-24 | قبض | 1'}],['unknown-order',{payments:'X | Z | 2026-11-20 | قبض | 1'}],['duplicate',{payments:'X | A1 | 2026-11-20 | قبض | 1\nX | A2 | 2026-11-20 | قبض | 1'}],['fraction-cent',{payments:'X | A1 | 2026-11-20 | قبض | 1.001'}],['canceled-nonzero',{orders:'A1 | أ | 1 | 2026-11-20 | ملغي'}]])test('collection-reject-'+name,()=>assert.throws(()=>run(723,{...defaults(723),...v})));
 
 
-test('ship-cost75',()=>assert.match(run(712,defaults(712))[1],/إجمالي ٧٥٫٠٠/));
-test('ship-bill2000',()=>assert.match(run(712,defaults(712))[1],/محاسب 2000 جرام/));
-test('ship-volume-dominates',()=>assert.match(run(712,{...defaults(712),height:'30'})[1],/محاسب 4000 جرام/));
-test('ship-increment-ceiling',()=>assert.match(run(712,{...defaults(712),weight:'2001'})[1],/محاسب 2500 جرام، 2 وحدات/));
-test('ship-first-kg-only',()=>assert.match(run(712,{...defaults(712),weight:'1',length:'1',width:'1',height:'1'})[1],/0 وحدات/));
-test('ship-exclude-overweight',()=>assert.match(run(712,{...defaults(712),weight:'100000'}).at(-2),/لا عرض داخل/));
-test('ship-cheapest60b',()=>assert.match(run(712,defaults(712)).at(-2),/عرض ب، ٧٠٫٠٠/));
-for(const [name,v] of [['zero-step',{offers:'أ | 5000 | 0 | 10000 | 50 | 10 | 0'}],['fraction-gram',{weight:'2000.5'}],['fraction-cent',{packing:'10.001'}],['zero-dimension',{length:'0'}]])test('ship-reject-'+name,()=>assert.throws(()=>run(712,{...defaults(712),...v})));
-for(let grams=1;grams<=3001;grams+=100)test(`ship-boundary-${grams}`,()=>{const r=run(712,{...defaults(712),length:'1',width:'1',height:'1',weight:String(grams)})[1];const bill=Math.ceil(grams/500)*500;assert.match(r,new RegExp(`محاسب ${bill} جرام`));const extras=Math.max(0,Math.ceil((bill-1000)/1000));assert.match(r,new RegExp(`${extras} وحدات`));});
 
 const cosmetic=(row,asof='2026-11-23')=>run(945,{asof,products:row});
 test('cosmetic-default-expired',()=>assert.match(run(945,defaults(945))[1],/2026-07-31.*تجاوز/));
@@ -1047,17 +1038,7 @@ test('shared-room-shared-object-in-private-conflict',()=>assert.ok(run(387,{...d
 for(const patch of [{people:'A | أ | رمز\nB | ب | رمز'},{bins:'خارج | أ | مشترك | 1'},{items:'I | أ | C | 1 | X'},{items:'I | أ | A | 0 | X'},{items:'I | أ | A | 1 | غيرمعروف'},{items:'I | أ | A | 1 | X\nI | ب | A | 1 | X'}])test('shared-room-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(387,{...defaults(387),...patch})));
 for(let units=1;units<=100;units++)test('shared-room-capacity-'+units,()=>{const r=run(387,{...defaults(387),items:`I | قطعة | A | ${units} | X`});assert.ok(r.some(v=>v.includes(`أماكن متجاوزة السعة ${units>10?1:0}`)));assert.ok(r.some(v=>v.includes(`${units}/10 وحدة`)));assert.ok(r.some(v=>v.includes('مصفوفة طفل أ')&&v.includes(`${units} وحدة`)));});
 
-test('quality-default-gates',()=>{const r=run(719,defaults(719));assert.ok(r.some(v=>v.includes('قطعة A / قطعة أ: اكتملت')));assert.ok(r.some(v=>v.includes('قطعة B / قطعة ب: مراجعة معلقة؛ اجتاز 1، إعادة 1، غير مفحوص 1')));});
-test('quality-missing-not-pass',()=>assert.ok(run(719,{...defaults(719),results:'A | L | 30'}).some(v=>v.includes('اكتملت الفحوص المدخلة 0/2'))));
-for(const value of ['28','32'])test('quality-inclusive-'+value,()=>assert.ok(run(719,{pieces:'A | قطعة',criteria:'L | طول | قياس | 28 | 32 | سم',results:`A | L | ${value}`}).some(v=>v.includes('اكتملت الفحوص المدخلة 1/1'))));
-for(const patch of [{criteria:'L | أ | قياس | 32 | 28 | سم'},{criteria:'L | أ | يدوي | 0 | 1 | سم'},{results:'A | L | 30\nA | L | 31'},{results:'X | L | 30'},{results:'A | S | نعم'},{results:'A | L | -1'},{pieces:'A | أ\nA | ب'}])test('quality-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(719,{...defaults(719),...patch})));
-for(let value=0;value<=100;value++)test('quality-independent-range-'+value,()=>{const r=run(719,{pieces:'A | قطعة',criteria:'L | طول | قياس | 28 | 32 | سم',results:`A | L | ${value}`});assert.ok(r.some(v=>v.includes(`اكتملت الفحوص المدخلة ${value>=28&&value<=32?1:0}/1`)));});
 
-test('remnant-integer-conservation',()=>{const r=run(718,defaults(718));assert.ok(r.some(v=>v.includes('حفظ الطول: أصل 58 =')));assert.ok(r.every(v=>!v.includes('0000000000')));});
-test('remnant-kerf-includes-last-piece',()=>{const r=run(718,{unit:'سم',kerf:'1',remnants:'R | 10',products:'A | قطعة | 10 | 1'});assert.ok(r[0].includes('0/1'));});
-test('remnant-exact-with-kerf',()=>assert.ok(run(718,{unit:'سم',kerf:'1',remnants:'R | 11',products:'A | قطعة | 10 | 1'})[0].includes('1/1')));
-for(const patch of [{kerf:'0.0001'},{remnants:'R | 0'},{remnants:'R | 10\nR | 20'},{products:'A | قطعة | 0 | 1'},{products:'A | قطعة | 1 | 101'},{unit:''}])test('remnant-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(718,{...defaults(718),...patch})));
-for(let length=1;length<=100;length++)for(const kerf of [0,1,2])test('remnant-independent-single-'+length+'-'+kerf,()=>{const r=run(718,{unit:'سم',kerf:String(kerf),remnants:`R | ${length}`,products:'A | قطعة | 3 | 100'}),n=Math.floor(length/(3+kerf));assert.ok(r[0].includes(`${n}/100`));assert.ok(r.some(v=>v.includes(`أصل ${length} = قطع نافعة ${3*n} + فاقد ${kerf*n} + ذيول ${length-n*(3+kerf)}`)));});
 
 test('coupon-default-math',()=>assert.ok(run(734,defaults(734)).some(v=>v.includes('خصم 25.00')&&v.includes('إجمالي حسابي 255.00'))));
 test('coupon-person-limit',()=>{const r=run(734,{...defaults(734),uses:'E | BACK10 | C1 | 2026-11-23 | مؤكد'});assert.ok(r.some(v=>v.includes('بلغ حد استعمال هذه')));assert.ok(r.some(v=>v.includes('خصم 0.00')));});
@@ -1095,11 +1076,6 @@ test('media-split-no-actual-mutation',()=>{const x={...defaults(854),days:'1',bu
 for(const patch of [{budget:'121'},{days:'31'},{queue:'A | أ | عد | 5 | 6 | راجعه ولي الأمر | https://example.com/a'},{queue:'A | أ | عد | 5 | 0 | نعم | https://example.com/a'},{queue:'A | أ | عد | 5 | 0 | راجعه ولي الأمر | http://example.com/a'}])test('media-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(854,{...defaults(854),...patch})));
 for(let duration=1;duration<=120;duration++)test('media-independent-budget-'+duration,()=>{const r=run(854,{start:'2026-12-31',days:'3',budget:'10',rest:'5',queue:`A | عنوان | هدف | ${duration} | 0 | راجعه ولي الأمر | https://example.com/a`});assert.ok(r.some(v=>v.includes(`إجمالي مشاهدة مخططة ${Math.min(30,duration)} دقيقة`)));assert.ok(r.some(v=>v.includes('2027-01-02:')));});
 
-test('workshop-attendance-not-completion',()=>{const r=run(716,defaults(716));assert.ok(r.some(v=>v.includes('تقدم A: جلسات مسار مكتملة 1/3')));assert.ok(r.some(v=>v.includes('تقدم B: جلسات مسار مكتملة 0/3')));});
-test('workshop-no-prerequisite-leap',()=>{const x=defaults(716),r=run(716,{...x,attendance:x.attendance+'\nB | S2 | حضرت | اكتمل'});assert.ok(r.some(v=>v.includes('تقدم B: جلسات مسار مكتملة 0/3')));});
-test('workshop-overcapacity-not-hide',()=>assert.ok(run(716,{...defaults(716),capacity:'1'})[0].includes('تجاوز سعة 2')));
-for(const sessions of ['S1 | 2026-12-01 | أ | S1','S1 | 2026-12-01 | أ | خطأ','S1 | 2026-12-01 | أ | S2\nS2 | 2026-12-01 | ب | لا'])test('workshop-prerequisite-reject-'+sessions,()=>assert.throws(()=>run(716,{...defaults(716),sessions})));
-for(const a of ['حضرت','غابت','لم يسجل'])for(const b of ['اكتمل','يحتاج مراجعة','لم يسجل'])for(const c of ['حضرت','غابت','لم يسجل'])for(const d of ['اكتمل','يحتاج مراجعة','لم يسجل'])test('workshop-independent-state-'+[a,b,c,d].join('-'),()=>{const first=a==='حضرت'&&b==='اكتمل',second=first&&c==='حضرت'&&d==='اكتمل',r=run(716,{capacity:'1',learners:'A',sessions:'S1 | 2026-12-01 | أ | لا\nS2 | 2026-12-02 | ب | S1',attendance:`A | S1 | ${a} | ${b}\nA | S2 | ${c} | ${d}`});assert.ok(r.some(v=>v.includes(`تقدم A: جلسات مسار مكتملة ${Number(first)+Number(second)}/2`)));});
 
 test('groups-forecast-distinguishes-overdue-done',()=>{const r=run(160,defaults(160));assert.ok(r.some(v=>v.includes('2026-12-01: دفع 600.00')&&v.includes('محافظ -100.00')));assert.ok(r.some(v=>v.includes('2026-12-10:')&&v.includes('مشروط بعد اليوم 900.00')));assert.ok(r.some(v=>v.startsWith('متأخر منفصل E1')));});
 test('groups-same-day-pay-before-receipt',()=>{const r=run(160,{asof:'2026-11-23',end:'2026-12-31',balance:'0',groups:'A | أ',events:'E | A | 2026-12-01 | دفع | 100 | معلق\nF | A | 2026-12-01 | قبض | 100 | معلق'});assert.ok(r.some(v=>v.includes('فجوة الذروة المشروطة مع الدفع قبل قبض اليوم 100.00')));});
@@ -1288,10 +1264,6 @@ test('care-budget-default',()=>{const r=run(949,defaults(949));assert.ok(r.some(
 for(let n=0;n<=100;n++)test('care-budget-cent-boundary-'+n,()=>{const r=run(949,{month:'2026-12',cap:(n/100).toFixed(2),reserve:'0',actual:'A | 2026-12-01 | شراء | 0 | 0',plans:'P | رغبة | 1 | 0.50 | 1'});assert.ok(r.some(v=>v.startsWith('P /')&&v.includes(n>=50?'يدخل المقترح':'مؤجل')));});
 for(const patch of [{month:'2026-13'},{reserve:'501'},{actual:'A | 2026-11-30 | شراء | 5 | 0'},{actual:'A | 2026-12-01 | شراء | 5 | 6'},{plans:'A | رغبة | 1 | 1 | 1'},{cap:'1.001'}])test('care-budget-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(949,{...defaults(949),...patch})));
 
-test('craft-season-calendar-month-clamp',()=>{const r=run(713,{...defaults(713),event:'2027-04-30'});assert.ok(r[0].includes('2027-02-28'));});
-for(let n=1;n<=101;n++)test('craft-season-reverse-capacity-'+n,()=>{const r=run(713,{season:'اختبار',event:'2027-01-31',today:'2026-11-01',capacity:'10',buffer:'0',blocked:'لا يوجد',stages:`A | تجهيز | ${n}`});const start=new Date(Date.parse('2027-01-31T00:00:00Z')-Math.ceil(n/10)*86400000).toISOString().slice(0,10);assert.ok(r.some(v=>v.includes('بداية العمل المحسوبة '+start)));});
-test('craft-season-blocked-reserve',()=>{const r=run(713,{season:'اختبار',event:'2027-01-31',today:'2027-01-28',capacity:'10',buffer:'1',blocked:'2027-01-29',stages:'A | تجهيز | 20'});assert.ok(r.some(v=>v.includes('بداية العمل المحسوبة 2027-01-27')));assert.ok(r.some(v=>v.includes('10 دقيقة موزعة في الماضي')));});
-for(const patch of [{capacity:'0'},{event:'2026-11-01'},{buffer:'31'},{blocked:'2027-01-28\n2027-01-28'},{stages:'A | أول | 10\nA | آخر | 20'}])test('craft-season-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(713,{...defaults(713),...patch})));
 
 for(let n=1;n<=101;n++)test('reading-page-capacity-'+n,()=>{const r=run(862,{asof:'2026-12-01',daily:'10',weekdays:'0,1,2,3,4,5,6',books:`A | كتاب | ${n} | 0 | حالي`});const finish=new Date(Date.parse('2026-12-01T00:00:00Z')+Math.ceil(n/10)*86400000).toISOString().slice(0,10);assert.ok(r.some(v=>v.includes('نهاية القايمة الحسابية '+finish)));});
 test('reading-shared-day',()=>{const r=run(862,{asof:'2026-12-01',daily:'10',weekdays:'0,1,2,3,4,5,6',books:'A | أول | 3 | 0 | حالي\nB | آخر | 7 | 0 | لاحق'});assert.ok(r.some(v=>v.includes('نهاية القايمة الحسابية 2026-12-02')));});
@@ -1364,8 +1336,6 @@ for(let n=0;n<=100;n++)test('teen-trip-budget-boundary-'+n,()=>{const r=run(995,
 test('teen-trip-min-score-first',()=>{const r=run(995,{budget:'1',minutes:'30',members:'A\nB',activities:'X | نشاط | 30 | 1 | 5,0\nY | نشاط | 30 | 1 | 2,2'});assert.ok(r.some(v=>v.includes('مجموعة مختارة حسابيًا: Y')));});
 for(const patch of [{activities:'X | نشاط | 30 | 1 | 5,5'},{minutes:'29'},{activities:'X | نشاط | 30 | 1 | 6,1,1'},{members:'A\nA'}])test('teen-trip-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(995,{...defaults(995),...patch})));
 
-for(const size of ['غير مقاس','20 سم'])for(const care of ['لم تتحقق','تعليمات مدخلة'])for(const distinct of ['لا يوجد','تفصيلة'])for(const limits of ['لا يوجد','حد مدخل'])for(const availability of ['جاهزة','تصنع عند الطلب','غير متاحة'])test('product-story-optional-'+JSON.stringify({size,care,distinct,limits,availability}),()=>{const r=run(711,{...defaults(711),size,care,distinct,limits,availability,lead:'لم تحدد'});assert.equal(r.filter(v=>v.startsWith('المقاس المسجل:')).length,size==='غير مقاس'?0:1);assert.equal(r.filter(v=>v.startsWith('العناية بحسب')).length,care==='لم تتحقق'?0:1);assert.equal(r.filter(v=>v.startsWith('تفصيلة القطعة:')).length,distinct==='لا يوجد'?0:1);});
-for(const patch of [{availability:'جاهزة',lead:'3 أيام'},{process:''},{size:'x'.repeat(201)},{availability:'مضمونة'}])test('product-story-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(711,{...defaults(711),...patch})));
 
 for(let n=0;n<=100;n++)test('office-wait-median-'+n,()=>{const r=run(915,{asof:'2026-12-01',office:'O',service:'S',age:'90',logs:`A | O | S | 2026-11-22 | 09:00 | ${n} | تمت\nB | O | S | 2026-11-15 | 09:00 | ${n+1} | تمت\nC | O | S | 2026-11-08 | 09:00 | ${n+2} | تمت`});const v=new Intl.NumberFormat('ar-EG',{maximumFractionDigits:2,minimumFractionDigits:2}).format(n+1);assert.ok(r.some(v=>v.includes('أقل وسيط مسجل')));assert.ok(r.some(s=>s.includes('وسيط '+v+' دقيقة')));});
 test('office-wait-censored-not-zero',()=>assert.ok(run(915,defaults(915)).some(v=>v.includes('لا فترة لديها3'))));
@@ -1479,8 +1449,6 @@ for(const patch of [{plans:'V | A | أصل | 2026-12-01 | 1.001 | أسبوع | �
 for(let n=1;n<=200;n++)test('school-installment-fifo-cent-'+n,()=>{const r=run(236,{asof:'2026-12-01',lead:'30',contracts:'C | A | 2',installments:'I1 | C | 2026-11-01 | 1\nI2 | C | 2026-12-01 | 1',payments:`P | C | 2026-12-01 | دفع | ${(n/100).toFixed(2)} | مرجع`});const f=v=>new Intl.NumberFormat('ar-EG',{minimumFractionDigits:2,maximumFractionDigits:2}).format(v/100);assert.ok(r.some(v=>v.startsWith('I1 /')&&v.includes('مخصص حسابيًا '+f(Math.min(100,n)))));assert.ok(r.some(v=>v.startsWith('I2 /')&&v.includes('مخصص حسابيًا '+f(Math.max(0,n-100)))));});
 for(const patch of [{contracts:'C1 | A | 2999'},{payments:'R | C1 | 2026-12-01 | استرداد | 1 | مرجع'},{payments:'P | C1 | 2026-12-02 | دفع | 1 | مرجع'},{lead:'91'}])test('school-installment-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(236,{...defaults(236),...patch})));
 
-for(let n=50;n<=150;n++)test('product-photo-brightness-'+n,()=>assert.ok(run(710,{...defaults(710),light:String(n)})[0].includes('سطوع '+n+'٪')));
-for(const patch of [{light:'49'},{light:'151'},{ratio:'دائري'},{photo:'رفع'}])test('product-photo-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(710,{...defaults(710),...patch})));
 
 
 test('event-quote-default-separates-customer-cost',()=>{const r=run(700,defaults(700));assert.ok(r.some(v=>v.includes('تكلفة أصناف وتوصيل ١٧٥٫٠٠')));assert.ok(r.some(v=>v.includes('إجمالي العرض ٢٨٥٫٠٠')));const start=r.indexOf('بداية مسودة للعميل للمراجعة والنسخ اليدوي فقط:'),end=r.indexOf('نهاية مسودة العميل.');assert.ok(!r.slice(start,end).some(v=>v.includes('تكلفة')||v.includes('هامش')));});
@@ -4068,11 +4036,62 @@ for(let n=0;n<=100;n++)for(const down of [false,true])test('annual-family-direct
 test('annual-family-no-reading',()=>assert.ok(run(669,defaults(669)).some(v=>v.includes('G3: لم يسجل قياس'))));
 test('annual-family-stale',()=>assert.ok(run(669,{...defaults(669),asof:'4'}).some(v=>v.includes('لا قياس للشهر الحالي'))));
 for(const patch of [{asof:'13'},{goals:'G | هدف | وحدة | 10 | 10 | 12'},{reviews:'G1 | 4 | 1'},{reviews:'G1 | 1 | 1\nG1 | 1 | 2'},{reviews:'X | 1 | 1'}])test('annual-family-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(669,{...defaults(669),...patch})));
+for(let n=50;n<=150;n++)test('product-photo-brightness-'+n,()=>assert.ok(run(710,{...defaults(710),light:String(n)})[0].includes('سطوع '+n+'٪')));
+for(const patch of [{light:'49'},{light:'151'},{ratio:'دائري'},{photo:'رفع'}])test('product-photo-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(710,{...defaults(710),...patch})));
+test('hs-710-default-text',()=>{const r=run(710,defaults(710));assert.match(r[0],/تجهيز صورة قطعة يدوية: قص مربع من المركز، سطوع 100٪/);assert.match(r[0],/لم تختاري صورة بعد/);assert.equal(r.length,3)});
+test('hs-710-photo-chosen',()=>assert.match(run(710,{...defaults(710),photo:'نعم'})[0],/صورة فعلية اختيرت محليًا/));
+test('hs-710-ratios',()=>{for(const ratio of ['مربع','رأسي4:5','أفقي4:3'])assert.match(run(710,{...defaults(710),ratio})[0],new RegExp('قص '+ratio+' من المركز'))});
+test('hs-710-no-publish',()=>assert.match(J(run(710,defaults(710))),/لا رفع أو نشر أو إرسال/));
+for(const size of ['غير مقاس','20 سم'])for(const care of ['لم تتحقق','تعليمات مدخلة'])for(const distinct of ['لا يوجد','تفصيلة'])for(const limits of ['لا يوجد','حد مدخل'])for(const availability of ['جاهزة','تصنع عند الطلب','غير متاحة'])test('product-story-optional-'+JSON.stringify({size,care,distinct,limits,availability}),()=>{const r=run(711,{...defaults(711),size,care,distinct,limits,availability,lead:'لم تحدد'});assert.equal(r.filter(v=>v.startsWith('المقاس المسجل:')).length,size==='غير مقاس'?0:1);assert.equal(r.filter(v=>v.startsWith('العناية بحسب')).length,care==='لم تتحقق'?0:1);assert.equal(r.filter(v=>v.startsWith('تفصيلة القطعة:')).length,distinct==='لا يوجد'?0:1);});
+for(const patch of [{availability:'جاهزة',lead:'3 أيام'},{process:''},{size:'x'.repeat(201)},{availability:'مضمونة'}])test('product-story-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(711,{...defaults(711),...patch})));
+test('hs-711-default-lines',()=>{const r=run(711,defaults(711));assert.equal(r[2],'حقيبة قماش صغيرة');assert.ok(r.includes('الخامات: قماش قطني وخيط بوليستر.'));assert.ok(r.includes('صنعت هذه القطعة عبر: قص القماش، ثم خياطة الجوانب، ثم إضافة جيب داخلي.'))});
+test('hs-711-lead-only-made-to-order',()=>{assert.match(J(run(711,{...defaults(711),lead:'3 أيام'})),/مدة تنفيذ مدخلة للمراجعة: 3 أيام/);assert.match(J(run(711,defaults(711))),/مدة التنفيذ تحتاج اتفاقًا|ومدة التنفيذ تحتاج اتفاقًا/)});
+test('hs-711-too-many-steps',()=>assert.throws(()=>run(711,{...defaults(711),process:Array.from({length:9},(_,i)=>'خطوة '+i).join('\n')})));
+test('hs-711-no-claims',()=>assert.match(J(run(711,defaults(711))),/لا سعر أو خصم أو شحن أو ضمان/));
+test('ship-cost75',()=>assert.match(run(712,defaults(712))[1],/إجمالي ٧٥٫٠٠/));
+test('ship-bill2000',()=>assert.match(run(712,defaults(712))[1],/محاسب 2000 جرام/));
+test('ship-volume-dominates',()=>assert.match(run(712,{...defaults(712),height:'30'})[1],/محاسب 4000 جرام/));
+test('ship-increment-ceiling',()=>assert.match(run(712,{...defaults(712),weight:'2001'})[1],/محاسب 2500 جرام، 2 وحدات/));
+test('ship-first-kg-only',()=>assert.match(run(712,{...defaults(712),weight:'1',length:'1',width:'1',height:'1'})[1],/0 وحدات/));
+test('ship-exclude-overweight',()=>assert.match(run(712,{...defaults(712),weight:'100000'}).at(-2),/لا عرض داخل/));
+test('ship-cheapest60b',()=>assert.match(run(712,defaults(712)).at(-2),/عرض ب، ٧٠٫٠٠/));
+for(const [name,v] of [['zero-step',{offers:'أ | 5000 | 0 | 10000 | 50 | 10 | 0'}],['fraction-gram',{weight:'2000.5'}],['fraction-cent',{packing:'10.001'}],['zero-dimension',{length:'0'}]])test('ship-reject-'+name,()=>assert.throws(()=>run(712,{...defaults(712),...v})));
+for(let grams=1;grams<=3001;grams+=100)test(`ship-boundary-${grams}`,()=>{const r=run(712,{...defaults(712),length:'1',width:'1',height:'1',weight:String(grams)})[1];const bill=Math.ceil(grams/500)*500;assert.match(r,new RegExp(`محاسب ${bill} جرام`));const extras=Math.max(0,Math.ceil((bill-1000)/1000));assert.match(r,new RegExp(`${extras} وحدات`));});
+test('craft-season-calendar-month-clamp',()=>{const r=run(713,{...defaults(713),event:'2027-04-30'});assert.ok(r[0].includes('2027-02-28'));});
+for(let n=1;n<=101;n++)test('craft-season-reverse-capacity-'+n,()=>{const r=run(713,{season:'اختبار',event:'2027-01-31',today:'2026-11-01',capacity:'10',buffer:'0',blocked:'لا يوجد',stages:`A | تجهيز | ${n}`});const start=new Date(Date.parse('2027-01-31T00:00:00Z')-Math.ceil(n/10)*86400000).toISOString().slice(0,10);assert.ok(r.some(v=>v.includes('بداية العمل المحسوبة '+start)));});
+test('craft-season-blocked-reserve',()=>{const r=run(713,{season:'اختبار',event:'2027-01-31',today:'2027-01-28',capacity:'10',buffer:'1',blocked:'2027-01-29',stages:'A | تجهيز | 20'});assert.ok(r.some(v=>v.includes('بداية العمل المحسوبة 2027-01-27')));assert.ok(r.some(v=>v.includes('10 دقيقة موزعة في الماضي')));});
+for(const patch of [{capacity:'0'},{event:'2026-11-01'},{buffer:'31'},{blocked:'2027-01-28\n2027-01-28'},{stages:'A | أول | 10\nA | آخر | 20'}])test('craft-season-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(713,{...defaults(713),...patch})));
 test('hs-714-a',()=>assert.match(J(run(714,{asof:'2026-11-25',rows:'ص | 2026-12-05 | لا\nأ | 2027-01-15 | لا\nق | 2026-11-20 | نعم'})),/تمت 1 من 3.*ص: 2026-12-05 \(بعد 10 يوم\).*أ: 2027-01-15/s));
 test('hs-714-b',()=>assert.match(J(run(714,{asof:'2026-11-25',rows:'ص | 2026-11-20 | لا'})),/فات من 5 يوم/));
 test('hs-714-c',()=>assert.throws(()=>run(714,{asof:'2026-11-25',rows:'ص | 2026-11-20 | ربما'})));
 test('hs-714-d',()=>assert.throws(()=>run(714,{asof:'2026-11-25',rows:'ص | غدا | لا'})));
 test('hs-714-e',()=>assert.throws(()=>run(714,{asof:'',rows:'ص | 2026-11-20 | لا'})));
+test('hs-715-breakdown',()=>{const r=run(715,defaults(715));assert.match(r[0],/تفكيك سعر «بلوزة كروشيه»/);assert.match(r[0],/السعر ٤٥٠٫٠٠ = خامات ١٥٠٫٠٠/);assert.match(r[0],/أجر ساعتك ٣٠٫٠٠/)});
+test('hs-715-tone-gentle',()=>{const r=run(715,defaults(715));assert.match(r[1],/^1\. أهلًا بيكي/);assert.equal(r.length,4)});
+test('hs-715-tone-firm',()=>assert.match(run(715,{...defaults(715),tone:'حازمة'})[1],/نهائي/));
+test('hs-715-own-replies',()=>{const r=run(715,{...defaults(715),mine:'ردي الأول\nردي الثاني'});assert.ok(r.includes('ردودك الخاصة كما كتبتِها:'));assert.ok(r.includes('1. ردي الأول'));assert.ok(r.includes('2. ردي الثاني'))});
+test('hs-715-dash-no-own',()=>assert.ok(!run(715,defaults(715)).some(v=>v.startsWith('ردودك الخاصة'))));
+test('hs-715-no-send',()=>assert.match(run(715,defaults(715)).at(-1),/ولا ترسل أي رد/));
+for(const patch of [{materials:'451'},{hours:'1001'},{hours:'0'},{price:'0'},{tone:'عادية'},{item:''},{mine:Array.from({length:21},(_,i)=>'رد'+i).join('\n')}])test('hs-715-reject-'+JSON.stringify(patch).slice(0,40),()=>assert.throws(()=>run(715,{...defaults(715),...patch})));
+test('workshop-attendance-not-completion',()=>{const r=run(716,defaults(716));assert.ok(r.some(v=>v.includes('تقدم A: جلسات مسار مكتملة 1/3')));assert.ok(r.some(v=>v.includes('تقدم B: جلسات مسار مكتملة 0/3')));});
+test('workshop-no-prerequisite-leap',()=>{const x=defaults(716),r=run(716,{...x,attendance:x.attendance+'\nB | S2 | حضرت | اكتمل'});assert.ok(r.some(v=>v.includes('تقدم B: جلسات مسار مكتملة 0/3')));});
+test('workshop-overcapacity-not-hide',()=>assert.ok(run(716,{...defaults(716),capacity:'1'})[0].includes('تجاوز سعة 2')));
+for(const sessions of ['S1 | 2026-12-01 | أ | S1','S1 | 2026-12-01 | أ | خطأ','S1 | 2026-12-01 | أ | S2\nS2 | 2026-12-01 | ب | لا'])test('workshop-prerequisite-reject-'+sessions,()=>assert.throws(()=>run(716,{...defaults(716),sessions})));
+for(const a of ['حضرت','غابت','لم يسجل'])for(const b of ['اكتمل','يحتاج مراجعة','لم يسجل'])for(const c of ['حضرت','غابت','لم يسجل'])for(const d of ['اكتمل','يحتاج مراجعة','لم يسجل'])test('workshop-independent-state-'+[a,b,c,d].join('-'),()=>{const first=a==='حضرت'&&b==='اكتمل',second=first&&c==='حضرت'&&d==='اكتمل',r=run(716,{capacity:'1',learners:'A',sessions:'S1 | 2026-12-01 | أ | لا\nS2 | 2026-12-02 | ب | S1',attendance:`A | S1 | ${a} | ${b}\nA | S2 | ${c} | ${d}`});assert.ok(r.some(v=>v.includes(`تقدم A: جلسات مسار مكتملة ${Number(first)+Number(second)}/2`)));});
+test('hs-717-default',()=>{const r=run(717,defaults(717));assert.match(r[0],/دفتر 1 أفكار مؤقتة/);assert.equal(r[1],'A / فكرة حقيبة: جيب داخلي ولونان / خطوط 0 / نقاط 0.')});
+test('hs-717-counts-strokes',()=>{const d=JSON.stringify([{id:'A',title:'ت',notes:'',strokes:[[[0,0],[1,1]],[[2,2]]]}]);assert.equal(run(717,{designs:d})[1],'A / ت: لا ملاحظات / خطوط 2 / نقاط 3.')});
+test('hs-717-no-generation',()=>assert.match(run(717,defaults(717)).at(-1),/لا صور شخصية أو بيانات عملاء أو إرسال/));
+for(const designs of ['','not json','[]','{"id":"A"}','[{"id":"A","title":"","notes":"","strokes":[]}]','[{"id":"A","title":"x","notes":"","strokes":[]},{"id":"A","title":"y","notes":"","strokes":[]}]'])test('hs-717-reject-'+designs.slice(0,25),()=>assert.throws(()=>run(717,{designs})));
+test('remnant-integer-conservation',()=>{const r=run(718,defaults(718));assert.ok(r.some(v=>v.includes('حفظ الطول: أصل 58 =')));assert.ok(r.every(v=>!v.includes('0000000000')));});
+test('remnant-kerf-includes-last-piece',()=>{const r=run(718,{unit:'سم',kerf:'1',remnants:'R | 10',products:'A | قطعة | 10 | 1'});assert.ok(r[0].includes('0/1'));});
+test('remnant-exact-with-kerf',()=>assert.ok(run(718,{unit:'سم',kerf:'1',remnants:'R | 11',products:'A | قطعة | 10 | 1'})[0].includes('1/1')));
+for(const patch of [{kerf:'0.0001'},{remnants:'R | 0'},{remnants:'R | 10\nR | 20'},{products:'A | قطعة | 0 | 1'},{products:'A | قطعة | 1 | 101'},{unit:''}])test('remnant-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(718,{...defaults(718),...patch})));
+for(let length=1;length<=100;length++)for(const kerf of [0,1,2])test('remnant-independent-single-'+length+'-'+kerf,()=>{const r=run(718,{unit:'سم',kerf:String(kerf),remnants:`R | ${length}`,products:'A | قطعة | 3 | 100'}),n=Math.floor(length/(3+kerf));assert.ok(r[0].includes(`${n}/100`));assert.ok(r.some(v=>v.includes(`أصل ${length} = قطع نافعة ${3*n} + فاقد ${kerf*n} + ذيول ${length-n*(3+kerf)}`)));});
+test('quality-default-gates',()=>{const r=run(719,defaults(719));assert.ok(r.some(v=>v.includes('قطعة A / قطعة أ: اكتملت')));assert.ok(r.some(v=>v.includes('قطعة B / قطعة ب: مراجعة معلقة؛ اجتاز 1، إعادة 1، غير مفحوص 1')));});
+test('quality-missing-not-pass',()=>assert.ok(run(719,{...defaults(719),results:'A | L | 30'}).some(v=>v.includes('اكتملت الفحوص المدخلة 0/2'))));
+for(const value of ['28','32'])test('quality-inclusive-'+value,()=>assert.ok(run(719,{pieces:'A | قطعة',criteria:'L | طول | قياس | 28 | 32 | سم',results:`A | L | ${value}`}).some(v=>v.includes('اكتملت الفحوص المدخلة 1/1'))));
+for(const patch of [{criteria:'L | أ | قياس | 32 | 28 | سم'},{criteria:'L | أ | يدوي | 0 | 1 | سم'},{results:'A | L | 30\nA | L | 31'},{results:'X | L | 30'},{results:'A | S | نعم'},{results:'A | L | -1'},{pieces:'A | أ\nA | ب'}])test('quality-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(719,{...defaults(719),...patch})));
+for(let value=0;value<=100;value++)test('quality-independent-range-'+value,()=>{const r=run(719,{pieces:'A | قطعة',criteria:'L | طول | قياس | 28 | 32 | سم',results:`A | L | ${value}`});assert.ok(r.some(v=>v.includes(`اكتملت الفحوص المدخلة ${value>=28&&value<=32?1:0}/1`)));});
 test('hs-222-a',()=>assert.match(J(run(222,{rows:'2026-11 | 650 | 1600\n2026-10 | 600 | 1500'})),/2026-10: مدرسة 600 \/ أكل 1500.*2026-11: مدرسة 650 \/ أكل 1600.*مدرسة 625 \/ أكل 1550/s));
 test('hs-222-b',()=>assert.match(J(run(222,{rows:'2026-10 | 0 | 0'})),/مدرسة 0 \/ أكل 0/));
 test('hs-222-c',()=>assert.throws(()=>run(222,{rows:'2026-13 | 1 | 1'})));
