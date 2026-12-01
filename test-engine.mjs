@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {journalPage,parseListTemplates,roomChecklist,clothingPalette,parseAchievements,activityCandidates,run,number,definitions,makeBedtimeStory,flashPairs,swapMealDays,renewalCalendar,drawSavingsOrder,parseDesigns} from './src/tool-engine.mjs';
 const results=[];function test(name,fn){try{fn();results.push({name,passed:true});}catch(e){results.push({name,passed:false,error:e.message});}}
 const defaults=id=>Object.fromEntries(definitions.find(d=>d.id===id).fields.map(([k,,v])=>[k,v]));
+const cosmetic=(row,asof='2026-11-23')=>run(945,{asof,products:row});
 for(const d of definitions){test(`example-${d.id}`,()=>{const out=run(d.id,defaults(d.id));assert.ok(out.length);assert.ok(out.every(v=>typeof v==='string'&&!v.includes('NaN')&&!v.includes('Infinity')));});test(`missing-${d.id}`,()=>assert.throws(()=>run(d.id,{})));}
 test('arabic-decimals',()=>assert.equal(number('١٢٫٥'),12.5));test('eastern-arabic',()=>assert.equal(number('۱۲.۵'),12.5));for(const bad of ['', '-1','Infinity','1e3','1,000','12x','١٢,٣','1000000000001'])test(`reject-${bad}`,()=>assert.throws(()=>number(bad)));
 test('budget-exact',()=>assert.match(run(121,{income:'100',items:'أ | 30\nب | 70'}).at(-1),/٠٫٠٠/));test('budget-overrun',()=>assert.match(run(121,{income:'10',items:'أ | 30'}).at(-1),/عجز/));test('budget-repeated-labels-allowed',()=>assert.match(run(121,{income:'100',items:'أ | 30\nأ | 40'}).at(-1),/٣٠٫٠٠/));
@@ -542,10 +543,6 @@ for(const [name,v] of [['invalid-operation',{operation:'ضرب'}],['too-many',{c
 
 
 
-const cosmetic=(row,asof='2026-11-23')=>run(945,{asof,products:row});
-test('cosmetic-default-expired',()=>assert.match(run(945,defaults(945))[1],/2026-07-31.*تجاوز/));
-test('cosmetic-unopened-no-pao',()=>assert.match(run(945,defaults(945))[2],/بعد الفتح غير محسوب/));
-test('cosmetic-all-unknown',()=>assert.match(run(945,defaults(945))[3],/لا حد تاريخ قابل للحساب/));
 test('cosmetic-leap-clamp',()=>assert.match(cosmetic('A | X | مفتوح | 2024-01-31 | 1 | مجهول','2024-02-29')[1],/2024-02-29.*بلغ الحد/));
 test('cosmetic-nonleap-clamp',()=>assert.match(cosmetic('A | X | مفتوح | 2025-01-31 | 1 | مجهول')[1],/2025-02-28/));
 test('cosmetic-year-wrap',()=>assert.match(cosmetic('A | X | مفتوح | 2025-11-30 | 3 | مجهول')[1],/2026-02-28/));
@@ -1066,9 +1063,6 @@ test('salon-calendar-default-buffer',()=>{const r=run(951,defaults(951));assert.
 for(let offset=0;offset<=100;offset++)test('salon-calendar-buffer-boundary-'+offset,()=>{const r=run(951,{event:'2026-12-10 18:00',travel:String(offset),buffer:'0',lead:'24',offers:'A | 2026-12-10 16:00 | 60 | فراغ بديل',busy:'شغل | 2026-12-10 12:00 | 2026-12-10 13:00'});assert.ok(r.some(v=>v.includes(offset<=60?'أقرب بداية للمناسبة ضمن الشروط الحسابية: A':'لا خيار يناسب الشروط المدخلة')));});
 for(const patch of [{event:'2026-02-30 18:00'},{offers:'A | 2026-12-10 24:00 | 1 | فراغ بديل'},{busy:'X | 2026-12-10 13:00 | 2026-12-10 12:00'},{lead:'169'}])test('salon-calendar-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(951,{...defaults(951),...patch})));
 
-test('care-budget-default',()=>{const r=run(949,defaults(949));assert.ok(r.some(v=>v.includes('Q /')&&v.includes('مؤجل')));assert.ok(r.some(v=>v.includes('R /')&&v.includes('يدخل')));});
-for(let n=0;n<=100;n++)test('care-budget-cent-boundary-'+n,()=>{const r=run(949,{month:'2026-12',cap:(n/100).toFixed(2),reserve:'0',actual:'A | 2026-12-01 | شراء | 0 | 0',plans:'P | رغبة | 1 | 0.50 | 1'});assert.ok(r.some(v=>v.startsWith('P /')&&v.includes(n>=50?'يدخل المقترح':'مؤجل')));});
-for(const patch of [{month:'2026-13'},{reserve:'501'},{actual:'A | 2026-11-30 | شراء | 5 | 0'},{actual:'A | 2026-12-01 | شراء | 5 | 6'},{plans:'A | رغبة | 1 | 1 | 1'},{cap:'1.001'}])test('care-budget-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(949,{...defaults(949),...patch})));
 
 
 
@@ -2755,11 +2749,6 @@ test('hs-961-b',()=>assert.match(J(run(961,{asof:'2026-11-24',rows:'م | ت | 20
 test('hs-961-c',()=>assert.throws(()=>run(961,{asof:'2026-11-24',rows:'م | ت | 2026-12-01 | 30'})));
 test('hs-961-d',()=>assert.throws(()=>run(961,{asof:'2026-11-24',rows:'م | ت | 2026-10-20 | 0'})));
 test('hs-961-e',()=>assert.throws(()=>run(961,{asof:'',rows:'م | ت | 2026-10-20 | 30'})));
-test('hs-940-a',()=>assert.match(J(run(940,{rows:'دواء | د | -\nتحليل | ت | 2026-12-01'})),/دواء: د \(بدون موعد\).*تحليل: ت \(2026-12-01\)/s));
-test('hs-940-b',()=>assert.match(J(run(940,{rows:'مراجعة | م | 2026-12-05\nمراجعة | ن | 2026-12-01'})),/ن \(2026-12-01\)؛ م/));
-test('hs-940-c',()=>assert.throws(()=>run(940,{rows:'علاج | د | -'})));
-test('hs-940-d',()=>assert.throws(()=>run(940,{rows:'دواء | د | غلط'})));
-test('hs-940-e',()=>assert.throws(()=>run(940,{rows:''})));
 test('hs-966-a',()=>assert.match(J(run(966,{asof:'2026-11-24',rows:'ف | 2026-11-20 | 3'})),/التالي 2026-11-23 \(متأخر 1 يومًا\)/));
 test('hs-966-b',()=>assert.match(J(run(966,{asof:'2026-11-24',rows:'ف | 2026-11-24 | 3'})),/2026-11-27 \(بعد 3 يومًا\)/));
 test('hs-966-c',()=>assert.throws(()=>run(966,{asof:'2026-11-24',rows:'ف | 2026-12-01 | 3'})));
@@ -3064,11 +3053,74 @@ test('hs-x1013-b',()=>assert.match(J(run(1013,{rows:'ح | ي | 4'})),/ي: 1 مه
 test('hs-x1013-c',()=>assert.throws(()=>run(1013,{rows:'ح | ي | 9'})));
 test('hs-x1013-d',()=>assert.throws(()=>run(1013,{rows:'ح | ي | 0'})));
 test('hs-x1013-e',()=>assert.throws(()=>run(1013,{rows:''})));
+test('hs-940-a',()=>assert.match(J(run(940,{rows:'دواء | د | -\nتحليل | ت | 2026-12-01'})),/دواء: د \(بدون موعد\).*تحليل: ت \(2026-12-01\)/s));
+test('hs-940-b',()=>assert.match(J(run(940,{rows:'مراجعة | م | 2026-12-05\nمراجعة | ن | 2026-12-01'})),/ن \(2026-12-01\)؛ م/));
+test('hs-940-c',()=>assert.throws(()=>run(940,{rows:'علاج | د | -'})));
+test('hs-940-d',()=>assert.throws(()=>run(940,{rows:'دواء | د | غلط'})));
+test('hs-940-e',()=>assert.throws(()=>run(940,{rows:''})));
+test('hs-941-NEW-default-cost',()=>{const r=run(941,defaults(941));assert.match(r[0],/التكلفة الشهرية الحقيقية.*380 من ميزانية 300/)});
+test('hs-941-NEW-under-budget',()=>assert.ok(run(941,{...defaults(941),budget:'500'}).some(v=>/تحت الميزانية، فاضل 120 شهريًا/.test(v))));
+test('hs-941-NEW-over-budget-cut',()=>{const r=J(run(941,{...defaults(941),budget:'100'}));assert.match(r,/فوق الميزانية بـ280؛ أول مرشحين للتأجيل من الاختياري: سيروم شعر \(100 شهريًا\)، ماسك جاهز \(80 شهريًا\)/)});
+test('hs-941-NEW-routine-lines',()=>{const r=J(run(941,defaults(941)));assert.match(r,/روتين الصبح: غسول \(غسول وجه\) ← مرطب \(مرطب\)/);assert.match(r,/روتين بالليل: شامبو \(شامبو\) ← سيروم \(سيروم شعر\)/)});
+test('hs-941-NEW-limits-line',()=>assert.match(J(run(941,defaults(941))),/طبيب جلدية/));
+test('hs-941-NEW-bad-type',()=>assert.throws(()=>run(941,{...defaults(941),items:'س | وجه | 10 | 1 | نعم'})));
+test('hs-941-NEW-bad-months',()=>assert.throws(()=>run(941,{...defaults(941),items:'س | بشرة | 10 | 25 | نعم'})));
+test('hs-941-NEW-bad-time',()=>assert.throws(()=>run(941,{...defaults(941),routine:'غسول | ظهرًا | -'})));
+test('hs-941-NEW-bad-budget',()=>assert.throws(()=>run(941,{...defaults(941),budget:'0'})));
+test('hs-941-NEW-empty-items',()=>assert.throws(()=>run(941,{...defaults(941),items:''})));
 test('hs-942-a',()=>assert.match(J(run(942,{rows:'الجمعة | م\nالسبت | ح\nالجمعة | ت'})),/السبت: ح.*الجمعة: م، ت/s));
 test('hs-942-b',()=>assert.match(J(run(942,{rows:'الأحد | م'})),/الأحد: م/));
 test('hs-942-c',()=>assert.throws(()=>run(942,{rows:'Monday | م'})));
 test('hs-942-d',()=>assert.throws(()=>run(942,{rows:'الأحد'})));
 test('hs-942-e',()=>assert.throws(()=>run(942,{rows:''})));
+test('hs-943-NEW-default-questions',()=>{const r=run(943,defaults(943));assert.match(r[0],/خلطة الليمون والعسل/);assert.ok(r.some(v=>/حمضي/.test(v)));assert.ok(r.some(v=>/طبيعي/.test(v)));assert.ok(r.some(v=>/دواء ضغط/.test(v)))});
+test('hs-943-NEW-count-line',()=>{const r=run(943,defaults(943));assert.match(r[r.length-2],/^7 أسئلة/)});
+test('hs-943-NEW-no-safety-verdict',()=>assert.match(J(run(943,defaults(943))),/ولا تحكم أبدًا أن خلطة آمنة أو فعالة/));
+test('hs-943-NEW-no-meds',()=>assert.ok(!J(run(943,{...defaults(943),meds:'-'})).includes('أنا باخد')));
+test('hs-943-NEW-child',()=>assert.match(J(run(943,{...defaults(943),who:'لطفلي عمره 3'})),/الخلطة دي لطفل/));
+test('hs-943-NEW-empty-ings',()=>assert.throws(()=>run(943,{...defaults(943),ings:' , '})));
+test('hs-943-NEW-empty-name',()=>assert.throws(()=>run(943,{...defaults(943),name:''})));
+test('hs-944-NEW-default-summary',()=>{const r=run(944,defaults(944));assert.ok(r.some(v=>/^الملخص: 2 مناسب لنوعك، 1 غير مدرج لنوعك، 0 غير معروف/.test(v)))});
+test('hs-944-NEW-fit-note',()=>assert.match(J(run(944,defaults(944))),/نياسيناميد:.*مدرج مناسبًا لبشرتك.*تنبيه: ابدئي مرة يوميًا/s));
+test('hs-944-NEW-not-fit',()=>assert.match(J(run(944,defaults(944))),/عطر:.*غير مدرج لبشرة مختلطة/));
+test('hs-944-NEW-unknown',()=>assert.match(J(run(944,{...defaults(944),ings:'مكون غريب'})),/مش في المرجع العام/));
+test('hs-944-NEW-disclaimer',()=>assert.match(J(run(944,defaults(944))),/لا يقرأ ملصق منتج حقيقي ولا يشخّص.*اختبار رقعة.*صيدلي أو طبيب جلدية/s));
+test('hs-944-NEW-bad-skin',()=>assert.throws(()=>run(944,{...defaults(944),skin:'زرقاء'})));
+test('hs-944-NEW-empty-ings',()=>assert.throws(()=>run(944,{...defaults(944),ings:''})));
+test('cosmetic-default-expired',()=>assert.match(run(945,defaults(945))[1],/2026-07-31.*تجاوز/));
+test('cosmetic-unopened-no-pao',()=>assert.match(run(945,defaults(945))[2],/بعد الفتح غير محسوب/));
+test('cosmetic-all-unknown',()=>assert.match(run(945,defaults(945))[3],/لا حد تاريخ قابل للحساب/));
+test('hs-946-NEW-default',()=>{const r=run(946,defaults(946));assert.match(r[0],/فاضل 7 أيام من 2026-12-01/);assert.match(r[1],/^2026-12-02: قص الشعر \(60 دقيقة\) — اتعملت ✓/);assert.match(r[2],/^2026-12-03: تجربة المكياج \(40 دقيقة\) — بعد 2 أيام/);assert.match(r[4],/^2026-12-07: مانيكير \(45 دقيقة\) — بعد 6 أيام/)});
+test('hs-946-NEW-remaining',()=>assert.ok(run(946,defaults(946)).some(v=>/اتعمل 1 من 4، والباقي 3 خطوة بمجموع 105 دقيقة/.test(v))));
+test('hs-946-NEW-late-step',()=>assert.match(J(run(946,{...defaults(946),asof:'2026-12-04'})),/تجربة المكياج.*فات موعدها ولسه ما اتعملتش/));
+test('hs-946-NEW-today',()=>assert.match(J(run(946,{...defaults(946),asof:'2026-12-03'})),/تجربة المكياج.*النهاردة/));
+test('hs-946-NEW-no-products',()=>assert.match(J(run(946,defaults(946))),/ولا تصف منتجات/));
+test('hs-946-NEW-event-before-today',()=>assert.throws(()=>run(946,{...defaults(946),event:'2026-11-30'})));
+test('hs-946-NEW-bad-done',()=>assert.throws(()=>run(946,{...defaults(946),steps:'خطوة | 1 | 10 | ربما'})));
+test('hs-946-NEW-days-range',()=>assert.throws(()=>run(946,{...defaults(946),steps:'خطوة | 61 | 10 | لا'})));
+test('hs-946-NEW-minutes-range',()=>assert.throws(()=>run(946,{...defaults(946),steps:'خطوة | 1 | 601 | لا'})));
+test('hs-946-NEW-over-a-year',()=>assert.throws(()=>run(946,{...defaults(946),event:'2027-12-02'})));
+test('hs-946-NEW-bad-date',()=>assert.throws(()=>run(946,{...defaults(946),asof:'غلط'})));
+test('hs-947-NEW-default',()=>{const r=run(947,defaults(947));assert.ok(r.some(v=>v.startsWith('ضفيرة جانبية (5 دقائق)')));assert.ok(r.some(v=>v.startsWith('كحكة منخفضة')));assert.ok(r.some(v=>v.startsWith('ذيل حصان سريع')));assert.ok(r.some(v=>v.startsWith('لفة كلاسيك سريعة')));assert.ok(r.some(v=>v.startsWith('لفة فضفاضة')));assert.ok(!r.some(v=>v.startsWith('كحكة عالية')))});
+test('hs-947-NEW-kind-filter',()=>{const r=J(run(947,{kind:'لفة طرحة',occ:'مناسبة',mins:'20'}));assert.match(r,/لفة مناسبات أنيقة/);assert.ok(!r.includes('ضفيرة فرنسية'))});
+test('hs-947-NEW-none-fit',()=>assert.match(J(run(947,{kind:'الكل',occ:'مناسبة',mins:'5'})),/لا فكرة في البنك تناسب وقتك/));
+test('hs-947-NEW-try-before',()=>assert.match(J(run(947,defaults(947))),/قبل المناسبة بيوم على الأقل/));
+test('hs-947-NEW-bad-kind',()=>assert.throws(()=>run(947,{...defaults(947),kind:'مكياج'})));
+test('hs-947-NEW-bad-occ',()=>assert.throws(()=>run(947,{...defaults(947),occ:'عيد'})));
+test('hs-947-NEW-mins-zero',()=>assert.throws(()=>run(947,{...defaults(947),mins:'0'})));
+test('hs-947-NEW-mins-max',()=>assert.throws(()=>run(947,{...defaults(947),mins:'121'})));
+test('hs-948-NEW-default',()=>{const r=J(run(948,defaults(948)));assert.match(r,/عناية الحر لبشرة دهنية/);assert.match(r,/لمعان:/);assert.match(r,/تعرق:/);assert.match(r,/روتينك الصباحي \(2\): غسول لطيف \(غسول جل\)، واقي شمس\./);assert.match(r,/روتينك المسائي \(1\): مرطب خفيف \(جل مرطب\)\./)});
+test('hs-948-NEW-doctor-line',()=>assert.match(J(run(948,defaults(948))),/طبيب جلدية/));
+test('hs-948-NEW-redness-doctor',()=>assert.match(J(run(948,{...defaults(948),issues:'احمرار'})),/طبيب الجلدية/));
+test('hs-948-NEW-arabic-comma',()=>assert.match(J(run(948,{...defaults(948),issues:'لمعان، حبوب'})),/حبوب:/));
+test('hs-948-NEW-bad-issue',()=>assert.throws(()=>run(948,{...defaults(948),issues:'صداع'})));
+test('hs-948-NEW-empty-issues',()=>assert.throws(()=>run(948,{...defaults(948),issues:''})));
+test('hs-948-NEW-bad-time',()=>assert.throws(()=>run(948,{...defaults(948),routine:'غسول | ليلًا | -'})));
+test('hs-948-NEW-bad-skin',()=>assert.throws(()=>run(948,{...defaults(948),skin:'خضراء'})));
+test('hs-948-NEW-empty-routine',()=>assert.throws(()=>run(948,{...defaults(948),routine:''})));
+test('care-budget-default',()=>{const r=run(949,defaults(949));assert.ok(r.some(v=>v.includes('Q /')&&v.includes('مؤجل')));assert.ok(r.some(v=>v.includes('R /')&&v.includes('يدخل')));});
+for(let n=0;n<=100;n++)test('care-budget-cent-boundary-'+n,()=>{const r=run(949,{month:'2026-12',cap:(n/100).toFixed(2),reserve:'0',actual:'A | 2026-12-01 | شراء | 0 | 0',plans:'P | رغبة | 1 | 0.50 | 1'});assert.ok(r.some(v=>v.startsWith('P /')&&v.includes(n>=50?'يدخل المقترح':'مؤجل')));});
+for(const patch of [{month:'2026-13'},{reserve:'501'},{actual:'A | 2026-11-30 | شراء | 5 | 0'},{actual:'A | 2026-12-01 | شراء | 5 | 6'},{plans:'A | رغبة | 1 | 1 | 1'},{cap:'1.001'}])test('care-budget-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(949,{...defaults(949),...patch})));
 test('hs-968-a',()=>assert.match(J(run(968,{asof:'2026-11-24',rows:'ن | 2026-10-20 | 6'})),/2026-12-01 \(بعد 7 يومًا\)/));
 test('hs-968-b',()=>assert.match(J(run(968,{asof:'2026-11-24',rows:'ن | 2026-10-01 | 2'})),/مر 40 يومًا/));
 test('hs-968-c',()=>assert.throws(()=>run(968,{asof:'2026-11-24',rows:'ن | 2026-12-01 | 2'})));
