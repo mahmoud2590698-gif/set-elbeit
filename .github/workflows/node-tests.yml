@@ -31,9 +31,11 @@ jobs:
         run: npm run build
       - name: Verify Pages paths are relative
         run: |
-          node --input-type=module -e 'import {readFileSync} from "node:fs"; const html=readFileSync("dist/index.html","utf8"); if (html.includes("src=\"/") || html.includes("href=\"/") || html.includes("src=\x27/") || html.includes("href=\x27/")) { console.error("Found a root-absolute asset path in dist/index.html"); process.exit(1); }'
+          node --input-type=module -e 'import {readFileSync} from "node:fs"; const html=readFileSync("dist/index.html","utf8"); if (html.includes("src=\"/") || html.includes("href=\"/") || html.includes("src=\\x27/") || html.includes("href=\\x27/")) { console.error("Found a root-absolute asset path in dist/index.html"); process.exit(1); }'
       - name: Run the test suite
         run: npm test
+      - name: Audit catalog and sensitive wording
+        run: npm run audit
       - name: Publish tested build to gh-pages
         env:
           GH_TOKEN: ${{ github.token }}
