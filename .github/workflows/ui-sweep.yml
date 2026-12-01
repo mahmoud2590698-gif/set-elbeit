@@ -1,0 +1,54 @@
+name: UI tool sweep (no deploy)
+on:
+  workflow_dispatch:
+    inputs:
+      from_id:
+        description: First tool id to check
+        required: true
+        type: number
+        default: 1
+      to_id:
+        description: Last tool id to check
+        required: true
+        type: number
+        default: 800
+permissions:
+  contents: read
+jobs:
+  ui-sweep:
+    name: Playwright UI sweep (no publish)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Build production app
+        run: npm run build
+      - name: Run UI sweep against built preview
+        env:
+          FROM_ID: ${{ inputs.from_id }}
+          TO_ID: ${{ inputs.to_id }}
+          SKIP_IDS: '[261,590,721,746,760]'
+          WIDTHS: '[320,390,1280]'
+          OUTDIR: ${{ runner.temp }}/set-elbeit-ui-sweep
+          SCREENSHOTS: '0'
+          CHROME: /usr/bin/google-chrome
+        run: |
+          test -x "$CHROME" || { echo "Chrome not found at $CHROME"; exit 1; }
+          node qa/production-all.cjs
+      - name: Upload per-tool UI results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: set-elbeit-ui-sweep-${{ inputs.from_id }}-${{ inputs.to_id }}
+          path: ${{ runner.temp }}/set-elbeit-ui-sweep/report-part1.json
+          if-no-files-found: warn
+          retention-days: 7
