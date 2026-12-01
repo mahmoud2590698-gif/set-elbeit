@@ -1052,9 +1052,6 @@ test('seasonal-wardrobe-default-intersections',()=>{const r=run(386,defaults(386
 for(let n=0;n<=5;n++)for(let c=0;c<=n;c++)for(let f=0;f<=n;f++)for(let i=Math.max(0,c+f-n);i<=Math.min(c,f);i++)test(`seasonal-wardrobe-sets-${n}-${c}-${f}-${i}`,()=>{const ready=c-i,union=n-ready,r=run(386,{season:'شتاء',capacity:'100',items:`A | صيف | احتفاظ | ${n} | ${c} | ${f} | ${i}`});assert.ok(r.some(v=>v.includes(`جاهز ${ready}؛`)&&v.includes(`عناية دون تكرار ${union}`)));});
 for(const items of ['A | صيف | احتفاظ | 5 | 4 | 4 | 0','A | صيف | احتفاظ | 5 | 2 | 1 | 2','A | صيف | احتفاظ | 1 | 2 | 0 | 0'])test('seasonal-wardrobe-reject-'+items,()=>assert.throws(()=>run(386,{...defaults(386),items})));
 
-test('ten-minute-lessons-default-practice-gate',()=>{const r=run(840,defaults(840));assert.ok(r.some(v=>v.includes('من الدقيقة 10 إلى 15 (5 دقائق)')));assert.ok(r.some(v=>v.includes('الخطة متوقفة عند تدريب الدرس السابق')));assert.ok(!r.some(v=>v.includes('L2 / تطبيق: من الدقيقة')));});
-for(let done=0;done<=60;done++)test('ten-minute-lessons-resume-'+done,()=>{const r=run(840,{skill:'X',start:'2026-12-01',days:'10',lessons:`L | عنوان | https://example.com/lesson | 60 | ${done} | لم يتم`}),planned=r.reduce((sum,v)=>sum+Number(v.match(/تعلم مقترح (\d+)\/10/)?.[1]||0),0);assert.equal(planned,60-done);assert.ok(r.some(v=>v.includes(`دقائق ${done}/60`)));});
-for(const patch of [{lessons:'L | عنوان | http://example.com | 1 | 0 | لم يتم'},{lessons:'L | عنوان | https://example.com | 10 | 11 | لم يتم'},{lessons:'L | عنوان | https://example.com | 10 | 1 | تم'},{days:'31'}])test('ten-minute-lessons-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(840,{...defaults(840),...patch})));
 
 
 
@@ -1746,11 +1743,6 @@ test('hs-290-within',()=>assert.match(J(run(290,{start:'10:00',screen_cap:'120',
 test('hs-290-times',()=>assert.match(J(run(290,{start:'10:00',screen_cap:'120',blocks:'ت | 90 | شاشة\nق | 30 | غير شاشة'})),/11:30 إلى 12:00: ق/));
 test('hs-290-midnight',()=>assert.throws(()=>run(290,{start:'23:00',screen_cap:'120',blocks:'ت | 90 | شاشة'})));
 test('hs-290-bad-kind',()=>assert.throws(()=>run(290,{start:'10:00',screen_cap:'120',blocks:'ت | 90 | تلفزيون'})));
-test('hs-846-no-consecutive',()=>assert.match(J(run(846,{days:'4',minutes:'20',topics:'أ | 2\nب | 2'})),/اليوم 1: أ.*اليوم 2: ب.*اليوم 3: أ.*اليوم 4: ب/s));
-test('hs-846-too-many',()=>assert.throws(()=>run(846,{days:'3',minutes:'20',topics:'أ | 2\nب | 2'})));
-test('hs-846-rest',()=>assert.match(J(run(846,{days:'4',minutes:'20',topics:'أ | 1\nب | 1'})),/راحة 2/));
-test('hs-846-single-blocked',()=>assert.match(J(run(846,{days:'3',minutes:'20',topics:'أ | 3'})),/لم يتسع: أ ×1/));
-test('hs-846-dup-topic',()=>assert.throws(()=>run(846,{days:'3',minutes:'20',topics:'أ | 1\nأ | 1'})));
 test('hs-214-days',()=>assert.match(run(214,{start:'2027-01-23',end:'2027-02-06',rest:'الجمعة',cap:'45',subjects:'ر | 300'})[0],/13 يوم عمل من 15/));
 test('hs-214-over',()=>assert.match(J(run(214,{start:'2027-01-23',end:'2027-02-06',rest:'الجمعة',cap:'45',subjects:'ر | 780'})),/يتجاوز حدك 45د في اليوم بـ15د/));
 test('hs-214-under',()=>assert.match(J(run(214,{start:'2027-01-23',end:'2027-02-06',rest:'الجمعة',cap:'45',subjects:'ر | 260'})),/داخل حدك 45د \(متبقي 25د يوميًا\)/));
@@ -3169,11 +3161,6 @@ test('hs-x1013-b',()=>assert.match(J(run(1013,{rows:'ح | ي | 4'})),/ي: 1 مه
 test('hs-x1013-c',()=>assert.throws(()=>run(1013,{rows:'ح | ي | 9'})));
 test('hs-x1013-d',()=>assert.throws(()=>run(1013,{rows:'ح | ي | 0'})));
 test('hs-x1013-e',()=>assert.throws(()=>run(1013,{rows:''})));
-test('hs-848-a',()=>assert.match(J(run(848,{rows:'أ | نعم\nب | لا\nج | أحيانًا'})),/نعم \(1\): أ.*أحيانًا \(1\): ج.*لا \(1\): ب/s));
-test('hs-848-b',()=>assert.match(J(run(848,{rows:'أ | نعم'})),/لا \(0\): لا شيء/));
-test('hs-848-c',()=>assert.throws(()=>run(848,{rows:'أ | ربما'})));
-test('hs-848-d',()=>assert.throws(()=>run(848,{rows:'أ'})));
-test('hs-848-e',()=>assert.throws(()=>run(848,{rows:''})));
 test('hs-888-a',()=>assert.match(J(run(888,{rows:'س | 0100 000 | ح1\nص | 0111 111 | ح2\nع | 0122 222 | ح1'})),/ح1: س 0100 000؛ ع 0122 222/));
 test('hs-888-b',()=>assert.match(J(run(888,{rows:'س | +20100000 | ح'})),/ح: س \+20100000/));
 test('hs-888-c',()=>assert.throws(()=>run(888,{rows:'س | abc | ح'})));
@@ -3209,11 +3196,6 @@ test('hs-968-b',()=>assert.match(J(run(968,{asof:'2026-11-24',rows:'ن | 2026-10
 test('hs-968-c',()=>assert.throws(()=>run(968,{asof:'2026-11-24',rows:'ن | 2026-12-01 | 2'})));
 test('hs-968-d',()=>assert.throws(()=>run(968,{asof:'2026-11-24',rows:'ن | 2026-10-01 | 0'})));
 test('hs-968-e',()=>assert.throws(()=>run(968,{asof:'',rows:'ن | 2026-10-01 | 2'})));
-test('hs-844-a',()=>assert.match(J(run(844,{rows:'2026-11-20 | أ | 10\n2026-11-21 | أ | 15\n2026-11-21 | ب | 5'})),/2 يومًا مسجلًا، إجمالي 30.*أ: 25/s));
-test('hs-844-b',()=>assert.match(J(run(844,{rows:'2026-11-20 | أ | 10'})),/1 يومًا مسجلًا/));
-test('hs-844-c',()=>assert.throws(()=>run(844,{rows:'2026-11-20 | أ | 0'})));
-test('hs-844-d',()=>assert.throws(()=>run(844,{rows:'غلط | أ | 5'})));
-test('hs-844-e',()=>assert.throws(()=>run(844,{rows:''})));
 test('hs-958-a',()=>assert.match(J(run(958,{rows:'غ | 3\nق | 10',bed:'22:30'})),/روتين 13 دقيقة، تبدئينه 22:17 لتنتهي 22:30.*22:17 غ/s));
 test('hs-958-b',()=>assert.match(J(run(958,{rows:'غ | 30',bed:'00:10'})),/23:40 لتنتهي 00:10/));
 test('hs-958-c',()=>assert.throws(()=>run(958,{rows:'غ | 3',bed:'25:00'})));
@@ -3399,21 +3381,159 @@ test('hs-928-b',()=>assert.match(J(run(928,{delivery:'2026-10-01',asof:'2026-11-
 test('hs-928-c',()=>assert.throws(()=>run(928,{delivery:'2026-10-01',asof:'2026-09-01',rows:'ف | 6'})));
 test('hs-928-d',()=>assert.throws(()=>run(928,{delivery:'2026-10-01',asof:'2026-11-12',rows:'ف | 0'})));
 test('hs-928-e',()=>assert.throws(()=>run(928,{delivery:'',asof:'2026-11-12',rows:'ف | 6'})));
-test('hs-847-a',()=>assert.match(J(run(847,{paid:'100',rows:'خ | 10\nل | 35.5'})),/المجموع 45.5.*الباقي 54.5/s));
-test('hs-847-b',()=>assert.match(J(run(847,{paid:'40',rows:'خ | 10\nل | 35.5'})),/ناقص 5.5/));
-test('hs-847-c',()=>assert.throws(()=>run(847,{paid:'0',rows:'خ | 10'})));
-test('hs-847-d',()=>assert.throws(()=>run(847,{paid:'10',rows:'خ | 0'})));
-test('hs-847-e',()=>assert.throws(()=>run(847,{paid:'10',rows:''})));
 test('hs-899-a',()=>assert.match(J(run(899,{rows:'2026-11-24 | م | أمي | نعم\n2026-11-25 | ع | أخي | لا'})),/المسجلة 2؛ لم يتأكد وصول 1.*2026-11-25: ع؛ شاركتِ مع أخي/s));
 test('hs-899-b',()=>assert.match(J(run(899,{rows:'2026-11-24 | م | أمي | نعم'})),/كلها وصلت/));
 test('hs-899-c',()=>assert.throws(()=>run(899,{rows:'2026-11-24 | م | أمي | ربما'})));
 test('hs-899-d',()=>assert.throws(()=>run(899,{rows:'غدا | م | أمي | نعم'})));
 test('hs-899-e',()=>assert.throws(()=>run(899,{rows:''})));
+{
+const ids=[840,841,842,843,844,845,846,847,848,849];const baseIds=new Set([840]);
+test('ten-minute-lessons-default-practice-gate',()=>{const r=run(840,defaults(840));assert.ok(r.some(v=>v.includes('من الدقيقة 10 إلى 15 (5 دقائق)')));assert.ok(r.some(v=>v.includes('الخطة متوقفة عند تدريب الدرس السابق')));assert.ok(!r.some(v=>v.includes('L2 / تطبيق: من الدقيقة')));});
+for(let done=0;done<=60;done++)test('ten-minute-lessons-resume-'+done,()=>{const r=run(840,{skill:'X',start:'2026-12-01',days:'10',lessons:`L | عنوان | https://example.com/lesson | 60 | ${done} | لم يتم`}),planned=r.reduce((sum,v)=>sum+Number(v.match(/تعلم مقترح (\d+)\/10/)?.[1]||0),0);assert.equal(planned,60-done);assert.ok(r.some(v=>v.includes(`دقائق ${done}/60`)));});
+for(const patch of [{lessons:'L | عنوان | http://example.com | 1 | 0 | لم يتم'},{lessons:'L | عنوان | https://example.com | 10 | 11 | لم يتم'},{lessons:'L | عنوان | https://example.com | 10 | 1 | تم'},{days:'31'}])test('ten-minute-lessons-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(840,{...defaults(840),...patch})));
 test('hs-842-a',()=>assert.match(J(run(842,{asof:'2026-11-25',rows:'ب | باء\nت | تاء\nث | ثاء'})),/بطاقة اليوم \d من 3/));
 test('hs-842-b',()=>assert.match(J(run(842,{asof:'1970-01-02',rows:'ب | باء\nت | تاء\nث | ثاء'})),/بطاقة اليوم 2 من 3.*الأمامي: ت.*الخلفي: تاء/s));
 test('hs-842-c',()=>assert.match(J(run(842,{asof:'2026-11-25',rows:'ب | باء'})),/بطاقة اليوم 1 من 1/));
 test('hs-842-d',()=>assert.throws(()=>run(842,{asof:'2026-11-25',rows:'ب'})));
 test('hs-842-e',()=>assert.throws(()=>run(842,{asof:'',rows:'ب | باء'})));
+test('hs-844-a',()=>assert.match(J(run(844,{rows:'2026-11-20 | أ | 10\n2026-11-21 | أ | 15\n2026-11-21 | ب | 5'})),/2 يومًا مسجلًا، إجمالي 30.*أ: 25/s));
+test('hs-844-b',()=>assert.match(J(run(844,{rows:'2026-11-20 | أ | 10'})),/1 يومًا مسجلًا/));
+test('hs-844-c',()=>assert.throws(()=>run(844,{rows:'2026-11-20 | أ | 0'})));
+test('hs-844-d',()=>assert.throws(()=>run(844,{rows:'غلط | أ | 5'})));
+test('hs-844-e',()=>assert.throws(()=>run(844,{rows:''})));
+test('hs-846-no-consecutive',()=>assert.match(J(run(846,{days:'4',minutes:'20',topics:'أ | 2\nب | 2'})),/اليوم 1: أ.*اليوم 2: ب.*اليوم 3: أ.*اليوم 4: ب/s));
+test('hs-846-too-many',()=>assert.throws(()=>run(846,{days:'3',minutes:'20',topics:'أ | 2\nب | 2'})));
+test('hs-846-rest',()=>assert.match(J(run(846,{days:'4',minutes:'20',topics:'أ | 1\nب | 1'})),/راحة 2/));
+test('hs-846-single-blocked',()=>assert.match(J(run(846,{days:'3',minutes:'20',topics:'أ | 3'})),/لم يتسع: أ ×1/));
+test('hs-846-dup-topic',()=>assert.throws(()=>run(846,{days:'3',minutes:'20',topics:'أ | 1\nأ | 1'})));
+test('hs-847-a',()=>assert.match(J(run(847,{paid:'100',rows:'خ | 10\nل | 35.5'})),/المجموع 45.5.*الباقي 54.5/s));
+test('hs-847-b',()=>assert.match(J(run(847,{paid:'40',rows:'خ | 10\nل | 35.5'})),/ناقص 5.5/));
+test('hs-847-c',()=>assert.throws(()=>run(847,{paid:'0',rows:'خ | 10'})));
+test('hs-847-d',()=>assert.throws(()=>run(847,{paid:'10',rows:'خ | 0'})));
+test('hs-847-e',()=>assert.throws(()=>run(847,{paid:'10',rows:''})));
+test('hs-848-a',()=>assert.match(J(run(848,{rows:'أ | نعم\nب | لا\nج | أحيانًا'})),/نعم \(1\): أ.*أحيانًا \(1\): ج.*لا \(1\): ب/s));
+test('hs-848-b',()=>assert.match(J(run(848,{rows:'أ | نعم'})),/لا \(0\): لا شيء/));
+test('hs-848-c',()=>assert.throws(()=>run(848,{rows:'أ | ربما'})));
+test('hs-848-d',()=>assert.throws(()=>run(848,{rows:'أ'})));
+test('hs-848-e',()=>assert.throws(()=>run(848,{rows:''})));
+test('hs-840-placement-base-not-recent', () => {
+  assert.ok(baseIds.has(840));
+  assert.ok(!recentIds.has(840));
+});
+for (const id of [841, 842, 843, 844, 845, 846, 847, 848, 849]) {
+  test('hs-placement-recent-' + id, () => assert.ok(recentIds.has(id)));
+}
+test('hs-841-a', () => {
+  const r = J(run(841, defaults(841)));
+  assert.match(r, /تمهيدي بيتي لعمر 4 سنين/);
+  assert.match(r, /بالتناوب على 4 مجالات/);
+  assert.match(r, /المجموع 10 أنشطة و200 دقيقة على 2 أسابيع/);
+});
+test('hs-841-b-min-age', () => {
+  const r = J(run(841, { age: '2', weeks: '1', minutes: '10' }));
+  assert.match(r, /لعمر 2 سنين/);
+  assert.match(r, /بالتناوب على 3 مجالات/);
+  assert.match(r, /المجموع 5 أنشطة و50 دقيقة على 1 أسبوع/);
+});
+test('hs-841-c-max-age-and-minutes', () => {
+  const r = J(run(841, { age: '6', weeks: '4', minutes: '60' }));
+  assert.match(r, /لعمر 6 سنين/);
+  assert.match(r, /المجموع 20 أنشطة و1200 دقيقة على 4 أسابيع/);
+});
+test('hs-841-no-readiness-verdict', () => {
+  assert.match(J(run(841, defaults(841))), /لا تقيّم استعداد طفلك للمدرسة ولا تشخص أي تأخر/);
+});
+test('hs-841-reject-age-low', () => assert.throws(() => run(841, { age: '1', weeks: '2', minutes: '20' })));
+test('hs-841-reject-age-high', () => assert.throws(() => run(841, { age: '7', weeks: '2', minutes: '20' })));
+test('hs-841-reject-weeks-zero', () => assert.throws(() => run(841, { age: '4', weeks: '0', minutes: '20' })));
+test('hs-841-reject-weeks-high', () => assert.throws(() => run(841, { age: '4', weeks: '5', minutes: '20' })));
+test('hs-841-reject-minutes-high', () => assert.throws(() => run(841, { age: '4', weeks: '2', minutes: '61' })));
+test('hs-841-reject-minutes-zero', () => assert.throws(() => run(841, { age: '4', weeks: '2', minutes: '0' })));
+test('hs-843-a', () => {
+  const r = run(843, defaults(843));
+  assert.match(r.join('\n'), /إنجليزي باللعب لعمر 5: 15 دقيقة يوميًا/);
+  assert.equal(r.filter(v => v.startsWith('اليوم ')).length, 7);
+  assert.match(r.join('\n'), /اليوم 1: .*= 15د\./);
+});
+test('hs-843-b-exposure-count', () => {
+  const r = J(run(843, defaults(843)));
+  assert.match(r, /head: 7/);
+  assert.match(r, /bird: 2/);
+  assert.match(r, /إجمالي الكلمات المستهدفة 9 كلمة/);
+});
+test('hs-843-c-short-budget-takes-whole-game', () => {
+  const r = J(run(843, { age: '3', minutes: '5', games: 'بطاقات | بطاقات | 10 | cat, dog' }));
+  assert.match(r, /اليوم 1: بطاقات \(10د\) = 10د\./);
+  assert.match(r, /cat: 7/);
+});
+test('hs-843-d-no-pronunciation-claim', () => {
+  assert.match(J(run(843, defaults(843))), /لا تعلّم نطقًا ولا تقيّم لغة طفلك/);
+});
+test('hs-843-reject-age-low', () => assert.throws(() => run(843, { age: '1', minutes: '15', games: 'أ | حركة | 5 | cat' })));
+test('hs-843-reject-age-high', () => assert.throws(() => run(843, { age: '11', minutes: '15', games: 'أ | حركة | 5 | cat' })));
+test('hs-843-reject-minutes-high', () => assert.throws(() => run(843, { age: '5', minutes: '121', games: 'أ | حركة | 5 | cat' })));
+test('hs-843-reject-game-minutes-high', () => assert.throws(() => run(843, { age: '5', minutes: '15', games: 'أ | حركة | 61 | cat' })));
+test('hs-843-reject-kind', () => assert.throws(() => run(843, { age: '5', minutes: '15', games: 'أ | رسم | 5 | cat' })));
+test('hs-843-reject-empty-words', () => assert.throws(() => run(843, { age: '5', minutes: '15', games: 'أ | حركة | 5 |' })));
+test('hs-843-reject-too-many-words', () => assert.throws(() => run(843, { age: '5', minutes: '15', games: 'أ | حركة | 5 | ' + Array.from({ length: 13 }, (_, i) => 'w' + i).join(', ') })));
+test('hs-845-a', () => {
+  const r = J(run(845, defaults(845)));
+  assert.match(r, /لعمر 30 شهر بخاماتك: يناسبك الآن 6 من 8 أنشطة/);
+  assert.match(r, /ناقصه عندك إسفنج/);
+  assert.match(r, /حياة عملية: صب الماء بين كوبين/);
+});
+test('hs-845-b-all-materials', () => {
+  const r = J(run(845, { age: '30', mats: 'أكواب بلاستيك, حبوب جافة, ملاعق, زجاجات فارغة, إسفنج' }));
+  assert.match(r, /يناسبك الآن 8 من 8 أنشطة/);
+  assert.ok(!r.includes('ناقصه عندك'));
+});
+test('hs-845-c-min-age', () => {
+  const r = J(run(845, { age: '12', mats: 'ملاعق' }));
+  assert.match(r, /يناسبك الآن 0 من 8 أنشطة/);
+  assert.match(r, /بره عمر طفلك دلوقتي/);
+});
+test('hs-845-d-safety-note', () => {
+  assert.match(J(run(845, defaults(845))), /ليست منهجًا معتمدًا ولا تقييمًا لنمو طفلك/);
+});
+test('hs-845-reject-age-low', () => assert.throws(() => run(845, { age: '11', mats: 'ملاعق' })));
+test('hs-845-reject-age-high', () => assert.throws(() => run(845, { age: '73', mats: 'ملاعق' })));
+test('hs-845-reject-no-mats', () => assert.throws(() => run(845, { age: '30' })));
+test('hs-845-reject-too-many-mats', () => assert.throws(() => run(845, { age: '30', mats: Array.from({ length: 31 }, (_, i) => 'م' + i).join(', ') })));
+test('hs-849-a', () => {
+  const r = J(run(849, defaults(849)));
+  assert.match(r, /«الفرنسية» بلا ضغط: قايمتك 5 كلمات/);
+  assert.match(r, /تعلم 2 \(40٪\) وباقي 3/);
+  assert.match(r, /حوالي 2 كلمات جديدة في الجلسة/);
+  assert.match(r, /خبز = pain/);
+  assert.match(r, /حوالي 1 أسبوع/);
+});
+test('hs-849-b-all-learned', () => {
+  const r = J(run(849, { lang: 'الفرنسية', minutes: '10', days: '4', words: 'ماء | eau | نعم\nخبز | pain | نعم' }));
+  assert.match(r, /القايمة كلها متعلمة/);
+  assert.ok(!r.includes('كلمات الأسبوع ده الجديدة'));
+});
+test('hs-849-c-slow-rhythm', () => {
+  const r = J(run(849, { lang: 'الفرنسية', minutes: '5', days: '1', words: 'ماء | eau | نعم\nخبز | pain | لا\nشكرًا | merci | لا\nكتاب | livre | لا' }));
+  assert.match(r, /حوالي 1 كلمة جديدة في الجلسة/);
+  assert.match(r, /حوالي 3 أسابيع/);
+});
+test('hs-849-d-no-translation-claim', () => {
+  assert.match(J(run(849, defaults(849))), /لا تترجم ولا تصحح نطقًا/);
+});
+test('hs-849-reject-learned', () => assert.throws(() => run(849, { lang: 'الفرنسية', minutes: '10', days: '4', words: 'ماء | eau | ربما' })));
+test('hs-849-reject-minutes-high', () => assert.throws(() => run(849, { lang: 'الفرنسية', minutes: '121', days: '4', words: 'ماء | eau | نعم' })));
+test('hs-849-reject-minutes-zero', () => assert.throws(() => run(849, { lang: 'الفرنسية', minutes: '0', days: '4', words: 'ماء | eau | نعم' })));
+test('hs-849-reject-days-zero', () => assert.throws(() => run(849, { lang: 'الفرنسية', minutes: '10', days: '0', words: 'ماء | eau | نعم' })));
+test('hs-849-reject-days-high', () => assert.throws(() => run(849, { lang: 'الفرنسية', minutes: '10', days: '8', words: 'ماء | eau | نعم' })));
+for (const id of ids) {
+  test(`hs-${id}-all-empty`, () => assert.throws(() => run(id, {})));
+}
+for (const id of ids) {
+  for (const k of fieldKeys(id)) {
+    test(`hs-${id}-blank-${k}`, () => assert.throws(() => run(id, { ...defaults(id), [k]: '' })));
+  }
+}
+}
 test('hs-440-a',()=>assert.match(J(run(440,{kwh:'350',rows:'ا | 100 | 0.5\nب | 300 | 0.8\nج | 99999 | 1.2'})),/ا: 100 كيلووات × 0.5 = 50.*ب: 200 كيلووات × 0.8 = 160.*ج: 50 كيلووات × 1.2 = 60.*الإجمالي التقريبي 270/s));
 test('hs-440-b',()=>assert.match(J(run(440,{kwh:'0',rows:'ا | 100 | 0.5'})),/الإجمالي التقريبي 0/));
 test('hs-440-c',()=>assert.throws(()=>run(440,{kwh:'500',rows:'ا | 100 | 0.5'})));
