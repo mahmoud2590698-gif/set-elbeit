@@ -7,3 +7,31 @@
 @supports selector(.seb-main:has(.seb-chips)){@media(min-width:1000px){.seb-main:has(> .seb-chips[aria-label="الأقسام"]){display:grid;grid-template-columns:minmax(220px,260px) minmax(0,1fr);column-gap:20px;align-content:start}.seb-main:has(> .seb-chips[aria-label="الأقسام"])>.seb-section:first-child{grid-column:1/-1;grid-row:1;margin:0 0 12px}.seb-main:has(> .seb-chips[aria-label="الأقسام"])>.seb-chips[aria-label="تصفية"]{grid-column:1/-1;grid-row:2;margin:0 0 4px}.seb-main:has(> .seb-chips[aria-label="الأقسام"])>.seb-chips[aria-label="لمن الأداة"]{grid-column:1/-1;grid-row:3;margin:0 0 6px}.seb-main:has(> .seb-chips[aria-label="الأقسام"])>.seb-chips[aria-label="الأقسام"]{grid-column:1;grid-row:4;display:flex;flex-direction:column;align-items:stretch;gap:6px;position:sticky;top:78px;max-height:calc(100dvh - 96px);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;padding:10px;margin:8px 0 0;border:1px solid var(--seb-line);border-radius:16px;background:var(--seb-surface);box-shadow:var(--seb-shadow);scrollbar-width:thin}.seb-main:has(> .seb-chips[aria-label="الأقسام"])>.seb-chips[aria-label="الأقسام"] .seb-chip{width:100%;min-height:46px;padding:10px 12px;border-radius:12px;text-align:start;white-space:normal;line-height:1.4}.seb-main:has(> .seb-chips[aria-label="الأقسام"])>.seb-section:last-of-type{grid-column:2;grid-row:4;min-width:0;margin:8px 0 0}.seb-main:has(> .seb-chips[aria-label="الأقسام"])>.seb-section:last-of-type .seb-toolgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}}
 @media(max-width:480px){.seb-cat{min-height:132px;padding:12px}.seb-cat .seb-cat-icon{width:44px;height:44px;font-size:1.35rem}}
 @media(prefers-reduced-motion:reduce){.seb-cat{transition:none}.seb-cat:hover{transform:none}}
+
+/* Keep mobile content in a scrollport above the fixed navigation. */
+@media (max-width: 999px) {
+  .seb-shell {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .seb-main {
+    flex: 1;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    padding-bottom: 20px;
+    margin-bottom: calc(61px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .seb-footer {
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 6px 12px;
+    font-size: .72rem;
+    line-height: 1.35;
+  }
+}
