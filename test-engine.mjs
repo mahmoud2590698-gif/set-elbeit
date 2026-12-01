@@ -5299,4 +5299,27 @@ test('hs-789-d',()=>assert.throws(()=>run(789,{asof:'2026-11-27',log:'2026-11-25
 test('hs-789-e',()=>assert.throws(()=>run(789,{asof:'2026-11-27',log:'2026-11-20 | ربما | 10'})));
 test('hs-789-f',()=>assert.throws(()=>run(789,{asof:'2026-11-27',log:'2026-11-20 | نعم | 10\n2026-11-20 | لا | 0'})));
 test('hs-789-g',()=>assert.throws(()=>run(789,{asof:'2026-11-27',log:''})));
+
+// Hand-written behavior tests for 901, 903, 907 (written from actual repo output). Quirks are pinned as existing behavior.
+{
+const J=r=>r.join('\n'),P=(id,p)=>run(id,{...defaults(id),...p});
+test('beh-901-default-summary',()=>{const t=J(P(901,{}));assert.match(t,/تجديد بطاقة الرقم القومي \(السجل المدني\)/);assert.match(t,/آخر مراجعة من 46 يوم/);assert.match(t,/الأوراق الجاهزة 2 من 3/);assert.match(t,/إيصال مرافق حديث: ناقصة \(هطلبه من صاحب الشقة\)/);assert.match(t,/حجز موعد السجل — بلا مصدر مسجل/);assert.match(t,/مصدرها كما كتبتِه: موقع مصر الرقمية/)});
+test('beh-901-recent-vs-old-review',()=>{assert.match(J(P(901,{reviewed:'2026-11-29'})),/المراجعة حديثة نسبيًا/);const o=J(P(901,{reviewed:'2026-01-01'}));assert.match(o,/المراجعة أقدم من 6 شهور/);assert.doesNotMatch(o,/حديثة نسبيًا/)});
+test('beh-901-rejects',()=>{for(const p of [{reviewed:'2026-12-05'},{asof:'2026-02-30'},{docs:'أ | ربما | -'},{proc:'  '},{links:''},{docs:''}])assert.throws(()=>P(901,p))});
+test('beh-901-pinned-duplicate-docs-accepted',()=>assert.match(J(P(901,{docs:'أ | نعم | -\nأ | لا | -'})),/الأوراق الجاهزة 1 من 2/));
+test('beh-901-limits-line',()=>assert.match(J(P(901,{})),/لا نأتي بأوراق أو روابط رسمية من عندنا/));
+test('beh-903-default-roadmap',()=>{const t=J(P(903,{}));assert.match(t,/1\. تجهيز شهادة الميلاد المميكنة — السجل المدني، ورقة: شهادة ميلاد قديمة، رسوم 50 \[تمت\]/);assert.match(t,/التقدم 1 من 4 \(25%\)/);assert.match(t,/الخطوة الجاية: حجز موعد الجوازات في إدارة الجوازات/);assert.match(t,/مجموع الرسوم التي كتبتِها 1250/)});
+test('beh-903-all-done-and-none-done',()=>{assert.match(J(P(903,{steps:'أ | ج | - | - | نعم'})),/التقدم 1 من 1 \(100%\)/);assert.match(J(P(903,{steps:'أ | ج | - | - | لا'})),/التقدم 0 من 1 \(0%\)/)});
+test('beh-903-decimal-fees',()=>assert.match(J(P(903,{steps:'أ | ج | - | 10.5 | لا\nب | ج | - | 4.25 | لا'})),/رسوم 10.5.*رسوم 4.25/s));
+test('beh-903-rejects',()=>{for(const steps of ['أ | ج | - | -x | لا','أ | ج | - | -5 | لا','أ | ج | - | - | ربما','أ | ج | - | -',''])assert.throws(()=>P(903,{steps}))});
+test('beh-903-order-kept',()=>{const t=J(P(903,{}));assert.ok(t.indexOf('تجهيز شهادة')<t.indexOf('حجز موعد')&&t.indexOf('حجز موعد')<t.indexOf('تقديم الطلب')&&t.indexOf('تقديم الطلب')<t.indexOf('استلام الجواز'))});
+test('beh-907-default-three-services',()=>{const t=J(P(907,{}));assert.match(t,/3 من 3 خدمة، جربتِ 2 بنفسك/);assert.match(t,/استخراج شهادة ميلاد \(مصر الرقمية\): أطلب الشهادة وتوصل بالبريد. لسه ما جربتِهاش/);assert.match(t,/تجديد رخصة السيارة.*آخر تحديث سجلتِه 2026-11-01/)});
+test('beh-907-query-filters-by-name',()=>{const t=J(P(907,{query:'رخصة'}));assert.match(t,/1 من 3 خدمة، جربتِ 2 بنفسك/);assert.doesNotMatch(t,/استخراج شهادة/)});
+test('beh-907-no-match',()=>assert.match(J(P(907,{query:'غير موجود'})),/لا خدمة مطابقة لـغير موجود في دليلك/));
+test('beh-907-pinned-query-ignores-platform-name',()=>assert.match(J(P(907,{query:'مصر الرقمية'})),/لا خدمة مطابقة/));
+test('beh-907-pinned-update-date-not-validated',()=>assert.match(J(P(907,{services:'أ | م | خ | نعم | 2026-02-30'})),/آخر تحديث سجلتِه 2026-02-30/));
+test('beh-907-rejects',()=>{for(const p of [{services:'أ | م | خ | ربما | -'},{services:''},{query:''}])assert.throws(()=>P(907,p))});
+test('beh-907-tried-count',()=>assert.match(J(P(907,{services:'أ | م | خ | لا | -\nب | م | خ | نعم | -'})),/2 من 2 خدمة، جربتِ 1 بنفسك/));
+}
+
 console.log(JSON.stringify({tests:results.length,passed:results.filter(r=>r.passed).length,failed:results.filter(r=>!r.passed),results},null,2));if(results.some(r=>!r.passed))process.exitCode=1;
