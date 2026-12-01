@@ -34,7 +34,7 @@ function serialize(rows: string[][]): string {
 export function RowsField({ fieldKey, label, example, value, onChange }: {
   fieldKey: string; label: string; example: string; value: string; onChange: (v: string) => void;
 }) {
-  const cols = label.split('|').map(c => c.trim()).filter(Boolean);
+  const cols = label.split('|').map(c => c.trim()).filter(Boolean).map(c => c.replace(/\s*أو\s*-\s*$/, ' (اختياري)'));
   const n = cols.length;
   const kinds = cols.map(kindOf);
   const exCells = String(example || '').split('\n')[0].split('|').map(c => c.trim());

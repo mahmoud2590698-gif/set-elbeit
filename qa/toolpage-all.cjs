@@ -5,7 +5,7 @@ const PORT='4604',WIDTHS=JSON.parse(process.env.WIDTHS||'[390]'),PAR=+(process.e
 (async()=>{
  const srv=spawn('node',['node_modules/vite/bin/vite.js','preview','--host','127.0.0.1','--port',PORT]);await new Promise(r=>setTimeout(r,3000));
  let ids=JSON.parse(execFileSync('node',['--input-type=module','-e',`import {definitions} from '${process.cwd()}/src/tool-engine.mjs'; console.log(JSON.stringify(definitions.map(d=>d.id)))`],{encoding:'utf8'}));
- if(process.env.LIMIT)ids=ids.slice(0,+process.env.LIMIT);
+ if(process.env.START)ids=ids.slice(+process.env.START);if(process.env.LIMIT)ids=ids.slice(0,+process.env.LIMIT);
  const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
  const errors=[];let checks=0,q=[];for(const w of WIDTHS)for(const id of ids)q.push([w,id]);
  async function worker(){
