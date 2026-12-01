@@ -1059,18 +1059,8 @@ for(const items of ['A | صيف | احتفاظ | 5 | 4 | 4 | 0','A | صيف | ا
 
 
 
-test('annual-care-cost-default',()=>{const r=run(931,defaults(931));assert.ok(r.some(v=>v.includes('سنة 2026: فاتورة إجمالية ٩٠٠٫٠٠؛ تحمل جهة مباشر ٢٥٠٫٠٠؛ دفعت الأسرة ٦٥٠٫٠٠؛ استرداد وصل ١٠٠٫٠٠؛ صافي تحمل ٥٥٠٫٠٠')));});
-for(let coverage=0;coverage<=100;coverage++)test('annual-care-cost-coverage-'+coverage,()=>{const refund=100-coverage,r=run(931,{year:'2026',expenses:`C | A | 2026-01-01 | آخر | 100 | ${coverage} | ${refund}`});assert.ok(r.some(v=>v.startsWith('سنة 2026:')&&v.includes('صافي تحمل ٠٫٠٠')));});
-for(const expenses of ['C | A | 2026-01-01 | آخر | 100 | 101 | 0','C | A | 2026-01-01 | آخر | 100 | 20 | 81','C | A | 2026-02-30 | آخر | 1 | 0 | 0','C | A | 2026-01-01 | آخر | 0.001 | 0 | 0'])test('annual-care-cost-reject-'+expenses,()=>assert.throws(()=>run(931,{year:'2026',expenses})));
-test('annual-care-cost-outside-year',()=>assert.ok(run(931,{year:'2027',expenses:defaults(931).expenses}).some(v=>v.startsWith('سنة 2027:')&&v.includes('صافي تحمل ٠٫٠٠؛ خارج السنة 3'))));
 
-test('patient-visits-default-consent-breaks',()=>{const r=run(938,defaults(938));assert.ok(r.some(v=>v.includes('G1: مقترح 2026-12-01 16:00 إلى 16:30')));assert.ok(r.some(v=>v.includes('G2: مقترح 2026-12-01 16:45 إلى 17:15')));assert.ok(!r.some(v=>v.includes('G3: مقترح')));});
-for(let limit=0;limit<=100;limit++)test('patient-visits-minute-cap-'+limit,()=>{const r=run(938,{date:'2026-12-01',window:'16:00 | 18:00',gap:'5',limit:String(limit),requests:'A | 16:00 | 17:00 | 20 | وافق المريض لهذه المجموعة\nB | 16:00 | 18:00 | 20 | وافق المريض لهذه المجموعة'}),count=limit>=40?2:limit>=20?1:0;assert.ok(r.some(v=>v.includes(`مجموعات مقترحة ${count}؛ دقائق زيارة ${count*20}/${limit}`)));});
-for(const patch of [{window:'18:00 | 16:00'},{requests:'A | 16:00 | 18:00 | 0 | وافق المريض لهذه المجموعة'},{requests:'A | 24:00 | 18:00 | 1 | لم يوافق'},{gap:'121'}])test('patient-visits-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(938,{...defaults(938),...patch})));
 
-test('long-course-default-admin-not-treatment',()=>{const r=run(935,defaults(935));assert.ok(r.some(v=>v.includes('A: حضر حسب السجل 1/10؛ متبق عددي 9؛ فاتت 1')));assert.ok(r.some(v=>v.includes('عدد متبق بلا موعد مستقبلي مسجل 8')));});
-for(let attended=0;attended<=60;attended++)test('long-course-attendance-'+attended,()=>{const dates=Array.from({length:attended},(_,i)=>new Date(Date.UTC(2026,0,1)+i*86400000).toISOString().slice(0,10)),sessions=[...dates.map((d,i)=>`S${i} | A | ${d} | حضرت حسب سجلي`),'F | A | 2026-12-10 | مقررة'].join('\n'),r=run(935,{asof:'2026-12-01',courses:'A | 60',sessions});assert.ok(r.some(v=>v.includes(`حضر حسب السجل ${attended}/60؛ متبق عددي ${60-attended}`)));if(attended===60)assert.ok(r.some(v=>v.includes('مواعيد مستقبلية أكثر من العدد المتبقي')));});
-for(const patch of [{sessions:'S | A | 2026-12-02 | حضرت حسب سجلي'},{sessions:'S | A | 2026-12-02 | فاتت'},{sessions:'S | Z | 2026-11-01 | مقررة'},{sessions:'S | A | 2026-11-01 | حضرت حسب سجلي\nQ | A | 2026-11-01 | مقررة'}])test('long-course-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(935,{...defaults(935),...patch})));
 
 test('salon-calendar-default-buffer',()=>{const r=run(951,defaults(951));assert.ok(r.some(v=>v.includes('A /')&&v.includes('بعد المناسبة بمقدار 15 دقيقة')));assert.ok(r.some(v=>v.includes('أقرب بداية للمناسبة ضمن الشروط الحسابية: B')));});
 for(let offset=0;offset<=100;offset++)test('salon-calendar-buffer-boundary-'+offset,()=>{const r=run(951,{event:'2026-12-10 18:00',travel:String(offset),buffer:'0',lead:'24',offers:'A | 2026-12-10 16:00 | 60 | فراغ بديل',busy:'شغل | 2026-12-10 12:00 | 2026-12-10 13:00'});assert.ok(r.some(v=>v.includes(offset<=60?'أقرب بداية للمناسبة ضمن الشروط الحسابية: A':'لا خيار يناسب الشروط المدخلة')));});
@@ -2770,16 +2760,6 @@ test('hs-940-b',()=>assert.match(J(run(940,{rows:'مراجعة | م | 2026-12-05
 test('hs-940-c',()=>assert.throws(()=>run(940,{rows:'علاج | د | -'})));
 test('hs-940-d',()=>assert.throws(()=>run(940,{rows:'دواء | د | غلط'})));
 test('hs-940-e',()=>assert.throws(()=>run(940,{rows:''})));
-test('hs-939-a',()=>assert.match(J(run(939,{asof:'2026-11-24',rows:'أ | ح | د | 2026-12-05'})),/بعد 11 يومًا/));
-test('hs-939-b',()=>assert.match(J(run(939,{asof:'2026-11-24',rows:'أ | ح | د | -'})),/بدون موعد متابعة/));
-test('hs-939-c',()=>assert.match(J(run(939,{asof:'2026-11-24',rows:'أ | ح | د | 2026-11-20'})),/متأخرة 4 يومًا/));
-test('hs-939-d',()=>assert.throws(()=>run(939,{asof:'2026-11-24',rows:'أ | ح | د | غلط'})));
-test('hs-939-e',()=>assert.throws(()=>run(939,{asof:'',rows:'أ | ح | د | -'})));
-test('hs-937-a',()=>assert.match(J(run(937,{rows:'ب | 2026-12-01 | 7 | 3'})),/2026-12-01: ب \(1 من 3\).*2026-12-08.*2026-12-15: ب \(3 من 3\)/s));
-test('hs-937-b',()=>assert.match(J(run(937,{rows:'ب | 2026-12-10 | 30 | 1\nج | 2026-12-01 | 7 | 1'})),/2026-12-01: ج.*2026-12-10: ب/s));
-test('hs-937-c',()=>assert.throws(()=>run(937,{rows:'ب | 2026-12-01 | 0 | 3'})));
-test('hs-937-d',()=>assert.throws(()=>run(937,{rows:'ب | 2026-12-01 | 7 | 30'})));
-test('hs-937-e',()=>assert.throws(()=>run(937,{rows:''})));
 test('hs-966-a',()=>assert.match(J(run(966,{asof:'2026-11-24',rows:'ف | 2026-11-20 | 3'})),/التالي 2026-11-23 \(متأخر 1 يومًا\)/));
 test('hs-966-b',()=>assert.match(J(run(966,{asof:'2026-11-24',rows:'ف | 2026-11-24 | 3'})),/2026-11-27 \(بعد 3 يومًا\)/));
 test('hs-966-c',()=>assert.throws(()=>run(966,{asof:'2026-11-24',rows:'ف | 2026-12-01 | 3'})));
@@ -3084,16 +3064,6 @@ test('hs-x1013-b',()=>assert.match(J(run(1013,{rows:'ح | ي | 4'})),/ي: 1 مه
 test('hs-x1013-c',()=>assert.throws(()=>run(1013,{rows:'ح | ي | 9'})));
 test('hs-x1013-d',()=>assert.throws(()=>run(1013,{rows:'ح | ي | 0'})));
 test('hs-x1013-e',()=>assert.throws(()=>run(1013,{rows:''})));
-test('hs-930-a',()=>assert.match(J(run(930,{rows:'2026-12-20 | س\n2026-12-05 | ص',cur:'2026-12-12'})),/أقرب من موعدك بـ7 يومًا.*أقرب موعد متاح: 2026-12-05/s));
-test('hs-930-b',()=>assert.match(J(run(930,{rows:'2026-12-20 | س',cur:'-'})),/ليس عندك موعد حالي/));
-test('hs-930-c',()=>assert.throws(()=>run(930,{rows:'2026-12-20 | س',cur:'غلط'})));
-test('hs-930-d',()=>assert.throws(()=>run(930,{rows:'2026-12-20',cur:'-'})));
-test('hs-930-e',()=>assert.throws(()=>run(930,{rows:'',cur:'-'})));
-test('hs-932-a',()=>assert.match(J(run(932,{rows:'ب | ت | 2026-12-02\nأ | ت2 | 2026-11-27',asof:'2026-11-24'})),/2026-11-27 \(بعد 3 يومًا\) أ: ت2.*2026-12-02/s));
-test('hs-932-b',()=>assert.match(J(run(932,{rows:'أ | ت | 2026-11-24',asof:'2026-11-24'})),/بعد 0 يومًا/));
-test('hs-932-c',()=>assert.throws(()=>run(932,{rows:'أ | ت | 2026-11-20',asof:'2026-11-24'})));
-test('hs-932-d',()=>assert.throws(()=>run(932,{rows:'أ | ت',asof:'2026-11-24'})));
-test('hs-932-e',()=>assert.throws(()=>run(932,{rows:'',asof:'2026-11-24'})));
 test('hs-942-a',()=>assert.match(J(run(942,{rows:'الجمعة | م\nالسبت | ح\nالجمعة | ت'})),/السبت: ح.*الجمعة: م، ت/s));
 test('hs-942-b',()=>assert.match(J(run(942,{rows:'الأحد | م'})),/الأحد: م/));
 test('hs-942-c',()=>assert.throws(()=>run(942,{rows:'Monday | م'})));
@@ -4587,11 +4557,6 @@ test('hs-1018-b',()=>assert.match(J(run(1018,{month:'2026-11',rows:'2026-11-03 |
 test('hs-1018-c',()=>assert.throws(()=>run(1018,{month:'2026-11',rows:'2026-10-03 | أ | 1'})));
 test('hs-1018-d',()=>assert.throws(()=>run(1018,{month:'2026-11',rows:'2026-11-03 | أ | 0'})));
 test('hs-1018-e',()=>assert.throws(()=>run(1018,{month:'',rows:'2026-11-03 | أ | 1'})));
-test('hs-934-a',()=>assert.match(J(run(934,{rows:'ب | 2026-10-15 | لا\nأ | 2026-10-01 | نعم'})),/أوراقك 2؛ معك نسخة من 1.*2026-10-01: أ - معك نسخة.*2026-10-15: ب - بدون نسخة.*ناقصة النسخة: ب/s));
-test('hs-934-b',()=>assert.match(J(run(934,{rows:'أ | 2026-10-01 | نعم'})),/معك نسخة من 1/));
-test('hs-934-c',()=>assert.throws(()=>run(934,{rows:'أ | 2026-10-01 | ربما'})));
-test('hs-934-d',()=>assert.throws(()=>run(934,{rows:'أ | غدا | نعم'})));
-test('hs-934-e',()=>assert.throws(()=>run(934,{rows:''})));
 test('label-energy160',()=>assert.match(run(870,defaults(870))[1],/لكميتك ١٦٠ كيلو سعر حراري، لكل العبوة ١٬٠٠٠/));
 test('label-sodium120',()=>assert.match(run(870,defaults(870))[4],/لكميتك ١٢٠ مجم/));
 test('label-unknown-notzero',()=>assert.match(run(870,defaults(870))[5],/مجهول.*لا يحسب صفرًا/));
@@ -4830,11 +4795,52 @@ test('hs-977-b',()=>assert.match(J(run(977,{rows:'أ | 01111 | - | -'})),/أ: 01
 test('hs-977-c',()=>assert.throws(()=>run(977,{rows:'أ | abc | - | -'})));
 test('hs-977-d',()=>assert.throws(()=>run(977,{rows:'أ | 01111 | - | -\nأ | 02222 | - | -'})));
 test('hs-977-e',()=>assert.throws(()=>run(977,{rows:''})));
+test('hs-930-a',()=>assert.match(J(run(930,{rows:'2026-12-20 | س\n2026-12-05 | ص',cur:'2026-12-12'})),/أقرب من موعدك بـ7 يومًا.*أقرب موعد متاح: 2026-12-05/s));
+test('hs-930-b',()=>assert.match(J(run(930,{rows:'2026-12-20 | س',cur:'-'})),/ليس عندك موعد حالي/));
+test('hs-930-c',()=>assert.throws(()=>run(930,{rows:'2026-12-20 | س',cur:'غلط'})));
+test('hs-930-d',()=>assert.throws(()=>run(930,{rows:'2026-12-20',cur:'-'})));
+test('hs-930-e',()=>assert.throws(()=>run(930,{rows:'',cur:'-'})));
+test('annual-care-cost-default',()=>{const r=run(931,defaults(931));assert.ok(r.some(v=>v.includes('سنة 2026: فاتورة إجمالية ٩٠٠٫٠٠؛ تحمل جهة مباشر ٢٥٠٫٠٠؛ دفعت الأسرة ٦٥٠٫٠٠؛ استرداد وصل ١٠٠٫٠٠؛ صافي تحمل ٥٥٠٫٠٠')));});
+for(let coverage=0;coverage<=100;coverage++)test('annual-care-cost-coverage-'+coverage,()=>{const refund=100-coverage,r=run(931,{year:'2026',expenses:`C | A | 2026-01-01 | آخر | 100 | ${coverage} | ${refund}`});assert.ok(r.some(v=>v.startsWith('سنة 2026:')&&v.includes('صافي تحمل ٠٫٠٠')));});
+for(const expenses of ['C | A | 2026-01-01 | آخر | 100 | 101 | 0','C | A | 2026-01-01 | آخر | 100 | 20 | 81','C | A | 2026-02-30 | آخر | 1 | 0 | 0','C | A | 2026-01-01 | آخر | 0.001 | 0 | 0'])test('annual-care-cost-reject-'+expenses,()=>assert.throws(()=>run(931,{year:'2026',expenses})));
+test('annual-care-cost-outside-year',()=>assert.ok(run(931,{year:'2027',expenses:defaults(931).expenses}).some(v=>v.startsWith('سنة 2027:')&&v.includes('صافي تحمل ٠٫٠٠؛ خارج السنة 3'))));
+test('hs-932-a',()=>assert.match(J(run(932,{rows:'ب | ت | 2026-12-02\nأ | ت2 | 2026-11-27',asof:'2026-11-24'})),/2026-11-27 \(بعد 3 يومًا\) أ: ت2.*2026-12-02/s));
+test('hs-932-b',()=>assert.match(J(run(932,{rows:'أ | ت | 2026-11-24',asof:'2026-11-24'})),/بعد 0 يومًا/));
+test('hs-932-c',()=>assert.throws(()=>run(932,{rows:'أ | ت | 2026-11-20',asof:'2026-11-24'})));
+test('hs-932-d',()=>assert.throws(()=>run(932,{rows:'أ | ت',asof:'2026-11-24'})));
+test('hs-932-e',()=>assert.throws(()=>run(932,{rows:'',asof:'2026-11-24'})));
 test('hs-933-a',()=>assert.match(J(run(933,{rows:'أ | أطفال | 0100000 | -\nب | باطنة | 0122222 | م\nج | أطفال | 0133333 | -'})),/أطفال: 2.*أ: 0100000.*ج: 0133333.*باطنة: 1.*ب: 0122222 - م/s));
 test('hs-933-b',()=>assert.match(J(run(933,{rows:'أ | أطفال | 0100000 | -'})),/أطفال: 1/));
 test('hs-933-c',()=>assert.throws(()=>run(933,{rows:'أ | أطفال | رقم | -'})));
 test('hs-933-d',()=>assert.throws(()=>run(933,{rows:'أ | أطفال | 0100000 | -\nأ | أطفال | 0100001 | -'})));
 test('hs-933-e',()=>assert.throws(()=>run(933,{rows:''})));
+test('hs-934-a',()=>assert.match(J(run(934,{rows:'ب | 2026-10-15 | لا\nأ | 2026-10-01 | نعم'})),/أوراقك 2؛ معك نسخة من 1.*2026-10-01: أ - معك نسخة.*2026-10-15: ب - بدون نسخة.*ناقصة النسخة: ب/s));
+test('hs-934-b',()=>assert.match(J(run(934,{rows:'أ | 2026-10-01 | نعم'})),/معك نسخة من 1/));
+test('hs-934-c',()=>assert.throws(()=>run(934,{rows:'أ | 2026-10-01 | ربما'})));
+test('hs-934-d',()=>assert.throws(()=>run(934,{rows:'أ | غدا | نعم'})));
+test('hs-934-e',()=>assert.throws(()=>run(934,{rows:''})));
+test('long-course-default-admin-not-treatment',()=>{const r=run(935,defaults(935));assert.ok(r.some(v=>v.includes('A: حضر حسب السجل 1/10؛ متبق عددي 9؛ فاتت 1')));assert.ok(r.some(v=>v.includes('عدد متبق بلا موعد مستقبلي مسجل 8')));});
+for(let attended=0;attended<=60;attended++)test('long-course-attendance-'+attended,()=>{const dates=Array.from({length:attended},(_,i)=>new Date(Date.UTC(2026,0,1)+i*86400000).toISOString().slice(0,10)),sessions=[...dates.map((d,i)=>`S${i} | A | ${d} | حضرت حسب سجلي`),'F | A | 2026-12-10 | مقررة'].join('\n'),r=run(935,{asof:'2026-12-01',courses:'A | 60',sessions});assert.ok(r.some(v=>v.includes(`حضر حسب السجل ${attended}/60؛ متبق عددي ${60-attended}`)));if(attended===60)assert.ok(r.some(v=>v.includes('مواعيد مستقبلية أكثر من العدد المتبقي')));});
+for(const patch of [{sessions:'S | A | 2026-12-02 | حضرت حسب سجلي'},{sessions:'S | A | 2026-12-02 | فاتت'},{sessions:'S | Z | 2026-11-01 | مقررة'},{sessions:'S | A | 2026-11-01 | حضرت حسب سجلي\nQ | A | 2026-11-01 | مقررة'}])test('long-course-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(935,{...defaults(935),...patch})));
+test('hs-937-a',()=>assert.match(J(run(937,{rows:'ب | 2026-12-01 | 7 | 3'})),/2026-12-01: ب \(1 من 3\).*2026-12-08.*2026-12-15: ب \(3 من 3\)/s));
+test('hs-937-b',()=>assert.match(J(run(937,{rows:'ب | 2026-12-10 | 30 | 1\nج | 2026-12-01 | 7 | 1'})),/2026-12-01: ج.*2026-12-10: ب/s));
+test('hs-937-c',()=>assert.throws(()=>run(937,{rows:'ب | 2026-12-01 | 0 | 3'})));
+test('hs-937-d',()=>assert.throws(()=>run(937,{rows:'ب | 2026-12-01 | 7 | 30'})));
+test('hs-937-e',()=>assert.throws(()=>run(937,{rows:''})));
+test('patient-visits-default-consent-breaks',()=>{const r=run(938,defaults(938));assert.ok(r.some(v=>v.includes('G1: مقترح 2026-12-01 16:00 إلى 16:30')));assert.ok(r.some(v=>v.includes('G2: مقترح 2026-12-01 16:45 إلى 17:15')));assert.ok(!r.some(v=>v.includes('G3: مقترح')));});
+for(let limit=0;limit<=100;limit++)test('patient-visits-minute-cap-'+limit,()=>{const r=run(938,{date:'2026-12-01',window:'16:00 | 18:00',gap:'5',limit:String(limit),requests:'A | 16:00 | 17:00 | 20 | وافق المريض لهذه المجموعة\nB | 16:00 | 18:00 | 20 | وافق المريض لهذه المجموعة'}),count=limit>=40?2:limit>=20?1:0;assert.ok(r.some(v=>v.includes(`مجموعات مقترحة ${count}؛ دقائق زيارة ${count*20}/${limit}`)));});
+for(const patch of [{window:'18:00 | 16:00'},{requests:'A | 16:00 | 18:00 | 0 | وافق المريض لهذه المجموعة'},{requests:'A | 24:00 | 18:00 | 1 | لم يوافق'},{gap:'121'}])test('patient-visits-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(938,{...defaults(938),...patch})));
+test('hs-939-a',()=>assert.match(J(run(939,{asof:'2026-11-24',rows:'أ | ح | د | 2026-12-05'})),/بعد 11 يومًا/));
+test('hs-939-b',()=>assert.match(J(run(939,{asof:'2026-11-24',rows:'أ | ح | د | -'})),/بدون موعد متابعة/));
+test('hs-939-c',()=>assert.match(J(run(939,{asof:'2026-11-24',rows:'أ | ح | د | 2026-11-20'})),/متأخرة 4 يومًا/));
+test('hs-939-d',()=>assert.throws(()=>run(939,{asof:'2026-11-24',rows:'أ | ح | د | غلط'})));
+test('hs-939-e',()=>assert.throws(()=>run(939,{asof:'',rows:'أ | ح | د | -'})));
+test('NEW hs-936-cards',()=>{const r=run(936,{cards:'تقرير طبي مكتوب بحالتي | ميثاق حقوق المريض | نعم\nخصوصية وعدم كشف معلوماتي | - | لا'});assert.match(J(r),/سجلتِ 2 حقًا، طلبتِ 1 منها قبل كده/);assert.match(J(r),/بلا مصدر مسجل/);assert.match(J(r),/اطلبي دول المرة الجاية: خصوصية وعدم كشف معلوماتي/);});
+test('NEW hs-936-referral-line',()=>assert.match(J(run(936,defaults(936))),/راجعي إدارة المنشأة أو الجهة الرقابية/));
+test('NEW hs-936-reject-consent',()=>assert.throws(()=>run(936,{cards:'حق | مصدر | ربما'})));
+test('NEW hs-936-reject-empty',()=>assert.throws(()=>run(936,{cards:''})));
+test('NEW hs-936-limit-41',()=>assert.throws(()=>run(936,{cards:Array.from({length:41},(_,i)=>'حق '+(i+1)+' | - | لا').join('\n')})));
+test('NEW hs-936-limit-40-ok',()=>assert.match(J(run(936,{cards:Array.from({length:40},(_,i)=>'حق '+(i+1)+' | - | لا').join('\n')})),/سجلتِ 40 حقًا/));
 test('hs-1019-a',()=>assert.match(J(run(1019,{asof:'2026-11-25',rows:'ف | 2026-12-01 | لا | لا\nد | - | نعم | نعم\nو | 2026-11-30 | لا | نعم\nز | - | لا | نعم'})),/تمت 1 من 4.*و: 2026-11-30 - بعد 5 يوم\nف: 2026-12-01 - بعد 6 يوم.*ز: بدون موعد مسجل.*بدون صورة محفوظة: ف/s));
 test('hs-1019-b',()=>assert.match(J(run(1019,{asof:'2026-11-25',rows:'ف | 2026-11-20 | لا | نعم'})),/فات من 5 يوم/));
 test('hs-1019-c',()=>assert.throws(()=>run(1019,{asof:'2026-11-25',rows:'ف | - | ربما | نعم'})));
