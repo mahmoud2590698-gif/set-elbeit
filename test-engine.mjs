@@ -493,16 +493,6 @@ for(const [name,v] of [['invalid-time',{visits:'A | 2026-11-24 | 25:00 | 26:00 |
 for(let amount=0;amount<=25;amount++)for(let a=0;a<=3;a++)for(let b=0;b<=3;b++){if(a+b===0)continue;test(`care-cost-cent-conservation-${amount}-${a}-${b}`,()=>{const r=run(469,{members:`أ | ${a}\nب | ${b}`,costs:`X | انتقال | أ | ${(amount/100).toFixed(2)}`});const parse=v=>Number(v.replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632)).replace('٫','.').replace(/٬/g,''));const shares=r.slice(1,3).map(v=>Math.round(parse(v.match(/نصيب ([٠-٩٫٬]+)/)[1])*100));assert.equal(shares[0]+shares[1],amount);if(a===0)assert.equal(shares[0],0);if(b===0)assert.equal(shares[1],0);});}
 for(let m1=1;m1<=3;m1++)for(let m2=1;m2<=3;m2++)for(let m3=1;m3<=3;m3++)for(let overlap=0;overlap<=1;overlap++){test(`escort-brute-${m1}-${m2}-${m3}-${overlap}`,()=>{const masks=[m1,m2,m3],start=overlap?[540,570,600]:[540,600,660],end=start.map(v=>v+60),fmt=v=>`${String(Math.floor(v/60)).padStart(2,'0')}:${String(v%60).padStart(2,'0')}`;let feasible=false;for(let choices=0;choices<8;choices++){const assigned=[choices&1,(choices>>1)&1,(choices>>2)&1];let ok=true;for(let i=0;i<3;i++){if(!(masks[i]&(1<<assigned[i])))ok=false;for(let j=0;j<i;j++)if(assigned[i]===assigned[j]&&start[i]<end[j]&&start[j]<end[i])ok=false;}if(ok)feasible=true;}const r=run(466,{buffer:'0',visits:masks.map((m,i)=>`V${i} | 2026-11-24 | ${fmt(start[i])} | ${fmt(end[i])} | ${[m&1?'أ':'',m&2?'ب':''].filter(Boolean).join('،')}`).join('\n'),availability:'أ | 2026-11-24 | 08:00 | 15:00\nب | 2026-11-24 | 08:00 | 15:00'});assert.equal(!r[0].startsWith('لا توزيع'),feasible);});}
 
-test('ad-check-four-classes',()=>assert.match(run(872,defaults(872)).at(-2),/4 فئات/));
-test('ad-check-arabic-diacritics',()=>assert.ok(run(872,{ad:'رِبْحٌ سَرِيعٌ'}).some(s=>s.includes('نتيجة بلا جهد'))));
-test('ad-check-alef-normalization',()=>assert.ok(run(872,{ad:'آخِر فُرصة'}).some(s=>s.includes('ضغط زمني'))));
-test('ad-check-guarantee-arabic-digits',()=>assert.ok(run(872,{ad:'مضمون ١٠٠٪'}).some(s=>s.includes('ضمان مطلق'))));
-test('ad-check-normal-text-no-verdict',()=>{const r=run(872,{ad:'كرسي خشب أزرق السعر 100'});assert.match(r.at(-2),/0 فئات/);assert.match(r.at(-2),/لا يثبت سلامة/);});
-test('ad-check-negation-not-understood',()=>{const r=run(872,{ad:'ليس هناك ربح سريع'});assert.ok(r.some(s=>s.includes('نتيجة بلا جهد')));assert.match(r.at(-2),/قد تكون منفية/);});
-test('ad-check-one-category-not-repeated',()=>assert.equal(run(872,{ad:'ربح سريع بلا مجهود وأنت نايم'}).filter(s=>s.startsWith('نتيجة بلا جهد:')).length,1));
-test('ad-check-no-link-fetch',()=>assert.match(run(872,{ad:'https://example.invalid/secret'})[0],/لا يفحص بائعًا أو رابطًا/));
-test('ad-check-medical-review-no-advice',()=>assert.ok(run(872,{ad:'علاج نهائي لكل مرض'}).some(s=>s.includes('لا توقفي علاجًا موصوفًا'))));
-test('ad-check-bounded-text',()=>assert.throws(()=>run(872,{ad:'أ'.repeat(1001)})));
 
 
 test('workflow-waits-dependency',()=>assert.ok(run(906,defaults(906)).some(s=>s.includes('تنتظر: B.'))));
@@ -741,12 +731,6 @@ test('meter-fall-not-rollover',()=>{const r=run(421,{meters:'E1 | وحدة',read
 for(const patch of [{readings:'X | 2026-11-01 | 1'},{readings:'E1 | 2026-11-01 | 1\nE1 | 2026-11-01 | 2'},{readings:'E1 | 2026-11-01 | 0.0001'},{meters:'E1 | أ\nE1 | ب'}])test('meter-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(421,{...defaults(421),...patch})));
 for(let diff=0;diff<=30;diff++)test('meter-diff-'+diff,()=>assert.match(run(421,{meters:'E1 | وحدة',readings:`E1 | 2026-11-01 | 100\nE1 | 2026-11-11 | ${100+diff}`})[2],new RegExp('فرق '+new Intl.NumberFormat('ar-EG',{maximumFractionDigits:3}).format(diff))));
 
-test('label-energy160',()=>assert.match(run(870,defaults(870))[1],/لكميتك ١٦٠ كيلو سعر حراري، لكل العبوة ١٬٠٠٠/));
-test('label-sodium120',()=>assert.match(run(870,defaults(870))[4],/لكميتك ١٢٠ مجم/));
-test('label-unknown-notzero',()=>assert.match(run(870,defaults(870))[5],/مجهول.*لا يحسب صفرًا/));
-test('label-ml-notgrams',()=>assert.match(run(870,{...defaults(870),unit:'مل'})[0],/لكل ١٠٠ مل/));
-for(const patch of [{unit:'كجم'},{basis:'0'},{portion:'251'},{package:'0'},{nutrients:'أ | جرام | 1\nأ | مجم | 2'},{nutrients:'أ | نسبة | 1'},{nutrients:'أ | جرام | 0.0001'}])test('label-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(870,{...defaults(870),...patch})));
-for(let portion=1;portion<=50;portion++)test('label-scale-'+portion,()=>assert.match(run(870,{...defaults(870),portion:String(portion)})[1],new RegExp('لكميتك '+new Intl.NumberFormat('ar-EG',{maximumFractionDigits:3}).format(portion*4)+' كيلو سعر حراري')));
 
 test('reduce-top-current',()=>assert.match(run(436,defaults(436)).at(-4),/جهاز أ، جهاز ب، جهاز ج/));
 test('reduce-top-savings-not-current',()=>assert.match(run(436,defaults(436)).at(-3),/جهاز أ، جهاز ب، جهاز د/));
@@ -1470,9 +1454,6 @@ for(const clean of ['نعم','لا'])for(const dry of ['نعم','لا','مجهو
 test('season-best-fit',()=>assert.ok(run(366,{season:'شتاء',boxes:'A | 100 | نعم\nB | 50 | نعم',garments:'G | قميص | صيف | 45 | نعم | نعم | لا | نعم'}).some(v=>v.startsWith('G /')&&v.includes('للصندوق B'))));
 for(const patch of [{season:'ربيع'},{boxes:'B | 1001 | نعم'},{garments:'G | أ | صيف | 1 | نعم | ربما | لا | نعم'}])test('season-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(366,{...defaults(366),...patch})));
 
-for(let mask=0;mask<128;mask++)test('channel-audit-coverage-'+mask,()=>{const criteria=['هوية الكاتب','مصدر الادعاء','تاريخ وسياق','فصل الرأي','إعلان ومصلحة','تصحيح الأخطاء','لغة وضغط'],n=criteria.filter((_,i)=>mask&(1<<i)).length,checks=criteria.map((c,i)=>`${c} | ${mask&(1<<i)?'متحقق | https://example.org/item-a':'لم يفحص | لا'} | ملاحظة`).join('\n'),r=run(874,{...defaults(874),checks});assert.ok(r.some(v=>v.includes(`تغطية فحص المعايير ${n} من7`)));});
-for(const patch of [{sample:'http://example.org/a'},{sample:'https://u:p@example.org/a'},{sample:'https://example.org/a\nhttps://example.org/a'},{checks:'هوية الكاتب | متحقق | https://example.org/item-a | ملاحظة'}])test('channel-audit-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(874,{...defaults(874),...patch})));
-test('channel-audit-source-required',()=>assert.throws(()=>run(874,{...defaults(874),checks:defaults(874).checks.replace('https://example.org/item-a | اسم','https://unlisted.example/a | اسم')})));
 
 for(let n=1;n<=100;n++)test('achievement-order-'+n,()=>{const rows=Array.from({length:n},(_,i)=>`M${i} | A | مهارة${i} | 2026-11-${String(24-i%24).padStart(2,'0')} | ملاحظة`).join('\n'),r=parseAchievements({asof:'2026-11-24',records:rows});assert.equal(r.length,n);for(let i=1;i<r.length;i++)assert.ok(r[i].day>=r[i-1].day);});
 for(const patch of [{records:'M | A | قراءة | 2026-11-25 | ملاحظة'},{records:'M | A | قراءة | 2026-11-01 | ملاحظة\nM | B | قراءة | 2026-11-02 | ملاحظة'},{records:'M | A | قراءة | 2026-11-01 | ملاحظة\nN | A | قراءة | 2026-11-01 | ملاحظة'}])test('achievement-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(318,{...defaults(318),...patch})));
@@ -4674,11 +4655,73 @@ test('hs-934-b',()=>assert.match(J(run(934,{rows:'أ | 2026-10-01 | نعم'})),/
 test('hs-934-c',()=>assert.throws(()=>run(934,{rows:'أ | 2026-10-01 | ربما'})));
 test('hs-934-d',()=>assert.throws(()=>run(934,{rows:'أ | غدا | نعم'})));
 test('hs-934-e',()=>assert.throws(()=>run(934,{rows:''})));
+test('label-energy160',()=>assert.match(run(870,defaults(870))[1],/لكميتك ١٦٠ كيلو سعر حراري، لكل العبوة ١٬٠٠٠/));
+test('label-sodium120',()=>assert.match(run(870,defaults(870))[4],/لكميتك ١٢٠ مجم/));
+test('label-unknown-notzero',()=>assert.match(run(870,defaults(870))[5],/مجهول.*لا يحسب صفرًا/));
+test('label-ml-notgrams',()=>assert.match(run(870,{...defaults(870),unit:'مل'})[0],/لكل ١٠٠ مل/));
+for(const patch of [{unit:'كجم'},{basis:'0'},{portion:'251'},{package:'0'},{nutrients:'أ | جرام | 1\nأ | مجم | 2'},{nutrients:'أ | نسبة | 1'},{nutrients:'أ | جرام | 0.0001'}])test('label-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(870,{...defaults(870),...patch})));
+for(let portion=1;portion<=50;portion++)test('label-scale-'+portion,()=>assert.match(run(870,{...defaults(870),portion:String(portion)})[1],new RegExp('لكميتك '+new Intl.NumberFormat('ar-EG',{maximumFractionDigits:3}).format(portion*4)+' كيلو سعر حراري')));
 test('hs-871-a',()=>assert.match(J(run(871,{rows:'2026-11-24 | م | ق | التهاب\n2026-11-20 | أ | ن | -'})),/2026-11-20 أ: ن.*2026-11-24 م: ق.*مصطلحات لتسألي عنها الدكتور: التهاب \(2026-11-24\)/s));
 test('hs-871-b',()=>assert.doesNotMatch(J(run(871,{rows:'2026-11-20 | أ | ن | -'})),/مصطلحات لتسألي/));
 test('hs-871-c',()=>assert.throws(()=>run(871,{rows:'غدا | أ | ن | -'})));
 test('hs-871-d',()=>assert.throws(()=>run(871,{rows:'2026-11-20 | أ | ن'})));
 test('hs-871-e',()=>assert.throws(()=>run(871,{rows:''})));
+test('ad-check-four-classes',()=>assert.match(run(872,defaults(872)).at(-2),/4 فئات/));
+test('ad-check-arabic-diacritics',()=>assert.ok(run(872,{ad:'رِبْحٌ سَرِيعٌ'}).some(s=>s.includes('نتيجة بلا جهد'))));
+test('ad-check-alef-normalization',()=>assert.ok(run(872,{ad:'آخِر فُرصة'}).some(s=>s.includes('ضغط زمني'))));
+test('ad-check-guarantee-arabic-digits',()=>assert.ok(run(872,{ad:'مضمون ١٠٠٪'}).some(s=>s.includes('ضمان مطلق'))));
+test('ad-check-normal-text-no-verdict',()=>{const r=run(872,{ad:'كرسي خشب أزرق السعر 100'});assert.match(r.at(-2),/0 فئات/);assert.match(r.at(-2),/لا يثبت سلامة/);});
+test('ad-check-negation-not-understood',()=>{const r=run(872,{ad:'ليس هناك ربح سريع'});assert.ok(r.some(s=>s.includes('نتيجة بلا جهد')));assert.match(r.at(-2),/قد تكون منفية/);});
+test('ad-check-one-category-not-repeated',()=>assert.equal(run(872,{ad:'ربح سريع بلا مجهود وأنت نايم'}).filter(s=>s.startsWith('نتيجة بلا جهد:')).length,1));
+test('ad-check-no-link-fetch',()=>assert.match(run(872,{ad:'https://example.invalid/secret'})[0],/لا يفحص بائعًا أو رابطًا/));
+test('ad-check-medical-review-no-advice',()=>assert.ok(run(872,{ad:'علاج نهائي لكل مرض'}).some(s=>s.includes('لا توقفي علاجًا موصوفًا'))));
+test('ad-check-bounded-text',()=>assert.throws(()=>run(872,{ad:'أ'.repeat(1001)})));
+for(let mask=0;mask<128;mask++)test('channel-audit-coverage-'+mask,()=>{const criteria=['هوية الكاتب','مصدر الادعاء','تاريخ وسياق','فصل الرأي','إعلان ومصلحة','تصحيح الأخطاء','لغة وضغط'],n=criteria.filter((_,i)=>mask&(1<<i)).length,checks=criteria.map((c,i)=>`${c} | ${mask&(1<<i)?'متحقق | https://example.org/item-a':'لم يفحص | لا'} | ملاحظة`).join('\n'),r=run(874,{...defaults(874),checks});assert.ok(r.some(v=>v.includes(`تغطية فحص المعايير ${n} من7`)));});
+for(const patch of [{sample:'http://example.org/a'},{sample:'https://u:p@example.org/a'},{sample:'https://example.org/a\nhttps://example.org/a'},{checks:'هوية الكاتب | متحقق | https://example.org/item-a | ملاحظة'}])test('channel-audit-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(874,{...defaults(874),...patch})));
+test('channel-audit-source-required',()=>assert.throws(()=>run(874,{...defaults(874),checks:defaults(874).checks.replace('https://example.org/item-a | اسم','https://unlisted.example/a | اسم')})));
+test('hs-873-default-summary',()=>{const r=run(873,defaults(873));assert.match(r[0],/ملخص أسبوعك من 2026-11-23: 4 خبرًا/);assert.match(r.join('\n'),/أسعار: 1 \(ارتفاع سعر الزيت في المجمعات\)/);});
+test('hs-873-no-effect-listed',()=>assert.match(J(run(873,defaults(873))),/بملاحظة أثر على بيتك: 3 من 4؛ بلا ملاحظة: حملة تطعيم أطفال بالوحدات/));
+test('hs-873-sorted-by-date',()=>{const r=run(873,{week:'2026-11-23',items:'2026-11-25 | تعليم | ب | م | -\n2026-11-24 | أسعار | أ | م | س'});assert.ok(r.findIndex(s=>s.startsWith('أسعار'))<r.findIndex(s=>s.startsWith('تعليم')));});
+test('hs-873-no-fetch-disclaimer',()=>assert.match(J(run(873,defaults(873))),/لا تجلب أخبارًا ولا تتحقق من صحتها/));
+for(const patch of [{week:'غدا'},{items:''},{items:'2026-11-24 | سياسة | ع | م | -'},{items:'2026-11-24 | أسعار | ع | م'},{items:'x | أسعار | ع | م | -'}])test('hs-873-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(873,{...defaults(873),...patch})));
+test('hs-873-max-60',()=>assert.throws(()=>run(873,{week:'2026-11-23',items:Array.from({length:61},()=>'2026-11-24 | أسعار | ع | م | -').join('\n')})));
+test('hs-875-default-all',()=>{const r=run(875,defaults(875));assert.match(r[0],/معجمك العائلي: 4 مصطلحًا/);assert.match(J(r),/نووب: لاعب لسه جديد وضعيف في اللعبة — سمعتِها في: بيتريقوا/);});
+test('hs-875-search-term',()=>{const r=run(875,{...defaults(875),query:'كراش'});assert.match(r[0],/بحث «كراش»: 1 مصطلح مطابق من 4/);assert.match(J(r),/إعجاب سري/);});
+test('hs-875-search-meaning',()=>assert.match(run(875,{...defaults(875),query:'الواجب'})[0],/1 مصطلح مطابق من 4/));
+test('hs-875-search-none',()=>assert.match(run(875,{...defaults(875),query:'غير موجود'})[0],/0 مصطلح مطابق من 4/));
+test('hs-875-distribution',()=>assert.match(J(run(875,defaults(875))),/التوزيع: ألعاب: 1، سوشيال: 2، مدرسة: 1/));
+test('hs-875-no-example-dash',()=>assert.doesNotMatch(run(875,defaults(875)).find(s=>s.includes('هوم ورك')),/سمعتِها في/));
+test('hs-875-no-canned-definitions',()=>assert.match(J(run(875,defaults(875))),/لا تأتي بتعريفات جاهزة/));
+for(const patch of [{cards:''},{cards:'أ | ب | رياضة | -'},{cards:'أ | ب | ألعاب'},{query:''}])test('hs-875-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(875,{...defaults(875),...patch})));
+test('hs-876-calm',()=>{const r=run(876,defaults(876));assert.match(r[0],/\(صحة\) بنبرة هادية/);assert.match(r[1],/موقع وزارة الصحة/);assert.equal(r.filter(s=>/^[١٢]\) /.test(s)).length,2);});
+test('hs-876-playful',()=>{const r=run(876,{...defaults(876),tone:'مرحة'});assert.match(r[0],/بنبرة مرحة/);assert.match(J(r),/\(المصدر: موقع وزارة الصحة\)/);});
+test('hs-876-no-source',()=>assert.match(run(876,{...defaults(876),source:'-'})[1],/تصحيحًا موثوقًا/));
+test('hs-876-mine-shown',()=>assert.ok(run(876,{...defaults(876),mine:'كلامي'}).some(s=>s.startsWith('صياغتك أنتِ: «كلامي»'))));
+test('hs-876-mine-dash-hidden',()=>assert.ok(!run(876,defaults(876)).some(s=>s.startsWith('صياغتك أنتِ'))));
+test('hs-876-no-send-no-verify',()=>assert.match(J(run(876,defaults(876))),/لا تتحقق من صحة التصحيح ولا ترسل شيئًا/));
+for(const patch of [{topic:'سياسة'},{tone:'غاضبة'},{correction:''},{source:''},{mine:''}])test('hs-876-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(876,{...defaults(876),...patch})));
+test('hs-877-default-progress',()=>{const r=run(877,defaults(877));assert.match(r[0],/أنجزت 3 من 10 دروس \(65 من 205 دقيقة، 32٪\)/);assert.match(r[1],/الدرس الجاي: S4/);assert.match(r.join('\n'),/المتبقي 7 دروس = 140 دقيقة ≈ 7 جلسات/);});
+test('hs-877-none-done',()=>{const r=run(877,{...defaults(877),done:'-'});assert.match(r[0],/أنجزت 0 من 10/);assert.match(r[1],/S1/);});
+test('hs-877-all-done',()=>{const r=run(877,{...defaults(877),done:'S1,S2,S3,S4,S5,S6,S7,S8,S9,S10'});assert.match(r[1],/كل دروس المنهج مخلصة/);assert.ok(!r.some(s=>s.startsWith('الدرس الجاي')));});
+test('hs-877-arabic-comma',()=>assert.match(run(877,{...defaults(877),done:'S1،S2'})[0],/أنجزت 2 من 10/));
+test('hs-877-next-two-listed',()=>assert.equal(run(877,defaults(877)).filter(s=>s.startsWith('يليه:')).length,2));
+test('hs-877-no-account-access',()=>assert.match(J(run(877,defaults(877))),/ولا تفحص روابط أو حسابات/));
+for(const patch of [{done:'S11'},{done:'S1,S1'},{session:'0'},{session:'181'},{session:'abc'},{name:''}])test('hs-877-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(877,{...defaults(877),...patch})));
+test('hs-877-done-required',()=>{const d={...defaults(877)};delete d.done;assert.throws(()=>run(877,d));});
+test('hs-878-default-age6',()=>{const r=run(878,defaults(878));assert.match(r[0],/طفل 6 سنين.*راجعتيها 2، ومناسبة ولسه ما راجعتيش محتواها 1، وخارج عمره الآن 1/);});
+test('hs-878-unreviewed-held',()=>assert.ok(run(878,defaults(878)).some(s=>s.startsWith('مغامرات الفضاء (قصة): يناسب العمر لكن محتواه غير مراجع'))));
+test('hs-878-value-shown',()=>assert.match(J(run(878,defaults(878))),/الأرنب الشجاع \(قصة، 4-7 سنين\) — قيمته عندك: الشجاعة/));
+test('hs-878-outside-age',()=>{const r=run(878,{...defaults(878),age:'12'});assert.match(r[0],/خارج عمره الآن 4/);assert.match(J(r),/خارج العمر الآن: الأرنب الشجاع \(4-7\)/);});
+test('hs-878-age-bounds-inclusive',()=>assert.match(run(878,{...defaults(878),age:'3'})[0],/راجعتيها 1/));
+test('hs-878-no-recommendation',()=>assert.match(J(run(878,defaults(878))),/لا ترشح كتبًا من عندها/));
+for(const patch of [{age:'0'},{age:'19'},{cards:''},{cards:'ك | 4 | 7 | رواية | - | نعم'},{cards:'ك | 4 | 7 | قصة | - | ربما'},{cards:'ك | 8 | 7 | قصة | - | نعم'},{cards:'ك | 4 | 19 | قصة | - | نعم'}])test('hs-878-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(878,{...defaults(878),...patch})));
+test('hs-879-default',()=>{const r=run(879,defaults(879));assert.match(r[1],/عناصر جمعتِها: 4 من 5/);assert.match(J(r),/… التمويل: لسه ما عرفتيهاش من المصدر/);assert.match(J(r),/لسه ناقصك: التمويل/);});
+test('hs-879-complete',()=>{const r=run(879,{...defaults(879),rows:'أ | 1\nب | 2\nج | 3'});assert.match(r[1],/3 من 3/);assert.match(J(r),/عناصر فحصك مكتملة/);});
+test('hs-879-finding-missing',()=>assert.match(J(run(879,{...defaults(879),finding:'-'})),/لم تسجليها/));
+test('hs-879-finding-shown',()=>assert.match(J(run(879,defaults(879))),/النتيجة الفعلية كما قرأتِها: خفض بسيط/));
+test('hs-879-no-science-verdict',()=>assert.match(J(run(879,defaults(879))),/لا تقيم أي دراسة علميًا ولا تؤكد أو تنفي/));
+test('hs-879-health-no-treatment-decision',()=>assert.match(J(run(879,defaults(879))),/لا تُبنى عليها قرارات علاج قبل سؤال مختص/));
+for(const patch of [{headline:''},{finding:''},{rows:'أ | 1\nب | 2'},{rows:Array.from({length:13},(_,i)=>`ع${i} | 1`).join('\n')},{rows:'أ | 1\nب\nج | 3'}])test('hs-879-reject-'+JSON.stringify(patch).slice(0,40),()=>assert.throws(()=>run(879,{...defaults(879),...patch})));
 test('hs-885-a',()=>assert.match(J(run(885,{rows:'م | مندوب | 40\nم | تطبيق | 55\nر | مندوب | 70'})),/م: مندوب 40، تطبيق 55 - الأقل رقميًا مندوب.*ر: مندوب 70/s));
 test('hs-885-b',()=>assert.match(J(run(885,{rows:'م | تطبيق | 55\nم | مندوب | 40'})),/مندوب 40، تطبيق 55/));
 test('hs-885-c',()=>assert.throws(()=>run(885,{rows:'م | مندوب | 0'})));
