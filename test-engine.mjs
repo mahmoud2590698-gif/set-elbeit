@@ -497,11 +497,6 @@ for(let m1=1;m1<=3;m1++)for(let m2=1;m2<=3;m2++)for(let m3=1;m3<=3;m3++)for(let 
 
 
 
-test('planting-observed-germination',()=>assert.ok(run(970,defaults(970)).some(s=>s.includes('بعد 7 يومًا من البدء'))));
-test('planting-two-harvests',()=>assert.ok(run(970,defaults(970)).some(s=>s.startsWith('2 أحداث حصاد'))));
-test('planting-absence-not-failure',()=>assert.ok(run(970,defaults(970)).some(s=>s.includes('لا نفترض غيابه فعليًا'))));
-test('planting-sorts-first',()=>{const r=run(970,{...defaults(970),events:'P1 | 2026-10-10 | إنبات | ثاني\nP1 | 2026-10-08 | إنبات | أول'});assert.ok(r.some(s=>s.includes('أول إنبات مسجل 2026-10-08')));});
-for(const [name,v] of [['unknown',{events:'غريب | 2026-11-01 | ملاحظة | نص'}],['before-start',{events:'P1 | 2026-09-30 | إنبات | نص'}],['future',{events:'P1 | 2026-11-24 | حصاد | نص'}],['duplicate',{events:'P1 | 2026-10-08 | إنبات | نص\nP1 | 2026-10-08 | إنبات | نص'}],['duplicate-planting',{plantings:'P1 | أ | 2026-11-01\nP1 | ب | 2026-11-01'}],['unknown-stage',{events:'P1 | 2026-10-08 | تشخيص | نص'}]])test('planting-reject-'+name,()=>assert.throws(()=>run(970,{...defaults(970),...v})));
 
 test('fault-log-repeat-not-same-diagnosis',()=>assert.ok(run(404,defaults(404)).some(s=>s.includes('2 بلاغات')&&s.includes('لا نستنتج أنه العطل نفسه'))));
 test('fault-log-open-age8',()=>assert.ok(run(404,defaults(404)).some(s=>s.includes('مفتوح منذ 8 يومًا'))));
@@ -637,13 +632,6 @@ test('flash-words-notchanged',()=>assert.equal(flashPairs({pairs:'أ | ب\nج | 
 for(const pairs of ['أ | ب','أ | ب\nأ | د','أ | ب\nج | ب','أ | \nج | د','أ | ب | ج\nد | هـ',Array.from({length:13},(_,i)=>'أ'+i+' | ب'+i).join('\n'),'أ'.repeat(81)+' | ب\nج | د'])test('flash-reject-'+pairs,()=>assert.throws(()=>flashPairs({pairs})));
 for(let n=2;n<=12;n++)test('flash-size-'+n,()=>{const r=flashPairs({pairs:Array.from({length:n},(_,i)=>'كلمة'+i+' | معنى'+i).join('\n')});assert.equal(r.length,n);assert.equal(new Set(r.map(v=>v.id)).size,n);});
 
-test('pet-startup-firstmonth',()=>assert.match(run(974,defaults(974))[1],/2026-11.*دوري ٢٠٠٫٠٠ وتأسيس ٧٠٠٫٠٠.*٩٠٠٫٠٠/));
-test('pet-quarter-first2',()=>assert.match(run(974,defaults(974))[2],/2026-12.*٥٠٠٫٠٠/));
-test('pet-year-wrap',()=>assert.match(run(974,defaults(974))[3],/2027-01/));
-test('pet-total4300',()=>assert.match(run(974,defaults(974)).at(-2),/إجمالي ٤٬٣٠٠٫٠٠/));
-test('pet-annual-first12-once',()=>assert.match(run(974,{...defaults(974),recurring:'أ | 1200 | 12 | 12'}).at(-2),/دوري لأول12 شهرًا ١٬٢٠٠٫٠٠/));
-for(const patch of [{start:'2026-13'},{start:'9999-01'},{budget:'0.001'},{recurring:'أ | 1 | 0 | 1'},{recurring:'أ | 1 | 1 | 13'},{recurring:'أ | 1 | 1.5 | 1'},{initial:'أ | 1',recurring:'أ | 1 | 1 | 1'}])test('pet-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(974,{...defaults(974),...patch})));
-for(let interval=1;interval<=12;interval++)for(let first=1;first<=12;first++)test(`pet-count-${interval}-${first}`,()=>{const r=run(974,{...defaults(974),recurring:`أ | 1 | ${interval} | ${first}`}),count=Math.floor((12-first)/interval)+1;assert.match(r.at(-2),new RegExp('دوري لأول12 شهرًا '+new Intl.NumberFormat('ar-EG',{minimumFractionDigits:2,maximumFractionDigits:2}).format(count)));});
 
 test('trip-personnights-equal6',()=>assert.match(run(998,defaults(998))[1],/أسرة أ ٦٠٠٫٠٠ \(وزن 6\).*أسرة ب ٦٠٠٫٠٠ \(وزن 6\)/));
 test('trip-personshares40-60',()=>assert.match(run(998,defaults(998))[2],/أسرة أ ٤٠٫٠٠.*أسرة ب ٦٠٫٠٠/));
@@ -3005,11 +2993,6 @@ test('hs-992-b',()=>assert.match(J(run(992,{rows:'2026-08-10 | س | ن'})),/2026
 test('hs-992-c',()=>assert.throws(()=>run(992,{rows:'غلط | س | ن'})));
 test('hs-992-d',()=>assert.throws(()=>run(992,{rows:'2026-08-10 | س'})));
 test('hs-992-e',()=>assert.throws(()=>run(992,{rows:''})));
-test('hs-975-a',()=>assert.match(J(run(975,{start:'2026-12-06',weeks:'2',kids:'ي, م',tasks:'ا, ب'})),/أسبوع 1 من 2026-12-06: ا = ي، ب = م.*أسبوع 2 من 2026-12-13: ا = م، ب = ي/s));
-test('hs-975-b',()=>assert.match(J(run(975,{start:'2026-12-06',weeks:'1',kids:'ي',tasks:'ا'})),/ا = ي/));
-test('hs-975-c',()=>assert.throws(()=>run(975,{start:'2026-12-06',weeks:'30',kids:'ي',tasks:'ا'})));
-test('hs-975-d',()=>assert.throws(()=>run(975,{start:'2026-12-06',weeks:'2',kids:'ي, ي',tasks:'ا'})));
-test('hs-975-e',()=>assert.throws(()=>run(975,{start:'',weeks:'2',kids:'ي',tasks:'ا'})));
 test('hs-x1013-a',()=>assert.match(J(run(1013,{rows:'ح | ي | 4\nأ | م | 2\nأ | ي | 2'})),/ي: 2 مهمة، مجموع الجهد 6.*الفرق بين الأعلى \(ي\) والأدنى \(م\): 4/s));
 test('hs-x1013-b',()=>assert.match(J(run(1013,{rows:'ح | ي | 4'})),/ي: 1 مهمة، مجموع الجهد 4/));
 test('hs-x1013-c',()=>assert.throws(()=>run(1013,{rows:'ح | ي | 9'})));
@@ -3248,11 +3231,6 @@ test('hs-969-repeat-and-short-gap',()=>{const r=J(run(969,{log:'2026-11-20 | ا�
 test('hs-969-sorted-by-date',()=>assert.match(J(run(969,{log:'2026-11-28 | ب | ذبول | 2 | -\n2026-11-20 | أ | اصفرار | 2 | -'})),/2 ملاحظة من 2026-11-20 إلى 2026-11-28/));
 test('hs-969-no-diagnosis',()=>assert.match(J(run(969,{log:'2026-11-20 | البوتس | اصفرار | 2 | -'})),/لا تشخص سبب/));
 for(const patch of [{log:'2026-11-20 | البوتس | جفاف | 2 | -'},{log:'2026-11-20 | البوتس | اصفرار | 366 | -'},{log:''}])test('hs-969-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(969,{log:patch.log})));
-test('hs-972-a',()=>assert.match(J(run(972,{rows:'2026-11-20 | ق | 0.5\n2026-11-24 | ق | 0.7\n2026-11-22 | ن | 0.2'})),/ق: 1.2 كجم.*الإجمالي 1.4 كجم، أول إضافة 2026-11-20/s));
-test('hs-972-b',()=>assert.match(J(run(972,{rows:'2026-11-20 | ق | 2'})),/الإجمالي 2 كجم/));
-test('hs-972-c',()=>assert.throws(()=>run(972,{rows:'2026-11-20 | ق | 0'})));
-test('hs-972-d',()=>assert.throws(()=>run(972,{rows:'2026-11-20 | ق'})));
-test('hs-972-e',()=>assert.throws(()=>run(972,{rows:''})));
 test('hs-987-a',()=>assert.match(J(run(987,{items:'ا\nب\nج',done:'ا'})),/راجعتِ 1 من 3.*باقي: ب، ج/s));
 test('hs-987-b',()=>assert.match(J(run(987,{items:'ا',done:'ا'})),/راجعتِ كل البنود/));
 test('hs-987-c',()=>assert.throws(()=>run(987,{items:'ا',done:'ز'})));
@@ -4834,11 +4812,6 @@ test('hs-819-no-evaluation',()=>assert.match(J(run(819,{rows:'2026-11-20 | س | 
 test('hs-819-over-500',()=>assert.throws(()=>run(819,{rows:Array.from({length:501},()=>'2026-11-20 | س | أ | -').join('\n')})));
 test('hs-810-819-definitions-ids',()=>assert.deepEqual(defs.map(d=>d.id),[810,811,812,813,814,815,816,817,818,819]));
 test('hs-810-819-definition-examples-run',()=>{for(const d of defs){const x={};for(const f of d.fields)x[f[0]]=f[2];assert.doesNotThrow(()=>run(d.id,x),'id '+d.id);}});
-test('hs-977-a',()=>assert.match(J(run(977,{rows:'ب | +20222222222 | 24 ساعة | -\nأ | 0111111111 | 9-9 | ق'})),/أ: 0111111111 - 9-9 - ق.*ب: \+20222222222 - 24 ساعة/s));
-test('hs-977-b',()=>assert.match(J(run(977,{rows:'أ | 01111 | - | -'})),/أ: 01111(?! -)/));
-test('hs-977-c',()=>assert.throws(()=>run(977,{rows:'أ | abc | - | -'})));
-test('hs-977-d',()=>assert.throws(()=>run(977,{rows:'أ | 01111 | - | -\nأ | 02222 | - | -'})));
-test('hs-977-e',()=>assert.throws(()=>run(977,{rows:''})));
 test('hs-930-a',()=>assert.match(J(run(930,{rows:'2026-12-20 | س\n2026-12-05 | ص',cur:'2026-12-12'})),/أقرب من موعدك بـ7 يومًا.*أقرب موعد متاح: 2026-12-05/s));
 test('hs-930-b',()=>assert.match(J(run(930,{rows:'2026-12-20 | س',cur:'-'})),/ليس عندك موعد حالي/));
 test('hs-930-c',()=>assert.throws(()=>run(930,{rows:'2026-12-20 | س',cur:'غلط'})));
@@ -5091,6 +5064,33 @@ test('hs-1020-b',()=>assert.match(J(run(1020,{rows:'م | ج | 10 | 1'})),/م: ج
 test('hs-1020-c',()=>assert.throws(()=>run(1020,{rows:'م | ج | 10 | 0'})));
 test('hs-1020-d',()=>assert.throws(()=>run(1020,{rows:'م | ج | 10 | 1\nم | ج | 12 | 1'})));
 test('hs-1020-e',()=>assert.throws(()=>run(1020,{rows:''})));
+test('planting-observed-germination',()=>assert.ok(run(970,defaults(970)).some(s=>s.includes('بعد 7 يومًا من البدء'))));
+test('planting-two-harvests',()=>assert.ok(run(970,defaults(970)).some(s=>s.startsWith('2 أحداث حصاد'))));
+test('planting-absence-not-failure',()=>assert.ok(run(970,defaults(970)).some(s=>s.includes('لا نفترض غيابه فعليًا'))));
+test('planting-sorts-first',()=>{const r=run(970,{...defaults(970),events:'P1 | 2026-10-10 | إنبات | ثاني\nP1 | 2026-10-08 | إنبات | أول'});assert.ok(r.some(s=>s.includes('أول إنبات مسجل 2026-10-08')));});
+for(const [name,v] of [['unknown',{events:'غريب | 2026-11-01 | ملاحظة | نص'}],['before-start',{events:'P1 | 2026-09-30 | إنبات | نص'}],['future',{events:'P1 | 2026-11-24 | حصاد | نص'}],['duplicate',{events:'P1 | 2026-10-08 | إنبات | نص\nP1 | 2026-10-08 | إنبات | نص'}],['duplicate-planting',{plantings:'P1 | أ | 2026-11-01\nP1 | ب | 2026-11-01'}],['unknown-stage',{events:'P1 | 2026-10-08 | تشخيص | نص'}]])test('planting-reject-'+name,()=>assert.throws(()=>run(970,{...defaults(970),...v})));
+test('hs-972-a',()=>assert.match(J(run(972,{rows:'2026-11-20 | ق | 0.5\n2026-11-24 | ق | 0.7\n2026-11-22 | ن | 0.2'})),/ق: 1.2 كجم.*الإجمالي 1.4 كجم، أول إضافة 2026-11-20/s));
+test('hs-972-b',()=>assert.match(J(run(972,{rows:'2026-11-20 | ق | 2'})),/الإجمالي 2 كجم/));
+test('hs-972-c',()=>assert.throws(()=>run(972,{rows:'2026-11-20 | ق | 0'})));
+test('hs-972-d',()=>assert.throws(()=>run(972,{rows:'2026-11-20 | ق'})));
+test('hs-972-e',()=>assert.throws(()=>run(972,{rows:''})));
+test('pet-startup-firstmonth',()=>assert.match(run(974,defaults(974))[1],/2026-11.*دوري ٢٠٠٫٠٠ وتأسيس ٧٠٠٫٠٠.*٩٠٠٫٠٠/));
+test('pet-quarter-first2',()=>assert.match(run(974,defaults(974))[2],/2026-12.*٥٠٠٫٠٠/));
+test('pet-year-wrap',()=>assert.match(run(974,defaults(974))[3],/2027-01/));
+test('pet-total4300',()=>assert.match(run(974,defaults(974)).at(-2),/إجمالي ٤٬٣٠٠٫٠٠/));
+test('pet-annual-first12-once',()=>assert.match(run(974,{...defaults(974),recurring:'أ | 1200 | 12 | 12'}).at(-2),/دوري لأول12 شهرًا ١٬٢٠٠٫٠٠/));
+for(const patch of [{start:'2026-13'},{start:'9999-01'},{budget:'0.001'},{recurring:'أ | 1 | 0 | 1'},{recurring:'أ | 1 | 1 | 13'},{recurring:'أ | 1 | 1.5 | 1'},{initial:'أ | 1',recurring:'أ | 1 | 1 | 1'}])test('pet-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(974,{...defaults(974),...patch})));
+for(let interval=1;interval<=12;interval++)for(let first=1;first<=12;first++)test(`pet-count-${interval}-${first}`,()=>{const r=run(974,{...defaults(974),recurring:`أ | 1 | ${interval} | ${first}`}),count=Math.floor((12-first)/interval)+1;assert.match(r.at(-2),new RegExp('دوري لأول12 شهرًا '+new Intl.NumberFormat('ar-EG',{minimumFractionDigits:2,maximumFractionDigits:2}).format(count)));});
+test('hs-975-a',()=>assert.match(J(run(975,{start:'2026-12-06',weeks:'2',kids:'ي, م',tasks:'ا, ب'})),/أسبوع 1 من 2026-12-06: ا = ي، ب = م.*أسبوع 2 من 2026-12-13: ا = م، ب = ي/s));
+test('hs-975-b',()=>assert.match(J(run(975,{start:'2026-12-06',weeks:'1',kids:'ي',tasks:'ا'})),/ا = ي/));
+test('hs-975-c',()=>assert.throws(()=>run(975,{start:'2026-12-06',weeks:'30',kids:'ي',tasks:'ا'})));
+test('hs-975-d',()=>assert.throws(()=>run(975,{start:'2026-12-06',weeks:'2',kids:'ي, ي',tasks:'ا'})));
+test('hs-975-e',()=>assert.throws(()=>run(975,{start:'',weeks:'2',kids:'ي',tasks:'ا'})));
+test('hs-977-a',()=>assert.match(J(run(977,{rows:'ب | +20222222222 | 24 ساعة | -\nأ | 0111111111 | 9-9 | ق'})),/أ: 0111111111 - 9-9 - ق.*ب: \+20222222222 - 24 ساعة/s));
+test('hs-977-b',()=>assert.match(J(run(977,{rows:'أ | 01111 | - | -'})),/أ: 01111(?! -)/));
+test('hs-977-c',()=>assert.throws(()=>run(977,{rows:'أ | abc | - | -'})));
+test('hs-977-d',()=>assert.throws(()=>run(977,{rows:'أ | 01111 | - | -\nأ | 02222 | - | -'})));
+test('hs-977-e',()=>assert.throws(()=>run(977,{rows:''})));
 test('hs-978-a',()=>assert.match(J(run(978,{rows:'م | نعم | -\nج | لا | 80\nر | لا | -\nك | لا | 20.5'})),/عندك 1 من 4؛ ناقص 3.*عندي: م.*ناقصة: ج - 80.*مجموع أسعار الناقص المسعّر 100.5؛ بدون سعر 1/s));
 test('hs-978-b',()=>assert.match(J(run(978,{rows:'م | نعم | -'})),/عندك 1 من 1؛ ناقص 0/));
 test('hs-978-c',()=>assert.throws(()=>run(978,{rows:'م | ربما | -'})));
@@ -5101,6 +5101,20 @@ test('hs-979-b',()=>assert.match(J(run(979,{asof:'2026-11-25',rows:'ن | 2026-10
 test('hs-979-c',()=>assert.throws(()=>run(979,{asof:'2026-11-25',rows:'ن | 2026-12-01 | 10'})));
 test('hs-979-d',()=>assert.throws(()=>run(979,{asof:'2026-11-25',rows:'ن | 2026-11-01 | 0'})));
 test('hs-979-e',()=>assert.throws(()=>run(979,{asof:'',rows:'ن | 2026-11-01 | 10'})));
+test('hs-971-summary-and-first-risk',()=>{const r=run(971,defaults(971));assert.ok(r[0].includes('البيت فيه الاتنين: 4 نبتة — آمنة 1، سامة 2، مش متأكدة 1'));assert.ok(r[1].startsWith('خطر أول: بوتس'));});
+test('hs-971-far-toxic-and-unknown-and-safe',()=>{const s=J(run(971,defaults(971)));assert.match(s,/سانسيفيريا: سامة بحسب سجلك وبعيدة/);assert.match(s,/فيكس: لسه مش متأكدة/);assert.match(s,/الآمنة بحسب سجلك: نعناع/);});
+test('hs-971-poison-referral-kept',()=>assert.match(J(run(971,defaults(971))),/طبيب أو بيطري أو مركز سموم/));
+test('hs-971-no-risk-line-when-none-in-reach',()=>assert.ok(!J(run(971,{has:'قطط',plants:'نعناع | آمنة | في متناول'})).includes('خطر أول')));
+for(const [name,v] of [['bad-has',{has:'كلاب'}],['bad-status',{plants:'أ | ربما | بعيد'}],['bad-place',{plants:'أ | آمنة | هنا'}],['empty',{plants:''}]])test('hs-971-reject-'+name,()=>assert.throws(()=>run(971,{...defaults(971),...v})));
+test('hs-973-one-match',()=>{const r=run(973,defaults(973));assert.ok(r[0].includes('2 عرض')&&r[0].includes('2 طلب'));assert.ok(r.some(s=>s.startsWith('تطابق: أم سارة عنده بوتس (عقلة) — تبادل مجاني، وأنا عايزها')));});
+test('hs-973-unmatched-want-and-offer',()=>{const s=J(run(973,defaults(973)));assert.match(s,/طلبات بلا عرض مقابل لسه: ريحان \(شتلة\) لـأم يوسف/);assert.match(s,/عروض لسه بلا طالب: نعناع \(شتلة\) عند أبو كريم بـ/);});
+test('hs-973-priced-offer-uses-money',()=>assert.ok(J(run(973,defaults(973))).includes('بـ'+moneyForTest(15))));
+test('hs-973-no-contact-line',()=>assert.match(J(run(973,defaults(973))),/أسماء مستعارة فقط وبلا أي بيانات تواصل/));
+for(const [name,v] of [['bad-side',{list:'أ | ربما | بوتس | عقلة | 0'}],['bad-form',{list:'أ | عنده | بوتس | بذرة | 0'}],['negative-price',{list:'أ | عنده | بوتس | عقلة | -5'}],['too-high',{list:'أ | عنده | بوتس | عقلة | 100001'}],['empty',{list:''}]])test('hs-973-reject-'+name,()=>assert.throws(()=>run(973,{...defaults(973),...v})));
+test('hs-976-card-values',()=>{const s=J(run(976,defaults(976)));assert.match(s,/عندك من 29 يوم/);assert.match(s,/السقي في سجلك: 3 مرات، بمتوسط فاصل 10.5 يوم.*وآخر سقية من 7 يوم/);assert.match(s,/2026-11-16 نقل \(حطيتها جنب الشباك\)/);});
+test('hs-976-no-diagnosis-line',()=>assert.match(J(run(976,defaults(976))),/لا تشخص سبب المشكلة.*ولا تصف علاجًا/));
+test('hs-976-no-watering-logged',()=>assert.ok(run(976,{...defaults(976),log:'2026-11-02 | تقليم | -'}).includes('لا سقية مسجلة في السجل.')));
+for(const [name,v] of [['asof-before-bought',{asof:'2026-10-01'}],['bad-action',{log:'2026-11-02 | علاج | -'}],['empty-log',{log:''}],['empty-symptom',{symptom:''}],['bad-date',{bought:'x'}]])test('hs-976-reject-'+name,()=>assert.throws(()=>run(976,{...defaults(976),...v})));
 test('route-minimum45',()=>assert.match(run(900,defaults(900))[0],/45 دقيقة/));
 test('route-all-stops-once',()=>assert.equal(run(900,defaults(900)).filter(s=>/^\d+\./.test(s)).length,4));
 test('route-missing-not-zero',()=>assert.throws(()=>run(900,{...defaults(900),travel:defaults(900).travel.split('\n').slice(1).join('\n')})));
