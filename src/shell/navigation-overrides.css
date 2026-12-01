@@ -1,5 +1,11 @@
 /* Navigation and category refinements for the RTL-first shell. */
 
+/* The search input itself suppresses its outline; mark the whole control when focused. */
+.seb-search:focus-within {
+  outline: 3px solid var(--seb-brand);
+  outline-offset: 3px;
+}
+
 .seb-cat .seb-cat-icon {
   width: 48px;
   height: 48px;
