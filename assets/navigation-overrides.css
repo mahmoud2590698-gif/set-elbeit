@@ -1,4 +1,5 @@
 /* Navigation and category refinements for the RTL-first shell. */
+.seb-search:focus-within{outline:3px solid var(--seb-brand);outline-offset:3px}
 .seb-cat .seb-cat-icon{width:48px;height:48px;border-radius:14px;font-size:1.45rem}.seb-cat{min-height:140px}.seb-cat:focus-visible,.seb-chip:focus-visible,.seb-tool.built:focus-visible{outline:3px solid var(--seb-brand);outline-offset:3px;position:relative;z-index:1}
 @media(min-width:700px){.seb-section[aria-label="لمن؟"] .seb-catgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:1000px){.seb-cat .seb-cat-icon{width:52px;height:52px;font-size:1.55rem}}
