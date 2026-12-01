@@ -1,0 +1,72 @@
+/* refinements.css: 50 tested interface refinements for ست البيت (UI-01..UI-50).
+   Presentation only. Every item has a probe in qa/ui50-check.cjs. */
+
+/* ===== Reading comfort ===== */
+/* UI-01 */ :where(.seb-shell) p, :where(.seb-shell) li, .seb-note, .seb-hint { line-height: 1.75; }
+/* UI-02 */ :where(.seb-shell) h1, :where(.seb-shell) h2, :where(.seb-shell) h3 { line-height: 1.4; letter-spacing: 0; }
+/* UI-03 */ :where(.seb-shell) p, :where(.seb-shell) li { text-wrap: pretty; }
+/* UI-04 */ :where(.seb-shell) h1, :where(.seb-shell) h2, :where(.seb-shell) h3 { text-wrap: balance; }
+/* UI-05 */ .seb-stat, .seb-output, .seb-cat-count, .seb-badge, .seb-tool-id { font-variant-numeric: tabular-nums; }
+/* UI-06 */ .seb-output, .seb-output p, .seb-output li { overflow-wrap: anywhere; line-height: 1.85; }
+/* UI-07 */ .seb-output pre, .seb-output textarea { white-space: pre-wrap; line-height: 1.85; }
+/* UI-08 */ .seb-hint, .seb-cat-count, .seb-footer { color: #6b5b61; }
+/* UI-09 */ ::selection { background: var(--seb-rose-soft); color: var(--seb-rose-ink); }
+/* UI-10 */ :where(.seb-shell) ::placeholder { color: #75656b; opacity: 1; }
+
+/* ===== Touch comfort ===== */
+/* UI-11 */ :where(.seb-shell) button, :where(.seb-shell) .seb-btn, .seb-shell .seb-chip { min-height: 44px; }
+/* UI-12 */ .seb-chip { display: inline-flex; align-items: center; }
+/* UI-13 */ :where(.seb-shell) input:not([type="checkbox"]):not([type="radio"]), :where(.seb-shell) select, :where(.seb-shell) textarea { font-size: 16px; }
+/* UI-14 */ :where(.seb-shell) input[type="checkbox"], :where(.seb-shell) input[type="radio"] { width: 22px; height: 22px; }
+/* UI-15 */ :where(.seb-shell) input[type="checkbox"], :where(.seb-shell) input[type="radio"], :where(.seb-shell) input[type="range"], :where(.seb-shell) progress { accent-color: var(--seb-brand); }
+/* UI-16 */ :where(.seb-shell) a, :where(.seb-shell) button { -webkit-tap-highlight-color: rgba(214, 83, 109, .18); }
+/* UI-17 */ :where(.seb-shell) button, :where(.seb-shell) a, :where(.seb-shell) select, :where(.seb-shell) input { touch-action: manipulation; }
+/* UI-18 */ :where(.seb-shell) textarea { min-height: 96px; resize: vertical; }
+/* UI-19 */ :where(.seb-shell) select { min-height: 48px; }
+/* UI-20 */ .seb-bottomnav a { min-height: 48px; }
+
+/* ===== Focus and states ===== */
+/* UI-21 */ :where(.seb-shell) :is(a, button, input, select, textarea, summary):focus-visible { outline: 3px solid var(--seb-brand); outline-offset: 2px; }
+/* UI-22 */ :where(.seb-shell) :is(input, select, textarea):user-invalid { border-color: var(--seb-rose); box-shadow: 0 0 0 3px var(--seb-rose-soft); }
+/* UI-23 */ :where(.seb-shell) button:disabled { opacity: .55; cursor: not-allowed; }
+/* UI-24 */ :where(.seb-shell) { caret-color: var(--seb-brand); }
+/* UI-25 */ :where(.seb-shell) :is(input, select, textarea):focus { border-color: var(--seb-brand); }
+/* UI-26 */ :where(.seb-shell) button:not(:disabled), .seb-shell .seb-chip, :where(.seb-shell) summary { cursor: pointer; }
+/* UI-27 */ :where(.seb-shell) button, :where(.seb-shell) .seb-btn, .seb-bottomnav a { user-select: none; -webkit-user-select: none; }
+/* UI-28 */ @media (prefers-reduced-motion: reduce) { :where(.seb-shell) *, :where(.seb-shell) *::before, :where(.seb-shell) *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; scroll-behavior: auto !important; } }
+/* UI-29 */ @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+/* UI-30 */ @media (forced-colors: active) { .seb-card, .seb-cat, .seb-tool, .seb-panel, .seb-output { border: 1px solid CanvasText; } }
+
+/* ===== Softness and warmth ===== */
+/* UI-31 */ @media (hover: hover) { .seb-cat:hover, .seb-tool:hover { transform: translateY(-2px); box-shadow: 0 10px 28px -14px rgba(51, 39, 43, .28); } }
+/* UI-32 */ .seb-cat, .seb-tool, :where(.seb-shell) .seb-btn, .seb-chip { transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease; }
+/* UI-33 */ .seb-cat:active, .seb-tool:active, :where(.seb-shell) .seb-btn:active { transform: scale(.98); }
+/* UI-34 */ :where(.seb-shell) button, :where(.seb-shell) .seb-btn { border-radius: 14px; }
+/* UI-35 */ .seb-panel { padding: 18px; }
+/* UI-36 */ .seb-output { border-inline-start: 4px solid var(--seb-rose); }
+/* UI-37 */ .seb-progress, .seb-progress > i { border-radius: 999px; }
+/* UI-38 */ .seb-bottomnav a.active { position: relative; }
+/* UI-39 */ .seb-bottomnav a.active::after { content: ""; position: absolute; bottom: 3px; inset-inline: 0; margin-inline: auto; width: 5px; height: 5px; border-radius: 50%; background: var(--seb-rose); }
+/* UI-40 */ .seb-bottomnav a { font-size: 12px; }
+/* UI-41 */ :where(.seb-shell) hr { border: 0; border-top: 1px dashed var(--seb-line); margin: 18px 0; }
+/* UI-42 */ .seb-output table { border-collapse: collapse; width: 100%; }
+/* UI-43 */ .seb-output tbody tr:nth-child(even) { background: #fdf3f5; }
+/* UI-44 */ .seb-output th, .seb-output td { padding: 8px 10px; border-bottom: 1px solid var(--seb-line); text-align: start; }
+
+/* ===== Layout details ===== */
+/* UI-45 */ .seb-main { padding-inline: max(16px, env(safe-area-inset-right, 0px), env(safe-area-inset-left, 0px)); }
+/* UI-46 */ :where(.seb-shell) img, .seb-shell svg { max-width: 100%; height: auto; }
+/* UI-47 */ :where(.seb-shell) a:not([class]) { text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+/* UI-48 */ :where(.seb-shell) { scrollbar-color: #d9c7bd transparent; scrollbar-width: thin; }
+/* UI-49 */ :where(.seb-shell) summary { min-height: 44px; display: flex; align-items: center; }
+/* UI-50 */ :root { color-scheme: light; }
+
+@media print {
+  .seb-output { border-inline-start-color: #000; background: #fff; color: #000; }
+}
+
+/* Specificity fixes for rules that design.css sets on .seb-panel .set-field controls. */
+/* UI-13 */ .seb-panel .set-field :is(input, textarea, select), .seb-panel :is(input, textarea, select) { font-size: 16px; }
+/* UI-14 */ .seb-panel .set-field :is(input[type="checkbox"], input[type="radio"]), .seb-panel :is(input[type="checkbox"], input[type="radio"]) { width: 22px; height: 22px; min-height: 22px; }
+/* UI-18 */ .seb-panel .set-field textarea, .seb-panel textarea { min-height: 96px; }
+/* UI-14 */ .seb-shell input[type="checkbox"], .seb-shell input[type="radio"] { width: 22px; height: 22px; min-height: 22px; }
