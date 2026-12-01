@@ -2,6 +2,11 @@ name: Build, test, and publish Pages
 
 on:
   workflow_dispatch:
+    inputs:
+      run_label:
+        description: Optional label to identify a manual QA/publish run
+        required: false
+        type: string
 
 permissions:
   contents: write
