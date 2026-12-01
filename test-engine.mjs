@@ -462,11 +462,6 @@ test('forgotten-planned-not-omission',()=>assert.ok(run(100,{...defaults(100),hi
 for(const [name,values] of [['duplicate',{history:'2026-11-01 | أ | مخطط\n2026-11-01 | أ | إضافة بعد المشوار'}],['state',{history:'2026-11-01 | أ | نسيت'}],['date',{history:'2026-11-31 | أ | مخطط'}],['zero',{threshold:'0'}]])test('forgotten-reject-'+name,()=>assert.throws(()=>run(100,{...defaults(100),...values})));
 
 
-test('gold-pure12point5',()=>assert.match(run(778,defaults(778)).at(-2),/١٢٫٥٠ جرام/));
-test('gold-value50000',()=>assert.match(run(778,defaults(778)).at(-2),/٥٠٬٠٠٠٫٠٠/));
-test('gold-after49000',()=>assert.match(run(778,defaults(778)).at(-2),/٤٩٬٠٠٠٫٠٠/));
-test('gold-24-fullweight',()=>assert.match(run(778,{gold:'أ | 1 | 24',price:'1',deduction:'0'})[0],/١٫٠٠ جرام/));
-for(const [name,values] of [['karat',{gold:'أ | 1 | 22'}],['weight0',{gold:'أ | 0 | 18'}],['duplicate',{gold:'أ | 1 | 18\nأ | 1 | 21'}],['discount101',{deduction:'101'}]])test('gold-reject-'+name,()=>assert.throws(()=>run(778,{...defaults(778),...values})));
 
 
 test('laundry-pending1',()=>assert.match(run(371,defaults(371))[1],/متبق لدى المحل 1/));
@@ -1136,9 +1131,6 @@ for(let n=0;n<=100;n++)test('transport-refund-cents-'+n,()=>{const r=run(883,{mo
 test('transport-zero-no-share',()=>assert.ok(run(883,{month:'2026-12',budget:'0',logs:'A | 2026-12-01 | سوق | مشي | 1 | 0 | 0'}).some(v=>v.includes('غير محسوبة عند صفر'))));
 for(const patch of [{logs:'A | 2026-11-30 | سوق | باص | 1 | 1 | 0'},{logs:'A | 2026-12-01 | سوق | باص | 0 | 1 | 0'},{logs:'A | 2026-12-01 | سوق | باص | 1 | 1 | 2'},{budget:'1.001'},{logs:'A | 2026-12-01 | سوق | باص | 1 | 1 | 0\nA | 2026-12-02 | سوق | باص | 1 | 1 | 0'}])test('transport-ledger-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(883,{...defaults(883),...patch})));
 
-for(let n=1;n<=101;n++)test('eid-gift-stock-conservation-'+n,()=>{const r=run(776,{gift:'هدية',stock:String(n),reserve:'0',families:'A | 200 | 0 | 1 | نشط'});assert.ok(r.some(v=>v.includes('تخصيص قادم '+n+'، طلب نشط بلا تخصيص '+(200-n)+'، مخزون بعد التخصيص المقترح 0')));});
-test('eid-withdrawn-delivery-retained',()=>{const r=run(776,{gift:'هدية',stock:'10',reserve:'2',families:'A | 10 | 3 | 1 | منسحب\nB | 10 | 0 | 2 | نشط'});assert.ok(r.some(v=>v.includes('B:')&&v.includes('تخصيص مقترح 5')));assert.ok(r.some(v=>v.includes('مخزون بعد التخصيص المقترح 2')));});
-for(const patch of [{stock:'0'},{reserve:'21'},{families:'A | 3 | 4 | 1 | نشط'},{families:'A | 30 | 21 | 1 | نشط'},{families:'A | 3 | 0 | 1 | نشط\nA | 2 | 0 | 2 | نشط'}])test('eid-gift-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(776,{...defaults(776),...patch})));
 
 
 
@@ -2868,16 +2860,6 @@ test('hs-x1012-even',()=>assert.match(J(run(1012,{pa:'أ | 50',pb:'ب | 50',rows
 test('hs-x1012-bad-sum',()=>assert.throws(()=>run(1012,{pa:'أ | 60',pb:'ب | 60',rows:'2026-11-01 | أ | م | 500'})));
 test('hs-x1012-unknown-payer',()=>assert.throws(()=>run(1012,{pa:'أ | 50',pb:'ب | 50',rows:'2026-11-01 | ج | م | 500'})));
 test('hs-x1012-empty',()=>assert.throws(()=>run(1012,{pa:'',pb:'ب | 50',rows:'2026-11-01 | ب | م | 500'})));
-test('hs-770-a',()=>assert.match(J(run(770,{rows:'2026-11-20 | 10\n2026-11-21 | 5'})),/2 يومًا مسجلًا.*الإجمالي 15، متوسط اليوم المسجل 7.5/s));
-test('hs-770-b',()=>assert.match(J(run(770,{rows:'2026-11-21 | 5\n2026-11-20 | 10'})),/من 2026-11-20 إلى 2026-11-21/));
-test('hs-770-c',()=>assert.throws(()=>run(770,{rows:'2026-11-20 | -1'})));
-test('hs-770-d',()=>assert.throws(()=>run(770,{rows:'غير | 1'})));
-test('hs-770-e',()=>assert.throws(()=>run(770,{rows:''})));
-test('hs-779-a',()=>assert.match(J(run(779,{rows:'ن | 2026-10-01 | نعم\nم | 2026-11-01 | لا'})),/لم يتم الوفاء \(1\): م \(2026-11-01\)/));
-test('hs-779-b',()=>assert.match(J(run(779,{rows:'ن | 2026-10-01 | نعم'})),/لم يتم الوفاء \(0\): لا شيء/));
-test('hs-779-c',()=>assert.throws(()=>run(779,{rows:'ن | 2026-10-01 | ربما'})));
-test('hs-779-d',()=>assert.throws(()=>run(779,{rows:'ن | غير | نعم'})));
-test('hs-779-e',()=>assert.throws(()=>run(779,{rows:''})));
 test('hs-905-a',()=>assert.match(J(run(905,{asof:'2026-11-24',rows:'أ | ج | 1 | 2027-01-10'})),/بعد 47 يومًا.*خلال90/s));
 test('hs-905-b',()=>assert.match(J(run(905,{asof:'2026-11-24',rows:'أ | ج | 1 | -'})),/بدون تاريخ انتهاء/));
 test('hs-905-c',()=>assert.match(J(run(905,{asof:'2026-11-24',rows:'أ | ج | 1 | 2026-11-20'})),/منتهٍ منذ 4 يومًا/));
@@ -4373,11 +4355,6 @@ test('hs-890-b',()=>assert.match(J(run(890,{rows:'12 | م | و | -'})),/من م:
 test('hs-890-c',()=>assert.throws(()=>run(890,{rows:'12 | م | و | -\n12 | ن | ك | -'})));
 test('hs-890-d',()=>assert.throws(()=>run(890,{rows:'12 | م | و'})));
 test('hs-890-e',()=>assert.throws(()=>run(890,{rows:''})));
-test('hs-777-a',()=>assert.match(J(run(777,{asof:'2026-11-25',rows:'ش | 2026-12-10 | لا\nك | 2026-12-01 | نعم'})),/جهزتِ 1 من 2.*2026-12-01 ك: جاهز.*2026-12-10 ش: لسه، بعد 15 يوم/s));
-test('hs-777-b',()=>assert.match(J(run(777,{asof:'2026-11-25',rows:'ش | 2026-11-20 | لا'})),/فات من 5 يوم/));
-test('hs-777-c',()=>assert.throws(()=>run(777,{asof:'2026-11-25',rows:'ش | 2026-11-20 | ربما'})));
-test('hs-777-d',()=>assert.throws(()=>run(777,{asof:'2026-11-25',rows:'ش | غدا | لا'})));
-test('hs-777-e',()=>assert.throws(()=>run(777,{asof:'',rows:'ش | 2026-11-20 | لا'})));
 test('hs-201-a',()=>assert.match(J(run(201,{text:'اجتماع يوم 2026-12-03\nالواجب صفحة 12\nشكرا لكم\nالرحلة يوم 5/12'})),/سطور فيها تاريخ \(2\).*اجتماع يوم 2026-12-03.*الرحلة يوم 5\/12.*سطور فيها كلمة مثل واجب أو موعد \(1\).*الواجب صفحة 12/s));
 test('hs-201-b',()=>assert.match(J(run(201,{text:'شكرا'})),/تاريخ \(0\).*أو موعد \(0\)/s));
 test('hs-201-c',()=>assert.throws(()=>run(201,{text:'ا'.repeat(501)})));
@@ -4423,16 +4400,59 @@ test('hs-782-b',()=>assert.match(J(run(782,{rows:'2026-11-24 | 0'})),/2026-11-24
 test('hs-782-c',()=>assert.throws(()=>run(782,{rows:'2026-11-24 | 6'})));
 test('hs-782-d',()=>assert.throws(()=>run(782,{rows:'2026-11-24 | 1\n2026-11-24 | 2'})));
 test('hs-782-e',()=>assert.throws(()=>run(782,{rows:''})));
-test('hs-773-a',()=>assert.match(J(run(773,{rows:'أ | علي | 2000 | 2026-12-15\nم | لي | 500 | -\nن | علي | 100.5 | -'})),/لي: 1 بند - 500.*علي: 2 بند - 2100.5.*علي أ: 2000 - الاستحقاق 2026-12-15.*لي م: 500/s));
-test('hs-773-b',()=>assert.match(J(run(773,{rows:'م | لي | 5 | -'})),/لي: 1 بند - 5/));
-test('hs-773-c',()=>assert.throws(()=>run(773,{rows:'م | ربما | 5 | -'})));
-test('hs-773-d',()=>assert.throws(()=>run(773,{rows:'م | لي | 5 | غدا'})));
-test('hs-773-e',()=>assert.throws(()=>run(773,{rows:''})));
+test('hs-770-a',()=>assert.match(J(run(770,{rows:'2026-11-20 | 10\n2026-11-21 | 5'})),/2 يومًا مسجلًا.*الإجمالي 15، متوسط اليوم المسجل 7.5/s));
+test('hs-770-b',()=>assert.match(J(run(770,{rows:'2026-11-21 | 5\n2026-11-20 | 10'})),/من 2026-11-20 إلى 2026-11-21/));
+test('hs-770-c',()=>assert.throws(()=>run(770,{rows:'2026-11-20 | -1'})));
+test('hs-770-d',()=>assert.throws(()=>run(770,{rows:'غير | 1'})));
+test('hs-770-e',()=>assert.throws(()=>run(770,{rows:''})));
 test('hs-771-a',()=>assert.match(J(run(771,{rows:'2026-11-20 | ج | 50\n2026-10-05 | أ | 100\n2026-11-03 | أ | 150'})),/2026-10: 1 بند - 100.*2026-11: 2 بند - 200.*2026-11-03 أ: 150.*الإجمالي 300/s));
 test('hs-771-b',()=>assert.match(J(run(771,{rows:'2026-11-20 | ج | 50'})),/الإجمالي 50/));
 test('hs-771-c',()=>assert.throws(()=>run(771,{rows:'2026-11-20 | ج | 0'})));
 test('hs-771-d',()=>assert.throws(()=>run(771,{rows:'غدا | ج | 5'})));
 test('hs-771-e',()=>assert.throws(()=>run(771,{rows:''})));
+test('hs-772-a',()=>{const r=J(run(772,defaults(772)));assert.match(r,/الزوجة: 12.5٪ = ٧٥٬٠٠٠٫٠٠/);assert.match(r,/الابن: 43.75٪ = ٢٦٢٬٥٠٠٫٠٠/);assert.match(r,/مجموع النسب 100٪، فيكتمل التوزيع حسابيًا/);});
+test('hs-772-money-arabic-digits',()=>{const r=run(772,defaults(772));assert.match(r[0],/٦٠٠٬٠٠٠٫٠٠/);for(const l of r.slice(0,-1).filter(v=>v.includes('٪ =')))assert.doesNotMatch(l.split('=')[1],/[0-9]/);assert.doesNotMatch(r[0],/[0-9]/);});
+test('hs-772-short-sum',()=>assert.match(J(run(772,{total:'1000',heirs:'أ | 50\nب | 25'})),/مجموع النسب 75٪، بنقص 25٪ يبقى بلا توزيع؛ راجعي النسب مع المختص/));
+test('hs-772-over-sum',()=>assert.match(J(run(772,{total:'1000',heirs:'أ | 60\nب | 50'})),/بزيادة 10٪ عن الكل/));
+test('hs-772-record-only-no-advice',()=>{const r=J(run(772,defaults(772)));assert.match(r,/لا نحدد الأنصبة/);assert.match(r,/لا يغني عن القسمة الشرعية الرسمية/);assert.doesNotMatch(r,/تشخيص|علاج|دواء|ننصح|نصيحة طبية|جرعة/);});
+test('hs-772-feminine-wording',()=>{const r=J(run(772,{total:'1000',heirs:'أ | 50'}));assert.match(r,/أدخلتِها/);assert.match(r,/راجعي/);});
+test('hs-772-reject',()=>{for(const p of [{total:'0'},{total:'-5'},{total:''},{heirs:''},{heirs:'أ | 101'},{heirs:'أ | غير'},{heirs:'أ'}])assert.throws(()=>run(772,{...defaults(772),...p}),undefined,JSON.stringify(p));});
+test('hs-772-max-heirs',()=>{assert.throws(()=>run(772,{total:'100',heirs:Array.from({length:31},(_,i)=>'و'+i+' | 1').join('\n')}));assert.ok(run(772,{total:'100',heirs:Array.from({length:30},(_,i)=>'و'+i+' | 1').join('\n')}).length>3);});
+test('hs-773-a',()=>assert.match(J(run(773,{rows:'أ | علي | 2000 | 2026-12-15\nم | لي | 500 | -\nن | علي | 100.5 | -'})),/لي: 1 بند - 500.*علي: 2 بند - 2100.5.*علي أ: 2000 - الاستحقاق 2026-12-15.*لي م: 500/s));
+test('hs-773-b',()=>assert.match(J(run(773,{rows:'م | لي | 5 | -'})),/لي: 1 بند - 5/));
+test('hs-773-c',()=>assert.throws(()=>run(773,{rows:'م | ربما | 5 | -'})));
+test('hs-773-d',()=>assert.throws(()=>run(773,{rows:'م | لي | 5 | غدا'})));
+test('hs-773-e',()=>assert.throws(()=>run(773,{rows:''})));
+test('hs-774-a',()=>{const r=run(774,defaults(774));assert.equal(r.filter(v=>v.includes('(مصر)')).length,3);assert.ok(!r.some(v=>v.includes('(الأردن)')));assert.ok(r.includes('المعروض 3 من 4، والمتحقق منها بنفسك 2.'));assert.match(J(r),/تحققتِ منها بنفسك/);assert.match(J(r),/لم تتحققي منها بعد/);});
+test('hs-774-all-countries',()=>assert.ok(run(774,{...defaults(774),country:'-'}).includes('المعروض 4 من 4، والمتحقق منها بنفسك 2.')));
+test('hs-774-no-match',()=>{const r=J(run(774,{...defaults(774),country:'المغرب'}));assert.match(r,/لا مصدر مسجل لبلد «المغرب» في قائمتك/);assert.match(r,/المعروض 0 من 4/);});
+test('hs-774-record-only-wording',()=>{const r=J(run(774,defaults(774)));assert.match(r,/لا نضيف جهة ولا رابطًا من عندنا/);assert.match(r,/تأكدي أن الرابط أو الرقم من القناة الرسمية/);assert.match(r,/ولا نقيّم الفتاوى هنا/);assert.doesNotMatch(r,/https?:|www\.|تشخيص|علاج|دواء|نصيحة طبية/);});
+test('hs-774-reject',()=>{for(const p of [{country:''},{country:'   '},{sources:''},{sources:'أ | رابط | x | مصر | نعم'},{sources:'أ | موقع | x | مصر | ربما'},{sources:'أ | موقع | x | مصر'}])assert.throws(()=>run(774,{...defaults(774),...p}),undefined,JSON.stringify(p));});
+test('hs-774-max-sources',()=>{const mk=n=>Array.from({length:n},(_,i)=>'ج'+i+' | موقع | x | مصر | نعم').join('\n');assert.throws(()=>run(774,{country:'مصر',sources:mk(61)}));assert.ok(run(774,{country:'مصر',sources:mk(60)}).includes('المعروض 60 من 60، والمتحقق منها بنفسك 60.'));});
+test('hs-775-a',()=>{const r=run(775,defaults(775));assert.ok(r.includes('المعروض 3 أذكار بمجموع تكرار 5 مرة.'));assert.match(J(r),/يُقال 3 مرات، مصدره كما نقلتِه: دعاء من سورة البقرة كما نقلتُه/);assert.match(J(r),/يُقال 1 مرة،/);});
+test('hs-775-filter',()=>{const r=run(775,{...defaults(775),occasion:'قبل العطاء'});assert.ok(r.includes('المعروض 1 أذكار بمجموع تكرار 3 مرة.'));assert.ok(!J(r).includes('اللهم تقبل منا'));});
+test('hs-775-dash-source-hidden',()=>assert.doesNotMatch(J(run(775,{occasion:'الكل',items:'ذكر | بعد العطاء | - | 2'})),/مصدره/));
+test('hs-775-no-match',()=>assert.match(J(run(775,{occasion:'عند العطاء',items:'ذكر | بعد العطاء | - | 2'})),/لا ذكر مسجل لمناسبة «عند العطاء»/));
+test('hs-775-no-added-content',()=>{const r=J(run(775,defaults(775)));assert.match(r,/لا نضيف ذكرًا من عندنا/);assert.match(r,/ولا نحكم هنا على حديث أو فضل/);});
+test('hs-775-reject',()=>{for(const p of [{occasion:'أي وقت'},{occasion:''},{items:''},{items:'ذكر | وقت | - | 1'},{items:'ذكر | بعد العطاء | - | 0'},{items:'ذكر | بعد العطاء | - | x'}])assert.throws(()=>run(775,{...defaults(775),...p}),undefined,JSON.stringify(p));});
+for(let n=1;n<=101;n++)test('eid-gift-stock-conservation-'+n,()=>{const r=run(776,{gift:'هدية',stock:String(n),reserve:'0',families:'A | 200 | 0 | 1 | نشط'});assert.ok(r.some(v=>v.includes('تخصيص قادم '+n+'، طلب نشط بلا تخصيص '+(200-n)+'، مخزون بعد التخصيص المقترح 0')));});
+test('eid-withdrawn-delivery-retained',()=>{const r=run(776,{gift:'هدية',stock:'10',reserve:'2',families:'A | 10 | 3 | 1 | منسحب\nB | 10 | 0 | 2 | نشط'});assert.ok(r.some(v=>v.includes('B:')&&v.includes('تخصيص مقترح 5')));assert.ok(r.some(v=>v.includes('مخزون بعد التخصيص المقترح 2')));});
+for(const patch of [{stock:'0'},{reserve:'21'},{families:'A | 3 | 4 | 1 | نشط'},{families:'A | 30 | 21 | 1 | نشط'},{families:'A | 3 | 0 | 1 | نشط\nA | 2 | 0 | 2 | نشط'}])test('eid-gift-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(776,{...defaults(776),...patch})));
+test('hs-777-a',()=>assert.match(J(run(777,{asof:'2026-11-25',rows:'ش | 2026-12-10 | لا\nك | 2026-12-01 | نعم'})),/جهزتِ 1 من 2.*2026-12-01 ك: جاهز.*2026-12-10 ش: لسه، بعد 15 يوم/s));
+test('hs-777-b',()=>assert.match(J(run(777,{asof:'2026-11-25',rows:'ش | 2026-11-20 | لا'})),/فات من 5 يوم/));
+test('hs-777-c',()=>assert.throws(()=>run(777,{asof:'2026-11-25',rows:'ش | 2026-11-20 | ربما'})));
+test('hs-777-d',()=>assert.throws(()=>run(777,{asof:'2026-11-25',rows:'ش | غدا | لا'})));
+test('hs-777-e',()=>assert.throws(()=>run(777,{asof:'',rows:'ش | 2026-11-20 | لا'})));
+test('gold-pure12point5',()=>assert.match(run(778,defaults(778)).at(-2),/١٢٫٥٠ جرام/));
+test('gold-value50000',()=>assert.match(run(778,defaults(778)).at(-2),/٥٠٬٠٠٠٫٠٠/));
+test('gold-after49000',()=>assert.match(run(778,defaults(778)).at(-2),/٤٩٬٠٠٠٫٠٠/));
+test('gold-24-fullweight',()=>assert.match(run(778,{gold:'أ | 1 | 24',price:'1',deduction:'0'})[0],/١٫٠٠ جرام/));
+for(const [name,values] of [['karat',{gold:'أ | 1 | 22'}],['weight0',{gold:'أ | 0 | 18'}],['duplicate',{gold:'أ | 1 | 18\nأ | 1 | 21'}],['discount101',{deduction:'101'}]])test('gold-reject-'+name,()=>assert.throws(()=>run(778,{...defaults(778),...values})));
+test('hs-779-a',()=>assert.match(J(run(779,{rows:'ن | 2026-10-01 | نعم\nم | 2026-11-01 | لا'})),/لم يتم الوفاء \(1\): م \(2026-11-01\)/));
+test('hs-779-b',()=>assert.match(J(run(779,{rows:'ن | 2026-10-01 | نعم'})),/لم يتم الوفاء \(0\): لا شيء/));
+test('hs-779-c',()=>assert.throws(()=>run(779,{rows:'ن | 2026-10-01 | ربما'})));
+test('hs-779-d',()=>assert.throws(()=>run(779,{rows:'ن | غير | نعم'})));
+test('hs-779-e',()=>assert.throws(()=>run(779,{rows:''})));
 test('hs-762-a',()=>assert.match(J(run(762,{asof:'2026-11-25',rows:'أ | 2026-01-10 | 354\nب | 2026-06-01 | 10'})),/أ: 2026-01-10 \+ 354 يوم = 2026-12-30 - بعد 35 يوم.*ب: 2026-06-01 \+ 10 يوم = 2026-06-11 - فات من 167 يوم/s));
 test('hs-762-b',()=>assert.match(J(run(762,{asof:'2026-11-25',rows:'أ | 2026-11-15 | 10'})),/اليوم/));
 test('hs-762-c',()=>assert.throws(()=>run(762,{asof:'2026-11-25',rows:'أ | 2026-12-01 | 10'})));
