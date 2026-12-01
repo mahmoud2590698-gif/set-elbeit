@@ -1036,13 +1036,7 @@ for(let n=0;n<=60;n++)test('notebook-preserve-strokes-'+n,()=>{const d=[{id:'A',
 
 
 
-test('charity-monthly-no-drift-pause',()=>{const r=run(763,defaults(763));assert.ok(r.some(v=>v.includes('2026-09-30: مخطط')));assert.ok(r.some(v=>v.includes('2026-10-31: مستبعد')));assert.ok(r.some(v=>v.includes('2026-11-30: مخطط')));assert.ok(r.some(v=>v.includes('مدفوع مسجل 150.00؛ باق حتى تاريخ المراجعة 150.00')));});
-for(const patch of [{months:'25'},{payments:'E | A | 2026-10 | 2026-11-01 | 1 | إثبات'},{payments:'E | A | 2026-08 | 2026-08-31 | 101 | إثبات'},{payments:'E | A | 2026-08 | 2026-11-24 | 1 | إثبات'},{pauses:'A | 2026-10-01 | 2026-10-31\nA | 2026-10-15 | 2026-11-01'}])test('charity-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(763,{...defaults(763),...patch})));
-for(let n=1;n<=100;n++)test('charity-partial-cent-'+n,()=>{const r=run(763,{asof:'2026-11-23',months:'1',projects:'A | مشروع | 2026-11-01 | 1 | نشط',pauses:'لا توقف',payments:`E | A | 2026-11 | 2026-11-01 | ${(n/100).toFixed(2)} | إثبات`});assert.ok(r.some(v=>v.includes(`مدفوع مسجل ${(n/100).toFixed(2)}؛ باق حتى تاريخ المراجعة ${((100-n)/100).toFixed(2)}`)));});
 
-test('fasting-counter-intent-not-complete',()=>{const r=run(767,defaults(767));assert.ok(r.some(v=>v.includes('إجمالي أهداف يدوية 8، منجز 2، باق 6؛ نية فقط 1')));});
-for(const patch of [{days:'E | A | 2026-11-24 | تم'},{days:'E | A | 2026-11-01 | تم\nF | B | 2026-11-01 | تم'},{days:'E | A | 2026-11-01 | تم\nF | A | 2026-11-01 | نية فقط'},{targets:'A | أ | 0',days:'E | A | 2026-11-01 | تم'},{days:'E | C | 2026-11-01 | تم'}])test('fasting-counter-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(767,{...defaults(767),...patch})));
-for(let n=0;n<=50;n++)test('fasting-counter-independent-'+n,()=>{const dates=Array.from({length:n},(_,i)=>`E${i} | A | ${new Date(Date.UTC(2026,0,1+i)).toISOString().slice(0,10)} | تم`);dates.push('P | A | 2026-12-01 | نية فقط');const r=run(767,{asof:'2026-11-23',targets:'A | بند | 50',days:dates.join('\n')});assert.ok(r.some(v=>v.includes(`هدف يدوي 50، منجز مسجل ${n}، باق ${50-n}`)));});
 
 
 test('school-files-default-independent-gates',()=>{const r=run(909,defaults(909));assert.ok(r.some(v=>v.includes('نقص نسخ 1')));assert.ok(r.some(v=>v.includes('الأصل غير متاح')));assert.ok(r.some(v=>v.includes('انتهاء قبل التقديم')));assert.ok(r.some(v=>v.includes('ملفات مستوفية الحقول 0/2')));});
@@ -2874,11 +2868,6 @@ test('hs-x1012-even',()=>assert.match(J(run(1012,{pa:'أ | 50',pb:'ب | 50',rows
 test('hs-x1012-bad-sum',()=>assert.throws(()=>run(1012,{pa:'أ | 60',pb:'ب | 60',rows:'2026-11-01 | أ | م | 500'})));
 test('hs-x1012-unknown-payer',()=>assert.throws(()=>run(1012,{pa:'أ | 50',pb:'ب | 50',rows:'2026-11-01 | ج | م | 500'})));
 test('hs-x1012-empty',()=>assert.throws(()=>run(1012,{pa:'',pb:'ب | 50',rows:'2026-11-01 | ب | م | 500'})));
-test('hs-764-a',()=>assert.match(J(run(764,{asof:'2026-11-24',rows:'أ | 300 | 5 | 2026-11-05'})),/2026-12-05 \(بعد 11 يومًا\)/));
-test('hs-764-b',()=>assert.match(J(run(764,{asof:'2026-11-24',rows:'أ | 150 | 20 | 2026-10-20'})),/متأخر 4 يومًا/));
-test('hs-764-c',()=>assert.throws(()=>run(764,{asof:'2026-11-24',rows:'أ | 150 | 30 | 2026-10-20'})));
-test('hs-764-d',()=>assert.throws(()=>run(764,{asof:'2026-11-24',rows:'أ | 150 | 20 | 2026-12-20'})));
-test('hs-764-e',()=>assert.throws(()=>run(764,{asof:'',rows:'أ | 150 | 20 | 2026-10-20'})));
 test('hs-770-a',()=>assert.match(J(run(770,{rows:'2026-11-20 | 10\n2026-11-21 | 5'})),/2 يومًا مسجلًا.*الإجمالي 15، متوسط اليوم المسجل 7.5/s));
 test('hs-770-b',()=>assert.match(J(run(770,{rows:'2026-11-21 | 5\n2026-11-20 | 10'})),/من 2026-11-20 إلى 2026-11-21/));
 test('hs-770-c',()=>assert.throws(()=>run(770,{rows:'2026-11-20 | -1'})));
@@ -4344,11 +4333,6 @@ test('hs-933-b',()=>assert.match(J(run(933,{rows:'أ | أطفال | 0100000 | -'
 test('hs-933-c',()=>assert.throws(()=>run(933,{rows:'أ | أطفال | رقم | -'})));
 test('hs-933-d',()=>assert.throws(()=>run(933,{rows:'أ | أطفال | 0100000 | -\nأ | أطفال | 0100001 | -'})));
 test('hs-933-e',()=>assert.throws(()=>run(933,{rows:''})));
-test('hs-769-a',()=>assert.match(J(run(769,{asof:'2026-11-25',trip:'2026-12-20',rows:'ح | نعم\nش | لا'})),/باقي 25 يوم؛ تم 1 من 2.*تم: ح.*لسه: ش/s));
-test('hs-769-b',()=>assert.match(J(run(769,{asof:'2026-11-25',trip:'2026-11-25',rows:'ح | نعم'})),/باقي 0 يوم/));
-test('hs-769-c',()=>assert.throws(()=>run(769,{asof:'2026-11-25',trip:'2026-11-01',rows:'ح | نعم'})));
-test('hs-769-d',()=>assert.throws(()=>run(769,{asof:'2026-11-25',trip:'2026-12-01',rows:'ح | ربما'})));
-test('hs-769-e',()=>assert.throws(()=>run(769,{asof:'',trip:'2026-12-01',rows:'ح | نعم'})));
 test('hs-1019-a',()=>assert.match(J(run(1019,{asof:'2026-11-25',rows:'ف | 2026-12-01 | لا | لا\nد | - | نعم | نعم\nو | 2026-11-30 | لا | نعم\nز | - | لا | نعم'})),/تمت 1 من 4.*و: 2026-11-30 - بعد 5 يوم\nف: 2026-12-01 - بعد 6 يوم.*ز: بدون موعد مسجل.*بدون صورة محفوظة: ف/s));
 test('hs-1019-b',()=>assert.match(J(run(1019,{asof:'2026-11-25',rows:'ف | 2026-11-20 | لا | نعم'})),/فات من 5 يوم/));
 test('hs-1019-c',()=>assert.throws(()=>run(1019,{asof:'2026-11-25',rows:'ف | - | ربما | نعم'})));
@@ -4449,16 +4433,48 @@ test('hs-771-b',()=>assert.match(J(run(771,{rows:'2026-11-20 | ج | 50'})),/ال
 test('hs-771-c',()=>assert.throws(()=>run(771,{rows:'2026-11-20 | ج | 0'})));
 test('hs-771-d',()=>assert.throws(()=>run(771,{rows:'غدا | ج | 5'})));
 test('hs-771-e',()=>assert.throws(()=>run(771,{rows:''})));
-test('hs-766-a',()=>assert.match(J(run(766,{rows:'ع | ث | نعم\nج | ث | لا'})),/تم 1 من 2.*تم: ع - ث.*لسه: ج - ث/s));
-test('hs-766-b',()=>assert.match(J(run(766,{rows:'ع | ث | نعم'})),/تم 1 من 1/));
-test('hs-766-c',()=>assert.throws(()=>run(766,{rows:'ع | ث | ربما'})));
-test('hs-766-d',()=>assert.throws(()=>run(766,{rows:'ع | ث'})));
-test('hs-766-e',()=>assert.throws(()=>run(766,{rows:''})));
 test('hs-762-a',()=>assert.match(J(run(762,{asof:'2026-11-25',rows:'أ | 2026-01-10 | 354\nب | 2026-06-01 | 10'})),/أ: 2026-01-10 \+ 354 يوم = 2026-12-30 - بعد 35 يوم.*ب: 2026-06-01 \+ 10 يوم = 2026-06-11 - فات من 167 يوم/s));
 test('hs-762-b',()=>assert.match(J(run(762,{asof:'2026-11-25',rows:'أ | 2026-11-15 | 10'})),/اليوم/));
 test('hs-762-c',()=>assert.throws(()=>run(762,{asof:'2026-11-25',rows:'أ | 2026-12-01 | 10'})));
 test('hs-762-d',()=>assert.throws(()=>run(762,{asof:'2026-11-25',rows:'أ | 2026-01-01 | 0'})));
 test('hs-762-e',()=>assert.throws(()=>run(762,{asof:'',rows:'أ | 2026-01-01 | 10'})));
+test('charity-monthly-no-drift-pause',()=>{const r=run(763,defaults(763));assert.ok(r.some(v=>v.includes('2026-09-30: مخطط')));assert.ok(r.some(v=>v.includes('2026-10-31: مستبعد')));assert.ok(r.some(v=>v.includes('2026-11-30: مخطط')));assert.ok(r.some(v=>v.includes('مدفوع مسجل 150.00؛ باق حتى تاريخ المراجعة 150.00')));});
+for(const patch of [{months:'25'},{payments:'E | A | 2026-10 | 2026-11-01 | 1 | إثبات'},{payments:'E | A | 2026-08 | 2026-08-31 | 101 | إثبات'},{payments:'E | A | 2026-08 | 2026-11-24 | 1 | إثبات'},{pauses:'A | 2026-10-01 | 2026-10-31\nA | 2026-10-15 | 2026-11-01'}])test('charity-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(763,{...defaults(763),...patch})));
+for(let n=1;n<=100;n++)test('charity-partial-cent-'+n,()=>{const r=run(763,{asof:'2026-11-23',months:'1',projects:'A | مشروع | 2026-11-01 | 1 | نشط',pauses:'لا توقف',payments:`E | A | 2026-11 | 2026-11-01 | ${(n/100).toFixed(2)} | إثبات`});assert.ok(r.some(v=>v.includes(`مدفوع مسجل ${(n/100).toFixed(2)}؛ باق حتى تاريخ المراجعة ${((100-n)/100).toFixed(2)}`)));});
+test('hs-764-a',()=>assert.match(J(run(764,{asof:'2026-11-24',rows:'أ | 300 | 5 | 2026-11-05'})),/2026-12-05 \(بعد 11 يومًا\)/));
+test('hs-764-b',()=>assert.match(J(run(764,{asof:'2026-11-24',rows:'أ | 150 | 20 | 2026-10-20'})),/متأخر 4 يومًا/));
+test('hs-764-c',()=>assert.throws(()=>run(764,{asof:'2026-11-24',rows:'أ | 150 | 30 | 2026-10-20'})));
+test('hs-764-d',()=>assert.throws(()=>run(764,{asof:'2026-11-24',rows:'أ | 150 | 20 | 2026-12-20'})));
+test('hs-764-e',()=>assert.throws(()=>run(764,{asof:'',rows:'أ | 150 | 20 | 2026-10-20'})));
+test('hs-766-a',()=>assert.match(J(run(766,{rows:'ع | ث | نعم\nج | ث | لا'})),/تم 1 من 2.*تم: ع - ث.*لسه: ج - ث/s));
+test('hs-766-b',()=>assert.match(J(run(766,{rows:'ع | ث | نعم'})),/تم 1 من 1/));
+test('hs-766-c',()=>assert.throws(()=>run(766,{rows:'ع | ث | ربما'})));
+test('hs-766-d',()=>assert.throws(()=>run(766,{rows:'ع | ث'})));
+test('hs-766-e',()=>assert.throws(()=>run(766,{rows:''})));
+test('fasting-counter-intent-not-complete',()=>{const r=run(767,defaults(767));assert.ok(r.some(v=>v.includes('إجمالي أهداف يدوية 8، منجز 2، باق 6؛ نية فقط 1')));});
+for(const patch of [{days:'E | A | 2026-11-24 | تم'},{days:'E | A | 2026-11-01 | تم\nF | B | 2026-11-01 | تم'},{days:'E | A | 2026-11-01 | تم\nF | A | 2026-11-01 | نية فقط'},{targets:'A | أ | 0',days:'E | A | 2026-11-01 | تم'},{days:'E | C | 2026-11-01 | تم'}])test('fasting-counter-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(767,{...defaults(767),...patch})));
+for(let n=0;n<=50;n++)test('fasting-counter-independent-'+n,()=>{const dates=Array.from({length:n},(_,i)=>`E${i} | A | ${new Date(Date.UTC(2026,0,1+i)).toISOString().slice(0,10)} | تم`);dates.push('P | A | 2026-12-01 | نية فقط');const r=run(767,{asof:'2026-11-23',targets:'A | بند | 50',days:dates.join('\n')});assert.ok(r.some(v=>v.includes(`هدف يدوي 50، منجز مسجل ${n}، باق ${50-n}`)));});
+test('hs-769-a',()=>assert.match(J(run(769,{asof:'2026-11-25',trip:'2026-12-20',rows:'ح | نعم\nش | لا'})),/باقي 25 يوم؛ تم 1 من 2.*تم: ح.*لسه: ش/s));
+test('hs-769-b',()=>assert.match(J(run(769,{asof:'2026-11-25',trip:'2026-11-25',rows:'ح | نعم'})),/باقي 0 يوم/));
+test('hs-769-c',()=>assert.throws(()=>run(769,{asof:'2026-11-25',trip:'2026-11-01',rows:'ح | نعم'})));
+test('hs-769-d',()=>assert.throws(()=>run(769,{asof:'2026-11-25',trip:'2026-12-01',rows:'ح | ربما'})));
+test('hs-769-e',()=>assert.throws(()=>run(769,{asof:'',trip:'2026-12-01',rows:'ح | نعم'})));
+test('hs-761-above-nisab',()=>assert.match(J(run(761,{nisab:'150000',rate:'2.5',assets:'نقود في البنك | 100000 | نعم\nمدخرات وذهب | 80000 | نعم'})),/بلغ النصاب بحسب أرقامك؛ الزكاة التقديرية/));
+test('hs-761-below-nisab',()=>assert.match(J(run(761,{nisab:'150000',rate:'2.5',assets:'نقود في البنك | 100000 | نعم'})),/لم يبلغ النصاب بحسب أرقامك.*فلا مبلغ محسوب هنا/s));
+test('hs-761-excludes-incomplete-hawl',()=>assert.match(J(run(761,{nisab:'150000',rate:'2.5',assets:'نقود | 100000 | نعم\nمبلغ حديث | 20000 | لا'})),/بنود خارج الحساب لعدم اكتمال حولها بحسب إدخالك: مبلغ حديث/));
+test('hs-761-no-fatwa-limits-line',()=>assert.match(J(run(761,{nisab:'150000',rate:'2.5',assets:'نقود | 200000 | نعم'})),/لا نحدد النصاب بسعر ذهب ولا نفتي/));
+test('hs-761-rejects',()=>{assert.throws(()=>run(761,{nisab:'150000',rate:'0',assets:'نقود | 100000 | نعم'}));assert.throws(()=>run(761,{nisab:'150000',rate:'101',assets:'نقود | 100000 | نعم'}));assert.throws(()=>run(761,{nisab:'0',rate:'2.5',assets:'نقود | 100000 | نعم'}));assert.throws(()=>run(761,{nisab:'150000',rate:'2.5',assets:'نقود | 100000 | ربما'}));assert.throws(()=>run(761,{nisab:'150000',rate:'2.5',assets:''}));});
+test('hs-765-counts-and-days',()=>assert.match(J(run(765,{asof:'2026-03-15',eid:'2026-03-20',per:'35',members:'أنا وزوجي | 2\nأطفالي | 3'})),/أفراد بيتك بحسب مجموعاتك.*المقدار عن الفرد كما أعلنته جهتك.*الإجمالي =.*يتبقى على تاريخ العيد الذي أدخلتِه/s));
+test('hs-765-eid-today',()=>assert.match(J(run(765,{asof:'2026-03-20',eid:'2026-03-20',per:'35',members:'أنا | 1'})),/هو اليوم؛ الإخراج قبل الصلاة/));
+test('hs-765-eid-passed',()=>assert.match(J(run(765,{asof:'2026-03-15',eid:'2026-03-10',per:'35',members:'أنا | 1'})),/مضى؛ راجعي جهتك الرسمية في حكم التأخير/));
+test('hs-765-no-fatwa-limits-line',()=>assert.match(J(run(765,{asof:'2026-03-15',eid:'2026-03-20',per:'35',members:'أنا | 1'})),/لا نفتي هنا في الإخراج نقدًا أو طعامًا ولا في الأحكام؛ الأداة تذكير وحساب فقط/));
+test('hs-765-rejects',()=>{assert.throws(()=>run(765,{asof:'2026-03-15',eid:'2026-03-20',per:'0',members:'أنا | 1'}));assert.throws(()=>run(765,{asof:'2026-03-15',eid:'2026-03-20',per:'35',members:''}));assert.throws(()=>run(765,{asof:'2026-03-15',eid:'2026-03-20',per:'35',members:'أنا | x'}));assert.throws(()=>run(765,{asof:'',eid:'2026-03-20',per:'35',members:'أنا | 1'}));});
+const cards768='فدية أيام رمضان لوالدتي | فدية | إطعام مسكين عن كل يوم كما نقلتُه | دار الإفتاء المصرية | لا\nكفارة يمين | كفارة | مراتب الكفارة كما في فتوى الجهة الرسمية | دار الإفتاء المصرية | نعم\nنذر إطعام | نذر | إطعام عشرة مساكين عند تحقق النذر | موقع دار الإفتاء | لا';
+test('hs-768-lists-all-on-dash',()=>assert.match(J(run(768,{query:'-',cards:cards768})),/بطاقاتك كما نقلتِها من مصادرك الرسمية؛ لا حكم من عندنا.*فدية أيام رمضان لوالدتي \(فدية\).*كفارة يمين \(كفارة\).*نذر إطعام \(نذر\).*الإجمالي 3 بطاقات/s));
+test('hs-768-filters-by-kind',()=>{const j=J(run(768,{query:'كفارة',cards:cards768}));assert.match(j,/كفارة يمين \(كفارة\)/);assert.ok(!j.includes('فدية أيام رمضان لوالدتي ('));});
+test('hs-768-no-match',()=>assert.match(J(run(768,{query:'عقيقة',cards:cards768})),/لا بطاقة تطابق «عقيقة»/));
+test('hs-768-source-and-done-shown',()=>assert.match(J(run(768,{query:'-',cards:cards768})),/أُدّيت: مراتب الكفارة كما في فتوى الجهة الرسمية \[المصدر كما كتبتِه: دار الإفتاء المصرية\]/));
+test('hs-768-rejects',()=>{assert.throws(()=>run(768,{query:'',cards:cards768}));assert.throws(()=>run(768,{query:'-',cards:''}));assert.throws(()=>run(768,{query:'-',cards:'عنوان | صدقة | نص | مصدر | نعم'}));assert.throws(()=>run(768,{query:'-',cards:'عنوان | فدية | نص | مصدر | ربما'}));});
 test('hs-1021-a',()=>assert.match(J(run(1021,{monthly:'1000',members:'10',turn:'4',start:'2026-11'})),/شهر قبضك: 2027-02 \(الدور 4 من 10\).*تقبضينه: 10000.*قبل شهر القبض: 3 = 3000.*بعد شهر القبض: 6 = 6000 \(آخر قسط 2027-08\).*آخر شهر في الجمعية: 2027-08/s));
 test('hs-1021-b',()=>assert.match(J(run(1021,{monthly:'500.5',members:'2',turn:'2',start:'2026-12'})),/أقساط بعد شهر القبض: 0 = 0\./));
 test('hs-1021-c',()=>assert.throws(()=>run(1021,{monthly:'1000',members:'10',turn:'11',start:'2026-11'})));
