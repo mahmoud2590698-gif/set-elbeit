@@ -175,3 +175,19 @@
     padding-bottom: calc(20px + 64px + env(safe-area-inset-bottom, 0px));
   }
 }
+
+/* Keep form controls reachable while a long tool result is being read. */
+@supports selector(.seb-panel:has(.seb-output)) {
+  @media (max-width: 999px) {
+    .seb-panel:has(.seb-output) > .seb-actions:not(.seb-output-actions) {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      padding: 8px;
+      border: 1px solid var(--seb-line);
+      border-radius: 14px;
+      background: var(--seb-surface);
+      box-shadow: var(--seb-shadow);
+    }
+  }
+}
