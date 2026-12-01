@@ -7,6 +7,8 @@ const OUT=process.env.OUTDIR||path.join(ROOT,'qa','output');
 const PORT=process.env.PORT||'4180';
 const CHROME=process.env.CHROME||'/usr/bin/google-chrome';
 const excluded=JSON.parse(process.env.SKIP_IDS||'[]').map(Number);
+// Tool 512's first field (flags) is optional; verify blank input still recalculates.
+const optionalFirstFieldIds=new Set([512]);
 const from=Number(process.env.FROM_ID),to=Number(process.env.TO_ID);
 const bounded=Number.isFinite(from)&&Number.isFinite(to);
 (async()=>{
@@ -33,7 +35,7 @@ for(const width of widths){
 await page.setViewportSize({width,height:844});
 await page.goto('http://127.0.0.1:'+PORT+'/#/workshop');
 for(const id of ids){
-const row={id,width,exampleAndCalculation:false,resultVisible:false,exampleAlert:false,overflow:false,staleResultAfterBlank:false,requiredFieldAlert:false,alertGoneAfterReset:false,textFieldsEmptyAfterReset:false,resultHiddenAfterReset:false,passed:false,error:null};
+const row={id,width,exampleAndCalculation:false,resultVisible:false,exampleAlert:false,overflow:false,staleResultAfterBlank:false,requiredFieldAlert:false,optionalFieldAcceptedWithoutAlert:false,alertGoneAfterReset:false,textFieldsEmptyAfterReset:false,resultHiddenAfterReset:false,passed:false,error:null};
 try{
 await page.getByRole('combobox',{name:'اختاري الأداة'}).selectOption(String(id));
 await page.getByRole('button',{name:'تجربة بمثال جاهز'}).click();
@@ -52,8 +54,14 @@ await first.fill('');
 row.staleResultAfterBlank=await resultButton.isVisible().catch(()=>false);
 if(row.staleResultAfterBlank)errors.push({id,width,kind:'stale-result-after-blank'});
 await page.getByRole('button',{name:'احسبي أو جهزي النص'}).click();
-row.requiredFieldAlert=(await page.getByRole('alert').count())>0;
+const alertAfterBlank=(await page.getByRole('alert').count())>0;
+if(optionalFirstFieldIds.has(id)){
+row.optionalFieldAcceptedWithoutAlert=!alertAfterBlank&&await resultButton.isVisible().catch(()=>false);
+if(!row.optionalFieldAcceptedWithoutAlert)errors.push({id,width,kind:'optional-first-field-did-not-recalculate'});
+}else{
+row.requiredFieldAlert=alertAfterBlank;
 if(!row.requiredFieldAlert)errors.push({id,width,kind:'missing-required-field-alert'});
+}
 await page.getByRole('button',{name:'مسح المدخلات',exact:true}).click();
 row.alertGoneAfterReset=(await page.getByRole('alert').count())===0;
 row.textFieldsEmptyAfterReset=await page.locator('input:not([type=file]):not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]):visible,textarea:visible').evaluateAll(els=>els.every(el=>el.value===''));
@@ -61,7 +69,8 @@ row.resultHiddenAfterReset=!(await resultButton.isVisible().catch(()=>false));
 if(!row.alertGoneAfterReset)errors.push({id,width,kind:'alert-remains-after-reset'});
 if(!row.textFieldsEmptyAfterReset)errors.push({id,width,kind:'text-fields-not-empty-after-reset'});
 if(!row.resultHiddenAfterReset)errors.push({id,width,kind:'result-visible-after-reset'});
-row.passed=row.exampleAndCalculation&&row.resultVisible&&!row.exampleAlert&&!row.overflow&&!row.staleResultAfterBlank&&row.requiredFieldAlert&&row.alertGoneAfterReset&&row.textFieldsEmptyAfterReset&&row.resultHiddenAfterReset;
+const blankFieldCheck=optionalFirstFieldIds.has(id)?row.optionalFieldAcceptedWithoutAlert:row.requiredFieldAlert;
+row.passed=row.exampleAndCalculation&&row.resultVisible&&!row.exampleAlert&&!row.overflow&&!row.staleResultAfterBlank&&blankFieldCheck&&row.alertGoneAfterReset&&row.textFieldsEmptyAfterReset&&row.resultHiddenAfterReset;
 }catch(e){row.error=String(e.message).slice(0,300);errors.push({id,width,kind:'exception',message:row.error});}
 outcomes.push(row);
 }
