@@ -140,3 +140,31 @@
     transform: none;
   }
 }
+
+/* Keep mobile content in a scrollport above the fixed navigation. */
+@media (max-width: 999px) {
+  .seb-shell {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .seb-main {
+    flex: 1;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    padding-bottom: 20px;
+    margin-bottom: calc(61px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .seb-footer {
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 6px 12px;
+    font-size: .72rem;
+    line-height: 1.35;
+  }
+}
