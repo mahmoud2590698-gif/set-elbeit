@@ -168,3 +168,10 @@
     line-height: 1.35;
   }
 }
+
+/* Reserve real scrollable space for the last action above the mobile nav. */
+@media (max-width: 999px) {
+  .seb-main {
+    padding-bottom: calc(20px + 64px + env(safe-area-inset-bottom, 0px));
+  }
+}
