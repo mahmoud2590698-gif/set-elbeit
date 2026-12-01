@@ -515,10 +515,6 @@ test('reading-challenge-outside-month',()=>assert.match(run(308,{...defaults(308
 test('reading-challenge-unlogged-reader',()=>assert.match(run(308,{...defaults(308),books:'قارئ أ | X | كتاب | باق'})[3],/0 كتاب مكتمل/));
 for(const [name,values] of [['duplicate',{books:'قارئ أ | X | كتاب | باق\nقارئ أ | X | كتاب | 2026-11-10'}],['unknown',{books:'غريب | X | كتاب | باق'}],['month',{month:'2026-13'}],['invalid-date',{books:'قارئ أ | X | كتاب | 2026-02-30'}],['zero-target',{goals:'قارئ أ | 0 | قصة'}]])test('reading-challenge-reject-'+name,()=>assert.throws(()=>run(308,{...defaults(308),...values})));
 
-test('driver-week-unpaid40',()=>assert.match(run(738,defaults(738))[1],/٤٠٫٠٠/));
-test('driver-week-overpaid5',()=>assert.match(run(738,defaults(738))[2],/زيادة دفع للمراجعة ٥٫٠٠/));
-test('driver-week-canceled-fee-included',()=>assert.match(run(738,defaults(738))[2],/١٠٫٠٠/));
-for(const [name,values] of [['outside',{trips:'2026-11-30 | T | مندوب أ | مكتمل | 1'}],['duplicate-trip',{trips:'2026-11-23 | T | أ | مكتمل | 1\n2026-11-24 | T | ب | مكتمل | 2'}],['missing-paid',{paid:'مندوب أ | 0'}],['unknown-paid',{paid:'غريب | 0'}],['fractional-cent',{paid:'مندوب أ | 0.001\nمندوب ب | 0'}],['pending',{trips:'2026-11-23 | T | مندوب أ | جاري | 1'}]])test('driver-week-reject-'+name,()=>assert.throws(()=>run(738,{...defaults(738),...values})));
 
 test('care-cost-exemption-reimbursement',()=>assert.match(run(469,defaults(469))[3],/وزن 0، نصيب ٠٫٠٠، دفع ٥٠٫٠٠، يسترد ٥٠٫٠٠/));
 test('care-cost-weight-two',()=>assert.match(run(469,defaults(469))[1],/نصيب ١٠٠٫٠٠/));
@@ -1013,26 +1009,11 @@ for(let units=1;units<=100;units++)test('shared-room-capacity-'+units,()=>{const
 
 
 
-test('coupon-default-math',()=>assert.ok(run(734,defaults(734)).some(v=>v.includes('خصم 25.00')&&v.includes('إجمالي حسابي 255.00'))));
-test('coupon-person-limit',()=>{const r=run(734,{...defaults(734),uses:'E | BACK10 | C1 | 2026-11-23 | مؤكد'});assert.ok(r.some(v=>v.includes('بلغ حد استعمال هذه')));assert.ok(r.some(v=>v.includes('خصم 0.00')));});
-test('coupon-cancelled-not-count',()=>assert.ok(run(734,{...defaults(734),uses:'E | BACK10 | C1 | 2026-11-23 | ملغي'})[0].includes('قابل للتطبيق حسب المدخلات')));
-for(const date of ['2026-11-01','2026-11-30'])test('coupon-date-inclusive-'+date,()=>assert.ok(run(734,{...defaults(734),date,uses:'لا استعمال'})[0].includes('قابل للتطبيق حسب المدخلات')));
-for(const patch of [{code:'back10'},{subtotal:'1.001'},{uses:''},{uses:'E | BACK10 | C1 | 2026-12-01 | مؤكد'},{coupons:'X | 2026-11-01 | 2026-11-30 | نسبة | 101 | 0 | 100 | 10 | 1'}])test('coupon-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(734,{...defaults(734),...patch})));
-for(let subtotal=0;subtotal<=200;subtotal++)test('coupon-independent-cents-'+subtotal,()=>{const discount=Math.min(subtotal,17,Math.round(subtotal*15/100)),r=run(734,{...defaults(734),subtotal:(subtotal/100).toFixed(2),shipping:'0',uses:'لا استعمال',coupons:'BACK10 | 2026-11-01 | 2026-11-30 | نسبة | 15 | 0 | 0.17 | 20 | 1'});assert.ok(r.some(v=>v.includes(`خصم ${(discount/100).toFixed(2)}`)&&v.includes(`إجمالي حسابي ${((subtotal-discount)/100).toFixed(2)}`)));});
-
-
-test('monthly-cash-not-order-value',()=>{const r=run(730,defaults(730));assert.ok(r[0].includes('منشأة 2؛ غير ملغاة 1'));assert.ok(r[1].includes('420.00'));assert.ok(r[2].includes('قبض 300.00، رد 20.00، صافي 280.00'));assert.ok(r[3].includes('علبة أ / 3'));});
-test('monthly-other-month-excluded',()=>{const x=defaults(730);assert.equal(run(730,{...x,cash:x.cash+'\nE4 | O1 | 2026-12-01 | قبض | 1'})[2],run(730,x)[2]);});
-test('monthly-refund-earlier-month-receipt',()=>assert.ok(run(730,{...defaults(730),cash:'E1 | O1 | 2026-10-25 | قبض | 50\nE2 | O1 | 2026-11-01 | رد | 20'})[2].includes('صافي -20.00')));
-for(const patch of [{month:'2026-13'},{lines:'O1 | أ | 1 | 1'},{cash:'E | O1 | 2026-11-01 | رد | 1'},{cash:'E | O1 | 2026-10-01 | قبض | 1'},{cash:'E | خطأ | 2026-11-01 | قبض | 1'},{cash:''}])test('monthly-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(730,{...defaults(730),...patch})));
-for(let paid=1;paid<=100;paid++)test('monthly-cents-independent-'+paid,()=>{const refund=Math.floor(paid/2),cash=`E | O1 | 2026-11-01 | قبض | ${(paid/100).toFixed(2)}`+(refund?`\nR | O1 | 2026-11-02 | رد | ${(refund/100).toFixed(2)}`:''),r=run(730,{...defaults(730),cash});assert.ok(r[2].includes(`صافي ${((paid-refund)/100).toFixed(2)}`));});
 
 
 
-test('two-books-default',()=>{const r=run(736,defaults(736));assert.ok(r.some(v=>v.startsWith('مشروع:')&&v.includes('إقفال حسابي 1160.00')));assert.ok(r.some(v=>v.startsWith('بيت:')&&v.includes('إقفال حسابي 550.00')));assert.ok(r.some(v=>v.includes('إقفال 1710.00')));});
-for(const entries of ['A | مشروع | تحويل خارج | 10 | T','A | مشروع | تحويل خارج | 10 | T\nB | بيت | تحويل داخل | 11 | T','A | مشروع | تحويل خارج | 10 | T\nB | مشروع | تحويل داخل | 10 | T','A | مشروع | دخل | 10 | T','A | مشروع | دخل | 0 | -'])test('two-books-reject-'+entries,()=>assert.throws(()=>run(736,{...defaults(736),entries})));
-test('two-books-negative-not-clamp',()=>assert.ok(run(736,{business:'0',home:'0',entries:'A | مشروع | صرف | 10 | -'}).some(v=>v.includes('إقفال حسابي -10.00'))));
-for(let amount=1;amount<=200;amount++)test('two-books-transfer-conservation-'+amount,()=>{const n=(amount/100).toFixed(2),r=run(736,{business:'10',home:'20',entries:`A | مشروع | تحويل خارج | ${n} | T\nB | بيت | تحويل داخل | ${n} | T`});assert.ok(r.some(v=>v.includes('إقفال 30.00.')));assert.ok(r.some(v=>v.startsWith('مشروع:')&&v.includes(`إقفال حسابي ${((1000-amount)/100).toFixed(2)}`)));});
+
+
 
 test('renewal-calendar-clamp',()=>assert.ok(run(902,{asof:'2026-11-23',months:'1',documents:'A | وثيقة | 2027-03-31'}).some(v=>v.includes('تحضير 2027-02-28'))));
 test('renewal-ics-events',()=>{const s=renewalCalendar(defaults(902));assert.equal(s.split('BEGIN:VEVENT').length-1,6);assert.ok(!s.includes('VALARM'));assert.ok(s.includes('DTSTART;VALUE=DATE:20270228'));assert.ok(s.split('\r\n').every(v=>new TextEncoder().encode(v).length<=75));});
@@ -1065,10 +1046,6 @@ test('shares-default-conservation',()=>{const r=run(146,defaults(146));assert.ok
 for(const patch of [{share:'0'},{share:'1.001'},{members:'A | 0\nB | 1'},{schedule:'1 | A\n2 | A\n3 | A\n4 | C'},{schedule:'1 | A\n1 | B\n3 | A\n4 | C'}])test('shares-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(146,{...defaults(146),...patch})));
 for(let a=1;a<=10;a++)for(let b=1;b<=10;b++)test('shares-independent-ledger-'+a+'-'+b,()=>{const total=a+b,schedule=Array.from({length:total},(_,i)=>`${i+1} | ${i<a?'A':'B'}`).join('\n'),r=run(146,{share:'0.01',members:`A | ${a}\nB | ${b}`,schedule}),rounds=r.filter(v=>v.startsWith('دور '));assert.equal(rounds.length,total);assert.ok(rounds.every(v=>v.includes('صافي الجميع 0.00')));assert.ok(r.some(v=>v.startsWith('مطابقة A')&&v.includes(`دفع دورة ${(a*total/100).toFixed(2)}، قبض دورة ${(a*total/100).toFixed(2)}`)));});
 
-test('editorial-default-ready-only',()=>{const r=run(733,defaults(733));assert.ok(r.some(v=>v.startsWith('2026-11-23 / P / A')));assert.ok(r.some(v=>v.startsWith('2026-11-25 / P / B')));assert.ok(r.some(v=>v.startsWith('غير مجدول C')));});
-test('editorial-fixed-conflict-visible',()=>{const x=defaults(733),r=run(733,{...x,posts:'A | P | عنوان | غير مراجع | ناقصة | 2026-11-24'});assert.ok(r.some(v=>v.includes('مثبت يدويًا / مراجعة: يوم غير مسموح')&&v.includes('المحتوى غير جاهز')));});
-for(const patch of [{daily:'6'},{channels:'P | 1,1 | 0'},{channels:'P | 8 | 0'},{posts:'A | P | عنوان | راجعت النص | الصورة جاهزة | 2026-12-01'},{posts:'A | X | عنوان | راجعت النص | الصورة جاهزة | تلقائي'}])test('editorial-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(733,{...defaults(733),...patch})));
-for(let gap=0;gap<=7;gap++)for(let daily=1;daily<=5;daily++)test('editorial-independent-capacity-'+gap+'-'+daily,()=>{const posts=Array.from({length:50},(_,i)=>`A${i} | P | عنوان | راجعت النص | الصورة جاهزة | تلقائي`).join('\n'),r=run(733,{start:'2026-12-29',daily:String(daily),channels:`P | 1,2,3,4,5,6,7 | ${gap}`,posts}),expected=Math.min(50,(gap<=1?7:Math.floor(6/gap)+1)*daily);assert.ok(r.some(v=>v.includes(`مواضع ${expected}، غير مجدول ${50-expected}`)));});
 
 test('savings-manager-partial-reconcile',()=>{const r=run(141,defaults(141));assert.ok(r.some(v=>v.includes('مساهمات 250.00، نقص تحصيل 50.00، تسليم مسجل 200.00')));assert.ok(r.some(v=>v.includes('مطابقة: مساهمات 250.00 - تسليم 200.00 = محتجز 50.00')));});
 for(const patch of [{entries:'E | 2026-11-01 | 1 | تسليم | A | 1 | إثبات'},{entries:'E | 2026-11-01 | 1 | مساهمة | A | 101 | إثبات'},{entries:'E | 2026-11-01 | 1 | تسليم | B | 1 | إثبات'},{rounds:'1 | 2026-11-01 | A\n2 | 2026-12-01 | A\n3 | 2027-01-01 | C'},{entries:'E | 2026-11-24 | 1 | مساهمة | A | 1 | إثبات'}])test('savings-manager-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(141,{...defaults(141),...patch})));
@@ -1078,10 +1055,6 @@ test('notebook-valid-strokes',()=>assert.equal(parseDesigns(JSON.stringify([{id:
 for(const patch of [{id:''},{title:''},{notes:1},{strokes:[[[101,1]]]},{strokes:[[]]},{strokes:Array(61).fill([[1,1]])},{extra:'no'}])test('notebook-reject-'+JSON.stringify(patch),()=>assert.throws(()=>parseDesigns(JSON.stringify([{id:'A',title:'فكرة',notes:'',strokes:[],...patch}]))));
 for(let n=0;n<=60;n++)test('notebook-preserve-strokes-'+n,()=>{const d=[{id:'A',title:'فكرة',notes:'ملاحظة',strokes:Array.from({length:n},(_,i)=>[[i,i],[i+1,i+1]])}];assert.deepEqual(parseDesigns(JSON.stringify(d)),d);});
 
-test('confirmation-new-version-resets',()=>{const r=run(739,defaults(739));assert.ok(r.some(v=>v.includes('النسخة الحالية 2: غير مكتملة التأكيد')));assert.ok(r.some(v=>v.includes('قبول العميلة غير مسجل؛ جاهزية البائعة غير مسجلة')));});
-test('confirmation-accepted-current-only',()=>{const x=defaults(739),r=run(739,{...x,events:x.events+'\n5 | قبول العميلة | 2 | إثبات\n6 | جاهزية البائعة | 2 | إثبات'});assert.ok(r.some(v=>v.includes('الحالية 2: تأكيد متبادل مسجل')));});
-for(const events of ['1 | قبول العميلة | 1 | إثبات','1 | إرسال | 2 | إثبات\n2 | قبول العميلة | 1 | إثبات','1 | إرسال | 1 | إثبات\n2 | إرسال | 1 | إثبات','1 | إرسال | 1 | إثبات\n2 | تراجع العميلة | 1 | إثبات','1 | إرسال | 1 | إثبات\n2 | سحب العرض | 1 | إثبات\n3 | قبول العميلة | 1 | إثبات'])test('confirmation-reject-'+events,()=>assert.throws(()=>run(739,{...defaults(739),events})));
-for(let versions=1;versions<=20;versions++)test('confirmation-version-isolation-'+versions,()=>{const vr=Array.from({length:versions},(_,i)=>`${i+1} | طلب | 1 | موعد | تسليم`).join('\n');let events=[],order=1;for(let i=1;i<=versions;i++){events.push(`${order++} | إرسال | ${i} | إثبات`);if(i<versions){events.push(`${order++} | قبول العميلة | ${i} | إثبات`);events.push(`${order++} | جاهزية البائعة | ${i} | إثبات`);}}const r=run(739,{versions:vr,events:events.join('\n')});assert.ok(r.some(v=>v.includes(`النسخة الحالية ${versions}: غير مكتملة التأكيد`)));});
 
 
 test('charity-monthly-no-drift-pause',()=>{const r=run(763,defaults(763));assert.ok(r.some(v=>v.includes('2026-09-30: مخطط')));assert.ok(r.some(v=>v.includes('2026-10-31: مستبعد')));assert.ok(r.some(v=>v.includes('2026-11-30: مخطط')));assert.ok(r.some(v=>v.includes('مدفوع مسجل 150.00؛ باق حتى تاريخ المراجعة 150.00')));});
@@ -1092,9 +1065,6 @@ test('fasting-counter-intent-not-complete',()=>{const r=run(767,defaults(767));a
 for(const patch of [{days:'E | A | 2026-11-24 | تم'},{days:'E | A | 2026-11-01 | تم\nF | B | 2026-11-01 | تم'},{days:'E | A | 2026-11-01 | تم\nF | A | 2026-11-01 | نية فقط'},{targets:'A | أ | 0',days:'E | A | 2026-11-01 | تم'},{days:'E | C | 2026-11-01 | تم'}])test('fasting-counter-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(767,{...defaults(767),...patch})));
 for(let n=0;n<=50;n++)test('fasting-counter-independent-'+n,()=>{const dates=Array.from({length:n},(_,i)=>`E${i} | A | ${new Date(Date.UTC(2026,0,1+i)).toISOString().slice(0,10)} | تم`);dates.push('P | A | 2026-12-01 | نية فقط');const r=run(767,{asof:'2026-11-23',targets:'A | بند | 50',days:dates.join('\n')});assert.ok(r.some(v=>v.includes(`هدف يدوي 50، منجز مسجل ${n}، باق ${50-n}`)));});
 
-test('lapsed-default-only-A-internal',()=>{const r=run(737,defaults(737));assert.ok(r[0].includes('1 للمراجعة الداخلية فقط'));assert.ok(r.some(v=>v.startsWith('A: مراجعة داخلية فقط')));assert.ok(r.some(v=>v.startsWith('B: مستبعدة')&&v.includes('عدم التواصل')));assert.ok(r.some(v=>v.startsWith('C: مستبعدة')&&v.includes('غير معلوم')));assert.ok(r.some(v=>v.startsWith('D: مستبعدة')&&v.includes('طلب جار')));});
-for(const patch of [{threshold:'731'},{customers:'A | نعم'},{orders:'O | A | 2026-11-24 | مكتمل'},{orders:'O | X | 2026-11-01 | مكتمل'}])test('lapsed-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(737,{...defaults(737),...patch})));
-for(let age=0;age<=100;age++)for(const permission of ['تسمح بمراجعة تواصل','لا تواصل','غير معلوم'])test('lapsed-independent-gate-'+age+'-'+permission,()=>{const date=new Date(Date.UTC(2026,10,23)-age*86400000).toISOString().slice(0,10),r=run(737,{asof:'2026-11-23',threshold:'60',customers:`A | ${permission}`,orders:`O | A | ${date} | مكتمل`}),expected=age>=60&&permission==='تسمح بمراجعة تواصل';assert.ok(r[0].includes(`${expected?1:0} للمراجعة الداخلية فقط`));});
 
 test('school-files-default-independent-gates',()=>{const r=run(909,defaults(909));assert.ok(r.some(v=>v.includes('نقص نسخ 1')));assert.ok(r.some(v=>v.includes('الأصل غير متاح')));assert.ok(r.some(v=>v.includes('انتهاء قبل التقديم')));assert.ok(r.some(v=>v.includes('ملفات مستوفية الحقول 0/2')));});
 for(const patch of [{learners:'A | تجديد'},{documents:'A | D1 | 101 | الأصل موجود | 2026-12-01 | مقبول يدويًا'},{documents:'A | D1 | 1 | الأصل موجود | 2026-02-30 | مقبول يدويًا'},{requirements:'تقديم | D1 | 1 | لا أصل | مصدر\nتقديم | D1 | 2 | لا أصل | مصدر'}])test('school-files-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(909,{...defaults(909),...patch})));
@@ -2946,11 +2916,6 @@ test('hs-770-b',()=>assert.match(J(run(770,{rows:'2026-11-21 | 5\n2026-11-20 | 1
 test('hs-770-c',()=>assert.throws(()=>run(770,{rows:'2026-11-20 | -1'})));
 test('hs-770-d',()=>assert.throws(()=>run(770,{rows:'غير | 1'})));
 test('hs-770-e',()=>assert.throws(()=>run(770,{rows:''})));
-test('hs-735-a',()=>assert.match(J(run(735,{rows:'س | أ\nم | ب\nس | ج'})),/س \(2\): أ؛ ج/));
-test('hs-735-b',()=>assert.match(J(run(735,{rows:'م | ب'})),/م \(1\): ب/));
-test('hs-735-c',()=>assert.throws(()=>run(735,{rows:'س'})));
-test('hs-735-d',()=>assert.throws(()=>run(735,{rows:'  '})));
-test('hs-735-e',()=>assert.throws(()=>run(735,{rows:''})));
 test('hs-779-a',()=>assert.match(J(run(779,{rows:'ن | 2026-10-01 | نعم\nم | 2026-11-01 | لا'})),/لم يتم الوفاء \(1\): م \(2026-11-01\)/));
 test('hs-779-b',()=>assert.match(J(run(779,{rows:'ن | 2026-10-01 | نعم'})),/لم يتم الوفاء \(0\): لا شيء/));
 test('hs-779-c',()=>assert.throws(()=>run(779,{rows:'ن | 2026-10-01 | ربما'})));
@@ -4238,11 +4203,51 @@ test('hs-698-weekday-restriction',()=>assert.ok(run(698,{start:'2026-12-01',grou
 test('hs-698-no-allowed-day-in-week',()=>assert.ok(run(698,{start:'2026-12-01',groups:'G | مسموح | 0 | 7 | 30 | 2026-11-30',posts:'A | موضوع | G'}).some(v=>v==='A / G: لم يجدول، لا يوم مسموح يحقق الفاصل داخل الأسبوع.')));
 test('hs-698-drafts-only',()=>assert.ok(run(698,defaults(698)).at(-1).includes('لا نص إعلان أو جدولة منصة أو تذكير أو نشر')));
 for(const patch of [{start:''},{groups:'G | سري | 1 | 1 | 1 | لم ينشر'},{groups:'G | مسموح | 7 | 1 | 1 | لم ينشر'},{groups:'G | مسموح | 1 | 8 | 1 | لم ينشر'},{groups:'G | مسموح | 1 | 1 | 31 | لم ينشر'},{groups:'G1 | مسموح | 1 | 1 | 1 | لم ينشر\nG1 | مسموح | 1 | 1 | 1 | لم ينشر'}])test('hs-698-reject-more-'+JSON.stringify(patch).slice(0,50),()=>assert.throws(()=>run(698,{...defaults(698),...patch})));
+test('monthly-cash-not-order-value',()=>{const r=run(730,defaults(730));assert.ok(r[0].includes('منشأة 2؛ غير ملغاة 1'));assert.ok(r[1].includes('420.00'));assert.ok(r[2].includes('قبض 300.00، رد 20.00، صافي 280.00'));assert.ok(r[3].includes('علبة أ / 3'));});
+test('monthly-other-month-excluded',()=>{const x=defaults(730);assert.equal(run(730,{...x,cash:x.cash+'\nE4 | O1 | 2026-12-01 | قبض | 1'})[2],run(730,x)[2]);});
+test('monthly-refund-earlier-month-receipt',()=>assert.ok(run(730,{...defaults(730),cash:'E1 | O1 | 2026-10-25 | قبض | 50\nE2 | O1 | 2026-11-01 | رد | 20'})[2].includes('صافي -20.00')));
+for(const patch of [{month:'2026-13'},{lines:'O1 | أ | 1 | 1'},{cash:'E | O1 | 2026-11-01 | رد | 1'},{cash:'E | O1 | 2026-10-01 | قبض | 1'},{cash:'E | خطأ | 2026-11-01 | قبض | 1'},{cash:''}])test('monthly-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(730,{...defaults(730),...patch})));
+for(let paid=1;paid<=100;paid++)test('monthly-cents-independent-'+paid,()=>{const refund=Math.floor(paid/2),cash=`E | O1 | 2026-11-01 | قبض | ${(paid/100).toFixed(2)}`+(refund?`\nR | O1 | 2026-11-02 | رد | ${(refund/100).toFixed(2)}`:''),r=run(730,{...defaults(730),cash});assert.ok(r[2].includes(`صافي ${((paid-refund)/100).toFixed(2)}`));});
 test('hs-731-a',()=>assert.match(J(run(731,{rows:'2026-11-02 | م | ب\n2026-10-20 | س | أ\n2026-11-15 | د | ج'})),/أرشيف 3 رأي.*2026-10: 1\n  2026-10-20 س: أ.*2026-11: 2\n  2026-11-02 م: ب\n  2026-11-15 د: ج/s));
 test('hs-731-b',()=>assert.match(J(run(731,{rows:'2026-10-20 | س | أ'})),/أرشيف 1 رأي/));
 test('hs-731-c',()=>assert.throws(()=>run(731,{rows:'غدا | س | أ'})));
 test('hs-731-d',()=>assert.throws(()=>run(731,{rows:'2026-10-20 | س'})));
 test('hs-731-e',()=>assert.throws(()=>run(731,{rows:''})));
+test('hs-732-plan',()=>{const r=run(732,defaults(732));assert.ok(r[0].includes('«مطبخ أم كريم»'));assert.ok(r.some(v=>v.startsWith('منتج 1: كشري')));assert.ok(r.some(v=>v.includes('2 منتج')&&v.includes('١٨٠٫٠٠')));});
+test('hs-732-away-missing',()=>assert.ok(run(732,defaults(732)).some(v=>v.startsWith('4. الرد التلقائي')&&v.includes('لسه ناقص'))));
+test('hs-732-greet-written',()=>assert.ok(run(732,defaults(732)).some(v=>v.startsWith('3. رسالة الترحيب: مكتوبة'))));
+test('hs-732-no-send',()=>assert.match(J(run(732,defaults(732))),/لا تربط الأداة أي حساب ولا تدخل واتساب ولا ترسل رسائل/));
+for(const patch of [{bname:''},{items:''},{items:'أ | 0 | و'},{items:'أ | 1000001 | و'},{greet:''},{away:''}])test('hs-732-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(732,{...defaults(732),...patch})));
+test('editorial-default-ready-only',()=>{const r=run(733,defaults(733));assert.ok(r.some(v=>v.startsWith('2026-11-23 / P / A')));assert.ok(r.some(v=>v.startsWith('2026-11-25 / P / B')));assert.ok(r.some(v=>v.startsWith('غير مجدول C')));});
+test('editorial-fixed-conflict-visible',()=>{const x=defaults(733),r=run(733,{...x,posts:'A | P | عنوان | غير مراجع | ناقصة | 2026-11-24'});assert.ok(r.some(v=>v.includes('مثبت يدويًا / مراجعة: يوم غير مسموح')&&v.includes('المحتوى غير جاهز')));});
+for(const patch of [{daily:'6'},{channels:'P | 1,1 | 0'},{channels:'P | 8 | 0'},{posts:'A | P | عنوان | راجعت النص | الصورة جاهزة | 2026-12-01'},{posts:'A | X | عنوان | راجعت النص | الصورة جاهزة | تلقائي'}])test('editorial-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(733,{...defaults(733),...patch})));
+for(let gap=0;gap<=7;gap++)for(let daily=1;daily<=5;daily++)test('editorial-independent-capacity-'+gap+'-'+daily,()=>{const posts=Array.from({length:50},(_,i)=>`A${i} | P | عنوان | راجعت النص | الصورة جاهزة | تلقائي`).join('\n'),r=run(733,{start:'2026-12-29',daily:String(daily),channels:`P | 1,2,3,4,5,6,7 | ${gap}`,posts}),expected=Math.min(50,(gap<=1?7:Math.floor(6/gap)+1)*daily);assert.ok(r.some(v=>v.includes(`مواضع ${expected}، غير مجدول ${50-expected}`)));});
+test('coupon-default-math',()=>assert.ok(run(734,defaults(734)).some(v=>v.includes('خصم 25.00')&&v.includes('إجمالي حسابي 255.00'))));
+test('coupon-person-limit',()=>{const r=run(734,{...defaults(734),uses:'E | BACK10 | C1 | 2026-11-23 | مؤكد'});assert.ok(r.some(v=>v.includes('بلغ حد استعمال هذه')));assert.ok(r.some(v=>v.includes('خصم 0.00')));});
+test('coupon-cancelled-not-count',()=>assert.ok(run(734,{...defaults(734),uses:'E | BACK10 | C1 | 2026-11-23 | ملغي'})[0].includes('قابل للتطبيق حسب المدخلات')));
+for(const date of ['2026-11-01','2026-11-30'])test('coupon-date-inclusive-'+date,()=>assert.ok(run(734,{...defaults(734),date,uses:'لا استعمال'})[0].includes('قابل للتطبيق حسب المدخلات')));
+for(const patch of [{code:'back10'},{subtotal:'1.001'},{uses:''},{uses:'E | BACK10 | C1 | 2026-12-01 | مؤكد'},{coupons:'X | 2026-11-01 | 2026-11-30 | نسبة | 101 | 0 | 100 | 10 | 1'}])test('coupon-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(734,{...defaults(734),...patch})));
+for(let subtotal=0;subtotal<=200;subtotal++)test('coupon-independent-cents-'+subtotal,()=>{const discount=Math.min(subtotal,17,Math.round(subtotal*15/100)),r=run(734,{...defaults(734),subtotal:(subtotal/100).toFixed(2),shipping:'0',uses:'لا استعمال',coupons:'BACK10 | 2026-11-01 | 2026-11-30 | نسبة | 15 | 0 | 0.17 | 20 | 1'});assert.ok(r.some(v=>v.includes(`خصم ${(discount/100).toFixed(2)}`)&&v.includes(`إجمالي حسابي ${((subtotal-discount)/100).toFixed(2)}`)));});
+test('hs-735-a',()=>assert.match(J(run(735,{rows:'س | أ\nم | ب\nس | ج'})),/س \(2\): أ؛ ج/));
+test('hs-735-b',()=>assert.match(J(run(735,{rows:'م | ب'})),/م \(1\): ب/));
+test('hs-735-c',()=>assert.throws(()=>run(735,{rows:'س'})));
+test('hs-735-d',()=>assert.throws(()=>run(735,{rows:'  '})));
+test('hs-735-e',()=>assert.throws(()=>run(735,{rows:''})));
+test('two-books-default',()=>{const r=run(736,defaults(736));assert.ok(r.some(v=>v.startsWith('مشروع:')&&v.includes('إقفال حسابي 1160.00')));assert.ok(r.some(v=>v.startsWith('بيت:')&&v.includes('إقفال حسابي 550.00')));assert.ok(r.some(v=>v.includes('إقفال 1710.00')));});
+for(const entries of ['A | مشروع | تحويل خارج | 10 | T','A | مشروع | تحويل خارج | 10 | T\nB | بيت | تحويل داخل | 11 | T','A | مشروع | تحويل خارج | 10 | T\nB | مشروع | تحويل داخل | 10 | T','A | مشروع | دخل | 10 | T','A | مشروع | دخل | 0 | -'])test('two-books-reject-'+entries,()=>assert.throws(()=>run(736,{...defaults(736),entries})));
+test('two-books-negative-not-clamp',()=>assert.ok(run(736,{business:'0',home:'0',entries:'A | مشروع | صرف | 10 | -'}).some(v=>v.includes('إقفال حسابي -10.00'))));
+for(let amount=1;amount<=200;amount++)test('two-books-transfer-conservation-'+amount,()=>{const n=(amount/100).toFixed(2),r=run(736,{business:'10',home:'20',entries:`A | مشروع | تحويل خارج | ${n} | T\nB | بيت | تحويل داخل | ${n} | T`});assert.ok(r.some(v=>v.includes('إقفال 30.00.')));assert.ok(r.some(v=>v.startsWith('مشروع:')&&v.includes(`إقفال حسابي ${((1000-amount)/100).toFixed(2)}`)));});
+test('lapsed-default-only-A-internal',()=>{const r=run(737,defaults(737));assert.ok(r[0].includes('1 للمراجعة الداخلية فقط'));assert.ok(r.some(v=>v.startsWith('A: مراجعة داخلية فقط')));assert.ok(r.some(v=>v.startsWith('B: مستبعدة')&&v.includes('عدم التواصل')));assert.ok(r.some(v=>v.startsWith('C: مستبعدة')&&v.includes('غير معلوم')));assert.ok(r.some(v=>v.startsWith('D: مستبعدة')&&v.includes('طلب جار')));});
+for(const patch of [{threshold:'731'},{customers:'A | نعم'},{orders:'O | A | 2026-11-24 | مكتمل'},{orders:'O | X | 2026-11-01 | مكتمل'}])test('lapsed-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(737,{...defaults(737),...patch})));
+for(let age=0;age<=100;age++)for(const permission of ['تسمح بمراجعة تواصل','لا تواصل','غير معلوم'])test('lapsed-independent-gate-'+age+'-'+permission,()=>{const date=new Date(Date.UTC(2026,10,23)-age*86400000).toISOString().slice(0,10),r=run(737,{asof:'2026-11-23',threshold:'60',customers:`A | ${permission}`,orders:`O | A | ${date} | مكتمل`}),expected=age>=60&&permission==='تسمح بمراجعة تواصل';assert.ok(r[0].includes(`${expected?1:0} للمراجعة الداخلية فقط`));});
+test('driver-week-unpaid40',()=>assert.match(run(738,defaults(738))[1],/٤٠٫٠٠/));
+test('driver-week-overpaid5',()=>assert.match(run(738,defaults(738))[2],/زيادة دفع للمراجعة ٥٫٠٠/));
+test('driver-week-canceled-fee-included',()=>assert.match(run(738,defaults(738))[2],/١٠٫٠٠/));
+for(const [name,values] of [['outside',{trips:'2026-11-30 | T | مندوب أ | مكتمل | 1'}],['duplicate-trip',{trips:'2026-11-23 | T | أ | مكتمل | 1\n2026-11-24 | T | ب | مكتمل | 2'}],['missing-paid',{paid:'مندوب أ | 0'}],['unknown-paid',{paid:'غريب | 0'}],['fractional-cent',{paid:'مندوب أ | 0.001\nمندوب ب | 0'}],['pending',{trips:'2026-11-23 | T | مندوب أ | جاري | 1'}]])test('driver-week-reject-'+name,()=>assert.throws(()=>run(738,{...defaults(738),...values})));
+test('confirmation-new-version-resets',()=>{const r=run(739,defaults(739));assert.ok(r.some(v=>v.includes('النسخة الحالية 2: غير مكتملة التأكيد')));assert.ok(r.some(v=>v.includes('قبول العميلة غير مسجل؛ جاهزية البائعة غير مسجلة')));});
+test('confirmation-accepted-current-only',()=>{const x=defaults(739),r=run(739,{...x,events:x.events+'\n5 | قبول العميلة | 2 | إثبات\n6 | جاهزية البائعة | 2 | إثبات'});assert.ok(r.some(v=>v.includes('الحالية 2: تأكيد متبادل مسجل')));});
+for(const events of ['1 | قبول العميلة | 1 | إثبات','1 | إرسال | 2 | إثبات\n2 | قبول العميلة | 1 | إثبات','1 | إرسال | 1 | إثبات\n2 | إرسال | 1 | إثبات','1 | إرسال | 1 | إثبات\n2 | تراجع العميلة | 1 | إثبات','1 | إرسال | 1 | إثبات\n2 | سحب العرض | 1 | إثبات\n3 | قبول العميلة | 1 | إثبات'])test('confirmation-reject-'+events,()=>assert.throws(()=>run(739,{...defaults(739),events})));
+for(let versions=1;versions<=20;versions++)test('confirmation-version-isolation-'+versions,()=>{const vr=Array.from({length:versions},(_,i)=>`${i+1} | طلب | 1 | موعد | تسليم`).join('\n');let events=[],order=1;for(let i=1;i<=versions;i++){events.push(`${order++} | إرسال | ${i} | إثبات`);if(i<versions){events.push(`${order++} | قبول العميلة | ${i} | إثبات`);events.push(`${order++} | جاهزية البائعة | ${i} | إثبات`);}}const r=run(739,{versions:vr,events:events.join('\n')});assert.ok(r.some(v=>v.includes(`النسخة الحالية ${versions}: غير مكتملة التأكيد`)));});
 test('hourly-contribution330',()=>assert.match(run(720,defaults(720))[0],/٣٣٠٫٠٠/));
 test('hourly-all-time5point5',()=>assert.match(run(720,defaults(720))[1],/٥٫٥٠ ساعة/));
 test('hourly-60-real-not-hour-average',()=>assert.match(run(720,defaults(720))[1],/محسوبة ٦٠٫٠٠/));
