@@ -5471,4 +5471,8 @@ test('hs-957-medical-line',()=>assert.match(J(run(957,defaults_(957))),/لا ح�
 for(const patch of [{yes:'R9'},{yes:'R1, R1'},{yes:undefined},{trend:''}])test('hs-957-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(957,{...defaults_(957),...patch})));
 test('hs-959-empty-done',()=>assert.match(J(run(959,{items:'ا\nب',done:''})),/جهزتِ 0 من 2.*باقي: ا، ب/s));
 }
+test('hs-940-referral-line',()=>{const r=J(run(940,{rows:'دواء | د | -'}));assert.match(r,/لا تشخّص ولا تغيّر جرعة/);assert.match(r,/دكتورك أو الصيدلي/);assert.match(r,/الطبيب فورًا/);assert.equal(run(940,{rows:'دواء | د | -'}).at(-1).startsWith('الأداة بتنظم'),true)});
+test('hs-940-referral-line-default-last',()=>assert.match(run(940,defaults(940)).at(-1),/تستدعي الطبيب فورًا\.$/));
+test('hs-940-referral-keeps-items',()=>{const r=J(run(940,defaults(940)));assert.match(r,/دواء: كما كتبه الدكتور \(بدون موعد\)/);assert.match(r,/تحليل: تحليل أ \(2026-12-01\)/)});
+test('hs-940-still-rejects',()=>{for(const rows of ['','علاج | د | -','دواء | د | غلط'])assert.throws(()=>run(940,{rows}))});
 console.log(JSON.stringify({tests:results.length,passed:results.filter(r=>r.passed).length,failed:results.filter(r=>!r.passed),results},null,2));if(results.some(r=>!r.passed))process.exitCode=1;
