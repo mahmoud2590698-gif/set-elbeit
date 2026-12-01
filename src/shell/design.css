@@ -586,3 +586,8 @@ html { font-size: 14px; }
   padding: 64px 16px;
   font-size: 1rem;
 }
+
+/* Fixed bottom bar: keep focused / scrolled-into-view controls clear of it (mobile only). */
+@media (max-width: 999px) {
+  html { scroll-padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+}
