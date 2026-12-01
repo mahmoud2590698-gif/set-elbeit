@@ -495,17 +495,6 @@ for(let m1=1;m1<=3;m1++)for(let m2=1;m2<=3;m2++)for(let m3=1;m3<=3;m3++)for(let 
 
 
 
-test('workflow-waits-dependency',()=>assert.ok(run(906,defaults(906)).some(s=>s.includes('تنتظر: B.'))));
-test('workflow-ready-after-complete',()=>assert.match(run(906,{...defaults(906),steps:'A | أولى | لا | مكتمل | 2026-11-20 | لا\nB | ثانية | A | لم يبدأ | 2026-11-21 | لا'})[2],/جاهزة للبدء/));
-test('workflow-explicit-stop-not-ready',()=>{const r=run(906,{...defaults(906),steps:'A | أولى | لا | متوقف | 2026-11-20 | سبب'});assert.match(r[1],/توقف مصرح به/);assert.match(r[2],/0 جاهزة/);});
-for(const [name,steps] of [['cycle','A | أولى | B | لم يبدأ | 2026-11-20 | لا\nB | ثانية | A | لم يبدأ | 2026-11-20 | لا'],['unknown','A | أولى | B | لم يبدأ | 2026-11-20 | لا'],['premature','A | أولى | لا | لم يبدأ | 2026-11-20 | لا\nB | ثانية | A | جاري | 2026-11-20 | لا'],['future','A | أولى | لا | لم يبدأ | 2026-11-24 | لا'],['duplicate','A | أولى | لا | لم يبدأ | 2026-11-20 | لا\nA | ثانية | لا | لم يبدأ | 2026-11-20 | لا']])test('workflow-reject-'+name,()=>assert.throws(()=>run(906,{...defaults(906),steps})));
-test('fees-unknown-prevents-enough',()=>assert.ok(run(908,defaults(908)).some(s=>s.includes('لا نستنتج كفاية المال'))));
-test('fees-confirmed-total',()=>assert.ok(run(908,defaults(908)).some(s=>s.includes('رسوم مؤكدة ٥٠٠٫٠٠'))));
-test('fees-range-548-572',()=>assert.ok(run(908,defaults(908)).some(s=>s.includes('٥٤٨٫٠٠')&&s.includes('٥٧٢٫٠٠'))));
-test('fees-insufficient-low',()=>assert.match(run(908,{fees:'أ | 2 | تقديري | 10 | 20',available:'15'}).at(-2),/أقل من الحد الأدنى/));
-test('fees-between',()=>assert.match(run(908,{fees:'أ | 2 | تقديري | 10 | 20',available:'30'}).at(-2),/لا الأعلى/));
-test('fees-enough',()=>assert.match(run(908,{fees:'أ | 2 | تقديري | 10 | 20',available:'40'}).at(-2),/يغطي الحد الأعلى/));
-for(const [name,fees] of [['reversed','أ | 1 | تقديري | 20 | 10'],['not-fixed-confirmed','أ | 1 | مؤكد | 10 | 20'],['unknown-not-zero','أ | 1 | مجهول | 1 | 1'],['fraction-cent','أ | 1 | مؤكد | 0.001 | 0.001'],['zero-qty','أ | 0 | مؤكد | 1 | 1']])test('fees-reject-'+name,()=>assert.throws(()=>run(908,{...defaults(908),fees})));
 
 test('planting-observed-germination',()=>assert.ok(run(970,defaults(970)).some(s=>s.includes('بعد 7 يومًا من البدء'))));
 test('planting-two-harvests',()=>assert.ok(run(970,defaults(970)).some(s=>s.startsWith('2 أحداث حصاد'))));
@@ -530,12 +519,6 @@ test('season-cleaning-backtrack-pack',()=>assert.ok(run(342,{start:'2026-11-24',
 for(const [name,v] of [['cycle',{tasks:'A | أ | 1 | B\nB | ب | 1 | A'}],['unknown',{tasks:'A | أ | 1 | B'}],['fraction-hours',{tasks:'A | أ | 1.5 | لا'}],['excess-capacity',{weeks:'41'}]])test('season-cleaning-reject-'+name,()=>assert.throws(()=>run(342,{...defaults(342),...v})));
 for(let c1=0;c1<=4;c1++)for(let c2=0;c2<=4;c2++)for(let a=1;a<=3;a++)for(let b=1;b<=3;b++)for(let dependency=0;dependency<=1;dependency++)test(`season-cleaning-enumerated-${c1}-${c2}-${a}-${b}-${dependency}`,()=>{let feasible=false;for(let wa=0;wa<2;wa++)for(let wb=0;wb<2;wb++){const u=[0,0];u[wa]+=a;u[wb]+=b;if(u[0]<=c1&&u[1]<=c2&&(!dependency||wa<wb))feasible=true;}const r=run(342,{start:'2026-11-24',weeks:`${c1}\n${c2}`,tasks:`A | أ | ${a} | لا\nB | ب | ${b} | ${dependency?'A':'لا'}`});assert.equal(!r[0].startsWith('لا خطة'),feasible);});
 
-test('route-minimum45',()=>assert.match(run(900,defaults(900))[0],/45 دقيقة/));
-test('route-all-stops-once',()=>assert.equal(run(900,defaults(900)).filter(s=>/^\d+\./.test(s)).length,4));
-test('route-missing-not-zero',()=>assert.throws(()=>run(900,{...defaults(900),travel:defaults(900).travel.split('\n').slice(1).join('\n')})));
-test('route-no-symmetric-inference',()=>assert.throws(()=>run(900,{...defaults(900),travel:'بيت | سوق | 10'})));
-test('route-different-end',()=>assert.match(run(900,{start:'أ',end:'ج',stops:'ب | منطقة',travel:'أ | ب | 5\nأ | ج | 99\nب | ج | 7'})[0],/12 دقيقة/));
-for(let seed=0;seed<30;seed++)test(`route-exhaustive-${seed}`,()=>{const names=['أ','ب','ج','د'],cost=(i,j)=>((i*17+j*7+seed*11+i*j*seed)%19)+1,travel=[];for(let i=0;i<5;i++)for(let j=0;j<5;j++)if(i!==j)travel.push(`${i===4?'بيت':names[i]} | ${j===4?'بيت':names[j]} | ${cost(i,j)}`);let best=Infinity;function perm(a,p=[]){if(!a.length){let total=cost(4,p[0])+cost(p.at(-1),4);for(let i=1;i<p.length;i++)total+=cost(p[i-1],p[i]);best=Math.min(best,total);return;}for(const n of a)perm(a.filter(v=>v!==n),[...p,n]);}perm([0,1,2,3]);const r=run(900,{start:'بيت',end:'بيت',stops:names.map(n=>`${n} | منطقة`).join('\n'),travel:travel.join('\n')});assert.match(r[0],new RegExp(` ${best} دقيقة`));});
 
 
 
@@ -914,10 +897,7 @@ for(let units=1;units<=100;units++)test('shared-room-capacity-'+units,()=>{const
 
 
 
-test('renewal-calendar-clamp',()=>assert.ok(run(902,{asof:'2026-11-23',months:'1',documents:'A | وثيقة | 2027-03-31'}).some(v=>v.includes('تحضير 2027-02-28'))));
 test('renewal-ics-events',()=>{const s=renewalCalendar(defaults(902));assert.equal(s.split('BEGIN:VEVENT').length-1,6);assert.ok(!s.includes('VALARM'));assert.ok(s.includes('DTSTART;VALUE=DATE:20270228'));assert.ok(s.split('\r\n').every(v=>new TextEncoder().encode(v).length<=75));});
-for(const patch of [{months:'13'},{documents:'A | أ | 2026-02-30'},{documents:'A | أ | 2026-01-01\nA | ب | 2027-01-01'}])test('renewal-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(902,{...defaults(902),...patch})));
-for(let year=2024;year<=2028;year++)for(let month=1;month<=12;month++)test('renewal-calendar-arithmetic-'+year+'-'+month,()=>{const end=new Date(Date.UTC(year,month,0)),date=end.toISOString().slice(0,10),last=new Date(Date.UTC(year,month-1,0)),expected=new Date(Date.UTC(last.getUTCFullYear(),last.getUTCMonth(),Math.min(end.getUTCDate(),last.getUTCDate()))).toISOString().slice(0,10);assert.ok(run(902,{asof:'2026-11-23',months:'1',documents:`A | وثيقة | ${date}`}).some(v=>v.includes(`تحضير ${expected}`)));});
 
 test('case-ledger-default-state-cash',()=>{const r=run(917,defaults(917));assert.ok(r.some(v=>v.startsWith('A /')&&v.includes('قيد المتابعة')));assert.ok(r.some(v=>v.includes('إجمالي سداد 100.00، مسترد 0.00')));});
 test('case-ledger-dated-order-not-input',()=>{const x=defaults(917);assert.deepEqual(run(917,x),run(917,{...x,events:x.events.split('\n').reverse().join('\n')}));});
@@ -1044,9 +1024,6 @@ for(let n=0;n<=60;n++)test('notebook-preserve-strokes-'+n,()=>{const d=[{id:'A',
 
 
 
-test('school-files-default-independent-gates',()=>{const r=run(909,defaults(909));assert.ok(r.some(v=>v.includes('نقص نسخ 1')));assert.ok(r.some(v=>v.includes('الأصل غير متاح')));assert.ok(r.some(v=>v.includes('انتهاء قبل التقديم')));assert.ok(r.some(v=>v.includes('ملفات مستوفية الحقول 0/2')));});
-for(const patch of [{learners:'A | تجديد'},{documents:'A | D1 | 101 | الأصل موجود | 2026-12-01 | مقبول يدويًا'},{documents:'A | D1 | 1 | الأصل موجود | 2026-02-30 | مقبول يدويًا'},{requirements:'تقديم | D1 | 1 | لا أصل | مصدر\nتقديم | D1 | 2 | لا أصل | مصدر'}])test('school-files-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(909,{...defaults(909),...patch})));
-for(let copies=0;copies<=10;copies++)for(const original of ['الأصل موجود','الأصل غير متاح'])for(const expiry of ['2026-12-01','2026-11-30','لا انتهاء مدخل'])test('school-files-independent-'+copies+'-'+original+'-'+expiry,()=>{const ready=copies>=2&&original==='الأصل موجود'&&expiry==='2026-12-01',r=run(909,{cutoff:'2026-12-01',learners:'A | تقديم',requirements:'تقديم | D | 2 | أصل للاطلاع | مصدر',documents:`A | D | ${copies} | ${original} | ${expiry} | مقبول يدويًا`});assert.ok(r.some(v=>v.includes(`ملفات مستوفية الحقول ${ready?1:0}/1`)));});
 
 test('contracts-default-gaps-and-prep',()=>{const r=run(911,defaults(911));assert.ok(r.some(v=>v.includes('حان التحضير الحسابي')));assert.ok(r.some(v=>v.includes('فجوة بين فترات مسجلة بيتA|إيجار: 2 يوم')));assert.ok(r.some(v=>v.includes('نهاية غير مسجلة')));});
 for(let end=1;end<=10;end++)for(let start=1;start<=12;start++)test('contracts-pairs-'+end+'-'+start,()=>{const day=n=>'2026-12-'+String(n).padStart(2,'0'),r=run(911,{asof:'2026-12-01',contracts:`A | X | إيجار | 2026-12-01 | ${day(end)} | 0 | ساري في السجل\nB | X | إيجار | ${day(start)} | 2026-12-31 | 0 | ساري في السجل`});assert.ok(r.some(v=>v.includes(`أزواج تداخل أو تداخل محتمل ${start<=end?1:0}؛ فجوات بين فترات ${start>end+1?1:0}`)));if(start>end+1)assert.ok(r.some(v=>v.includes(`: ${start-end-1} يوم من`)));});
@@ -2805,11 +2782,6 @@ test('hs-x1012-even',()=>assert.match(J(run(1012,{pa:'أ | 50',pb:'ب | 50',rows
 test('hs-x1012-bad-sum',()=>assert.throws(()=>run(1012,{pa:'أ | 60',pb:'ب | 60',rows:'2026-11-01 | أ | م | 500'})));
 test('hs-x1012-unknown-payer',()=>assert.throws(()=>run(1012,{pa:'أ | 50',pb:'ب | 50',rows:'2026-11-01 | ج | م | 500'})));
 test('hs-x1012-empty',()=>assert.throws(()=>run(1012,{pa:'',pb:'ب | 50',rows:'2026-11-01 | ب | م | 500'})));
-test('hs-905-a',()=>assert.match(J(run(905,{asof:'2026-11-24',rows:'أ | ج | 1 | 2027-01-10'})),/بعد 47 يومًا.*خلال90/s));
-test('hs-905-b',()=>assert.match(J(run(905,{asof:'2026-11-24',rows:'أ | ج | 1 | -'})),/بدون تاريخ انتهاء/));
-test('hs-905-c',()=>assert.match(J(run(905,{asof:'2026-11-24',rows:'أ | ج | 1 | 2026-11-20'})),/منتهٍ منذ 4 يومًا/));
-test('hs-905-d',()=>assert.throws(()=>run(905,{asof:'2026-11-24',rows:'أ | ج | 1 | غلط'})));
-test('hs-905-e',()=>assert.throws(()=>run(905,{asof:'',rows:'أ | ج | 1 | -'})));
 test('hs-921-a',()=>assert.match(J(run(921,{asof:'2026-11-24',rows:'2026-11-26 | أ | كشف | م'})),/2026-11-25/));
 test('hs-921-b',()=>assert.match(J(run(921,{asof:'2026-11-24',rows:'2026-11-20 | أ | كشف | م'})),/قادم \(0\).*سابق مسجل: 1/s));
 test('hs-921-c',()=>assert.throws(()=>run(921,{asof:'2026-11-24',rows:'2026-11-26 | أ | كشف'})));
@@ -5047,11 +5019,39 @@ test('hs-979-b',()=>assert.match(J(run(979,{asof:'2026-11-25',rows:'ن | 2026-10
 test('hs-979-c',()=>assert.throws(()=>run(979,{asof:'2026-11-25',rows:'ن | 2026-12-01 | 10'})));
 test('hs-979-d',()=>assert.throws(()=>run(979,{asof:'2026-11-25',rows:'ن | 2026-11-01 | 0'})));
 test('hs-979-e',()=>assert.throws(()=>run(979,{asof:'',rows:'ن | 2026-11-01 | 10'})));
+test('route-minimum45',()=>assert.match(run(900,defaults(900))[0],/45 دقيقة/));
+test('route-all-stops-once',()=>assert.equal(run(900,defaults(900)).filter(s=>/^\d+\./.test(s)).length,4));
+test('route-missing-not-zero',()=>assert.throws(()=>run(900,{...defaults(900),travel:defaults(900).travel.split('\n').slice(1).join('\n')})));
+test('route-no-symmetric-inference',()=>assert.throws(()=>run(900,{...defaults(900),travel:'بيت | سوق | 10'})));
+test('route-different-end',()=>assert.match(run(900,{start:'أ',end:'ج',stops:'ب | منطقة',travel:'أ | ب | 5\nأ | ج | 99\nب | ج | 7'})[0],/12 دقيقة/));
+for(let seed=0;seed<30;seed++)test(`route-exhaustive-${seed}`,()=>{const names=['أ','ب','ج','د'],cost=(i,j)=>((i*17+j*7+seed*11+i*j*seed)%19)+1,travel=[];for(let i=0;i<5;i++)for(let j=0;j<5;j++)if(i!==j)travel.push(`${i===4?'بيت':names[i]} | ${j===4?'بيت':names[j]} | ${cost(i,j)}`);let best=Infinity;function perm(a,p=[]){if(!a.length){let total=cost(4,p[0])+cost(p.at(-1),4);for(let i=1;i<p.length;i++)total+=cost(p[i-1],p[i]);best=Math.min(best,total);return;}for(const n of a)perm(a.filter(v=>v!==n),[...p,n]);}perm([0,1,2,3]);const r=run(900,{start:'بيت',end:'بيت',stops:names.map(n=>`${n} | منطقة`).join('\n'),travel:travel.join('\n')});assert.match(r[0],new RegExp(` ${best} دقيقة`));});
+test('renewal-calendar-clamp',()=>assert.ok(run(902,{asof:'2026-11-23',months:'1',documents:'A | وثيقة | 2027-03-31'}).some(v=>v.includes('تحضير 2027-02-28'))));
+for(const patch of [{months:'13'},{documents:'A | أ | 2026-02-30'},{documents:'A | أ | 2026-01-01\nA | ب | 2027-01-01'}])test('renewal-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(902,{...defaults(902),...patch})));
+for(let year=2024;year<=2028;year++)for(let month=1;month<=12;month++)test('renewal-calendar-arithmetic-'+year+'-'+month,()=>{const end=new Date(Date.UTC(year,month,0)),date=end.toISOString().slice(0,10),last=new Date(Date.UTC(year,month-1,0)),expected=new Date(Date.UTC(last.getUTCFullYear(),last.getUTCMonth(),Math.min(end.getUTCDate(),last.getUTCDate()))).toISOString().slice(0,10);assert.ok(run(902,{asof:'2026-11-23',months:'1',documents:`A | وثيقة | ${date}`}).some(v=>v.includes(`تحضير ${expected}`)));});
 test('hs-904-a',()=>assert.match(J(run(904,{to:'إدارة',subject:'طلب',body:'سطر1\nسطر2',name:'منى',date:'2026-11-25'})),/التاريخ: 2026-11-25.*إلى: إدارة.*الموضوع: طلب.*سطر1.*سطر2.*مقدمة الطلب: منى/s));
 test('hs-904-b',()=>assert.match(J(run(904,{to:'إ',subject:'ط',body:'س',name:'م',date:'2026-02-28'})),/2026-02-28/));
 test('hs-904-c',()=>assert.throws(()=>run(904,{to:'إ',subject:'ط',body:'س',name:'م',date:'2026-02-30'})));
 test('hs-904-d',()=>assert.throws(()=>run(904,{to:'إ',subject:'ط',body:'',name:'م',date:'2026-02-28'})));
 test('hs-904-e',()=>assert.throws(()=>run(904,{to:'',subject:'ط',body:'س',name:'م',date:'2026-02-28'})));
+test('hs-905-a',()=>assert.match(J(run(905,{asof:'2026-11-24',rows:'أ | ج | 1 | 2027-01-10'})),/بعد 47 يومًا.*خلال90/s));
+test('hs-905-b',()=>assert.match(J(run(905,{asof:'2026-11-24',rows:'أ | ج | 1 | -'})),/بدون تاريخ انتهاء/));
+test('hs-905-c',()=>assert.match(J(run(905,{asof:'2026-11-24',rows:'أ | ج | 1 | 2026-11-20'})),/منتهٍ منذ 4 يومًا/));
+test('hs-905-d',()=>assert.throws(()=>run(905,{asof:'2026-11-24',rows:'أ | ج | 1 | غلط'})));
+test('hs-905-e',()=>assert.throws(()=>run(905,{asof:'',rows:'أ | ج | 1 | -'})));
+test('workflow-waits-dependency',()=>assert.ok(run(906,defaults(906)).some(s=>s.includes('تنتظر: B.'))));
+test('workflow-ready-after-complete',()=>assert.match(run(906,{...defaults(906),steps:'A | أولى | لا | مكتمل | 2026-11-20 | لا\nB | ثانية | A | لم يبدأ | 2026-11-21 | لا'})[2],/جاهزة للبدء/));
+test('workflow-explicit-stop-not-ready',()=>{const r=run(906,{...defaults(906),steps:'A | أولى | لا | متوقف | 2026-11-20 | سبب'});assert.match(r[1],/توقف مصرح به/);assert.match(r[2],/0 جاهزة/);});
+for(const [name,steps] of [['cycle','A | أولى | B | لم يبدأ | 2026-11-20 | لا\nB | ثانية | A | لم يبدأ | 2026-11-20 | لا'],['unknown','A | أولى | B | لم يبدأ | 2026-11-20 | لا'],['premature','A | أولى | لا | لم يبدأ | 2026-11-20 | لا\nB | ثانية | A | جاري | 2026-11-20 | لا'],['future','A | أولى | لا | لم يبدأ | 2026-11-24 | لا'],['duplicate','A | أولى | لا | لم يبدأ | 2026-11-20 | لا\nA | ثانية | لا | لم يبدأ | 2026-11-20 | لا']])test('workflow-reject-'+name,()=>assert.throws(()=>run(906,{...defaults(906),steps})));
+test('fees-unknown-prevents-enough',()=>assert.ok(run(908,defaults(908)).some(s=>s.includes('لا نستنتج كفاية المال'))));
+test('fees-confirmed-total',()=>assert.ok(run(908,defaults(908)).some(s=>s.includes('رسوم مؤكدة ٥٠٠٫٠٠'))));
+test('fees-range-548-572',()=>assert.ok(run(908,defaults(908)).some(s=>s.includes('٥٤٨٫٠٠')&&s.includes('٥٧٢٫٠٠'))));
+test('fees-insufficient-low',()=>assert.match(run(908,{fees:'أ | 2 | تقديري | 10 | 20',available:'15'}).at(-2),/أقل من الحد الأدنى/));
+test('fees-between',()=>assert.match(run(908,{fees:'أ | 2 | تقديري | 10 | 20',available:'30'}).at(-2),/لا الأعلى/));
+test('fees-enough',()=>assert.match(run(908,{fees:'أ | 2 | تقديري | 10 | 20',available:'40'}).at(-2),/يغطي الحد الأعلى/));
+for(const [name,fees] of [['reversed','أ | 1 | تقديري | 20 | 10'],['not-fixed-confirmed','أ | 1 | مؤكد | 10 | 20'],['unknown-not-zero','أ | 1 | مجهول | 1 | 1'],['fraction-cent','أ | 1 | مؤكد | 0.001 | 0.001'],['zero-qty','أ | 0 | مؤكد | 1 | 1']])test('fees-reject-'+name,()=>assert.throws(()=>run(908,{...defaults(908),fees})));
+test('school-files-default-independent-gates',()=>{const r=run(909,defaults(909));assert.ok(r.some(v=>v.includes('نقص نسخ 1')));assert.ok(r.some(v=>v.includes('الأصل غير متاح')));assert.ok(r.some(v=>v.includes('انتهاء قبل التقديم')));assert.ok(r.some(v=>v.includes('ملفات مستوفية الحقول 0/2')));});
+for(const patch of [{learners:'A | تجديد'},{documents:'A | D1 | 101 | الأصل موجود | 2026-12-01 | مقبول يدويًا'},{documents:'A | D1 | 1 | الأصل موجود | 2026-02-30 | مقبول يدويًا'},{requirements:'تقديم | D1 | 1 | لا أصل | مصدر\nتقديم | D1 | 2 | لا أصل | مصدر'}])test('school-files-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(909,{...defaults(909),...patch})));
+for(let copies=0;copies<=10;copies++)for(const original of ['الأصل موجود','الأصل غير متاح'])for(const expiry of ['2026-12-01','2026-11-30','لا انتهاء مدخل'])test('school-files-independent-'+copies+'-'+original+'-'+expiry,()=>{const ready=copies>=2&&original==='الأصل موجود'&&expiry==='2026-12-01',r=run(909,{cutoff:'2026-12-01',learners:'A | تقديم',requirements:'تقديم | D | 2 | أصل للاطلاع | مصدر',documents:`A | D | ${copies} | ${original} | ${expiry} | مقبول يدويًا`});assert.ok(r.some(v=>v.includes(`ملفات مستوفية الحقول ${ready?1:0}/1`)));});
 test('hs-210-a',()=>assert.match(J(run(210,{rows:'غياب | أ {الاسم} غائب\nاستفسار | ب {الاسم}',q:'غياب',name:'منى'})),/أ منى غائب/));
 test('hs-210-b',()=>assert.match(J(run(210,{rows:'غياب | بدون اسم',q:'غياب',name:'م'})),/بدون اسم/));
 test('hs-210-c',()=>assert.throws(()=>run(210,{rows:'غياب | ك',q:'شكوى',name:'م'})));
