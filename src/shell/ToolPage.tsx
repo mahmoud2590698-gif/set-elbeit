@@ -42,6 +42,7 @@ import { Shell } from './chrome';
 import { LIMITS, LTR_IDS } from './tool-meta';
 import { toolById } from './registry';
 import { ThirtyDays } from './tools/ThirtyDays';
+import { DatedSteps } from './tools/DatedSteps';
 import { YesNoLog } from './tools/YesNoLog';
 import { ActivityLog } from './tools/ActivityLog';
 import { CompareMonths, BaselineBudget } from './tools/MonthTools';
@@ -58,6 +59,9 @@ const MAIN_SPECIALS: Record<number, React.ComponentType<{ values: any; onChange:
   541: (p) => <ActivityLog id={541} {...p} />,
   542: (p) => <ActivityLog id={542} {...p} />,
   830: ThirtyDays,
+  714: (p) => <DatedSteps id={714} {...p} />,
+  533: (p) => <DatedSteps id={533} {...p} />,
+  677: (p) => <DatedSteps id={677} {...p} />,
   956: (p) => <YesNoLog id={956} {...p} />,
   558: (p) => <YesNoLog id={558} {...p} />,
   818: (p) => <YesNoLog id={818} {...p} />,

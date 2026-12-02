@@ -73,3 +73,14 @@ html[data-seb-theme="bride"] { --seb-bg:#fffaf4; --seb-line:#f0dcc9; --seb-brand
   .seb-habit-row [aria-label="العادة"] { grid-column: 1; grid-row: 2; min-width: 0; }
   .seb-habit-row .seb-yn-btns { grid-column: 2 / 4; grid-row: 2; }
 }
+.seb-steps-bar { height: 10px; border-radius: 8px; background: var(--seb-brand-soft); margin: 10px 0; overflow: hidden; }
+.seb-steps-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--seb-brand), var(--seb-brand-bright)); }
+.seb-env-rows li.seb-step-row { display: grid; grid-template-columns: 1fr 130px 40px 36px; gap: 6px; align-items: center; }
+.seb-step-row [data-check] { width: 40px; height: 40px; border-radius: 14px; border: 1.5px solid var(--seb-brand); background: #fff; color: #fff; font: inherit; }
+.seb-step-row [data-check].sel { background: linear-gradient(180deg, var(--seb-brand-bright), var(--seb-brand)); }
+.seb-step-row[data-done=yes] [aria-label="الاسم"] { text-decoration: line-through; opacity: .7; }
+@media (max-width: 600px) {
+  .seb-env-rows li.seb-step-row { grid-template-columns: 1fr 40px 36px; }
+  .seb-step-row [aria-label="الاسم"] { grid-column: 1 / 4; }
+  .seb-step-row [aria-label="التاريخ"] { grid-column: 1; }
+}

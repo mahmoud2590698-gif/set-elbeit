@@ -248,5 +248,58 @@
       "limitsStatedOnScreen": true
     },
     "evidence": "verification/tools956-830.cjs (browser checks, 5 themes x desktop/mobile); src/shell/tools/ThirtyDays.tsx; engine tests in test-engine.mjs. Awaiting owner visual review."
+  },
+  "714": {
+    "complete": true,
+    "date": "2026-12-02",
+    "themes": [
+      "prep",
+      "secondary",
+      "college",
+      "bride",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools714-533-677.cjs (browser checks per tool: every audience theme the tool serves, desktop/mobile); src/shell/tools/DatedSteps.tsx; engine tests in test-engine.mjs. Awaiting owner visual review."
+  },
+  "533": {
+    "complete": true,
+    "date": "2026-12-02",
+    "themes": [
+      "bride",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools714-533-677.cjs (browser checks per tool: every audience theme the tool serves, desktop/mobile); src/shell/tools/DatedSteps.tsx; engine tests in test-engine.mjs. Awaiting owner visual review."
+  },
+  "677": {
+    "complete": true,
+    "date": "2026-12-02",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools714-533-677.cjs (browser checks per tool: every audience theme the tool serves, desktop/mobile); src/shell/tools/DatedSteps.tsx; engine tests in test-engine.mjs. Awaiting owner visual review."
   }
 }
