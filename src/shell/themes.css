@@ -46,3 +46,10 @@ html[data-seb-theme="bride"] { --seb-bg:#fffaf4; --seb-line:#f0dcc9; --seb-brand
 .seb-base-bar { display: block; height: 14px; border-radius: 999px; background: var(--seb-brand-bright); opacity: .6; min-width: 4px; }
 .seb-base-bar.min { background: var(--seb-rose); opacity: 1; }
 @media (max-width: 480px) { .seb-cmp li { grid-template-columns: 1fr 74px 74px 32px; } }
+
+.seb-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; align-items: end; margin: 12px 0; padding: 12px; border-radius: 18px; background: var(--seb-brand-soft); }
+.seb-week > div { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 3px; min-height: 96px; }
+.seb-week i { width: 70%; max-width: 28px; border-radius: 10px 10px 4px 4px; background: var(--seb-line); }
+.seb-week i.on { background: linear-gradient(180deg, var(--seb-brand-bright), var(--seb-brand)); }
+.seb-week span { font-size: .68rem; color: var(--seb-muted); }
+.seb-week b { font-size: .75rem; color: var(--seb-brand-deep); min-height: 1em; }

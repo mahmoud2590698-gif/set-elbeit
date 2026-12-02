@@ -88,5 +88,45 @@
       "limitsStatedOnScreen": true
     },
     "evidence": "verification/tools128-130.cjs (66 browser checks per tool: 3 themes x desktop/mobile); src/shell/tools/MonthTools.tsx; engine tests in test-engine.mjs. Awaiting owner visual review."
+  },
+  "541": {
+    "complete": true,
+    "date": "2026-12-02",
+    "themes": [
+      "prep",
+      "secondary",
+      "college",
+      "bride",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools541-542.cjs (121 browser checks per tool: 5 themes x desktop/mobile); src/shell/tools/ActivityLog.tsx; engine tests in test-engine.mjs. Awaiting owner visual review."
+  },
+  "542": {
+    "complete": true,
+    "date": "2026-12-02",
+    "themes": [
+      "prep",
+      "secondary",
+      "college",
+      "bride",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools541-542.cjs (121 browser checks per tool: 5 themes x desktop/mobile); src/shell/tools/ActivityLog.tsx; engine tests in test-engine.mjs. Awaiting owner visual review."
   }
 }
