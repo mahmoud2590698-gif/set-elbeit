@@ -23,6 +23,7 @@ const MOTHER_VIEW = [9, 10, 12, 13, 14, 15, 16, 17, 25];
 export const ADD = {};
 export const REMOVE = {
   // Reviewed Dec 2: category-level rules showed child-rearing, postpartum and husband tools to students.
+  215: ['prep', 'secondary'],
   543: ['prep', 'secondary', 'college'],
   792: ['prep', 'secondary'],
   802: ['prep', 'secondary'],

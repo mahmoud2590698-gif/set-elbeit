@@ -301,5 +301,72 @@
       "limitsStatedOnScreen": true
     },
     "evidence": "verification/tools714-533-677.cjs (browser checks per tool: every audience theme the tool serves, desktop/mobile); src/shell/tools/DatedSteps.tsx; engine tests in test-engine.mjs. Awaiting owner visual review."
+  },
+  "777": {
+    "complete": true,
+    "date": "2026-12-02",
+    "themes": [
+      "bride",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools777-612-607-215.cjs (browser checks per tool: every audience theme the tool serves, desktop/mobile); src/shell/tools/DatedSteps.tsx; engine tests in test-engine.mjs. Awaiting owner visual review."
+  },
+  "612": {
+    "complete": true,
+    "date": "2026-12-02",
+    "themes": [
+      "bride",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools777-612-607-215.cjs (browser checks per tool: every audience theme the tool serves, desktop/mobile); src/shell/tools/DatedSteps.tsx; engine tests in test-engine.mjs. Awaiting owner visual review."
+  },
+  "607": {
+    "complete": true,
+    "date": "2026-12-02",
+    "themes": [
+      "bride",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools777-612-607-215.cjs (browser checks per tool: every audience theme the tool serves, desktop/mobile); src/shell/tools/DatedSteps.tsx; engine tests in test-engine.mjs. Awaiting owner visual review."
+  },
+  "215": {
+    "complete": true,
+    "date": "2026-12-02",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools777-612-607-215.cjs (browser checks per tool: every audience theme the tool serves, desktop/mobile); src/shell/tools/DatedSteps.tsx; engine tests in test-engine.mjs. Awaiting owner visual review."
   }
 }
