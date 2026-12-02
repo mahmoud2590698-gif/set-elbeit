@@ -89,3 +89,7 @@ html[data-seb-theme="bride"] { --seb-bg:#fffaf4; --seb-line:#f0dcc9; --seb-brand
   .seb-env-rows li.seb-step-row.seb-step-mid { grid-template-columns: 1fr 40px 36px; }
   .seb-step-mid [aria-label="الاسم"], .seb-step-mid input:not([aria-label="التاريخ"]):not([aria-label="الاسم"]) { grid-column: 1 / 4; }
 }
+.seb-env-rows li.seb-rec-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 10px; border-radius: 16px; background: var(--seb-brand-soft); }
+.seb-rec-row input { flex: 1 1 110px; min-width: 0; }
+.seb-env-rows .seb-rec-today { flex: 0 0 auto; min-height: 38px; padding: 0 12px; background: linear-gradient(180deg, var(--seb-brand-bright), var(--seb-brand)); color: #fff; font: inherit; }
+.seb-rec-row [data-del] { flex: 0 0 36px; min-height: 38px; }

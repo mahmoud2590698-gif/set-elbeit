@@ -43,6 +43,7 @@ import { LIMITS, LTR_IDS } from './tool-meta';
 import { toolById } from './registry';
 import { ThirtyDays } from './tools/ThirtyDays';
 import { DatedSteps } from './tools/DatedSteps';
+import { RecurringList } from './tools/RecurringList';
 import { YesNoLog } from './tools/YesNoLog';
 import { ActivityLog } from './tools/ActivityLog';
 import { CompareMonths, BaselineBudget } from './tools/MonthTools';
@@ -59,6 +60,11 @@ const MAIN_SPECIALS: Record<number, React.ComponentType<{ values: any; onChange:
   541: (p) => <ActivityLog id={541} {...p} />,
   542: (p) => <ActivityLog id={542} {...p} />,
   830: ThirtyDays,
+  414: (p) => <RecurringList id={414} {...p} />,
+  470: (p) => <RecurringList id={470} {...p} />,
+  477: (p) => <RecurringList id={477} {...p} />,
+  966: (p) => <RecurringList id={966} {...p} />,
+  961: (p) => <RecurringList id={961} {...p} />,
   714: (p) => <DatedSteps id={714} {...p} />,
   533: (p) => <DatedSteps id={533} {...p} />,
   677: (p) => <DatedSteps id={677} {...p} />,

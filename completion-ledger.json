@@ -368,5 +368,85 @@
       "limitsStatedOnScreen": true
     },
     "evidence": "verification/tools777-612-607-215.cjs (browser checks per tool: every audience theme the tool serves, desktop/mobile); src/shell/tools/DatedSteps.tsx; engine tests in test-engine.mjs. Awaiting owner visual review."
+  },
+  "414": {
+    "complete": true,
+    "date": "2026-12-02",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools414-470-477-966-961.cjs (browser checks per tool, desktop/mobile, single audience housewife); src/shell/tools/RecurringList.tsx; engine tests in test-engine.mjs. Awaiting owner visual review."
+  },
+  "470": {
+    "complete": true,
+    "date": "2026-12-02",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools414-470-477-966-961.cjs (browser checks per tool, desktop/mobile, single audience housewife); src/shell/tools/RecurringList.tsx; engine tests in test-engine.mjs. Awaiting owner visual review."
+  },
+  "477": {
+    "complete": true,
+    "date": "2026-12-02",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools414-470-477-966-961.cjs (browser checks per tool, desktop/mobile, single audience housewife); src/shell/tools/RecurringList.tsx; engine tests in test-engine.mjs. Awaiting owner visual review."
+  },
+  "966": {
+    "complete": true,
+    "date": "2026-12-02",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools414-470-477-966-961.cjs (browser checks per tool, desktop/mobile, single audience housewife); src/shell/tools/RecurringList.tsx; engine tests in test-engine.mjs. Awaiting owner visual review."
+  },
+  "961": {
+    "complete": true,
+    "date": "2026-12-02",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools414-470-477-966-961.cjs (browser checks per tool, desktop/mobile, single audience housewife); src/shell/tools/RecurringList.tsx; engine tests in test-engine.mjs. Awaiting owner visual review."
   }
 }
