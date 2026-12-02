@@ -41,6 +41,7 @@ import { SavingsVisuals } from '../SavingsVisuals';
 import { Shell } from './chrome';
 import { LIMITS, LTR_IDS } from './tool-meta';
 import { toolById } from './registry';
+import { themesFor, useTheme } from './themes';
 import { isFavorite, pushRecent, toggleFavorite } from './store';
 
 const CAT_INDEX = buildCategoryIndex(cats);
@@ -155,6 +156,8 @@ function ToolRunner({ id, def, meta }: { id: number; def: any; meta: any }) {
   const [error, setError] = React.useState('');
   const [fav, setFav] = React.useState(() => isFavorite(id));
 
+  const themeOptions = themesFor(meta);
+  const [theme, chooseTheme] = useTheme(themeOptions);
   React.useEffect(() => { pushRecent(id); }, [id]);
 
   function change(key: string, value: string) {
@@ -211,6 +214,14 @@ function ToolRunner({ id, def, meta }: { id: number; def: any; meta: any }) {
             {fav ? '❤️ في المفضلة' : '☆ احفظيها'}
           </button>
         </div>
+        {themeOptions.length > 1 && (
+          <div className="seb-themes" role="group" aria-label="اختاري مظهر الأداة">
+            <span>المظهر:</span>
+            {themeOptions.map(o => (
+              <button key={o.key} type="button" data-theme-btn={o.key} aria-pressed={theme === o.key} onClick={() => chooseTheme(o.key)}>{o.icon} {o.label}</button>
+            ))}
+          </div>
+        )}
         {meta.extra && <p className="seb-note">إضافة بحثية خارج الألف الأصلية.</p>}
       </section>
 

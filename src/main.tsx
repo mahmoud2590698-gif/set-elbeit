@@ -8,6 +8,7 @@ import './shell/fonts.css';
 import './shell/design.css';
 import './shell/navigation-overrides.css';
 import './shell/refinements.css';
+import './shell/themes.css';
 
 createRoot(document.getElementById('root')!).render(<FileRouter><App /></FileRouter>);
 

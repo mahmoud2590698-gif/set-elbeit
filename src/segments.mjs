@@ -21,7 +21,27 @@ export const ADULT_ONLY_CATEGORIES = [9, 10, 23, 24, 25, 26, 32, 33, 34, 37, 38]
 const MOTHER_VIEW = [9, 10, 12, 13, 14, 15, 16, 17, 25];
 // Per-id corrections after review. Keys are tool ids; values are segment lists to ADD or REMOVE.
 export const ADD = {};
-export const REMOVE = {};
+export const REMOVE = {
+  // Reviewed Dec 2: category-level rules showed child-rearing, postpartum and husband tools to students.
+  543: ['prep', 'secondary', 'college'],
+  792: ['prep', 'secondary'],
+  802: ['prep', 'secondary'],
+  803: ['prep', 'secondary', 'college'],
+  812: ['prep', 'secondary'],
+  819: ['prep', 'secondary', 'college'],
+  843: ['prep', 'secondary'],
+  844: ['prep', 'secondary'],
+  849: ['prep', 'secondary'],
+  850: ['prep', 'secondary'],
+  852: ['prep', 'secondary'],
+  855: ['prep', 'secondary', 'college'],
+  858: ['prep', 'secondary'],
+  867: ['prep', 'secondary'],
+  878: ['prep', 'secondary'],
+  884: ['prep', 'secondary', 'college'],
+  892: ['prep', 'secondary', 'college'],
+  952: ['prep', 'secondary', 'college'],
+};
 export function segmentsFor(id, catalogueIndex) {
   const cat = catalogueIndex.get(id)?.cat;
   if (!cat) return [];
