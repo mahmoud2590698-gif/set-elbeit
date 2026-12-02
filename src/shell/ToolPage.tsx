@@ -55,6 +55,7 @@ const MAIN_SPECIALS: Record<number, React.ComponentType<{ values: any; onChange:
   122: DailyAllowance,
   541: (p) => <ActivityLog id={541} {...p} />,
   542: (p) => <ActivityLog id={542} {...p} />,
+  557: (p) => <ActivityLog id={557} {...p} />,
   128: CompareMonths,
   130: BaselineBudget,
   121: (p) => <EnvelopeBoard id={121} {...p} />,

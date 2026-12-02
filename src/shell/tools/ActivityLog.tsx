@@ -1,4 +1,4 @@
-// ActivityLog.tsx: purpose-built screen for tools 541 (١٥ دقيقة في الصالة) and 542 (رياضة المشي اليومية).
+// ActivityLog.tsx: purpose-built screen for tools 557, 541 (١٥ دقيقة في الصالة) and 542 (رياضة المشي اليومية).
 // A dated log with a 7-day strip. Numbers and messages come from the tested engine; rows serialize to its pipe format.
 import React from 'react';
 import { run } from '../../tool-engine.mjs';
@@ -13,6 +13,13 @@ const C: Record<number, Record<string, Copy>> = {
     bride: { head: 'تمارين قبل الفرح', hint: 'سجلي كل يوم اتحركتي فيه. السجل لمتابعتك إنتي بس.', today: '+ سجلي النهارده', ex: ['2026-11-20 | 15', '2026-11-23 | 20', '2026-11-25 | 20'] },
     housewife: { head: '١٥ دقيقة ليكي إنتي', hint: 'سجلي كل يوم لقيتي فيه وقت لنفسك، وشوفي أسبوعك.', today: '+ سجلي النهارده', ex: ['2026-11-20 | 15', '2026-11-23 | 15', '2026-11-25 | 20'] },
   },
+  557: {
+    prep: { head: 'إطالة قبل النوم', hint: 'سجلي دقايق الإطالة كل يوم وشوفي أسبوعك. للتسجيل بس.', today: '+ سجلي النهارده', ex: ['2026-11-20 | 10', '2026-11-24 | 8', '2026-11-25 | 10'] },
+    secondary: { head: 'إطالة بين المذاكرة', hint: 'سجلي دقايق الإطالة وشوفي آخر ٧ أيام.', today: '+ سجلي النهارده', ex: ['2026-11-20 | 5', '2026-11-24 | 8', '2026-11-25 | 10'] },
+    college: { head: 'إطالة بعد المحاضرات', hint: 'سجلي دقايق الإطالة كل يوم وشوفي أسبوعك.', today: '+ سجلي النهارده', ex: ['2026-11-20 | 10', '2026-11-24 | 10', '2026-11-25 | 12'] },
+    bride: { head: 'إطالة قبل الفرح', hint: 'سجلي دقايق الإطالة كل يوم. السجل لمتابعتك إنتي بس.', today: '+ سجلي النهارده', ex: ['2026-11-20 | 10', '2026-11-24 | 8', '2026-11-25 | 10'] },
+    housewife: { head: 'إطالتك اليومية', hint: 'سجلي دقايق الإطالة اللي خدتيها لنفسك وشوفي أسبوعك.', today: '+ سجلي النهارده', ex: ['2026-11-20 | 10', '2026-11-24 | 8', '2026-11-25 | 10'] },
+  },
   542: {
     prep: { head: 'مشي كل يوم', hint: 'سجلي مشيك ومسافته لو عرفتيها، وشوفي أسبوعك.', today: '+ سجلي النهارده', target: 'هدفك الأسبوعي بالدقائق (إنتي اللي بتحدديه)', ex: ['2026-11-24 | 20 | 1.5', '2026-11-25 | 25 | 2', '2026-11-26 | 15 | -'] },
     secondary: { head: 'مشي بين المذاكرة', hint: 'سجلي مشيك وشوفي أسبوعك.', today: '+ سجلي النهارده', target: 'هدفك الأسبوعي بالدقائق (إنتي اللي بتحدديه)', ex: ['2026-11-24 | 15 | 1', '2026-11-25 | 20 | 1.5', '2026-11-26 | 15 | -'] },
@@ -25,7 +32,7 @@ const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart
 const toNum = (s: string) => Number(String(s).replace(/[٠-٩]/g, c => String(c.charCodeAt(0) - 1632)).replace('٫', '.'));
 const DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
 
-export function ActivityLog({ id, values, onChange, theme }: { id: 541 | 542; values: any; onChange: (v: any) => void; theme?: string }) {
+export function ActivityLog({ id, values, onChange, theme }: { id: 541 | 542 | 557; values: any; onChange: (v: any) => void; theme?: string }) {
   const c = C[id][theme && AUD.includes(theme) ? theme : 'housewife'];
   const cols = id === 542 ? 3 : 2;
   const asof = values.asof ?? iso(new Date());
@@ -35,7 +42,7 @@ export function ActivityLog({ id, values, onChange, theme }: { id: 541 | 542; va
   const blank = (d: string) => id === 542 ? [d, '', ''] : [d, ''];
   let out: string[] = [], err = '';
   const ready = rows.filter(r => r[0] && r[1]);
-  if (ready.length && (id === 541 || (values.target ?? '') !== '')) {
+  if (ready.length && (id !== 542 || (values.target ?? '') !== '')) {
     try { out = run(id, { asof, rows: ready.map(r => (id === 542 ? [r[0], r[1], r[2] || '-'] : r.slice(0, 2)).join(' | ')).join('\n'), ...(id === 542 ? { target: values.target } : {}) }); } catch (e: any) { err = e.message; }
   }
   const end = new Date(asof + 'T12:00:00');
@@ -68,7 +75,7 @@ export function ActivityLog({ id, values, onChange, theme }: { id: 541 | 542; va
       <div className="seb-actions">
         <button type="button" className="seb-btn" data-today onClick={() => write(rows.some(r => r[0] === asof) ? rows : [...rows, blank(asof)])}>{c.today}</button>
         <button type="button" className="seb-btn" data-add onClick={() => write([...rows, blank('')])}>+ يوم تاني</button>
-        <button type="button" className="seb-btn" data-ex onClick={() => onChange({ ...values, asof: id === 541 ? '2026-11-25' : '2026-11-27', ...(id === 542 ? { target: '120' } : {}), rows: c.ex.join('\n') })}>جرّبي بمثال</button>
+        <button type="button" className="seb-btn" data-ex onClick={() => onChange({ ...values, asof: id === 542 ? '2026-11-27' : '2026-11-25', ...(id === 542 ? { target: '120' } : {}), rows: c.ex.join('\n') })}>جرّبي بمثال</button>
       </div>
       {err && <p role="alert" className="seb-allow-err" data-err>{err}</p>}
       {out.length > 0 && !err && <div className="seb-allow-card" role="status" aria-live="polite" data-out>{out.map((l, i) => <p key={i} className={i === 1 ? 'seb-env-key' : ''}>{l}</p>)}</div>}
