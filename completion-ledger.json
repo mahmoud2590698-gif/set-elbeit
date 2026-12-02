@@ -630,5 +630,120 @@
       "limitsStatedOnScreen": true
     },
     "evidence": "verification/tools496-675-585-898-921-694.cjs (browser checks per tool, every served theme, desktop/mobile); src/shell/tools/RecurringList.tsx; engine tests in test-engine.mjs. Awaiting owner visual review."
+  },
+  "192": {
+    "complete": true,
+    "date": "2026-12-02",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools192-964-905-461-764-409-482.cjs (browser checks per tool, every served theme, desktop/mobile); src/shell/tools/RecurringList.tsx; engine tests in test-engine.mjs. Awaiting owner visual review."
+  },
+  "964": {
+    "complete": true,
+    "date": "2026-12-02",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools192-964-905-461-764-409-482.cjs (browser checks per tool, every served theme, desktop/mobile); src/shell/tools/RecurringList.tsx; engine tests in test-engine.mjs. Awaiting owner visual review."
+  },
+  "905": {
+    "complete": true,
+    "date": "2026-12-02",
+    "themes": [
+      "college",
+      "bride",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools192-964-905-461-764-409-482.cjs (browser checks per tool, every served theme, desktop/mobile); src/shell/tools/RecurringList.tsx; engine tests in test-engine.mjs. Awaiting owner visual review."
+  },
+  "461": {
+    "complete": true,
+    "date": "2026-12-02",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools192-964-905-461-764-409-482.cjs (browser checks per tool, every served theme, desktop/mobile); src/shell/tools/RecurringList.tsx; engine tests in test-engine.mjs. Awaiting owner visual review."
+  },
+  "764": {
+    "complete": true,
+    "date": "2026-12-02",
+    "themes": [
+      "bride",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools192-964-905-461-764-409-482.cjs (browser checks per tool, every served theme, desktop/mobile); src/shell/tools/RecurringList.tsx; engine tests in test-engine.mjs. Awaiting owner visual review."
+  },
+  "409": {
+    "complete": true,
+    "date": "2026-12-02",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools192-964-905-461-764-409-482.cjs (browser checks per tool, every served theme, desktop/mobile); src/shell/tools/RecurringList.tsx; engine tests in test-engine.mjs. Awaiting owner visual review."
+  },
+  "482": {
+    "complete": true,
+    "date": "2026-12-02",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools192-964-905-461-764-409-482.cjs (browser checks per tool, every served theme, desktop/mobile); src/shell/tools/RecurringList.tsx; engine tests in test-engine.mjs. Awaiting owner visual review."
   }
 }
