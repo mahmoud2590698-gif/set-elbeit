@@ -12,3 +12,14 @@ html[data-seb-theme="bride"] { --seb-bg:#fffaf4; --seb-line:#f0dcc9; --seb-brand
 .seb-themes > span { font-size:.82rem; color:var(--seb-muted); }
 .seb-themes button { border:1px solid var(--seb-line); background:#fff; color:var(--seb-ink); border-radius:999px; padding:6px 14px; font:inherit; font-size:.85rem; cursor:pointer; }
 .seb-themes button[aria-pressed="true"] { background:var(--seb-brand); border-color:var(--seb-brand); color:#fff; }
+
+.seb-allow h2 { margin: 0 0 10px; font-size: 1.1rem; color: var(--seb-brand-deep); }
+.seb-allow-card { margin-top: 14px; padding: 18px; border-radius: 18px; background: var(--seb-brand-soft); border: 1px solid var(--seb-line); text-align: center; }
+.seb-allow-line { margin: 0; color: var(--seb-muted); }
+.seb-allow-daily { margin: 6px 0; font-size: 2.4rem; font-weight: 600; color: var(--seb-brand-deep); }
+.seb-allow-note { margin: 0 0 10px; font-size: .85rem; color: var(--seb-muted); }
+.seb-allow-days { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; margin: 10px 0; }
+.seb-allow-days i { width: 14px; height: 14px; border-radius: 50%; background: var(--seb-brand-bright); opacity: .55; }
+.seb-allow-days i.today { background: var(--seb-rose); opacity: 1; }
+.seb-allow-tip { margin: 0; padding-top: 8px; border-top: 1px dashed var(--seb-line); color: var(--seb-brand-deep); }
+.seb-allow-err { color: var(--seb-rose-ink); background: var(--seb-rose-soft); padding: 10px 14px; border-radius: 14px; }

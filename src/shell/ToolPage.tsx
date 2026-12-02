@@ -41,13 +41,15 @@ import { SavingsVisuals } from '../SavingsVisuals';
 import { Shell } from './chrome';
 import { LIMITS, LTR_IDS } from './tool-meta';
 import { toolById } from './registry';
+import { DailyAllowance } from './tools/DailyAllowance';
 import { themesFor, useTheme } from './themes';
 import { isFavorite, pushRecent, toggleFavorite } from './store';
 
 const CAT_INDEX = buildCategoryIndex(cats);
 
 // SYNC-WITH-WORKSHOP: special components replacing the generic fields.
-const MAIN_SPECIALS: Record<number, React.ComponentType<{ values: any; onChange: (v: any) => void }>> = {
+const MAIN_SPECIALS: Record<number, React.ComponentType<{ values: any; onChange: (v: any) => void; theme?: string }>> = {
+  122: DailyAllowance,
   405: RepairPhotos,
   800: DhikrCounter,
   717: DesignNotebook,
@@ -233,7 +235,7 @@ function ToolRunner({ id, def, meta }: { id: number; def: any; meta: any }) {
         )}
 
         {MainSpecial ? (
-          <MainSpecial values={values} onChange={(v: any) => { setValues(v); setOutput([]); setError(''); }} />
+          <MainSpecial theme={theme} values={values} onChange={(v: any) => { setValues(v); setOutput([]); setError(''); }} />
         ) : (
           <div className="set-fields">
             {def.fields.filter(([key]: string[]) => !hidden.includes(key)).map(([key, label, example, type]: string[]) =>
