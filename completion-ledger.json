@@ -148,5 +148,65 @@
       "limitsStatedOnScreen": true
     },
     "evidence": "verification/tools541-542.cjs (116 browser checks for 557: 5 themes x desktop/mobile); src/shell/tools/ActivityLog.tsx; engine tests hs-557 in test-engine.mjs. Awaiting owner visual review."
+  },
+  "558": {
+    "complete": true,
+    "date": "2026-12-02",
+    "themes": [
+      "prep",
+      "secondary",
+      "college",
+      "bride",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools558-818-799.cjs (106 browser checks per tool: 5 themes x desktop/mobile); src/shell/tools/YesNoLog.tsx; engine tests in test-engine.mjs. Awaiting owner visual review."
+  },
+  "818": {
+    "complete": true,
+    "date": "2026-12-02",
+    "themes": [
+      "prep",
+      "secondary",
+      "college",
+      "bride",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools558-818-799.cjs (106 browser checks per tool: 5 themes x desktop/mobile); src/shell/tools/YesNoLog.tsx; engine tests in test-engine.mjs. Awaiting owner visual review."
+  },
+  "799": {
+    "complete": true,
+    "date": "2026-12-02",
+    "themes": [
+      "prep",
+      "secondary",
+      "college",
+      "bride",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools558-818-799.cjs (106 browser checks per tool: 5 themes x desktop/mobile); src/shell/tools/YesNoLog.tsx; engine tests in test-engine.mjs. Awaiting owner visual review."
   }
 }

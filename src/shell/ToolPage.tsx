@@ -41,6 +41,7 @@ import { SavingsVisuals } from '../SavingsVisuals';
 import { Shell } from './chrome';
 import { LIMITS, LTR_IDS } from './tool-meta';
 import { toolById } from './registry';
+import { YesNoLog } from './tools/YesNoLog';
 import { ActivityLog } from './tools/ActivityLog';
 import { CompareMonths, BaselineBudget } from './tools/MonthTools';
 import { EnvelopeBoard } from './tools/EnvelopeBoard';
@@ -55,6 +56,9 @@ const MAIN_SPECIALS: Record<number, React.ComponentType<{ values: any; onChange:
   122: DailyAllowance,
   541: (p) => <ActivityLog id={541} {...p} />,
   542: (p) => <ActivityLog id={542} {...p} />,
+  558: (p) => <YesNoLog id={558} {...p} />,
+  818: (p) => <YesNoLog id={818} {...p} />,
+  799: (p) => <YesNoLog id={799} {...p} />,
   557: (p) => <ActivityLog id={557} {...p} />,
   128: CompareMonths,
   130: BaselineBudget,
