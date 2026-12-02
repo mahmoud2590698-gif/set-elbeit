@@ -28,6 +28,14 @@ export function Home() {
         </div>
       </section>
 
+      <section className="seb-section" aria-label="مخطط بيتي">
+        <a className="seb-cat" href="#/planner" style={{ display: 'block' }}>
+          <span className="seb-cat-icon" aria-hidden="true">🗓️</span>
+          <h3>مخطط بيتي · مهام البيت في مكان واحد</h3>
+          <span className="seb-cat-count">مهام كل غرفة تتكرر وتتصفّر وحدها، مع خطة الأسبوع والمطبخ والمصاريف.</span>
+        </a>
+      </section>
+
       <section className="seb-section" aria-label="لا تكرريها">
         <a className="seb-cat" href="#/notebook" style={{ display: 'block' }}>
           <span className="seb-cat-icon" aria-hidden="true">📓</span>
