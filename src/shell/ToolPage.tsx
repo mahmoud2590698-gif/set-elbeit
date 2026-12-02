@@ -41,6 +41,7 @@ import { SavingsVisuals } from '../SavingsVisuals';
 import { Shell } from './chrome';
 import { LIMITS, LTR_IDS } from './tool-meta';
 import { toolById } from './registry';
+import { CompareMonths, BaselineBudget } from './tools/MonthTools';
 import { EnvelopeBoard } from './tools/EnvelopeBoard';
 import { DailyAllowance } from './tools/DailyAllowance';
 import { themesFor, useTheme } from './themes';
@@ -51,6 +52,8 @@ const CAT_INDEX = buildCategoryIndex(cats);
 // SYNC-WITH-WORKSHOP: special components replacing the generic fields.
 const MAIN_SPECIALS: Record<number, React.ComponentType<{ values: any; onChange: (v: any) => void; theme?: string }>> = {
   122: DailyAllowance,
+  128: CompareMonths,
+  130: BaselineBudget,
   121: (p) => <EnvelopeBoard id={121} {...p} />,
   132: (p) => <EnvelopeBoard id={132} {...p} />,
   405: RepairPhotos,

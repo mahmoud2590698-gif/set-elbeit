@@ -52,5 +52,41 @@
       "limitsStatedOnScreen": true
     },
     "evidence": "verification/tools121-132.cjs (84 browser checks per tool: 3 themes x desktop/mobile); src/shell/tools/EnvelopeBoard.tsx; engine tests in test-engine.mjs. Awaiting owner visual review."
+  },
+  "128": {
+    "complete": true,
+    "date": "2026-12-02",
+    "themes": [
+      "college",
+      "bride",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools128-130.cjs (66 browser checks per tool: 3 themes x desktop/mobile); src/shell/tools/MonthTools.tsx; engine tests in test-engine.mjs. Awaiting owner visual review."
+  },
+  "130": {
+    "complete": true,
+    "date": "2026-12-02",
+    "themes": [
+      "college",
+      "bride",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools128-130.cjs (66 browser checks per tool: 3 themes x desktop/mobile); src/shell/tools/MonthTools.tsx; engine tests in test-engine.mjs. Awaiting owner visual review."
   }
 }

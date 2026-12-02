@@ -37,3 +37,12 @@ html[data-seb-theme="bride"] { --seb-bg:#fffaf4; --seb-line:#f0dcc9; --seb-brand
 .seb-env-bar.over i { background: var(--seb-rose); }
 .seb-env-bar span { position: absolute; inset: 0; display: grid; place-items: center; font-size: .75rem; color: #fff; mix-blend-mode: difference; }
 .seb-env-key { font-weight: 600; color: var(--seb-brand-deep); font-size: 1.15rem; }
+
+.seb-cmp li { grid-template-columns: 1fr 100px 100px 36px; align-items: center; }
+.seb-cmp .seb-cmp-head { font-size: .8rem; color: var(--seb-muted); }
+.seb-cmp-d { grid-column: 1 / -1; font-style: normal; font-size: .82rem; color: var(--seb-muted); }
+.seb-cmp-d.up { color: var(--seb-rose-ink); } .seb-cmp-d.down { color: var(--seb-brand-deep); }
+.seb-base li { grid-template-columns: 110px 1fr 36px; align-items: center; }
+.seb-base-bar { display: block; height: 14px; border-radius: 999px; background: var(--seb-brand-bright); opacity: .6; min-width: 4px; }
+.seb-base-bar.min { background: var(--seb-rose); opacity: 1; }
+@media (max-width: 480px) { .seb-cmp li { grid-template-columns: 1fr 74px 74px 32px; } }
