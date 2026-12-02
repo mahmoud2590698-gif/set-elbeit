@@ -5,8 +5,8 @@ import { run } from '../../tool-engine.mjs';
 
 const AUD = ['prep', 'secondary', 'college', 'bride', 'housewife'];
 const H = (a: string[]) => Object.fromEntries(AUD.map((k, i) => [k, a[i]]));
-type K = 'text' | 'days' | 'date' | 'optdays' | 'optdate' | 'time';
-const CFG: Record<number, { today?: string; guard?: (rows: string[][], asof: string) => string; cols: [string, K][]; heads: Record<string, string>; hint: string; add: string; ex: { asof: string; rows: string[] } }> = {
+type K = 'text' | 'days' | 'date' | 'optdays' | 'optdate' | 'time' | 'choice';
+const CFG: Record<number, { today?: string; guard?: (rows: string[][], asof: string) => string; cols: [string, K, string[]?][]; heads: Record<string, string>; hint: string; add: string; ex: { asof: string; rows: string[] } }> = {
   414: { today: 'تمت النهارده', cols: [['الإجراء', 'text'], ['كل كام يوم', 'days'], ['آخر مرة', 'date']], add: '+ إجراء جديد', hint: 'اكتبي كل إجراء وفترته وآخر مرة عملتيه، وشوفي موعده الجاي.', heads: H(['مهام أوضتي', 'مهام أوضتي', 'مهام سكني', 'مهام بيتي الجديد', 'جدول مهام البيت']), ex: { asof: '2026-11-25', rows: ['رش الشبابيك | 30 | 2026-10-30', 'فحص الأركان | 14 | 2026-11-20'] } },
   470: { today: 'تمت النهارده', cols: [['الصنف', 'text'], ['كل كام يوم', 'days'], ['آخر مرة', 'date']], add: '+ صنف جديد', hint: 'اكتبي الصنف وكل كام يوم بتجيبيه وآخر مرة، وشوفي اللي حان موعده.', heads: H(['أغراض بتتكرر', 'أغراض بتتكرر', 'أغراض سكني', 'أغراض بيتي الجديد', 'أغراض البيت اللي بتخلص']), ex: { asof: '2026-11-24', rows: ['خبز | 3 | 2026-11-22', 'لبن | 7 | 2026-11-15', 'أرز | 30 | 2026-11-01'] } },
   477: { today: 'تمت النهارده', cols: [['الشخص', 'text'], ['كل كام يوم', 'days'], ['آخر اتصال', 'date']], add: '+ شخص جديد', hint: 'اكتبي مين بتحبي تطمني عليه، كل كام يوم، وآخر اتصال.', heads: H(['ناس بحبهم', 'ناس بحبهم', 'ناس أطمن عليهم', 'ناس أطمن عليهم', 'اتصالاتي بأهلي']), ex: { asof: '2026-11-24', rows: ['أمي | 3 | 2026-11-22', 'حماتي | 7 | 2026-11-10'] } },
@@ -30,10 +30,14 @@ const CFG: Record<number, { today?: string; guard?: (rows: string[][], asof: str
   764: { cols: [['الجهة', 'text'], ['المبلغ الشهري', 'days'], ['يوم الدفع (1 إلى 28)', 'days'], ['آخر دفعة', 'date']], add: '+ جهة جديدة', hint: 'اكتبي الجهة والمبلغ الشهري ويوم الدفع وآخر دفعة، وشوفي الموعد الجاي.', heads: H(['مدفوعاتي الشهرية', 'مدفوعاتي الشهرية', 'مدفوعاتي الشهرية', 'مدفوعاتي الشهرية', 'مدفوعات البيت الشهرية']), ex: { asof: '2026-11-24', rows: ['جهة أ | 300 | 5 | 2026-11-05', 'جهة ب | 150 | 20 | 2026-10-20'] } },
   409: { cols: [['المهمة', 'text'], ['الشهر (1 إلى 12)', 'days'], ['آخر مرة (أو لا)', 'optdate']], add: '+ مهمة جديدة', hint: 'اكتبي المهمة والشهر اللي إنتي اخترتيه وآخر مرة اتعملت (أو لا).', heads: H(['صيانة بيتي', 'صيانة بيتي', 'صيانة بيتي', 'صيانة بيتي الجديد', 'صيانة البيت بالشهور']), ex: { asof: '2026-11-24', rows: ['تجهيز التكييف | 5 | 2026-05-02', 'صيانة السخان | 11 | لا'] } },
   482: { cols: [['التاريخ', 'date'], ['الوقت HH:MM', 'time'], ['الموعد', 'text'], ['تعليماته', 'text']], add: '+ موعد جديد', hint: 'اكتبي التاريخ والوقت والموعد وتعليمات الدكتور زي ما قالها.', heads: H(['مواعيد الدكتور', 'مواعيد الدكتور', 'مواعيد الدكتور', 'مواعيد الدكتور', 'مواعيد الدكتور وتعليماته']), ex: { asof: '2026-11-24', rows: ['2026-11-30 | 10:30 | متابعة | كما قال الدكتور', '2026-11-10 | 09:00 | سونار | كما قال الدكتور'] } },
+  1015: { cols: [['الورقة', 'text'], ['نوعها', 'choice', ['نموذج', 'فلوس', 'ميعاد']], ['آخر موعد', 'date'], ['الحالة', 'choice', ['مفتوحة', 'تمت']]], add: '+ ورقة جديدة', hint: 'اكتبي الورقة ونوعها وآخر موعد وعلّمي لو تمت، وشوفي المفتوح منها.', heads: H(['أوراق المدرسة', 'أوراق المدرسة', 'أوراق المدرسة', 'أوراق المدرسة', 'أوراق مدرسة الأولاد']), ex: { asof: '2026-11-25', rows: ['نموذج الرحلة | نموذج | 2026-11-27 | مفتوحة', 'رسوم النشاط | فلوس | 2026-12-01 | مفتوحة', 'صورة المدرسة | ميعاد | 2026-11-20 | تمت'] } },
+  1019: { cols: [['الخطوة أو الورقة', 'text'], ['الموعد (أو -)', 'optdate'], ['تمت؟', 'choice', ['نعم', 'لا']], ['صورة محفوظة؟', 'choice', ['نعم', 'لا']]], add: '+ خطوة جديدة', hint: 'اكتبي الخطوة بكلام الجهة وموعدها وهل تمت وهل صورتها محفوظة.', heads: H(['تسجيل المدرسة', 'تسجيل المدرسة', 'تسجيل المدرسة', 'تسجيل المدرسة', 'تسجيل ولادي في المدرسة']), ex: { asof: '2026-11-25', rows: ['فحص اللياقة الطبية | 2026-12-01 | لا | لا', 'دفتر التطعيمات | - | نعم | نعم', 'ورقة المكتبة | 2026-11-30 | نعم | لا'] } },
+  503: { cols: [['الفحص', 'text'], ['آخر مرة (أو -)', 'optdate'], ['كل كام شهر', 'days'], ['مصدر التوصية', 'text']], add: '+ فحص جديد', hint: 'اكتبي الفحص وآخر مرة وكل كام شهر حسب توصية طبيبك ومصدرها.', heads: H(['فحوصاتي الدورية', 'فحوصاتي الدورية', 'فحوصاتي الدورية', 'فحوصاتي قبل الفرح', 'فحوصاتي الدورية']), ex: { asof: '2026-11-27', rows: ['ضغط الدم | 2026-05-20 | 6 | طبيب الباطنة', 'سكر صايم | 2026-09-01 | 12 | طبيب الباطنة', 'فحص أسنان | - | 6 | طبيب الأسنان'] } },
+  939: { cols: [['الشخص', 'text'], ['الحالة', 'text'], ['الأدوية', 'text'], ['موعد المتابعة (أو -)', 'optdate']], add: '+ فرد جديد', hint: 'اكتبي لكل فرد حالته وأدويته زي ما كتبها الدكتور وموعد المتابعة (أو -).', heads: H(['ملفي الصحي', 'ملفي الصحي', 'ملفي الصحي', 'ملفي الصحي', 'ملف أهلي الصحي']), ex: { asof: '2026-11-24', rows: ['أبي | حالة أ | دواء س | 2026-12-05', 'أمي | حالة ب | دواء ص | -'] } },
 };
 const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
-export function RecurringList({ id, values, onChange, theme }: { id: 414 | 470 | 477 | 966 | 961 | 762 | 780 | 979 | 968 | 991 | 496 | 675 | 585 | 898 | 921 | 694 | 192 | 964 | 905 | 461 | 764 | 409 | 482; values: any; onChange: (v: any) => void; theme?: string }) {
+export function RecurringList({ id, values, onChange, theme }: { id: 414 | 470 | 477 | 966 | 961 | 762 | 780 | 979 | 968 | 991 | 496 | 675 | 585 | 898 | 921 | 694 | 192 | 964 | 905 | 461 | 764 | 409 | 482 | 1015 | 1019 | 503 | 939; values: any; onChange: (v: any) => void; theme?: string }) {
   const cf = CFG[id]; const n = cf.cols.length; const di = cf.cols.findIndex(c => c[1] === 'date');
   const head = cf.heads[theme && AUD.includes(theme) ? theme : 'housewife'];
   const asof = values.asof ?? iso(new Date());
@@ -53,7 +57,11 @@ export function RecurringList({ id, values, onChange, theme }: { id: 414 | 470 |
       <ul className="seb-env-rows seb-log">
         {rows.map((r, i) => (
           <li key={i} data-row className="seb-rec-row">
-            {cf.cols.map(([lab, kind], j) => (
+            {cf.cols.map(([lab, kind, opts], j) => kind === 'choice' ? (
+              <select key={j} aria-label={lab} value={r[j]} onChange={e => set(i, j, e.target.value)}>
+                {opts!.map(o => <option key={o} value={o}>{o}</option>)}
+              </select>
+            ) : (
               <input key={j} aria-label={lab} placeholder={lab} dir={kind === 'text' ? undefined : 'ltr'} inputMode={kind === 'days' ? 'numeric' : undefined} value={r[j]} onChange={e => set(i, j, e.target.value)} />
             ))}
             {cf.today && <button type="button" data-today aria-label={cf.today} className="seb-rec-today" onClick={() => set(i, di, asof)}>{cf.today}</button>}
@@ -62,7 +70,7 @@ export function RecurringList({ id, values, onChange, theme }: { id: 414 | 470 |
         ))}
       </ul>
       <div className="seb-actions">
-        <button type="button" className="seb-btn" data-add onClick={() => write([...rows, Array(n).fill('')])}>{cf.add}</button>
+        <button type="button" className="seb-btn" data-add onClick={() => write([...rows, cf.cols.map(c => c[1] === 'choice' ? c[2]![0] : '')])}>{cf.add}</button>
         <button type="button" className="seb-btn" data-ex onClick={() => onChange({ ...values, asof: cf.ex.asof, rows: cf.ex.rows.join('\n') })}>جرّبي بمثال</button>
       </div>
       {guard && <p role="alert" className="seb-allow-err" data-err>{guard}</p>}
