@@ -58,3 +58,18 @@ html[data-seb-theme="bride"] { --seb-bg:#fffaf4; --seb-line:#f0dcc9; --seb-brand
 .seb-yn-btns { display: flex; gap: 6px; }
 .seb-yn-btns button { flex: 1; min-height: 40px; border-radius: 14px; border: 1px solid var(--seb-line); background: #fff; color: var(--seb-brand-deep); font: inherit; }
 .seb-yn-btns button.sel { background: linear-gradient(180deg, var(--seb-brand-bright), var(--seb-brand)); color: #fff; border-color: transparent; }
+.seb-30 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 12px 0; padding: 12px; border-radius: 18px; background: var(--seb-brand-soft); }
+.seb-30 button { display: flex; flex-direction: column; align-items: center; min-height: 52px; border-radius: 14px; border: 1px solid var(--seb-line); background: #fff; color: var(--seb-muted); font: inherit; padding: 4px 0; }
+.seb-30 button span { font-size: .68rem; }
+.seb-30 button b { font-size: 1rem; min-height: 1.1em; }
+.seb-30 button[data-state=yes] { background: linear-gradient(180deg, var(--seb-brand-bright), var(--seb-brand)); color: #fff; border-color: transparent; }
+.seb-30 button[data-state=no] { background: var(--seb-line); color: var(--seb-brand-deep); }
+.seb-30 button:disabled { opacity: .35; }
+@media (min-width: 700px) { .seb-30 { grid-template-columns: repeat(10, 1fr); } }
+@media (max-width: 600px) {
+  .seb-habit-row { grid-template-columns: 1fr 1fr 36px !important; }
+  .seb-habit-row [aria-label="التاريخ"] { grid-column: 1 / 3; grid-row: 1; }
+  .seb-habit-row [data-del] { grid-column: 3; grid-row: 1; }
+  .seb-habit-row [aria-label="العادة"] { grid-column: 1; grid-row: 2; min-width: 0; }
+  .seb-habit-row .seb-yn-btns { grid-column: 2 / 4; grid-row: 2; }
+}

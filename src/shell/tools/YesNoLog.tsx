@@ -29,28 +29,37 @@ const C: Record<number, Record<string, Copy>> = {
     housewife: mk('أذكار قبل النوم', 'علّمي كل ليلة قلتي فيها أذكارك وشوفي أسبوعك.', '+ سجلي الليلة'),
   },
 };
+C[956] = {
+  prep: mk('عاداتي الصغيرة', 'اكتبي كل عادة وعلّمي نعم أو لا كل يوم. بتسجلي وبس.', '+ سجلي النهارده'),
+  secondary: mk('عاداتي وسط المذاكرة', 'اكتبي العادة وعلّمي كل يوم فعلتيها ولا لأ.', '+ سجلي النهارده'),
+  college: mk('عاداتي اليومية', 'اكتبي كل عادة وعلّمي كل يوم، وشوفي سلسلة كل واحدة.', '+ سجلي النهارده'),
+  bride: mk('عاداتي قبل الفرح', 'اكتبي العادة وعلّمي كل يوم. للمتابعة بس.', '+ سجلي النهارده'),
+  housewife: mk('عاداتي في البيت', 'اكتبي كل عادة لنفسك وعلّمي كل يوم فعلتيها فيه.', '+ سجلي النهارده'),
+};
 const EX: Record<number, { asof: string; rows: string[] }> = {
   558: { asof: '2026-11-24', rows: ['2026-11-20 | لا', '2026-11-22 | نعم', '2026-11-23 | نعم', '2026-11-24 | نعم'] },
   818: { asof: '2026-11-25', rows: ['2026-11-22 | لا', '2026-11-23 | نعم', '2026-11-24 | نعم', '2026-11-25 | نعم'] },
   799: { asof: '2026-11-24', rows: ['2026-11-19 | نعم', '2026-11-21 | نعم', '2026-11-22 | نعم', '2026-11-23 | نعم', '2026-11-24 | نعم'] },
 };
+EX[956] = { asof: '2026-11-24', rows: ['2026-11-23 | ترطيب | نعم', '2026-11-24 | ترطيب | نعم', '2026-11-24 | ماء | لا'] };
 const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
 
-export function YesNoLog({ id, values, onChange, theme }: { id: 558 | 818 | 799; values: any; onChange: (v: any) => void; theme?: string }) {
+export function YesNoLog({ id, values, onChange, theme }: { id: 558 | 818 | 799 | 956; values: any; onChange: (v: any) => void; theme?: string }) {
   const c = C[id][theme && AUD.includes(theme) ? theme : 'housewife'];
+  const cols = id === 956 ? 3 : 2, yi = cols - 1;
   const asof = values.asof ?? iso(new Date());
-  const rows = String(values.rows ?? '').split('\n').filter(l => l.trim()).map(l => { const a = l.split('|').map(x => x.trim()); while (a.length < 2) a.push(''); return a; });
+  const rows = String(values.rows ?? '').split('\n').filter(l => l.trim()).map(l => { const a = l.split('|').map(x => x.trim()); while (a.length < cols) a.push(''); return a; });
   const write = (r: string[][], extra: any = {}) => onChange({ ...values, asof, ...extra, rows: r.map(x => x.join(' | ')).join('\n') });
   const set = (i: number, j: number, v: string) => write(rows.map((r, k) => k === i ? r.map((x, m) => m === j ? v : x) : r));
   let out: string[] = [], err = '';
-  const ready = rows.filter(r => r[0] && r[1]);
-  const incomplete = rows.some(r => !r[0] || !r[1]);
+  const ready = rows.filter(r => r.every(x => x));
+  const incomplete = rows.some(r => !r.every(x => x));
   if (ready.length && !incomplete) {
     try { out = run(id, { asof, rows: ready.map(r => r.join(' | ')).join('\n') }); } catch (e: any) { err = e.message; }
   }
   const end = new Date(asof + 'T12:00:00');
-  const strip = Array.from({ length: 7 }, (_, i) => { const d = new Date(end); d.setDate(end.getDate() - (6 - i)); const k = iso(d); const rs = ready.filter(r => r[0] === k); return { k, name: DAYS[d.getDay()], yes: rs.some(r => r[1] === 'نعم'), no: rs.length > 0 && !rs.some(r => r[1] === 'نعم') }; });
+  const strip = Array.from({ length: 7 }, (_, i) => { const d = new Date(end); d.setDate(end.getDate() - (6 - i)); const k = iso(d); const rs = ready.filter(r => r[0] === k); return { k, name: DAYS[d.getDay()], yes: rs.some(r => r[yi] === 'نعم'), no: rs.length > 0 && !rs.some(r => r[yi] === 'نعم') }; });
   return (
     <div className="seb-env" data-tool={id}>
       <h2>{c.head}</h2><p className="seb-env-hint">{c.hint}</p>
@@ -62,18 +71,19 @@ export function YesNoLog({ id, values, onChange, theme }: { id: 558 | 818 | 799;
       </div>
       <ul className="seb-env-rows seb-log">
         {rows.map((r, i) => (
-          <li key={i} data-row style={{ gridTemplateColumns: '130px 1fr 36px' }}>
+          <li key={i} data-row className={id === 956 ? 'seb-habit-row' : undefined} style={{ gridTemplateColumns: id === 956 ? '130px 1fr 1fr 36px' : '130px 1fr 36px' }}>
             <input dir="ltr" aria-label="التاريخ" value={r[0]} onChange={e => set(i, 0, e.target.value)} />
+            {id === 956 && <input aria-label="العادة" placeholder="العادة" value={r[1]} onChange={e => set(i, 1, e.target.value)} />}
             <div className="seb-yn-btns" role="group" aria-label="نعم أو لا">
-              {['نعم', 'لا'].map(v => <button type="button" key={v} data-yn={v} aria-pressed={r[1] === v} className={r[1] === v ? 'sel' : ''} onClick={() => set(i, 1, v)}>{v}</button>)}
+              {['نعم', 'لا'].map(v => <button type="button" key={v} data-yn={v} aria-pressed={r[yi] === v} className={r[yi] === v ? 'sel' : ''} onClick={() => set(i, yi, v)}>{v}</button>)}
             </div>
             <button type="button" aria-label="حذف اليوم" data-del onClick={() => write(rows.filter((_, k) => k !== i))}>✕</button>
           </li>
         ))}
       </ul>
       <div className="seb-actions">
-        <button type="button" className="seb-btn" data-today onClick={() => write(rows.some(r => r[0] === asof) ? rows : [...rows, [asof, 'نعم']])}>{c.today}</button>
-        <button type="button" className="seb-btn" data-add onClick={() => write([...rows, ['', '']])}>+ يوم تاني</button>
+        <button type="button" className="seb-btn" data-today onClick={() => write(rows.some(r => r[0] === asof) ? rows : [...rows, id === 956 ? [asof, '', 'نعم'] : [asof, 'نعم']])}>{c.today}</button>
+        <button type="button" className="seb-btn" data-add onClick={() => write([...rows, Array(cols).fill('')])}>+ يوم تاني</button>
         <button type="button" className="seb-btn" data-ex onClick={() => onChange({ ...values, asof: EX[id].asof, rows: EX[id].rows.join('\n') })}>جرّبي بمثال</button>
       </div>
       {err && <p role="alert" className="seb-allow-err" data-err>{err}</p>}
