@@ -23,3 +23,17 @@ html[data-seb-theme="bride"] { --seb-bg:#fffaf4; --seb-line:#f0dcc9; --seb-brand
 .seb-allow-days i.today { background: var(--seb-rose); opacity: 1; }
 .seb-allow-tip { margin: 0; padding-top: 8px; border-top: 1px dashed var(--seb-line); color: var(--seb-brand-deep); }
 .seb-allow-err { color: var(--seb-rose-ink); background: var(--seb-rose-soft); padding: 10px 14px; border-radius: 14px; }
+
+.seb-env h2 { margin: 0 0 4px; font-size: 1.1rem; color: var(--seb-brand-deep); }
+.seb-env-hint { margin: 0 0 10px; color: var(--seb-muted); }
+.seb-env-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.seb-env-chips button { border: 1px dashed var(--seb-brand-bright); background: var(--seb-brand-soft); color: var(--seb-brand-deep); border-radius: 999px; padding: 4px 12px; font: inherit; font-size: .85rem; cursor: pointer; }
+.seb-env-rows { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 8px; }
+.seb-env-rows li { display: grid; grid-template-columns: 1fr 120px 36px; gap: 8px; }
+.seb-env-rows input { min-width: 0; padding: 8px 10px; border: 1px solid var(--seb-line); border-radius: 14px; font: inherit; }
+.seb-env-rows button { border: 0; background: var(--seb-rose-soft); color: var(--seb-rose-ink); border-radius: 12px; cursor: pointer; }
+.seb-env-bar { position: relative; height: 22px; border-radius: 999px; background: var(--seb-line); overflow: hidden; margin: 10px 0; }
+.seb-env-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--seb-brand-bright), var(--seb-brand)); }
+.seb-env-bar.over i { background: var(--seb-rose); }
+.seb-env-bar span { position: absolute; inset: 0; display: grid; place-items: center; font-size: .75rem; color: #fff; mix-blend-mode: difference; }
+.seb-env-key { font-weight: 600; color: var(--seb-brand-deep); font-size: 1.15rem; }
