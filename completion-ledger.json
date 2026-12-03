@@ -3097,5 +3097,159 @@
       "limitsStatedOnScreen": true
     },
     "evidence": "verification/tools9-27-40-60-81-127-135-104-119.cjs: 326 browser checks across the nine tools (run as three groups of three tools, 62 + 130 + 134; desktop 1280/mobile 390, engine-derived expectations, bad-input checks); screen src/shell/tools/RecurringList.tsx (field key now per tool). Themes: college, bride, housewife (distinct heads per audience). Awaiting owner visual review."
+  },
+  "125": {
+    "complete": true,
+    "date": "2026-12-03",
+    "themes": [
+      "college",
+      "bride",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools125-140-148-152-235-277-279-217-20.cjs: 356 browser checks across the nine tools (three groups: 162 + 94 + 100; desktop 1280/mobile 390, engine-derived expectations, bad-input checks); screen src/shell/tools/RecurringList.tsx. Themes: college, bride, housewife (distinct heads per audience). Awaiting owner visual review."
+  },
+  "140": {
+    "complete": true,
+    "date": "2026-12-03",
+    "themes": [
+      "college",
+      "bride",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools125-140-148-152-235-277-279-217-20.cjs: 356 browser checks across the nine tools (three groups: 162 + 94 + 100; desktop 1280/mobile 390, engine-derived expectations, bad-input checks); screen src/shell/tools/RecurringList.tsx. Themes: college, bride, housewife (distinct heads per audience). Awaiting owner visual review."
+  },
+  "148": {
+    "complete": true,
+    "date": "2026-12-03",
+    "themes": [
+      "college",
+      "bride",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools125-140-148-152-235-277-279-217-20.cjs: 356 browser checks across the nine tools (three groups: 162 + 94 + 100; desktop 1280/mobile 390, engine-derived expectations, bad-input checks); screen src/shell/tools/RecurringList.tsx. Themes: college, bride, housewife (distinct heads per audience). Awaiting owner visual review."
+  },
+  "152": {
+    "complete": true,
+    "date": "2026-12-03",
+    "themes": [
+      "college",
+      "bride",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools125-140-148-152-235-277-279-217-20.cjs: 356 browser checks across the nine tools (three groups: 162 + 94 + 100; desktop 1280/mobile 390, engine-derived expectations, bad-input checks); screen src/shell/tools/RecurringList.tsx. Themes: college, bride, housewife (distinct heads per audience). Awaiting owner visual review."
+  },
+  "235": {
+    "complete": true,
+    "date": "2026-12-03",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools125-140-148-152-235-277-279-217-20.cjs: 356 browser checks across the nine tools (three groups: 162 + 94 + 100; desktop 1280/mobile 390, engine-derived expectations, bad-input checks); screen src/shell/tools/RecurringList.tsx. Themes: housewife (single audience, default copy, no switcher). Awaiting owner visual review."
+  },
+  "277": {
+    "complete": true,
+    "date": "2026-12-03",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools125-140-148-152-235-277-279-217-20.cjs: 356 browser checks across the nine tools (three groups: 162 + 94 + 100; desktop 1280/mobile 390, engine-derived expectations, bad-input checks); screen src/shell/tools/RecurringList.tsx. Themes: housewife (single audience, default copy, no switcher). Awaiting owner visual review."
+  },
+  "279": {
+    "complete": true,
+    "date": "2026-12-03",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools125-140-148-152-235-277-279-217-20.cjs: 356 browser checks across the nine tools (three groups: 162 + 94 + 100; desktop 1280/mobile 390, engine-derived expectations, bad-input checks); screen src/shell/tools/RecurringList.tsx. Themes: housewife (single audience, default copy, no switcher). Awaiting owner visual review."
+  },
+  "217": {
+    "complete": true,
+    "date": "2026-12-03",
+    "themes": [
+      "prep",
+      "secondary",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools125-140-148-152-235-277-279-217-20.cjs: 356 browser checks across the nine tools (three groups: 162 + 94 + 100; desktop 1280/mobile 390, engine-derived expectations, bad-input checks); screen src/shell/tools/RecurringList.tsx. Themes: prep, secondary, housewife (distinct heads per audience). Awaiting owner visual review."
+  },
+  "20": {
+    "complete": true,
+    "date": "2026-12-03",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools125-140-148-152-235-277-279-217-20.cjs: 356 browser checks across the nine tools (three groups: 162 + 94 + 100; desktop 1280/mobile 390, engine-derived expectations, bad-input checks); screen src/shell/tools/RecurringList.tsx. Themes: housewife (single audience, default copy, no switcher). Awaiting owner visual review."
   }
 }
