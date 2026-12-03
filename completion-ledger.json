@@ -3760,5 +3760,55 @@
       "limitsStatedOnScreen": true
     },
     "evidence": "verification/tools75-38-187-115-315-57.cjs: 164 browser checks across the six tools (two groups: 66 + 98; desktop 1280/mobile 390; engine-derived expectations against the screen's own 'today' date field; choice and bad-input checks where applicable); screen src/shell/tools/RecurringList.tsx. Themes: bride, housewife. Awaiting owner visual review."
+  },
+  "207": {
+    "complete": true,
+    "date": "2026-12-03",
+    "themes": [
+      "prep",
+      "secondary",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools207-404-754.cjs: 98 browser checks across the three tools (desktop 1280/mobile 390; engine-derived expectations against the screen's own 'today' date field; bad-input checks; per-audience heads for 207). Screen src/shell/tools/RecurringList.tsx. Themes: prep, secondary, housewife. Awaiting owner visual review."
+  },
+  "404": {
+    "complete": true,
+    "date": "2026-12-03",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools207-404-754.cjs: 98 browser checks across the three tools (desktop 1280/mobile 390; engine-derived expectations against the screen's own 'today' date field; bad-input checks; per-audience heads for 207). Screen src/shell/tools/RecurringList.tsx. Themes: housewife. Awaiting owner visual review."
+  },
+  "754": {
+    "complete": true,
+    "date": "2026-12-03",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools207-404-754.cjs: 98 browser checks across the three tools (desktop 1280/mobile 390; engine-derived expectations against the screen's own 'today' date field; bad-input checks; per-audience heads for 207). Screen src/shell/tools/RecurringList.tsx. Themes: housewife. Awaiting owner visual review."
   }
 }
