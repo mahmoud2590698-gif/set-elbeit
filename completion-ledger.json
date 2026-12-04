@@ -4007,5 +4007,53 @@
       "limitsStatedOnScreen": true
     },
     "evidence": "verification/tools301-345-418-282.cjs: 86 browser checks across the four tools (two groups: 46 + 40; desktop 1280/mobile 390; engine-derived expectations including the scalar input (minutes / budget / title / criteria); bad-input checks; choice-change check for 301). Screen src/shell/tools/RecurringList.tsx. Themes: housewife (single audience, default copy). Awaiting owner visual review."
+  },
+  "295": {
+    "complete": true,
+    "date": "2026-12-03",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools295-275-440.cjs: 66 browser checks across the three tools (desktop 1280/mobile 390; engine-derived expectations including the scalar input (bedtime / top / kwh); bad-input checks). Screen src/shell/tools/RecurringList.tsx. Themes: housewife (single audience, default copy). Awaiting owner visual review."
+  },
+  "275": {
+    "complete": true,
+    "date": "2026-12-03",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools295-275-440.cjs: 66 browser checks across the three tools (desktop 1280/mobile 390; engine-derived expectations including the scalar input (bedtime / top / kwh); bad-input checks). Screen src/shell/tools/RecurringList.tsx. Themes: housewife (single audience, default copy). Awaiting owner visual review."
+  },
+  "440": {
+    "complete": true,
+    "date": "2026-12-03",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools295-275-440.cjs: 66 browser checks across the three tools (desktop 1280/mobile 390; engine-derived expectations including the scalar input (bedtime / top / kwh); bad-input checks). Screen src/shell/tools/RecurringList.tsx. Themes: housewife (single audience, default copy). Awaiting owner visual review."
   }
 }
