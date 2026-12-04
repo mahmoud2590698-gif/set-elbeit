@@ -4144,5 +4144,37 @@
       "limitsStatedOnScreen": true
     },
     "evidence": "verification/tools673-958.cjs: 108 browser checks across the two tools (desktop 1280/mobile 390; engine-derived expectations including the scalar input (current month / bedtime); bad-input checks; per-audience heads: 958 has five distinct heads). Screen src/shell/tools/RecurringList.tsx. Themes: prep, secondary, college, bride, housewife. Awaiting owner visual review."
+  },
+  "349": {
+    "complete": true,
+    "date": "2026-12-03",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools349-169.cjs: 46 browser checks across the two tools (desktop 1280/mobile 390; engine-derived expectations including the scalar input (budget / timer minutes); bad-input checks; choice-change check for 349). Screen src/shell/tools/RecurringList.tsx. Themes: housewife (single audience, default copy). Awaiting owner visual review."
+  },
+  "169": {
+    "complete": true,
+    "date": "2026-12-03",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools349-169.cjs: 46 browser checks across the two tools (desktop 1280/mobile 390; engine-derived expectations including the scalar input (budget / timer minutes); bad-input checks; choice-change check for 349). Screen src/shell/tools/RecurringList.tsx. Themes: housewife (single audience, default copy). Awaiting owner visual review."
   }
 }
