@@ -4244,5 +4244,59 @@
       "limitsStatedOnScreen": true
     },
     "evidence": "verification/tools554-412.cjs: 110 browser checks across the two tools (desktop 1280/mobile 390; engine-derived expectations including the scalar input (daily target / priority); bad-input checks; choice-change check for 412; per-audience heads: 554 has five distinct heads). Screen src/shell/tools/RecurringList.tsx. Themes: housewife. Awaiting owner visual review."
+  },
+  "847": {
+    "complete": true,
+    "date": "2026-12-03",
+    "themes": [
+      "secondary",
+      "college",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools847-842-853.cjs: 156 browser checks across the three tools (desktop 1280/mobile 390; engine-derived expectations including the scalar input (paid amount / days) and the screen's own 'today' date for 842; bad-input checks; choice-change check for 853; per-audience heads for the three served audiences). Screen src/shell/tools/RecurringList.tsx. Themes: secondary, college, housewife. Awaiting owner visual review."
+  },
+  "842": {
+    "complete": true,
+    "date": "2026-12-03",
+    "themes": [
+      "secondary",
+      "college",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools847-842-853.cjs: 156 browser checks across the three tools (desktop 1280/mobile 390; engine-derived expectations including the scalar input (paid amount / days) and the screen's own 'today' date for 842; bad-input checks; choice-change check for 853; per-audience heads for the three served audiences). Screen src/shell/tools/RecurringList.tsx. Themes: secondary, college, housewife. Awaiting owner visual review."
+  },
+  "853": {
+    "complete": true,
+    "date": "2026-12-03",
+    "themes": [
+      "secondary",
+      "college",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools847-842-853.cjs: 156 browser checks across the three tools (desktop 1280/mobile 390; engine-derived expectations including the scalar input (paid amount / days) and the screen's own 'today' date for 842; bad-input checks; choice-change check for 853; per-audience heads for the three served audiences). Screen src/shell/tools/RecurringList.tsx. Themes: secondary, college, housewife. Awaiting owner visual review."
   }
 }
