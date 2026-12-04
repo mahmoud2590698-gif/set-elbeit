@@ -4298,5 +4298,43 @@
       "limitsStatedOnScreen": true
     },
     "evidence": "verification/tools847-842-853.cjs: 156 browser checks across the three tools (desktop 1280/mobile 390; engine-derived expectations including the scalar input (paid amount / days) and the screen's own 'today' date for 842; bad-input checks; choice-change check for 853; per-audience heads for the three served audiences). Screen src/shell/tools/RecurringList.tsx. Themes: secondary, college, housewife. Awaiting owner visual review."
+  },
+  "827": {
+    "complete": true,
+    "date": "2026-12-03",
+    "themes": [
+      "prep",
+      "secondary",
+      "college",
+      "bride",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools827-857.cjs: 156 browser checks across the two tools (desktop 1280/mobile 390; engine-derived expectations including the scalar input (days / session minutes); bad-input and choice-change checks; per-audience heads for every served audience). Screen src/shell/tools/RecurringList.tsx. Themes: prep, secondary, college, bride, housewife. Awaiting owner visual review."
+  },
+  "857": {
+    "complete": true,
+    "date": "2026-12-03",
+    "themes": [
+      "secondary",
+      "college",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools827-857.cjs: 156 browser checks across the two tools (desktop 1280/mobile 390; engine-derived expectations including the scalar input (days / session minutes); bad-input and choice-change checks; per-audience heads for every served audience). Screen src/shell/tools/RecurringList.tsx. Themes: secondary, college, housewife. Awaiting owner visual review."
   }
 }

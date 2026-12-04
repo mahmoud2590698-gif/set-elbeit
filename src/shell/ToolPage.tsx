@@ -294,6 +294,8 @@ const MAIN_SPECIALS: Record<number, React.ComponentType<{ values: any; onChange:
   847: (p) => <RecurringList id={847} {...p} />,
   842: (p) => <RecurringList id={842} {...p} />,
   853: (p) => <RecurringList id={853} {...p} />,
+  827: (p) => <RecurringList id={827} {...p} />,
+  857: (p) => <RecurringList id={857} {...p} />,
   412: (p) => <RecurringList id={412} {...p} />,
   714: (p) => <DatedSteps id={714} {...p} />,
   533: (p) => <DatedSteps id={533} {...p} />,
