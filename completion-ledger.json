@@ -4176,5 +4176,37 @@
       "limitsStatedOnScreen": true
     },
     "evidence": "verification/tools349-169.cjs: 46 browser checks across the two tools (desktop 1280/mobile 390; engine-derived expectations including the scalar input (budget / timer minutes); bad-input checks; choice-change check for 349). Screen src/shell/tools/RecurringList.tsx. Themes: housewife (single audience, default copy). Awaiting owner visual review."
+  },
+  "266": {
+    "complete": true,
+    "date": "2026-12-03",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools266-244.cjs: 40 browser checks across the two tools (desktop 1280/mobile 390; engine-derived expectations including the scalar input (board title / gap threshold); bad-input check for 244). Screen src/shell/tools/RecurringList.tsx. Themes: housewife (single audience, default copy). Awaiting owner visual review."
+  },
+  "244": {
+    "complete": true,
+    "date": "2026-12-03",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools266-244.cjs: 40 browser checks across the two tools (desktop 1280/mobile 390; engine-derived expectations including the scalar input (board title / gap threshold); bad-input check for 244). Screen src/shell/tools/RecurringList.tsx. Themes: housewife (single audience, default copy). Awaiting owner visual review."
   }
 }
