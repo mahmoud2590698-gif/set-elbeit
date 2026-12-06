@@ -3049,6 +3049,22 @@
     },
     "evidence": "verification/tools225-312-362-371-372.cjs ALL PASS"
   },
+  "226": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools411-689-226-725-716.cjs ALL PASS"
+  },
   "227": {
     "complete": true,
     "date": "2026-12-06",
@@ -5288,6 +5304,22 @@
       "limitsStatedOnScreen": true
     },
     "evidence": "verification/tools406-410-426-428-429.cjs ALL PASS"
+  },
+  "411": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools411-689-226-725-716.cjs ALL PASS"
   },
   "412": {
     "complete": true,
@@ -8106,6 +8138,22 @@
     },
     "evidence": "verification/tools833-845-826-688-707.cjs: browser checks on desktop 1280 and mobile 390 for every audience theme; output lines compared exactly to engine lines for the entered values; limits line on screen; bad input rejected and cleared; no overflow; distinct per-audience heads. Screen src/shell/tools/ScalarForm.tsx. Awaiting owner visual review. Themes: housewife. Mobile food-photo shot plan from a fixed angle bank; no camera or upload."
   },
+  "689": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools411-689-226-725-716.cjs ALL PASS"
+  },
   "690": {
     "complete": true,
     "date": "2026-12-06",
@@ -8522,6 +8570,26 @@
     },
     "evidence": "verification/tools715-634-309-701-327.cjs: browser checks on desktop 1440 and mobile 390; output lines compared exactly to engine lines for the entered values; limits stated on screen; bad input rejected and cleared where an invalid-scalar path exists; add/delete row round-trip; no overflow; distinct head per served theme. Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: prep, secondary, college, bride, housewife."
   },
+  "716": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "prep",
+      "secondary",
+      "college",
+      "bride",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools411-689-226-725-716.cjs ALL PASS"
+  },
   "718": {
     "complete": true,
     "date": "2026-12-06",
@@ -8609,6 +8677,22 @@
       "limitsStatedOnScreen": true
     },
     "evidence": "verification/tools724-860-872-302-347.cjs: browser checks on desktop 1440 and mobile 390; output lines compared exactly to engine lines for the entered values; limits stated on screen; add/delete row round-trip; no overflow; distinct head per served theme. Screen src/shell/tools/RecurringList.tsx (single-table, 302/347 with scalar fields). Awaiting owner visual review. Themes: housewife. جدول التسليم"
+  },
+  "725": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools411-689-226-725-716.cjs ALL PASS"
   },
   "726": {
     "complete": true,
