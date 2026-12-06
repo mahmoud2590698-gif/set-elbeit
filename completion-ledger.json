@@ -9744,6 +9744,24 @@
     },
     "evidence": "verification/tools875-855-858-861-863.cjs: browser checks on desktop 1440 and mobile 390; output lines compared exactly to engine lines for the entered values; limits stated on screen; bad input rejected and cleared where an invalid-scalar path exists; add/delete row round-trip; no overflow; distinct head per served theme. Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: college/housewife."
   },
+  "859": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "secondary",
+      "college",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools859-874-881-887-889.cjs ALL PASS"
+  },
   "860": {
     "complete": true,
     "date": "2026-12-06",
@@ -10000,6 +10018,26 @@
     },
     "evidence": "verification/tools963-865-866-868-873.cjs: browser checks on desktop 1440 and mobile 390; output lines compared exactly to engine lines for the entered values; limits stated on screen; bad input rejected and cleared; add/delete row round-trip; no overflow; distinct head per served theme. Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: prep/secondary/college/bride/housewife."
   },
+  "874": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "prep",
+      "secondary",
+      "college",
+      "bride",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools859-874-881-887-889.cjs ALL PASS"
+  },
   "875": {
     "complete": true,
     "date": "2026-12-06",
@@ -10118,6 +10156,24 @@
     },
     "evidence": "verification/tools432-880-852-316.cjs: browser checks on desktop 1280 and mobile 390 for every audience theme; output lines compared exactly to engine lines for the entered values; limits line on screen; bad input rejected and cleared; no overflow. Screen src/shell/tools/ScalarForm.tsx. Awaiting owner visual review. Themes: prep/secondary/college/bride/housewife. Manual claim-review card; the tool opens no link and endorses no news; output reflects her input only."
   },
+  "881": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "secondary",
+      "college",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools859-874-881-887-889.cjs ALL PASS"
+  },
   "882": {
     "complete": true,
     "date": "2026-12-06",
@@ -10206,6 +10262,24 @@
     },
     "evidence": "verification/tools978-378-886-888-893.cjs: 206 browser checks across the five tools (desktop 1280/mobile 390, engine-derived expectations, choice-select and bad-input checks); screen src/shell/tools/RecurringList.tsx. Themes: secondary, college, housewife (distinct heads per audience). Awaiting owner visual review."
   },
+  "887": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "secondary",
+      "college",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools859-874-881-887-889.cjs ALL PASS"
+  },
   "888": {
     "complete": true,
     "date": "2026-12-03",
@@ -10223,6 +10297,24 @@
       "limitsStatedOnScreen": true
     },
     "evidence": "verification/tools978-378-886-888-893.cjs: 206 browser checks across the five tools (desktop 1280/mobile 390, engine-derived expectations, choice-select and bad-input checks); screen src/shell/tools/RecurringList.tsx. Themes: secondary, college, housewife (distinct heads per audience). Awaiting owner visual review."
+  },
+  "889": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "secondary",
+      "college",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools859-874-881-887-889.cjs ALL PASS"
   },
   "890": {
     "complete": true,
