@@ -11352,6 +11352,22 @@
     },
     "evidence": "verification/tools973-936-637.cjs: 86 browser checks across the three tools (desktop 1280/mobile 390; engine-derived expectations incl. match pairing, severity averages and free-money formatting; choice-change recompute; bad-input rejection on numeric fields; per-audience heads). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Single audience (housewife)."
   },
+  "974": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools974-983-984-995-999.cjs ALL PASS"
+  },
   "975": {
     "complete": true,
     "date": "2026-12-06",
@@ -11483,6 +11499,42 @@
       "limitsStatedOnScreen": true
     },
     "evidence": "verification/tools942-982-992-867-687-735.cjs: 270 browser checks across the six tools (desktop 1280/mobile 390, engine-derived expectations, choice-select and bad-input checks); screen src/shell/tools/RecurringList.tsx. Themes: college, bride, housewife (distinct heads per audience). Awaiting owner visual review."
+  },
+  "983": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "college",
+      "bride",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools974-983-984-995-999.cjs ALL PASS"
+  },
+  "984": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "college",
+      "bride",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools974-983-984-995-999.cjs ALL PASS"
   },
   "985": {
     "complete": true,
@@ -11664,6 +11716,24 @@
     },
     "evidence": "verification/tools495-158-159-994.cjs: 185 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations incl. paid-versus-estimate remainders, daily savings against baseline, weeks to goal, per-person totals; bad-input rejection; scalar field; per-audience heads). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: college, bride, housewife."
   },
+  "995": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "college",
+      "bride",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools974-983-984-995-999.cjs ALL PASS"
+  },
   "996": {
     "complete": true,
     "date": "2026-12-06",
@@ -11717,6 +11787,24 @@
       "limitsStatedOnScreen": true
     },
     "evidence": "verification/tools423-609-686-739-897-998.cjs: browser checks on desktop 1440 and mobile 390; output lines compared exactly to engine lines for the entered values; limits stated on screen; add/delete row round-trip; no overflow; distinct head per served theme. Screen src/shell/tools/RecurringList.tsx (two-table f/f2). Awaiting owner visual review. Themes: college, bride, housewife. Tables: الأسر + التكاليف"
+  },
+  "999": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "college",
+      "bride",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools974-983-984-995-999.cjs ALL PASS"
   },
   "1001": {
     "complete": true,
