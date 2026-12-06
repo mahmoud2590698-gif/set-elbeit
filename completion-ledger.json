@@ -3273,6 +3273,22 @@
     },
     "evidence": "verification/tools589-474-479-239-222-176-731-161.cjs: 172 browser checks across the eight tools (desktop 1280/mobile 390, engine-derived expectations, bad input rejected); screen src/shell/tools/RecurringList.tsx. Themes: housewife only (single audience, default copy, no switcher). Awaiting owner visual review."
   },
+  "240": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools329-703-602-593-240.cjs ALL PASS"
+  },
   "241": {
     "complete": true,
     "date": "2026-12-06",
@@ -4216,6 +4232,22 @@
       "limitsStatedOnScreen": true
     },
     "evidence": "verification/tools308-321-323-324-328.cjs: browser checks on desktop 1440 and mobile 390; output lines compared exactly to engine lines for the entered values; limits stated on screen; add/delete row round-trip; no overflow; distinct head per served theme. Screen src/shell/tools/RecurringList.tsx (two-table + scalars). Awaiting owner visual review. Themes: housewife. البالغون + المهام + النافذة"
+  },
+  "329": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools329-703-602-593-240.cjs ALL PASS"
   },
   "330": {
     "complete": true,
@@ -7188,6 +7220,22 @@
     },
     "evidence": "verification/tools586-592-465-596-581-480.cjs: 134 browser checks across the six tools (desktop 1280/mobile 390, engine-derived expectations, choice-select interaction); screen src/shell/tools/RecurringList.tsx. Themes: housewife only (single audience, default copy, no switcher). Awaiting owner visual review."
   },
+  "593": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools329-703-602-593-240.cjs ALL PASS"
+  },
   "594": {
     "complete": true,
     "date": "2026-12-06",
@@ -7300,6 +7348,23 @@
       "limitsStatedOnScreen": true
     },
     "evidence": "verification/tools71-55-53-318-601.cjs: browser checks on desktop 1440 and mobile 390; output lines compared exactly to engine lines for the entered values; limits stated on screen; bad input rejected and cleared where an invalid-scalar path exists; add/delete row round-trip; no overflow; distinct head per served theme. Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: bride, housewife."
+  },
+  "602": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "bride",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools329-703-602-593-240.cjs ALL PASS"
   },
   "603": {
     "complete": true,
@@ -8546,6 +8611,26 @@
       "limitsStatedOnScreen": true
     },
     "evidence": "verification/tools989-702-427-843.cjs: 214 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations: 989 trip quantities from her own per-person daily amounts; 702 local session gallery text with per-piece price and availability state, photos explicitly off; 427 one-day appliance schedule under her planning watt cap by exact replication of the first-valid-search solver; 843 child English play rotation across the week with word exposure counts. Choice change; bad input rejected and cleared; add/delete row; scalar fields. Screen src/shell/tools/RecurringList.tsx (constant-field support added for 702). Awaiting owner visual review. Themes: prep, secondary, college, bride, housewife."
+  },
+  "703": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "prep",
+      "secondary",
+      "college",
+      "bride",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools329-703-602-593-240.cjs ALL PASS"
   },
   "704": {
     "complete": true,
