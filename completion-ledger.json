@@ -2984,6 +2984,22 @@
     },
     "evidence": "verification/scalar87-118-224-142-149.cjs: 141 browser checks across the five tools (desktop 1280/mobile 390, every served theme; engine-derived expectations: 87 bundle-offer versus percent discount by exact arithmetic, no combining offers; 118 online-versus-store total comparison, time and effort explicitly unpriced, no live prices; 224 three-jar allowance split in cash units by largest remainder, exact total preserved; 142 52-week challenge goal, saved and full weekly schedule; 149 three-month emergency fund target and stages, arithmetic only, no financial advice. Bad input rejected and cleared for each; per-audience heads distinct. Screen src/shell/tools/ScalarForm.tsx. Awaiting owner visual review. Themes: 87/118 bride+housewife; 224 housewife; 142/149 college+bride+housewife."
   },
+  "225": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools225-312-362-371-372.cjs ALL PASS"
+  },
   "227": {
     "complete": true,
     "date": "2026-12-06",
@@ -3832,6 +3848,22 @@
     },
     "evidence": "verification/tools715-634-309-701-327.cjs: browser checks on desktop 1440 and mobile 390; output lines compared exactly to engine lines for the entered values; limits stated on screen; bad input rejected and cleared where an invalid-scalar path exists; add/delete row round-trip; no overflow; distinct head per served theme. Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife."
   },
+  "312": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools225-312-362-371-372.cjs ALL PASS"
+  },
   "313": {
     "complete": true,
     "date": "2026-12-03",
@@ -4552,6 +4584,22 @@
     },
     "evidence": "verification/tools415-416-448-361-364.cjs: browser checks on desktop 1280 and mobile 390; output lines compared exactly to engine lines for the entered values; limits line on screen; bad input rejected and cleared; no overflow. Screen src/shell/tools/ScalarForm.tsx. Awaiting owner visual review. Themes: housewife. Fixed stain reference by manual choice; no image recognition; test a hidden spot first."
   },
+  "362": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools225-312-362-371-372.cjs ALL PASS"
+  },
   "363": {
     "complete": true,
     "date": "2026-12-06",
@@ -4647,6 +4695,38 @@
       "limitsStatedOnScreen": true
     },
     "evidence": "verification/tools396-112-370-365-16-256-273.cjs: 172 browser checks across the seven tools (run as two groups, 84 + 88; desktop 1280/mobile 390, engine-derived expectations, choice-select and bad-input checks); screen src/shell/tools/RecurringList.tsx ('items' field mode). Themes: housewife (single audience, default copy, no switcher). Awaiting owner visual review."
+  },
+  "371": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools225-312-362-371-372.cjs ALL PASS"
+  },
+  "372": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools225-312-362-371-372.cjs ALL PASS"
   },
   "373": {
     "complete": true,
