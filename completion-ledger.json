@@ -7831,6 +7831,22 @@
     },
     "evidence": "verification/tools496-675-585-898-921-694.cjs (browser checks per tool, every served theme, desktop/mobile); src/shell/tools/RecurringList.tsx; engine tests in test-engine.mjs. Awaiting owner visual review."
   },
+  "497": {
+    "complete": true,
+    "date": "2026-12-07",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/s14.cjs ALL PASS"
+  },
   "498": {
     "complete": true,
     "date": "2026-12-06",
@@ -7846,6 +7862,22 @@
       "limitsStatedOnScreen": true
     },
     "evidence": "verification/tools521-498-481.cjs: 91 browser checks across the three tools (desktop 1280/mobile 390; engine-derived expectations incl. best-fit meal plan, month window filtering, hidden unreviewed cards; choice-change recompute; bad-input rejection; scalar field). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife."
+  },
+  "499": {
+    "complete": true,
+    "date": "2026-12-07",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/s14.cjs ALL PASS"
   },
   "501": {
     "complete": true,
@@ -7898,6 +7930,23 @@
     },
     "evidence": "verification/tools1015-1019-503-939.cjs: 108 browser checks (desktop 1280/mobile 390, engine-derived expectations, choice-select interaction); screen src/shell/tools/RecurringList.tsx. Themes: bride, housewife. Awaiting owner visual review."
   },
+  "505": {
+    "complete": true,
+    "date": "2026-12-07",
+    "themes": [
+      "bride",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/s14.cjs ALL PASS"
+  },
   "506": {
     "complete": true,
     "date": "2026-12-06",
@@ -7915,6 +7964,23 @@
     },
     "evidence": "verification/tools523-506-807.cjs: 162 browser checks across the three tools (desktop 1280/mobile 390; engine-derived expectations incl. savings sort, severity averages, verse/error rates; bad-input rejection; per-audience heads). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: bride, housewife."
   },
+  "507": {
+    "complete": true,
+    "date": "2026-12-07",
+    "themes": [
+      "bride",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/s14.cjs ALL PASS"
+  },
   "508": {
     "complete": true,
     "date": "2026-12-07",
@@ -7931,6 +7997,23 @@
       "limitsStatedOnScreen": true
     },
     "evidence": "verification/s3.cjs ALL PASS"
+  },
+  "509": {
+    "complete": true,
+    "date": "2026-12-07",
+    "themes": [
+      "bride",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/s14.cjs ALL PASS"
   },
   "510": {
     "complete": true,
@@ -7966,6 +8049,23 @@
     },
     "evidence": "verification/s3.cjs ALL PASS"
   },
+  "513": {
+    "complete": true,
+    "date": "2026-12-07",
+    "themes": [
+      "bride",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/s14.cjs ALL PASS"
+  },
   "514": {
     "complete": true,
     "date": "2026-12-07",
@@ -7982,6 +8082,23 @@
       "limitsStatedOnScreen": true
     },
     "evidence": "verification/s3.cjs ALL PASS"
+  },
+  "515": {
+    "complete": true,
+    "date": "2026-12-07",
+    "themes": [
+      "bride",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/s14.cjs ALL PASS"
   },
   "516": {
     "complete": true,
@@ -8000,6 +8117,23 @@
     },
     "evidence": "verification/s3.cjs ALL PASS"
   },
+  "517": {
+    "complete": true,
+    "date": "2026-12-07",
+    "themes": [
+      "bride",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/s14.cjs ALL PASS"
+  },
   "518": {
     "complete": true,
     "date": "2026-12-02",
@@ -8016,6 +8150,23 @@
       "limitsStatedOnScreen": true
     },
     "evidence": "verification/tools821-545-580-551-531-518-530.cjs: 438 browser checks across the seven tools (desktop 1280/mobile 390, every served theme, engine-derived expectations); screen src/shell/tools/RecurringList.tsx. Themes: bride, housewife. Awaiting owner visual review."
+  },
+  "519": {
+    "complete": true,
+    "date": "2026-12-07",
+    "themes": [
+      "bride",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/s14.cjs ALL PASS"
   },
   "520": {
     "complete": true,
@@ -8102,6 +8253,23 @@
     },
     "evidence": "verification/s3.cjs ALL PASS"
   },
+  "525": {
+    "complete": true,
+    "date": "2026-12-07",
+    "themes": [
+      "bride",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/s14.cjs ALL PASS"
+  },
   "526": {
     "complete": true,
     "date": "2026-12-02",
@@ -8152,6 +8320,23 @@
       "limitsStatedOnScreen": true
     },
     "evidence": "verification/tools539-528-526-678-457-595-610-635.cjs: 274 browser checks across the eight tools (desktop 1280/mobile 390, every served theme, engine-derived expectations, choice-select interaction); screen src/shell/tools/RecurringList.tsx. Themes: bride, housewife. Awaiting owner visual review."
+  },
+  "529": {
+    "complete": true,
+    "date": "2026-12-07",
+    "themes": [
+      "bride",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/s14.cjs ALL PASS"
   },
   "530": {
     "complete": true,
