@@ -7258,5 +7258,105 @@
    "limitsStatedOnScreen": true
   },
   "evidence": "verification/tools841-137-547-287.cjs: browser checks on desktop 1280 and mobile 390 for every audience theme; output lines compared exactly to engine lines for the entered values; limits line on screen; bad input rejected and cleared; no overflow; per-audience heads. Screen src/shell/tools/ScalarForm.tsx. Awaiting owner visual review. Themes: housewife. Arabic content alternatives from a small fixed catalogue, no internet search."
+ },
+ "943": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "prep",
+   "secondary",
+   "college",
+   "bride",
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools943-947-957-876-877.cjs: browser checks on desktop 1280 and mobile 390 for all five audience themes; output lines compared exactly to engine lines for the entered values; limits line on screen; bad input rejected and cleared; no overflow; five distinct per-audience heads. Screen src/shell/tools/ScalarForm.tsx. Awaiting owner visual review. Themes: prep/secondary/college/bride/housewife. Ready questions to ask a doctor or pharmacist about a heard mixture; no safety verdict, no encouragement."
+ },
+ "947": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "prep",
+   "secondary",
+   "college",
+   "bride",
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools943-947-957-876-877.cjs: browser checks on desktop 1280 and mobile 390 for all five audience themes; output lines compared exactly to engine lines for the entered values; limits line on screen; bad input rejected and cleared; no overflow; five distinct per-audience heads. Screen src/shell/tools/ScalarForm.tsx. Awaiting owner visual review. Themes: prep/secondary/college/bride/housewife. Hairstyle and wrap ideas from a fixed in-app bank; no internet search."
+ },
+ "957": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "prep",
+   "secondary",
+   "college",
+   "bride",
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools943-947-957-876-877.cjs: browser checks on desktop 1280 and mobile 390 for all five audience themes; output lines compared exactly to engine lines for the entered values; limits line on screen; bad input rejected and cleared; no overflow; five distinct per-audience heads. Screen src/shell/tools/ScalarForm.tsx. Awaiting owner visual review. Themes: prep/secondary/college/bride/housewife. Trend risk check from her own answers against general criteria; not a real product inspection."
+ },
+ "876": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "prep",
+   "secondary",
+   "college",
+   "bride",
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools943-947-957-876-877.cjs: browser checks on desktop 1280 and mobile 390 for all five audience themes; output lines compared exactly to engine lines for the entered values; limits line on screen; bad input rejected and cleared; no overflow; five distinct per-audience heads. Screen src/shell/tools/ScalarForm.tsx. Awaiting owner visual review. Themes: prep/secondary/college/bride/housewife. Gentle phrasings for sharing her own correction text; no sending from the tool."
+ },
+ "877": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "prep",
+   "secondary",
+   "college",
+   "bride",
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools943-947-957-876-877.cjs: browser checks on desktop 1280 and mobile 390 for all five audience themes; output lines compared exactly to engine lines for the entered values; limits line on screen; bad input rejected and cleared; no overflow; five distinct per-audience heads. Screen src/shell/tools/ScalarForm.tsx. Awaiting owner visual review. Themes: prep/secondary/college/bride/housewife. Progress tracker for a fixed internet-basics curriculum; practical teaching by a trainer on her own device."
  }
 }
