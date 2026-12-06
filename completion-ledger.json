@@ -5112,6 +5112,22 @@
     },
     "evidence": "verification/tools207-404-754.cjs: 98 browser checks across the three tools (desktop 1280/mobile 390; engine-derived expectations against the screen's own 'today' date field; bad-input checks; per-audience heads for 207). Screen src/shell/tools/RecurringList.tsx. Themes: housewife. Awaiting owner visual review."
   },
+  "406": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools406-410-426-428-429.cjs ALL PASS"
+  },
   "407": {
     "complete": true,
     "date": "2026-12-06",
@@ -5143,6 +5159,22 @@
       "limitsStatedOnScreen": true
     },
     "evidence": "verification/tools192-964-905-461-764-409-482.cjs (browser checks per tool, every served theme, desktop/mobile); src/shell/tools/RecurringList.tsx; engine tests in test-engine.mjs. Awaiting owner visual review."
+  },
+  "410": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools406-410-426-428-429.cjs ALL PASS"
   },
   "412": {
     "complete": true,
@@ -5352,6 +5384,22 @@
     },
     "evidence": "verification/tools425-241-630-94.cjs: 125 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations: appliance energy share at her own tariff, lesson cost per child monthly and yearly, wedding budget with confirmed/estimated/unknown kept apart, her own price log with cheapest and trend; choice change; bad numeric input rejected; scalar fields). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife."
   },
+  "426": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools406-410-426-428-429.cjs ALL PASS"
+  },
   "427": {
     "complete": true,
     "date": "2026-12-06",
@@ -5367,6 +5415,38 @@
       "limitsStatedOnScreen": true
     },
     "evidence": "verification/tools989-702-427-843.cjs: 214 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations: 989 trip quantities from her own per-person daily amounts; 702 local session gallery text with per-piece price and availability state, photos explicitly off; 427 one-day appliance schedule under her planning watt cap by exact replication of the first-valid-search solver; 843 child English play rotation across the week with word exposure counts. Choice change; bad input rejected and cleared; add/delete row; scalar fields. Screen src/shell/tools/RecurringList.tsx (constant-field support added for 702). Awaiting owner visual review. Themes: housewife."
+  },
+  "428": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools406-410-426-428-429.cjs ALL PASS"
+  },
+  "429": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools406-410-426-428-429.cjs ALL PASS"
   },
   "430": {
     "complete": true,
