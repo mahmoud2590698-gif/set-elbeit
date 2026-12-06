@@ -6141,5 +6141,72 @@
    "limitsStatedOnScreen": true
   },
   "evidence": "verification/tools748-749-755.cjs: 69 browser checks across the three tools (desktop 1280/mobile 390; engine-derived expectations: break-even batches for a home-business product mix against her capacity, fixed/variable cost split at a reference and an alternative output with unclassified items kept out, bulk-versus-retail offer comparison inside her storage limit; choice change; bad input rejected; scalar fields). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife."
+ },
+ "882": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "secondary",
+   "college",
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools882-99-756-741.cjs: 143 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations: 882 commute alternatives scored against her own money and time limits with dominance notes; 99 essentials-first budget plan picking optional items by points inside what remains; 756 gift log separating delivered, planned and cancelled with cash, valued time and extended cost against her chosen limit; 741 order contribution after discounts, shipping subsidy, gifts and valued extra time, naming the largest deduction. Choice change; bad input rejected and cleared; add/delete row; scalar fields. Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: secondary, college, housewife."
+ },
+ "99": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "bride",
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools882-99-756-741.cjs: 143 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations: 882 commute alternatives scored against her own money and time limits with dominance notes; 99 essentials-first budget plan picking optional items by points inside what remains; 756 gift log separating delivered, planned and cancelled with cash, valued time and extended cost against her chosen limit; 741 order contribution after discounts, shipping subsidy, gifts and valued extra time, naming the largest deduction. Choice change; bad input rejected and cleared; add/delete row; scalar fields. Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: bride, housewife."
+ },
+ "756": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools882-99-756-741.cjs: 143 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations: 882 commute alternatives scored against her own money and time limits with dominance notes; 99 essentials-first budget plan picking optional items by points inside what remains; 756 gift log separating delivered, planned and cancelled with cash, valued time and extended cost against her chosen limit; 741 order contribution after discounts, shipping subsidy, gifts and valued extra time, naming the largest deduction. Choice change; bad input rejected and cleared; add/delete row; scalar fields. Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife."
+ },
+ "741": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools882-99-756-741.cjs: 143 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations: 882 commute alternatives scored against her own money and time limits with dominance notes; 99 essentials-first budget plan picking optional items by points inside what remains; 756 gift log separating delivered, planned and cancelled with cash, valued time and extended cost against her chosen limit; 741 order contribution after discounts, shipping subsidy, gifts and valued extra time, naming the largest deduction. Choice change; bad input rejected and cleared; add/delete row; scalar fields. Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife."
  }
 }
