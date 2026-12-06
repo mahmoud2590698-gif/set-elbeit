@@ -7186,5 +7186,77 @@
    "limitsStatedOnScreen": true
   },
   "evidence": "verification/tools697.cjs: 27 browser checks (desktop 1280/mobile 390; engine-derived expectations: shared-order settlement sheet - costs refunded first, surplus split by her own percentages with largest-remainder, per-partner receive/return amounts, pool balance; receipts must equal revenue and percents must sum to 100 with both errors surfacing on screen; no partnership contract, transfer or legal entitlement. Bad amount rejected and cleared; add/delete on the costs table; deleting a participant or a receipt surfaces the engine error. Multi-table support (f2/f3) added to RecurringList. Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife."
+ },
+ "841": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "secondary",
+   "college",
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools841-137-547-287.cjs: browser checks on desktop 1280 and mobile 390 for every audience theme; output lines compared exactly to engine lines for the entered values; limits line on screen; bad input rejected and cleared; no overflow; per-audience heads. Screen src/shell/tools/ScalarForm.tsx. Awaiting owner visual review. Themes: secondary/college/housewife. Preschool activity plan from a fixed home-play bank."
+ },
+ "137": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "college",
+   "bride",
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools841-137-547-287.cjs: browser checks on desktop 1280 and mobile 390 for every audience theme; output lines compared exactly to engine lines for the entered values; limits line on screen; bad input rejected and cleared; no overflow; per-audience heads. Screen src/shell/tools/ScalarForm.tsx. Awaiting owner visual review. Themes: college/bride/housewife. No-spend week challenge cash comparison from her numbers."
+ },
+ "547": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "prep",
+   "secondary",
+   "college",
+   "bride",
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools841-137-547-287.cjs: browser checks on desktop 1280 and mobile 390 for every audience theme; output lines compared exactly to engine lines for the entered values; limits line on screen; bad input rejected and cleared; no overflow; per-audience heads. Screen src/shell/tools/ScalarForm.tsx. Awaiting owner visual review. Themes: prep/secondary/college/bride/housewife. General slow stretching routine with stop-and-see-a-doctor limits from the engine."
+ },
+ "287": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools841-137-547-287.cjs: browser checks on desktop 1280 and mobile 390 for every audience theme; output lines compared exactly to engine lines for the entered values; limits line on screen; bad input rejected and cleared; no overflow; per-audience heads. Screen src/shell/tools/ScalarForm.tsx. Awaiting owner visual review. Themes: housewife. Arabic content alternatives from a small fixed catalogue, no internet search."
  }
 }
