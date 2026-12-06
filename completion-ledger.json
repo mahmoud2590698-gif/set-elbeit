@@ -5865,5 +5865,69 @@
    "limitsStatedOnScreen": true
   },
   "evidence": "verification/tools425-241-630-94.cjs: 125 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations: appliance energy share at her own tariff, lesson cost per child monthly and yearly, wedding budget with confirmed/estimated/unknown kept apart, her own price log with cheapest and trend; choice change; bad numeric input rejected; scalar fields). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: bride/housewife."
+ },
+ "153": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "college",
+   "bride",
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools153-30-171-1013.cjs: 121 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations: yearly decision savings report from her own comparisons, marinate-and-cook start times against the clock, same-birth-month circle from pseudonyms she enters, household task effort per person; bad input rejected; scalar fields). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: college/bride/housewife."
+ },
+ "30": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools153-30-171-1013.cjs: 121 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations: yearly decision savings report from her own comparisons, marinate-and-cook start times against the clock, same-birth-month circle from pseudonyms she enters, household task effort per person; bad input rejected; scalar fields). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife."
+ },
+ "171": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools153-30-171-1013.cjs: 121 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations: yearly decision savings report from her own comparisons, marinate-and-cook start times against the clock, same-birth-month circle from pseudonyms she enters, household task effort per person; bad input rejected; scalar fields). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife."
+ },
+ "1013": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools153-30-171-1013.cjs: 121 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations: yearly decision savings report from her own comparisons, marinate-and-cook start times against the clock, same-birth-month circle from pseudonyms she enters, household task effort per person; bad input rejected; scalar fields). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: none (default)."
  }
 }
