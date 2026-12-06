@@ -4566,5 +4566,54 @@
    "limitsStatedOnScreen": true
   },
   "evidence": "verification/tools535-576-540-785.cjs: 262 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations incl. flags/totals, draft ordering, pair validation and streak math; choice-change recompute; bad-input rejection; per-audience heads). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: prep, secondary, college, bride, housewife. Neutral record-only form (no rulings), as approved by the owner on 2026-11-27."
+ },
+ "521": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "bride",
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools521-498-481.cjs: 91 browser checks across the three tools (desktop 1280/mobile 390; engine-derived expectations incl. best-fit meal plan, month window filtering, hidden unreviewed cards; choice-change recompute; bad-input rejection; scalar field). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: bride, housewife."
+ },
+ "498": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools521-498-481.cjs: 91 browser checks across the three tools (desktop 1280/mobile 390; engine-derived expectations incl. best-fit meal plan, month window filtering, hidden unreviewed cards; choice-change recompute; bad-input rejection; scalar field). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife."
+ },
+ "481": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools521-498-481.cjs: 91 browser checks across the three tools (desktop 1280/mobile 390; engine-derived expectations incl. best-fit meal plan, month window filtering, hidden unreviewed cards; choice-change recompute; bad-input rejection; scalar field). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife."
  }
 }
