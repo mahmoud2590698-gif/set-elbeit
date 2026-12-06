@@ -10352,6 +10352,22 @@
     },
     "evidence": "verification/tools629-878-891.cjs: 157 browser checks across the three tools (desktop 1280/mobile 390; engine-derived expectations: user-collected bride tips filtered and ordered by stage, user-listed children's books split by age and review, trip fare estimate from her own fare log; choice change; bad numeric input rejected; scalar fields). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: secondary/college/housewife."
   },
+  "892": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools892-894-895-900-941.cjs ALL PASS"
+  },
   "893": {
     "complete": true,
     "date": "2026-12-03",
@@ -10369,6 +10385,42 @@
       "limitsStatedOnScreen": true
     },
     "evidence": "verification/tools978-378-886-888-893.cjs: 206 browser checks across the five tools (desktop 1280/mobile 390, engine-derived expectations, choice-select and bad-input checks); screen src/shell/tools/RecurringList.tsx. Themes: secondary, college, housewife (distinct heads per audience). Awaiting owner visual review."
+  },
+  "894": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "secondary",
+      "college",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools892-894-895-900-941.cjs ALL PASS"
+  },
+  "895": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "secondary",
+      "college",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools892-894-895-900-941.cjs ALL PASS"
   },
   "896": {
     "complete": true,
@@ -10441,6 +10493,24 @@
       "limitsStatedOnScreen": true
     },
     "evidence": "verification/tools232-913-993-899-962-972-385-307-452.cjs: 294 browser checks across the nine tools (desktop 1280/mobile 390, every served theme, engine-derived expectations, choice-select interaction); screen src/shell/tools/RecurringList.tsx. Themes: secondary, college, housewife. Awaiting owner visual review."
+  },
+  "900": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "secondary",
+      "college",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools892-894-895-900-941.cjs ALL PASS"
   },
   "903": {
     "complete": true,
@@ -10709,6 +10779,26 @@
       "limitsStatedOnScreen": true
     },
     "evidence": "verification/tools871-435-454-453-182-471-940.cjs: 220 browser checks across the seven tools (desktop 1280/mobile 390, engine-derived expectations, choice-select and bad-input checks); screen src/shell/tools/RecurringList.tsx. Themes: housewife (single audience, default copy, no switcher). Awaiting owner visual review."
+  },
+  "941": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "prep",
+      "secondary",
+      "college",
+      "bride",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools892-894-895-900-941.cjs ALL PASS"
   },
   "942": {
     "complete": true,
