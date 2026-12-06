@@ -7856,5 +7856,86 @@
    "limitsStatedOnScreen": true
   },
   "evidence": "verification/tools248-238-742-953.cjs: browser checks on desktop 1280 and mobile 390 for every audience theme; output lines compared exactly to engine lines for the entered values; limits line on screen; bad input rejected and cleared; no overflow. Screen src/shell/tools/ScalarForm.tsx. Awaiting owner visual review. Themes: prep/secondary/college/bride/housewife. Color-wheel palette from her HEX input; no skin/photo analysis; taste-is-personal caveat."
+ },
+ "648": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools648-656-604-475-285.cjs: browser checks on desktop 1280 and mobile 390 for every audience theme; output lines compared exactly to engine lines for the entered values; limits line on screen; bad input rejected and cleared; no overflow. Screen src/shell/tools/ScalarForm.tsx. Awaiting owner visual review. Themes: housewife. Engine's fixed general guidance for talking to a child about divorce; no coaching of testimony or mediation; child-specialist referral on screen."
+ },
+ "656": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools648-656-604-475-285.cjs: browser checks on desktop 1280 and mobile 390 for every audience theme; output lines compared exactly to engine lines for the entered values; limits line on screen; bad input rejected and cleared; no overflow. Screen src/shell/tools/ScalarForm.tsx. Awaiting owner visual review. Themes: housewife. Engine's fixed neutral reply suggestions to a child's question; no unkeepable promises; specialist referral on screen."
+ },
+ "604": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "bride",
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools648-656-604-475-285.cjs: browser checks on desktop 1280 and mobile 390 for every audience theme; output lines compared exactly to engine lines for the entered values; limits line on screen; bad input rejected and cleared; no overflow. Screen src/shell/tools/ScalarForm.tsx. Awaiting owner visual review. Themes: bride/housewife. Visit etiquette from general custom; host's wishes first; no ruling."
+ },
+ "475": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools648-656-604-475-285.cjs: browser checks on desktop 1280 and mobile 390 for every audience theme; output lines compared exactly to engine lines for the entered values; limits line on screen; bad input rejected and cleared; no overflow. Screen src/shell/tools/ScalarForm.tsx. Awaiting owner visual review. Themes: housewife. Respectful conversation templates with a parent about a habit; refusal respected; no pressure."
+ },
+ "285": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools648-656-604-475-285.cjs: browser checks on desktop 1280 and mobile 390 for every audience theme; output lines compared exactly to engine lines for the entered values; limits line on screen; bad input rejected and cleared; no overflow. Screen src/shell/tools/ScalarForm.tsx. Awaiting owner visual review. Themes: housewife. Pre-download game check from her own answers; the app itself not inspected; her decision."
  }
 }
