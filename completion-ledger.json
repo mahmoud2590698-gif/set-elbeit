@@ -207,6 +207,22 @@
   },
   "evidence": "verification/tools18-11-51-33.cjs: 107 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations incl. linear recipe scaling, prep-day split against a daily limit, scale-factor warnings; choice-change recompute; bad-input rejection; two scalar fields; per-audience heads). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife."
  },
+ "19": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools73-19-23-66-69.cjs: browser checks on desktop 1440 and mobile 390; output lines compared exactly to engine lines for the entered values; limits stated on screen; add/delete row round-trip; no overflow; distinct head per served theme. Screen src/shell/tools/RecurringList.tsx (two-table f/f2). Awaiting owner visual review. Themes: housewife. Tables: البيوت + الأطباق"
+ },
  "20": {
   "complete": true,
   "date": "2026-12-03",
@@ -254,6 +270,22 @@
    "limitsStatedOnScreen": true
   },
   "evidence": "verification/tools3-22-34-229.cjs: 89 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations incl. best-preference meal choice within budget by exhaustive search, substitute quantities, oven-to-appliance conversion, rotating lunch plan against budget; bad-input rejection; two scalar fields). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife."
+ },
+ "23": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools73-19-23-66-69.cjs: browser checks on desktop 1440 and mobile 390; output lines compared exactly to engine lines for the entered values; limits stated on screen; add/delete row round-trip; no overflow; distinct head per served theme. Screen src/shell/tools/RecurringList.tsx (two-table f/f2). Awaiting owner visual review. Themes: housewife. Tables: المتوفر + الوصفات"
  },
  "24": {
   "complete": true,
@@ -866,6 +898,22 @@
   },
   "evidence": "verification/tools56-59-65-227-220.cjs: browser checks on desktop 1440 and mobile 390; output lines compared exactly to engine lines for the entered values; limits stated on screen; add/delete row round-trip; no overflow; distinct head per served theme. Screen src/shell/tools/RecurringList.tsx (two-table f/f2). Awaiting owner visual review. Themes: housewife. Tables: هدف الصيام + سجل الأيام"
  },
+ "66": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools73-19-23-66-69.cjs: browser checks on desktop 1440 and mobile 390; output lines compared exactly to engine lines for the entered values; limits stated on screen; add/delete row round-trip; no overflow; distinct head per served theme. Screen src/shell/tools/RecurringList.tsx (two-table f/f2). Awaiting owner visual review. Themes: housewife. Tables: الأسماء + العزومات"
+ },
  "68": {
   "complete": true,
   "date": "2026-12-03",
@@ -881,6 +929,22 @@
    "limitsStatedOnScreen": true
   },
   "evidence": "verification/tools373-350-42-68-346-639-136-628.cjs: 264 browser checks across the eight tools (run as two halves of four tools, 100 + 164; desktop 1280/mobile 390, engine-derived expectations, choice-select and bad-input checks); screen src/shell/tools/RecurringList.tsx, extended with an 'items' field mode for tools whose engine reads items instead of rows. Themes: housewife (single audience, default copy, no switcher). Awaiting owner visual review."
+ },
+ "69": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools73-19-23-66-69.cjs: browser checks on desktop 1440 and mobile 390; output lines compared exactly to engine lines for the entered values; limits stated on screen; add/delete row round-trip; no overflow; distinct head per served theme. Screen src/shell/tools/RecurringList.tsx (two-table f/f2). Awaiting owner visual review. Themes: housewife. Tables: الفئات + العيديات"
  },
  "70": {
   "complete": true,
@@ -929,6 +993,22 @@
    "limitsStatedOnScreen": true
   },
   "evidence": "verification/tools231-72-219-214-76.cjs: browser checks on desktop 1440 and mobile 390; output lines compared exactly to engine lines for the entered values; limits stated on screen; bad input rejected and cleared; add/delete row round-trip; no overflow; distinct head per served theme. Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife."
+ },
+ "73": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools73-19-23-66-69.cjs: browser checks on desktop 1440 and mobile 390; output lines compared exactly to engine lines for the entered values; limits stated on screen; add/delete row round-trip; no overflow; distinct head per served theme. Screen src/shell/tools/RecurringList.tsx (two-table f/f2). Awaiting owner visual review. Themes: housewife. Tables: البيوت + الأصناف والمدفوع"
  },
  "74": {
   "complete": true,
