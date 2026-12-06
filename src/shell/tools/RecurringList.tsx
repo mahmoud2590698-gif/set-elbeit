@@ -6,7 +6,7 @@ import { run } from '../../tool-engine.mjs';
 const AUD = ['prep', 'secondary', 'college', 'bride', 'housewife'];
 const H = (a: string[]) => Object.fromEntries(AUD.map((k, i) => [k, a[i]]));
 type K = 'text' | 'days' | 'date' | 'optdays' | 'optdate' | 'time' | 'choice';
-const CFG: Record<number, { f?: string; noAsof?: boolean; sc?: { k: string; label: string; kind: 'text' | 'days'; ex: string }; sc2?: { k: string; label: string; kind: 'text' | 'days'; ex: string }; sc3?: { k: string; label: string; kind: 'text' | 'days'; ex: string }; sc4?: { k: string; label: string; kind: 'text' | 'days'; ex: string }; extra?: Record<string, string>; today?: string; f2?: string; cols2?: [string, K, string[]?][]; add2?: string; label2?: string; f3?: string; cols3?: [string, K, string[]?][]; add3?: string; label3?: string; guard?: (rows: string[][], asof: string) => string; cols: [string, K, string[]?][]; heads: Record<string, string>; hint: string; add: string; ex: { asof: string; rows: string[]; rows2?: string[]; rows3?: string[] } }> = {
+const CFG: Record<number, { f?: string; noAsof?: boolean; sc?: { k: string; label: string; kind: 'text' | 'days'; ex: string }; sc2?: { k: string; label: string; kind: 'text' | 'days'; ex: string }; sc3?: { k: string; label: string; kind: 'text' | 'days'; ex: string }; sc4?: { k: string; label: string; kind: 'text' | 'days'; ex: string }; sc5?: { k: string; label: string; kind: 'text' | 'days'; ex: string }; sc6?: { k: string; label: string; kind: 'text' | 'days'; ex: string }; sc7?: { k: string; label: string; kind: 'text' | 'days'; ex: string }; sc8?: { k: string; label: string; kind: 'text' | 'days'; ex: string }; extra?: Record<string, string>; today?: string; f2?: string; cols2?: [string, K, string[]?][]; add2?: string; label2?: string; f3?: string; cols3?: [string, K, string[]?][]; add3?: string; label3?: string; guard?: (rows: string[][], asof: string) => string; cols: [string, K, string[]?][]; heads: Record<string, string>; hint: string; add: string; ex: { asof: string; rows: string[]; rows2?: string[]; rows3?: string[] } }> = {
   414: { today: 'تمت النهارده', cols: [['الإجراء', 'text'], ['كل كام يوم', 'days'], ['آخر مرة', 'date']], add: '+ إجراء جديد', hint: 'اكتبي كل إجراء وفترته وآخر مرة عملتيه، وشوفي موعده الجاي.', heads: H(['مهام أوضتي', 'مهام أوضتي', 'مهام سكني', 'مهام بيتي الجديد', 'جدول مهام البيت']), ex: { asof: '2026-11-25', rows: ['رش الشبابيك | 30 | 2026-10-30', 'فحص الأركان | 14 | 2026-11-20'] } },
   470: { today: 'تمت النهارده', cols: [['الصنف', 'text'], ['كل كام يوم', 'days'], ['آخر مرة', 'date']], add: '+ صنف جديد', hint: 'اكتبي الصنف وكل كام يوم بتجيبيه وآخر مرة، وشوفي اللي حان موعده.', heads: H(['أغراض بتتكرر', 'أغراض بتتكرر', 'أغراض سكني', 'أغراض بيتي الجديد', 'أغراض البيت اللي بتخلص']), ex: { asof: '2026-11-24', rows: ['خبز | 3 | 2026-11-22', 'لبن | 7 | 2026-11-15', 'أرز | 30 | 2026-11-01'] } },
   477: { today: 'تمت النهارده', cols: [['الشخص', 'text'], ['كل كام يوم', 'days'], ['آخر اتصال', 'date']], add: '+ شخص جديد', hint: 'اكتبي مين بتحبي تطمني عليه، كل كام يوم، وآخر اتصال.', heads: H(['ناس بحبهم', 'ناس بحبهم', 'ناس أطمن عليهم', 'ناس أطمن عليهم', 'اتصالاتي بأهلي']), ex: { asof: '2026-11-24', rows: ['أمي | 3 | 2026-11-22', 'حماتي | 7 | 2026-11-10'] } },
@@ -492,10 +492,14 @@ export function RecurringList({ id, values, onChange, theme }: { id: 414 | 470 |
   const scv2 = cf.sc2 ? String(values[cf.sc2.k] ?? '') : '';
   const scv3 = cf.sc3 ? String(values[cf.sc3.k] ?? '') : '';
   const scv4 = cf.sc4 ? String(values[cf.sc4.k] ?? '') : '';
-  const complete = rows.length > 0 && rows.every(r => r.every(x => x)) && (!fk2 || (rows2.length > 0 && rows2.every(r => r.every(x => x)))) && (!fk3 || (rows3.length > 0 && rows3.every(r => r.every(x => x)))) && (!cf.sc || scv.trim() !== '') && (!cf.sc2 || scv2.trim() !== '') && (!cf.sc3 || scv3.trim() !== '') && (!cf.sc4 || scv4.trim() !== '');
+  const scv5 = cf.sc5 ? String(values[cf.sc5.k] ?? '') : '';
+  const scv6 = cf.sc6 ? String(values[cf.sc6.k] ?? '') : '';
+  const scv7 = cf.sc7 ? String(values[cf.sc7.k] ?? '') : '';
+  const scv8 = cf.sc8 ? String(values[cf.sc8.k] ?? '') : '';
+  const complete = rows.length > 0 && rows.every(r => r.every(x => x)) && (!fk2 || (rows2.length > 0 && rows2.every(r => r.every(x => x)))) && (!fk3 || (rows3.length > 0 && rows3.every(r => r.every(x => x)))) && (!cf.sc || scv.trim() !== '') && (!cf.sc2 || scv2.trim() !== '') && (!cf.sc3 || scv3.trim() !== '') && (!cf.sc4 || scv4.trim() !== '') && (!cf.sc5 || scv5.trim() !== '') && (!cf.sc6 || scv6.trim() !== '') && (!cf.sc7 || scv7.trim() !== '') && (!cf.sc8 || scv8.trim() !== '');
   const guard = complete && cf.guard ? cf.guard(rows, asof) : '';
   let out: string[] = [], err = '';
-  if (complete && !guard) { try { out = run(id, { asof, ...(cf.extra ?? {}), ...(cf.sc ? { [cf.sc.k]: scv } : {}), ...(cf.sc2 ? { [cf.sc2.k]: scv2 } : {}), ...(cf.sc3 ? { [cf.sc3.k]: scv3 } : {}), ...(cf.sc4 ? { [cf.sc4.k]: scv4 } : {}), [fk]: rows.map(r => r.join(' | ')).join('\n'), ...(fk2 ? { [fk2]: rows2.map(r => r.join(' | ')).join('\n') } : {}), ...(fk3 ? { [fk3]: rows3.map(r => r.join(' | ')).join('\n') } : {}) }); } catch (e: any) { err = e.message; } }
+  if (complete && !guard) { try { out = run(id, { asof, ...(cf.extra ?? {}), ...(cf.sc ? { [cf.sc.k]: scv } : {}), ...(cf.sc2 ? { [cf.sc2.k]: scv2 } : {}), ...(cf.sc3 ? { [cf.sc3.k]: scv3 } : {}), ...(cf.sc4 ? { [cf.sc4.k]: scv4 } : {}), ...(cf.sc5 ? { [cf.sc5.k]: scv5 } : {}), ...(cf.sc6 ? { [cf.sc6.k]: scv6 } : {}), ...(cf.sc7 ? { [cf.sc7.k]: scv7 } : {}), ...(cf.sc8 ? { [cf.sc8.k]: scv8 } : {}), [fk]: rows.map(r => r.join(' | ')).join('\n'), ...(fk2 ? { [fk2]: rows2.map(r => r.join(' | ')).join('\n') } : {}), ...(fk3 ? { [fk3]: rows3.map(r => r.join(' | ')).join('\n') } : {}) }); } catch (e: any) { err = e.message; } }
   return (
     <div className="seb-env" data-tool={id}>
       <h2>{head}</h2><p className="seb-env-hint">{cf.hint}</p>
@@ -513,6 +517,18 @@ export function RecurringList({ id, values, onChange, theme }: { id: 414 | 470 |
       </label>}
       {cf.sc4 && <label className="set-field">{cf.sc4.label}
         <input aria-label={cf.sc4.label} dir={cf.sc4.kind === 'text' ? undefined : 'ltr'} inputMode={cf.sc4.kind === 'days' ? 'numeric' : undefined} value={scv4} onChange={e => onChange({ ...values, [cf.sc4!.k]: e.target.value })} />
+      </label>}
+      {cf.sc5 && <label className="set-field">{cf.sc5.label}
+        <input aria-label={cf.sc5.label} dir={cf.sc5.kind === 'text' ? undefined : 'ltr'} inputMode={cf.sc5.kind === 'days' ? 'numeric' : undefined} value={scv5} onChange={e => onChange({ ...values, [cf.sc5!.k]: e.target.value })} />
+      </label>}
+      {cf.sc6 && <label className="set-field">{cf.sc6.label}
+        <input aria-label={cf.sc6.label} dir={cf.sc6.kind === 'text' ? undefined : 'ltr'} inputMode={cf.sc6.kind === 'days' ? 'numeric' : undefined} value={scv6} onChange={e => onChange({ ...values, [cf.sc6!.k]: e.target.value })} />
+      </label>}
+      {cf.sc7 && <label className="set-field">{cf.sc7.label}
+        <input aria-label={cf.sc7.label} dir={cf.sc7.kind === 'text' ? undefined : 'ltr'} inputMode={cf.sc7.kind === 'days' ? 'numeric' : undefined} value={scv7} onChange={e => onChange({ ...values, [cf.sc7!.k]: e.target.value })} />
+      </label>}
+      {cf.sc8 && <label className="set-field">{cf.sc8.label}
+        <input aria-label={cf.sc8.label} dir={cf.sc8.kind === 'text' ? undefined : 'ltr'} inputMode={cf.sc8.kind === 'days' ? 'numeric' : undefined} value={scv8} onChange={e => onChange({ ...values, [cf.sc8!.k]: e.target.value })} />
       </label>}
       <ul className="seb-env-rows seb-log">
         {rows.map((r, i) => (
