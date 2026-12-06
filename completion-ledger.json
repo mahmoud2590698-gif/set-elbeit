@@ -6093,5 +6093,53 @@
    "limitsStatedOnScreen": true
   },
   "evidence": "verification/tools436-433-438.cjs: 71 browser checks across the three tools (desktop 1280/mobile 390; engine-derived expectations: appliance hours scenario at her own rate, water-saving scenario counting only reviewed changes, standby inventory that sets unmeasured and critical devices aside; choice change; bad input rejected; scalar fields). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife."
+ },
+ "748": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools748-749-755.cjs: 69 browser checks across the three tools (desktop 1280/mobile 390; engine-derived expectations: break-even batches for a home-business product mix against her capacity, fixed/variable cost split at a reference and an alternative output with unclassified items kept out, bulk-versus-retail offer comparison inside her storage limit; choice change; bad input rejected; scalar fields). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife."
+ },
+ "749": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools748-749-755.cjs: 69 browser checks across the three tools (desktop 1280/mobile 390; engine-derived expectations: break-even batches for a home-business product mix against her capacity, fixed/variable cost split at a reference and an alternative output with unclassified items kept out, bulk-versus-retail offer comparison inside her storage limit; choice change; bad input rejected; scalar fields). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife."
+ },
+ "755": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools748-749-755.cjs: 69 browser checks across the three tools (desktop 1280/mobile 390; engine-derived expectations: break-even batches for a home-business product mix against her capacity, fixed/variable cost split at a reference and an alternative output with unclassified items kept out, bulk-versus-retail offer comparison inside her storage limit; choice change; bad input rejected; scalar fields). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife."
  }
 }
