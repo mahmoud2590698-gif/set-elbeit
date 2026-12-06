@@ -7303,6 +7303,23 @@
     },
     "evidence": "verification/tools615-618-620-621-622.cjs ALL PASS"
   },
+  "623": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "bride",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools623-626-683-684-698.cjs ALL PASS"
+  },
   "624": {
     "complete": true,
     "date": "2026-12-06",
@@ -7336,6 +7353,23 @@
       "limitsStatedOnScreen": true
     },
     "evidence": "verification/tools625-613-616-54-344.cjs: browser checks on desktop 1440 and mobile 390; output lines compared exactly to engine lines for the entered values; limits stated on screen; bad input rejected and cleared; add/delete row round-trip; no overflow; distinct head per served theme. Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: bride/housewife."
+  },
+  "626": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "bride",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools623-626-683-684-698.cjs ALL PASS"
   },
   "627": {
     "complete": true,
@@ -7797,6 +7831,38 @@
     },
     "evidence": "verification/tools950-120-926-937-682.cjs: 192 browser checks across the five tools (desktop 1280/mobile 390, engine-derived expectations, choice-select and bad-input checks); screen src/shell/tools/RecurringList.tsx. Themes: housewife (single audience, default copy, no switcher). Awaiting owner visual review."
   },
+  "683": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools623-626-683-684-698.cjs ALL PASS"
+  },
+  "684": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools623-626-683-684-698.cjs ALL PASS"
+  },
   "685": {
     "complete": true,
     "date": "2026-12-06",
@@ -7988,6 +8054,22 @@
       "limitsStatedOnScreen": true
     },
     "evidence": "verification/tools697.cjs: 27 browser checks (desktop 1280/mobile 390; engine-derived expectations: shared-order settlement sheet - costs refunded first, surplus split by her own percentages with largest-remainder, per-partner receive/return amounts, pool balance; receipts must equal revenue and percents must sum to 100 with both errors surfacing on screen; no partnership contract, transfer or legal entitlement. Bad amount rejected and cleared; add/delete on the costs table; deleting a participant or a receipt surfaces the engine error. Multi-table support (f2/f3) added to RecurringList. Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife."
+  },
+  "698": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools623-626-683-684-698.cjs ALL PASS"
   },
   "699": {
     "complete": true,
