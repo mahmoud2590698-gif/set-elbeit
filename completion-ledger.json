@@ -4615,5 +4615,37 @@
    "limitsStatedOnScreen": true
   },
   "evidence": "verification/tools521-498-481.cjs: 91 browser checks across the three tools (desktop 1280/mobile 390; engine-derived expectations incl. best-fit meal plan, month window filtering, hidden unreviewed cards; choice-change recompute; bad-input rejection; scalar field). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife."
+ },
+ "363": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools363-368.cjs: 41 browser checks across the two tools (desktop 1280/mobile 390; engine-derived expectations incl. symbol meanings, symbol-conflict flags, habit corrections; choice-change recompute; duplicate-habit rejection). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife."
+ },
+ "368": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools363-368.cjs: 41 browser checks across the two tools (desktop 1280/mobile 390; engine-derived expectations incl. symbol meanings, symbol-conflict flags, habit corrections; choice-change recompute; duplicate-habit rejection). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife."
  }
 }
