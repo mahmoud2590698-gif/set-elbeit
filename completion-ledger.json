@@ -5228,5 +5228,73 @@
    "limitsStatedOnScreen": true
   },
   "evidence": "verification/tools3-22-34-229.cjs: 89 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations incl. best-preference meal choice within budget by exhaustive search, substitute quantities, oven-to-appliance conversion, rotating lunch plan against budget; bad-input rejection; two scalar fields). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife."
+ },
+ "138": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "college",
+   "bride",
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools138-846-305-12.cjs: 155 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations incl. setup surplus or shortfall after reserve, weekly topic spread with no back-to-back repeat, time-boxed play plan with neighbour rule, weekly menu with days off; choice-change recompute; bad-input rejection; two scalar fields; per-audience heads). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: college, bride, housewife."
+ },
+ "846": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "secondary",
+   "college",
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools138-846-305-12.cjs: 155 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations incl. setup surplus or shortfall after reserve, weekly topic spread with no back-to-back repeat, time-boxed play plan with neighbour rule, weekly menu with days off; choice-change recompute; bad-input rejection; two scalar fields; per-audience heads). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: secondary, college, housewife."
+ },
+ "305": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools138-846-305-12.cjs: 155 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations incl. setup surplus or shortfall after reserve, weekly topic spread with no back-to-back repeat, time-boxed play plan with neighbour rule, weekly menu with days off; choice-change recompute; bad-input rejection; two scalar fields; per-audience heads). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife."
+ },
+ "12": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools138-846-305-12.cjs: 155 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations incl. setup surplus or shortfall after reserve, weekly topic spread with no back-to-back repeat, time-boxed play plan with neighbour rule, weekly menu with days off; choice-change recompute; bad-input rejection; two scalar fields; per-audience heads). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife."
  }
 }
