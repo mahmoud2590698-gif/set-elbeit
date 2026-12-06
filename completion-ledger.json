@@ -6276,5 +6276,69 @@
    "limitsStatedOnScreen": true
   },
   "evidence": "verification/tools908-883-386-736.cjs: 162 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations: 908 fee items between their low and high estimates against her earmarked amount with unknown and excluded items kept out of the sum; 883 family transport log for one month with net spend, budget remainder and per-mode and per-purpose shares; 386 two-season wardrobe sort counting ready, care and storage pieces against her entered capacity; 736 business and home ledgers with matched internal transfers excluded from income and spend. Choice change; bad input rejected and cleared; add/delete row; scalar fields. Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife."
+ },
+ "692": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools692-661-196-420.cjs: 94 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations: 692 first-customers experiment plan choosing channels by assumed conversions inside her budget with unreviewed channels excluded; 661 weekly couple-time windows from confirmed slots with care overlap when she says it is needed; 196 visit question card in her priority order cut at her minute budget with answered items kept as reference; 420 appliance replacement fund with early/late assumed windows, monthly targets and plan gaps. Choice change; bad input rejected and cleared; add/delete row; scalar fields. Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife."
+ },
+ "661": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools692-661-196-420.cjs: 94 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations: 692 first-customers experiment plan choosing channels by assumed conversions inside her budget with unreviewed channels excluded; 661 weekly couple-time windows from confirmed slots with care overlap when she says it is needed; 196 visit question card in her priority order cut at her minute budget with answered items kept as reference; 420 appliance replacement fund with early/late assumed windows, monthly targets and plan gaps. Choice change; bad input rejected and cleared; add/delete row; scalar fields. Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife."
+ },
+ "196": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools692-661-196-420.cjs: 94 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations: 692 first-customers experiment plan choosing channels by assumed conversions inside her budget with unreviewed channels excluded; 661 weekly couple-time windows from confirmed slots with care overlap when she says it is needed; 196 visit question card in her priority order cut at her minute budget with answered items kept as reference; 420 appliance replacement fund with early/late assumed windows, monthly targets and plan gaps. Choice change; bad input rejected and cleared; add/delete row; scalar fields. Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife."
+ },
+ "420": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools692-661-196-420.cjs: 94 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations: 692 first-customers experiment plan choosing channels by assumed conversions inside her budget with unreviewed channels excluded; 661 weekly couple-time windows from confirmed slots with care overlap when she says it is needed; 196 visit question card in her priority order cut at her minute budget with answered items kept as reference; 420 appliance replacement fund with early/late assumed windows, monthly targets and plan gaps. Choice change; bad input rejected and cleared; add/delete row; scalar fields. Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife."
  }
 }
