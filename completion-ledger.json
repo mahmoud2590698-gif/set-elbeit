@@ -4201,6 +4201,22 @@
     },
     "evidence": "verification/tools45-213-216-325-333-353-419-422-186.cjs: 288 browser checks across the nine tools (three groups: 152 + 68 + 68; desktop 1280/mobile 390; engine-derived expectations computed against the screen's own 'today' date field; choice-select and bad-input checks); screen src/shell/tools/RecurringList.tsx. Themes: housewife (single audience, default copy, no switcher). Awaiting owner visual review."
   },
+  "326": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools394-326-600.cjs ALL PASS"
+  },
   "327": {
     "complete": true,
     "date": "2026-12-06",
@@ -5224,6 +5240,22 @@
       "limitsStatedOnScreen": true
     },
     "evidence": "verification/tools393-389-395-640-582.cjs ALL PASS"
+  },
+  "394": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools394-326-600.cjs ALL PASS"
   },
   "395": {
     "complete": true,
@@ -7331,6 +7363,22 @@
       "limitsStatedOnScreen": true
     },
     "evidence": "verification/tools594-599-605-608-614.cjs ALL PASS"
+  },
+  "600": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools394-326-600.cjs ALL PASS"
   },
   "601": {
     "complete": true,
