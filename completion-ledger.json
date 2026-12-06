@@ -79,6 +79,22 @@
     },
     "evidence": "verification/tools5-6-25-39-67.cjs: browser checks on desktop 1440 and mobile 390; output lines compared exactly to engine lines for the entered values; limits stated on screen; add/delete row round-trip; no overflow; distinct head per served theme. Screen src/shell/tools/RecurringList.tsx (two-table + scalars). Awaiting owner visual review. Themes: housewife. الأكلات + البدائل + السقف"
   },
+  "7": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools1000-403-7-61-92.cjs ALL PASS"
+  },
   "8": {
     "complete": true,
     "date": "2026-12-06",
@@ -947,6 +963,22 @@
     },
     "evidence": "verification/tools9-27-40-60-81-127-135-104-119.cjs: 326 browser checks across the nine tools (run as three groups of three tools, 62 + 130 + 134; desktop 1280/mobile 390, engine-derived expectations, bad-input checks); screen src/shell/tools/RecurringList.tsx (field key now per tool). Themes: bride, housewife (distinct heads per audience). Awaiting owner visual review."
   },
+  "61": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools1000-403-7-61-92.cjs ALL PASS"
+  },
   "62": {
     "complete": true,
     "date": "2026-12-06",
@@ -1403,6 +1435,23 @@
       "limitsStatedOnScreen": true
     },
     "evidence": "verification/tools322-583-82-86-91.cjs: browser checks on desktop 1440 and mobile 390; output lines compared exactly to engine lines for the entered values; limits stated on screen; add/delete row round-trip; no overflow; distinct head per served theme. Screen src/shell/tools/RecurringList.tsx (two-table f/f2). Awaiting owner visual review. Themes: bride, housewife. Tables: المناسبات + البنود"
+  },
+  "92": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "bride",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools1000-403-7-61-92.cjs ALL PASS"
   },
   "93": {
     "complete": true,
@@ -5095,6 +5144,22 @@
       "limitsStatedOnScreen": true
     },
     "evidence": "verification/tools825-402-587-317-49.cjs: browser checks on desktop 1440 and mobile 390; output lines compared exactly to engine lines for the entered values; limits stated on screen; bad input rejected and cleared; add/delete row round-trip; no overflow; distinct head per served theme. Screen src/shell/tools/RecurringList.tsx. Engine 587 now accepts \"-\" as empty in its optional off-weeks column (matches its own documented example shape). Awaiting owner visual review. Themes: housewife."
+  },
+  "403": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools1000-403-7-61-92.cjs ALL PASS"
   },
   "404": {
     "complete": true,
@@ -11898,6 +11963,24 @@
       "limitsStatedOnScreen": true
     },
     "evidence": "verification/tools974-983-984-995-999.cjs ALL PASS"
+  },
+  "1000": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "college",
+      "bride",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools1000-403-7-61-92.cjs ALL PASS"
   },
   "1001": {
     "complete": true,
