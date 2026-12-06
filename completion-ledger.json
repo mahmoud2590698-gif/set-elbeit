@@ -16361,6 +16361,62 @@
     },
     "evidence": "verification/tools259-1001-722-210.cjs: 107 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations: lesson platform price per month and subject coverage, evening homework order against a fixed stop time, her own ready replies and school messages with the name filled in and nothing sent; choice change; bad numeric input rejected; scalar fields). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: none (default)."
   },
+  "1002": {
+    "complete": true,
+    "date": "2026-12-07",
+    "themes": [],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/s19.cjs ALL PASS"
+  },
+  "1003": {
+    "complete": true,
+    "date": "2026-12-07",
+    "themes": [],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/s19.cjs ALL PASS"
+  },
+  "1004": {
+    "complete": true,
+    "date": "2026-12-07",
+    "themes": [],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/s19.cjs ALL PASS"
+  },
+  "1005": {
+    "complete": true,
+    "date": "2026-12-07",
+    "themes": [],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/s19.cjs ALL PASS"
+  },
   "1006": {
     "complete": true,
     "date": "2026-12-06",
@@ -16374,6 +16430,20 @@
       "limitsStatedOnScreen": true
     },
     "evidence": "verification/tools283-1006-1008-1016.cjs: 85 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations: screen-free activity match against what is at home, air-conditioning cost per hour from her own bills, school-return budget per child, expense ranking against income; bad numeric input rejected; scalar fields). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: none (default)."
+  },
+  "1007": {
+    "complete": true,
+    "date": "2026-12-07",
+    "themes": [],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/s19.cjs ALL PASS"
   },
   "1008": {
     "complete": true,
@@ -16389,6 +16459,20 @@
     },
     "evidence": "verification/tools283-1006-1008-1016.cjs: 85 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations: screen-free activity match against what is at home, air-conditioning cost per hour from her own bills, school-return budget per child, expense ranking against income; bad numeric input rejected; scalar fields). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: none (default)."
   },
+  "1010": {
+    "complete": true,
+    "date": "2026-12-07",
+    "themes": [],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/s19.cjs ALL PASS"
+  },
   "1011": {
     "complete": true,
     "date": "2026-12-06",
@@ -16403,6 +16487,20 @@
     },
     "evidence": "verification/scalar708-1011-1021.cjs: 89 browser checks across the three tools (desktop 1280/mobile 390; 708 checked on all five served themes with distinct heads; engine-derived expectations: 708 envelope-pillow cutting pattern from her own measurements, conservative layout, explicitly not to-scale and test-first; 1011 night-shift split at her own times, no sleep advice; 1021 association payout month and amounts from her own numbers, no decision rating. Bad input rejected and cleared for each. Screen src/shell/tools/ScalarForm.tsx. Awaiting owner visual review. Research extra, no catalogue segments."
   },
+  "1012": {
+    "complete": true,
+    "date": "2026-12-07",
+    "themes": [],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/s19.cjs ALL PASS"
+  },
   "1013": {
     "complete": true,
     "date": "2026-12-06",
@@ -16416,6 +16514,20 @@
       "limitsStatedOnScreen": true
     },
     "evidence": "verification/tools153-30-171-1013.cjs: 121 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations: yearly decision savings report from her own comparisons, marinate-and-cook start times against the clock, same-birth-month circle from pseudonyms she enters, household task effort per person; bad input rejected; scalar fields). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: none (default)."
+  },
+  "1014": {
+    "complete": true,
+    "date": "2026-12-07",
+    "themes": [],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/s19.cjs ALL PASS"
   },
   "1015": {
     "complete": true,
@@ -16458,6 +16570,20 @@
       "limitsStatedOnScreen": true
     },
     "evidence": "verification/tools1017-575-338.cjs: 129 browser checks across the three tools (desktop 1280/mobile 390; engine-derived expectations: weekday load of household tasks against free minutes, personal routine minutes against available time, monthly child skill plan gated by her own minimum ages; choice change; bad numeric input rejected; scalar fields). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: none (default)."
+  },
+  "1018": {
+    "complete": true,
+    "date": "2026-12-07",
+    "themes": [],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/s19.cjs ALL PASS"
   },
   "1019": {
     "complete": true,
