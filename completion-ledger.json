@@ -5425,5 +5425,73 @@
    "limitsStatedOnScreen": true
   },
   "evidence": "verification/tools8-2-32-79.cjs: 81 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations incl. leftovers-to-ideas matching with one missing item, pantry matching, pot-limited dish ranking, priority-ordered tidy plan within minutes; bad-input rejection where numeric; scalar field). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife."
+ },
+ "670": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools670-351-567-314.cjs: 169 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations: budget-limited outing plan, cleaning sessions of 30 minutes with shared zones first, weekly time budget, child-age recipe split; choice column change; bad numeric input rejected; two scalar fields). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife."
+ },
+ "351": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools670-351-567-314.cjs: 169 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations: budget-limited outing plan, cleaning sessions of 30 minutes with shared zones first, weekly time budget, child-age recipe split; choice column change; bad numeric input rejected; two scalar fields). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife."
+ },
+ "567": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "prep",
+   "secondary",
+   "college",
+   "bride",
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools670-351-567-314.cjs: 169 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations: budget-limited outing plan, cleaning sessions of 30 minutes with shared zones first, weekly time budget, child-age recipe split; choice column change; bad numeric input rejected; two scalar fields). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: prep/secondary/college/bride/housewife."
+ },
+ "314": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools670-351-567-314.cjs: 169 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations: budget-limited outing plan, cleaning sessions of 30 minutes with shared zones first, weekly time budget, child-age recipe split; choice column change; bad numeric input rejected; two scalar fields). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife."
  }
 }
