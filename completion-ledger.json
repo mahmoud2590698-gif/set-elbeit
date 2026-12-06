@@ -6680,5 +6680,76 @@
    "limitsStatedOnScreen": true
   },
   "evidence": "verification/tools162-31-263-247.cjs: 79 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations: 162 nightly sleep log with duration, average, longest and shortest from her own times, no comparison to other children; 31 her own kitchen problem notes searched by word, no invented causes; 263 her own alternative phrases searched by situation, no authored parenting advice; 247 her own free learning sources directory filtered by subject and stage, sorted by tried and free, no live browsing. Bad time rejected and cleared (162); choice change (247); add/delete row; scalar fields. Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife."
+ },
+ "47": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "bride",
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/scalar47-50-107-553.cjs: 135 browser checks across the four tools (desktop 1280/mobile 390, every served theme; engine-derived expectations: 47 stock sufficiency for her period with surplus/deficit, no nutritional estimate; 50 consumption rate and run-out estimate, no expiry or notification claim; 107 real discount versus the crossed-out price and her own prior price, no legal judgment; 553 quiet low-impact session split across the engine's own movement menu with safety disclaimer, engine-authored content only. Bad input rejected and cleared for each; per-audience heads distinct. New screen src/shell/tools/ScalarForm.tsx for scalar-only tools. Awaiting owner visual review. Themes: 47/50/107 bride+housewife; 553 prep+secondary+college+bride+housewife."
+ },
+ "50": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "bride",
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/scalar47-50-107-553.cjs: 135 browser checks across the four tools (desktop 1280/mobile 390, every served theme; engine-derived expectations: 47 stock sufficiency for her period with surplus/deficit, no nutritional estimate; 50 consumption rate and run-out estimate, no expiry or notification claim; 107 real discount versus the crossed-out price and her own prior price, no legal judgment; 553 quiet low-impact session split across the engine's own movement menu with safety disclaimer, engine-authored content only. Bad input rejected and cleared for each; per-audience heads distinct. New screen src/shell/tools/ScalarForm.tsx for scalar-only tools. Awaiting owner visual review. Themes: 47/50/107 bride+housewife; 553 prep+secondary+college+bride+housewife."
+ },
+ "107": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "bride",
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/scalar47-50-107-553.cjs: 135 browser checks across the four tools (desktop 1280/mobile 390, every served theme; engine-derived expectations: 47 stock sufficiency for her period with surplus/deficit, no nutritional estimate; 50 consumption rate and run-out estimate, no expiry or notification claim; 107 real discount versus the crossed-out price and her own prior price, no legal judgment; 553 quiet low-impact session split across the engine's own movement menu with safety disclaimer, engine-authored content only. Bad input rejected and cleared for each; per-audience heads distinct. New screen src/shell/tools/ScalarForm.tsx for scalar-only tools. Awaiting owner visual review. Themes: 47/50/107 bride+housewife; 553 prep+secondary+college+bride+housewife."
+ },
+ "553": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "prep",
+   "secondary",
+   "college",
+   "bride",
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/scalar47-50-107-553.cjs: 135 browser checks across the four tools (desktop 1280/mobile 390, every served theme; engine-derived expectations: 47 stock sufficiency for her period with surplus/deficit, no nutritional estimate; 50 consumption rate and run-out estimate, no expiry or notification claim; 107 real discount versus the crossed-out price and her own prior price, no legal judgment; 553 quiet low-impact session split across the engine's own movement menu with safety disclaimer, engine-authored content only. Bad input rejected and cleared for each; per-audience heads distinct. New screen src/shell/tools/ScalarForm.tsx for scalar-only tools. Awaiting owner visual review. Themes: 47/50/107 bride+housewife; 553 prep+secondary+college+bride+housewife."
  }
 }

@@ -44,6 +44,7 @@ import { toolById } from './registry';
 import { ThirtyDays } from './tools/ThirtyDays';
 import { DatedSteps } from './tools/DatedSteps';
 import { RecurringList } from './tools/RecurringList';
+import { ScalarForm } from './tools/ScalarForm';
 import { YesNoLog } from './tools/YesNoLog';
 import { ActivityLog } from './tools/ActivityLog';
 import { CompareMonths, BaselineBudget } from './tools/MonthTools';
@@ -393,6 +394,10 @@ const MAIN_SPECIALS: Record<number, React.ComponentType<{ values: any; onChange:
   31: (p) => <RecurringList id={31} {...p} />,
   263: (p) => <RecurringList id={263} {...p} />,
   247: (p) => <RecurringList id={247} {...p} />,
+  47: (p) => <ScalarForm id={47} {...p} />,
+  50: (p) => <ScalarForm id={50} {...p} />,
+  107: (p) => <ScalarForm id={107} {...p} />,
+  553: (p) => <ScalarForm id={553} {...p} />,
   748: (p) => <RecurringList id={748} {...p} />,
   749: (p) => <RecurringList id={749} {...p} />,
   755: (p) => <RecurringList id={755} {...p} />,
