@@ -7031,6 +7031,23 @@
     },
     "evidence": "verification/tools594-599-605-608-614.cjs ALL PASS"
   },
+  "606": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "bride",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools606-681-705-706-711.cjs ALL PASS"
+  },
   "607": {
     "complete": true,
     "date": "2026-12-02",
@@ -7815,6 +7832,22 @@
     },
     "evidence": "verification/tools539-528-526-678-457-595-610-635.cjs: 274 browser checks across the eight tools (desktop 1280/mobile 390, every served theme, engine-derived expectations, choice-select interaction); screen src/shell/tools/RecurringList.tsx. Themes: housewife. Awaiting owner visual review."
   },
+  "681": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools606-681-705-706-711.cjs ALL PASS"
+  },
   "682": {
     "complete": true,
     "date": "2026-12-03",
@@ -8163,6 +8196,46 @@
     },
     "evidence": "verification/tools704-713-718-723-728.cjs ALL PASS"
   },
+  "705": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "prep",
+      "secondary",
+      "college",
+      "bride",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools606-681-705-706-711.cjs ALL PASS"
+  },
+  "706": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "prep",
+      "secondary",
+      "college",
+      "bride",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools606-681-705-706-711.cjs ALL PASS"
+  },
   "707": {
     "complete": true,
     "date": "2026-12-06",
@@ -8202,6 +8275,26 @@
       "limitsStatedOnScreen": true
     },
     "evidence": "verification/scalar708-1011-1021.cjs: 89 browser checks across the three tools (desktop 1280/mobile 390; 708 checked on all five served themes with distinct heads; engine-derived expectations: 708 envelope-pillow cutting pattern from her own measurements, conservative layout, explicitly not to-scale and test-first; 1011 night-shift split at her own times, no sleep advice; 1021 association payout month and amounts from her own numbers, no decision rating. Bad input rejected and cleared for each. Screen src/shell/tools/ScalarForm.tsx. Awaiting owner visual review. Themes: prep+secondary+college+bride+housewife."
+  },
+  "711": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "prep",
+      "secondary",
+      "college",
+      "bride",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools606-681-705-706-711.cjs ALL PASS"
   },
   "712": {
     "complete": true,
