@@ -4764,5 +4764,75 @@
    "limitsStatedOnScreen": true
   },
   "evidence": "verification/tools43-649-123.cjs: 115 browser checks across the three tools (desktop 1280/mobile 390; engine-derived expectations incl. monthly stock gaps and cost, income-versus-items remainder, per-item income percentages; bad-input rejection; scalar field; per-audience heads). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: college, bride, housewife."
+ },
+ "495": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools495-158-159-994.cjs: 185 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations incl. paid-versus-estimate remainders, daily savings against baseline, weeks to goal, per-person totals; bad-input rejection; scalar field; per-audience heads). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife."
+ },
+ "158": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "college",
+   "bride",
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools495-158-159-994.cjs: 185 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations incl. paid-versus-estimate remainders, daily savings against baseline, weeks to goal, per-person totals; bad-input rejection; scalar field; per-audience heads). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: college, bride, housewife."
+ },
+ "159": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "college",
+   "bride",
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools495-158-159-994.cjs: 185 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations incl. paid-versus-estimate remainders, daily savings against baseline, weeks to goal, per-person totals; bad-input rejection; scalar field; per-audience heads). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: college, bride, housewife."
+ },
+ "994": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "college",
+   "bride",
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools495-158-159-994.cjs: 185 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations incl. paid-versus-estimate remainders, daily savings against baseline, weeks to goal, per-person totals; bad-input rejection; scalar field; per-audience heads). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: college, bride, housewife."
  }
 }
