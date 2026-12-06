@@ -7167,6 +7167,23 @@
     },
     "evidence": "verification/tools594-599-605-608-614.cjs ALL PASS"
   },
+  "615": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "bride",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools615-618-620-621-622.cjs ALL PASS"
+  },
   "616": {
     "complete": true,
     "date": "2026-12-06",
@@ -7201,6 +7218,23 @@
     },
     "evidence": "verification/tools319-617.cjs: 67 browser checks across the two tools (desktop 1280/mobile 390; engine-derived expectations: screen-free activity plan filling the free hours by weather, handmade-gift ideas within a materials budget by occasion; choice change; bad numeric input rejected; two scalar fields). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: bride/housewife."
   },
+  "618": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "bride",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools615-618-620-621-622.cjs ALL PASS"
+  },
   "619": {
     "complete": true,
     "date": "2026-12-02",
@@ -7217,6 +7251,57 @@
       "limitsStatedOnScreen": true
     },
     "evidence": "verification/tools472-619-636-729-430-674-424-527.cjs: 226 browser checks across the eight tools (desktop 1280/mobile 390, every served theme, engine-derived expectations, choice-select interaction); screen src/shell/tools/RecurringList.tsx. Themes: bride, housewife. Awaiting owner visual review."
+  },
+  "620": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "bride",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools615-618-620-621-622.cjs ALL PASS"
+  },
+  "621": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "bride",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools615-618-620-621-622.cjs ALL PASS"
+  },
+  "622": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "bride",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools615-618-620-621-622.cjs ALL PASS"
   },
   "624": {
     "complete": true,
