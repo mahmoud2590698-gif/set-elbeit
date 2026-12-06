@@ -8112,6 +8112,23 @@
     },
     "evidence": "verification/s3.cjs ALL PASS"
   },
+  "511": {
+    "complete": true,
+    "date": "2026-12-07",
+    "themes": [
+      "bride",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/s21.cjs ALL PASS"
+  },
   "512": {
     "complete": true,
     "date": "2026-12-07",
@@ -12150,6 +12167,22 @@
     },
     "evidence": "verification/s16.cjs ALL PASS"
   },
+  "753": {
+    "complete": true,
+    "date": "2026-12-07",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/s21.cjs ALL PASS"
+  },
   "754": {
     "complete": true,
     "date": "2026-12-03",
@@ -13062,6 +13095,26 @@
     },
     "evidence": "verification/tools523-506-807.cjs: 162 browser checks across the three tools (desktop 1280/mobile 390; engine-derived expectations incl. savings sort, severity averages, verse/error rates; bad-input rejection; per-audience heads). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: prep, secondary, college, bride, housewife."
   },
+  "808": {
+    "complete": true,
+    "date": "2026-12-07",
+    "themes": [
+      "prep",
+      "secondary",
+      "college",
+      "bride",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/s21.cjs ALL PASS"
+  },
   "809": {
     "complete": true,
     "date": "2026-12-07",
@@ -13119,6 +13172,26 @@
       "limitsStatedOnScreen": true
     },
     "evidence": "verification/s8.cjs ALL PASS"
+  },
+  "813": {
+    "complete": true,
+    "date": "2026-12-07",
+    "themes": [
+      "prep",
+      "secondary",
+      "college",
+      "bride",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/s21.cjs ALL PASS"
   },
   "814": {
     "complete": true,
@@ -16554,6 +16627,20 @@
       "limitsStatedOnScreen": true
     },
     "evidence": "verification/tools283-1006-1008-1016.cjs: 85 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations: screen-free activity match against what is at home, air-conditioning cost per hour from her own bills, school-return budget per child, expense ranking against income; bad numeric input rejected; scalar fields). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: none (default)."
+  },
+  "1009": {
+    "complete": true,
+    "date": "2026-12-07",
+    "themes": [],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/s21.cjs ALL PASS"
   },
   "1010": {
     "complete": true,
