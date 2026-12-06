@@ -6867,6 +6867,22 @@
     },
     "evidence": "verification/tools586-592-465-596-581-480.cjs: 134 browser checks across the six tools (desktop 1280/mobile 390, engine-derived expectations, choice-select interaction); screen src/shell/tools/RecurringList.tsx. Themes: housewife only (single audience, default copy, no switcher). Awaiting owner visual review."
   },
+  "594": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools594-599-605-608-614.cjs ALL PASS"
+  },
   "595": {
     "complete": true,
     "date": "2026-12-02",
@@ -6931,6 +6947,22 @@
     },
     "evidence": "verification/tools83-693-695-732-598.cjs: browser checks on desktop 1440 and mobile 390; output lines compared exactly to engine lines for the entered values; limits stated on screen; bad input rejected and cleared where an invalid-scalar path exists; add/delete row round-trip; no overflow; distinct head per served theme. Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife."
   },
+  "599": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools594-599-605-608-614.cjs ALL PASS"
+  },
   "601": {
     "complete": true,
     "date": "2026-12-06",
@@ -6982,6 +7014,23 @@
     },
     "evidence": "verification/tools648-656-604-475-285.cjs: browser checks on desktop 1280 and mobile 390 for every audience theme; output lines compared exactly to engine lines for the entered values; limits line on screen; bad input rejected and cleared; no overflow. Screen src/shell/tools/ScalarForm.tsx. Awaiting owner visual review. Themes: bride/housewife. Visit etiquette from general custom; host's wishes first; no ruling."
   },
+  "605": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "bride",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools594-599-605-608-614.cjs ALL PASS"
+  },
   "607": {
     "complete": true,
     "date": "2026-12-02",
@@ -6998,6 +7047,23 @@
       "limitsStatedOnScreen": true
     },
     "evidence": "verification/tools777-612-607-215.cjs (browser checks per tool: every audience theme the tool serves, desktop/mobile); src/shell/tools/DatedSteps.tsx; engine tests in test-engine.mjs. Awaiting owner visual review."
+  },
+  "608": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "bride",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools594-599-605-608-614.cjs ALL PASS"
   },
   "609": {
     "complete": true,
@@ -7083,6 +7149,23 @@
       "limitsStatedOnScreen": true
     },
     "evidence": "verification/tools625-613-616-54-344.cjs: browser checks on desktop 1440 and mobile 390; output lines compared exactly to engine lines for the entered values; limits stated on screen; bad input rejected and cleared; add/delete row round-trip; no overflow; distinct head per served theme. Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: bride/housewife."
+  },
+  "614": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "bride",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools594-599-605-608-614.cjs ALL PASS"
   },
   "616": {
     "complete": true,
