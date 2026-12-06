@@ -3109,6 +3109,22 @@
     },
     "evidence": "verification/s12.cjs ALL PASS"
   },
+  "195": {
+    "complete": true,
+    "date": "2026-12-07",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/s20.cjs ALL PASS"
+  },
   "196": {
     "complete": true,
     "date": "2026-12-06",
@@ -7239,6 +7255,22 @@
     },
     "evidence": "verification/s13.cjs ALL PASS"
   },
+  "456": {
+    "complete": true,
+    "date": "2026-12-07",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/s20.cjs ALL PASS"
+  },
   "457": {
     "complete": true,
     "date": "2026-12-02",
@@ -7318,6 +7350,22 @@
       "limitsStatedOnScreen": true
     },
     "evidence": "verification/tools192-964-905-461-764-409-482.cjs (browser checks per tool, every served theme, desktop/mobile); src/shell/tools/RecurringList.tsx; engine tests in test-engine.mjs. Awaiting owner visual review."
+  },
+  "462": {
+    "complete": true,
+    "date": "2026-12-07",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/s20.cjs ALL PASS"
   },
   "463": {
     "complete": true,
@@ -7639,6 +7687,22 @@
     },
     "evidence": "verification/tools192-964-905-461-764-409-482.cjs (browser checks per tool, every served theme, desktop/mobile); src/shell/tools/RecurringList.tsx; engine tests in test-engine.mjs. Awaiting owner visual review."
   },
+  "483": {
+    "complete": true,
+    "date": "2026-12-07",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/s20.cjs ALL PASS"
+  },
   "484": {
     "complete": true,
     "date": "2026-12-06",
@@ -7782,6 +7846,22 @@
       "limitsStatedOnScreen": true
     },
     "evidence": "verification/s3.cjs ALL PASS"
+  },
+  "493": {
+    "complete": true,
+    "date": "2026-12-07",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/s20.cjs ALL PASS"
   },
   "494": {
     "complete": true,
@@ -10317,6 +10397,22 @@
       "limitsStatedOnScreen": true
     },
     "evidence": "verification/tools93-458-642-151.cjs: 141 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations incl. savings sort and excluded pairs, monthly cost, cumulative balance, return arithmetic without recommendation; choice-change recompute; bad-input rejection; scalar field; per-audience heads). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife."
+  },
+  "643": {
+    "complete": true,
+    "date": "2026-12-07",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/s20.cjs ALL PASS"
   },
   "644": {
     "complete": true,
