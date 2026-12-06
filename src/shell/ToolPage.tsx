@@ -25,6 +25,10 @@ import { CushionPattern } from '../CushionPattern';
 import { ProductPhoto } from '../ProductPhoto';
 import { CraftGallery } from '../CraftGallery';
 import { RepairPhotos } from '../RepairPhotos';
+import { SPECIAL_HEADS } from './special-heads';
+import { noticeFor as specialNotice } from '../sensitive.mjs';
+import { buildCategoryIndex as specialIdx } from '../integration.mjs';
+import { cats as specialCats } from '../data';
 import { DhikrCounter } from '../DhikrCounter';
 import { DesignNotebook } from '../DesignNotebook';
 import { PhotoWardrobe } from '../PhotoWardrobe';
@@ -1226,6 +1230,11 @@ function ToolRunner({ id, def, meta }: { id: number; def: any; meta: any }) {
           <Paragraph>كل سجل في سطر مستقل بأعمدته. التاريخ بصيغة 2026-12-01 والوقت 09:00.</Paragraph>
         )}
 
+        {SPECIAL_HEADS[id] && (() => { const h = SPECIAL_HEADS[id][theme] ?? Object.values(SPECIAL_HEADS[id])[0]; return (
+          <div className="seb-env" data-tool={id}>
+            <h2>{h[0]}</h2><p className="seb-env-hint">{h[1]}</p>
+            {specialNotice(id, specialIdx(specialCats)).map((n: any) => <aside key={n.domain} data-notice={n.domain} className="seb-allow-card"><p className="seb-env-key">{n.title}</p>{n.lines.map((l: string, i: number) => <p key={i}>{l}</p>)}</aside>)}
+          </div>); })()}
         {MainSpecial ? (
           <MainSpecial theme={theme} values={values} onChange={(v: any) => { setValues(v); setOutput([]); setError(''); }} />
         ) : (
