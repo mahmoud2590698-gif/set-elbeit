@@ -7452,5 +7452,85 @@
    "limitsStatedOnScreen": true
   },
   "evidence": "verification/tools833-845-826-688-707.cjs: browser checks on desktop 1280 and mobile 390 for every audience theme; output lines compared exactly to engine lines for the entered values; limits line on screen; bad input rejected and cleared; no overflow; distinct per-audience heads. Screen src/shell/tools/ScalarForm.tsx. Awaiting owner visual review. Themes: prep/secondary/college/bride/housewife. Crochet stitch steps as text only, no images or video."
+ },
+ "415": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools415-416-448-361-364.cjs: browser checks on desktop 1280 and mobile 390; output lines compared exactly to engine lines for the entered values; limits line on screen; bad input rejected and cleared; no overflow. Screen src/shell/tools/ScalarForm.tsx. Awaiting owner visual review. Themes: housewife. Damp and mold triage from her answers; no site inspection, plumber referral kept."
+ },
+ "416": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools415-416-448-361-364.cjs: browser checks on desktop 1280 and mobile 390; output lines compared exactly to engine lines for the entered values; limits line on screen; bad input rejected and cleared; no overflow. Screen src/shell/tools/ScalarForm.tsx. Awaiting owner visual review. Themes: housewife. House-sound triage from her description; no device diagnosis or self-repair."
+ },
+ "448": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools415-416-448-361-364.cjs: browser checks on desktop 1280 and mobile 390; output lines compared exactly to engine lines for the entered values; limits line on screen; bad input rejected and cleared; no overflow. Screen src/shell/tools/ScalarForm.tsx. Awaiting owner visual review. Themes: housewife. Ready questions for the pharmacist about an out-of-stock medicine; no alternative suggested, no stop/swap."
+ },
+ "361": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools415-416-448-361-364.cjs: browser checks on desktop 1280 and mobile 390; output lines compared exactly to engine lines for the entered values; limits line on screen; bad input rejected and cleared; no overflow. Screen src/shell/tools/ScalarForm.tsx. Awaiting owner visual review. Themes: housewife. Fixed stain reference by manual choice; no image recognition; test a hidden spot first."
+ },
+ "364": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools415-416-448-361-364.cjs: browser checks on desktop 1280 and mobile 390; output lines compared exactly to engine lines for the entered values; limits line on screen; bad input rejected and cleared; no overflow. Screen src/shell/tools/ScalarForm.tsx. Awaiting owner visual review. Themes: housewife. Fixed laundry-rescue steps; label wins on conflict; no full-recovery guarantee."
  }
 }
