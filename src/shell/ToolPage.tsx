@@ -397,6 +397,7 @@ const MAIN_SPECIALS: Record<number, React.ComponentType<{ values: any; onChange:
   690: (p) => <RecurringList id={690} {...p} />,
   757: (p) => <RecurringList id={757} {...p} />,
   743: (p) => <RecurringList id={743} {...p} />,
+  697: (p) => <RecurringList id={697} {...p} />,
   47: (p) => <ScalarForm id={47} {...p} />,
   50: (p) => <ScalarForm id={50} {...p} />,
   107: (p) => <ScalarForm id={107} {...p} />,

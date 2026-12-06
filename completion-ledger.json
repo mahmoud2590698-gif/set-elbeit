@@ -7170,5 +7170,21 @@
    "limitsStatedOnScreen": true
   },
   "evidence": "verification/tools690-757-743.cjs: 71 browser checks across the three tools (desktop 1280/mobile 390; engine-derived expectations: 690 packaging fit test with her own dimensions, pack math and per-order cost gate against her own budget, no safety or quality claim; 757 profit allocation plan by her own percentages against the lesser of covered profit and free cash, largest-remainder split, no advice or actual spending; 743 manual quote comparison on unit price before shipping with spec/age/comparability gates and median, no market fetch or pricing decision. Choice change (690, 743); bad input rejected and cleared; 757 delete-first-row surfaces the sum-to-100 engine error on screen. Fourth scalar field (sc4) added to RecurringList. Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife."
+ },
+ "697": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools697.cjs: 27 browser checks (desktop 1280/mobile 390; engine-derived expectations: shared-order settlement sheet - costs refunded first, surplus split by her own percentages with largest-remainder, per-partner receive/return amounts, pool balance; receipts must equal revenue and percents must sum to 100 with both errors surfacing on screen; no partnership contract, transfer or legal entitlement. Bad amount rejected and cleared; add/delete on the costs table; deleting a participant or a receipt surfaces the engine error. Multi-table support (f2/f3) added to RecurringList. Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife."
  }
 }
