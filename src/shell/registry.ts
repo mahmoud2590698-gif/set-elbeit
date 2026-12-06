@@ -4,6 +4,7 @@
 import { cats } from '../data';
 import { definitions } from '../tool-engine.mjs';
 import { EXTRAS } from './tool-meta';
+import { RETIRED } from '../retired.mjs';
 
 export interface ToolMeta {
   id: number;
@@ -52,10 +53,10 @@ for (const raw of Object.values(EXTRAS) as any[]) {
   });
 }
 
-export const tools: ToolMeta[] = [...byId.values()].sort((a, b) => a.id - b.id);
+export const tools: ToolMeta[] = [...byId.values()].filter(t => !(t.id in RETIRED)).sort((a, b) => a.id - b.id);
 
 export function toolById(id: number): ToolMeta | undefined {
-  return byId.get(id);
+  return id in RETIRED ? undefined : byId.get(id);
 }
 
 export function builtCount(): number {
