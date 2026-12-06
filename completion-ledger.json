@@ -6616,5 +6616,69 @@
    "limitsStatedOnScreen": true
   },
   "evidence": "verification/tools989-702-427-843.cjs: 214 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations: 989 trip quantities from her own per-person daily amounts; 702 local session gallery text with per-piece price and availability state, photos explicitly off; 427 one-day appliance schedule under her planning watt cap by exact replication of the first-valid-search solver; 843 child English play rotation across the week with word exposure counts. Choice change; bad input rejected and cleared; add/delete row; scalar fields. Screen src/shell/tools/RecurringList.tsx (constant-field support added for 702). Awaiting owner visual review. Themes: college, housewife."
+ },
+ "162": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools162-31-263-247.cjs: 79 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations: 162 nightly sleep log with duration, average, longest and shortest from her own times, no comparison to other children; 31 her own kitchen problem notes searched by word, no invented causes; 263 her own alternative phrases searched by situation, no authored parenting advice; 247 her own free learning sources directory filtered by subject and stage, sorted by tried and free, no live browsing. Bad time rejected and cleared (162); choice change (247); add/delete row; scalar fields. Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife."
+ },
+ "31": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools162-31-263-247.cjs: 79 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations: 162 nightly sleep log with duration, average, longest and shortest from her own times, no comparison to other children; 31 her own kitchen problem notes searched by word, no invented causes; 263 her own alternative phrases searched by situation, no authored parenting advice; 247 her own free learning sources directory filtered by subject and stage, sorted by tried and free, no live browsing. Bad time rejected and cleared (162); choice change (247); add/delete row; scalar fields. Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife."
+ },
+ "263": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools162-31-263-247.cjs: 79 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations: 162 nightly sleep log with duration, average, longest and shortest from her own times, no comparison to other children; 31 her own kitchen problem notes searched by word, no invented causes; 263 her own alternative phrases searched by situation, no authored parenting advice; 247 her own free learning sources directory filtered by subject and stage, sorted by tried and free, no live browsing. Bad time rejected and cleared (162); choice change (247); add/delete row; scalar fields. Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife."
+ },
+ "247": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools162-31-263-247.cjs: 79 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations: 162 nightly sleep log with duration, average, longest and shortest from her own times, no comparison to other children; 31 her own kitchen problem notes searched by word, no invented causes; 263 her own alternative phrases searched by situation, no authored parenting advice; 247 her own free learning sources directory filtered by subject and stage, sorted by tried and free, no live browsing. Bad time rejected and cleared (162); choice change (247); add/delete row; scalar fields. Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife."
  }
 }
