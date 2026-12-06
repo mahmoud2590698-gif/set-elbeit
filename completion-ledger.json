@@ -4967,5 +4967,71 @@
    "limitsStatedOnScreen": true
   },
   "evidence": "verification/tools10-37-70-856.cjs: 129 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations incl. cheapest-per-type menu rotation, age-filtered recipe bank with doctor-set ages, hunger/hydration pairing, weekly minute progression; choice-change recompute; bad-input rejection; missing-type rejection; scalar field; per-audience heads). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: secondary, college, housewife."
+ },
+ "242": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools242-814-304-1020.cjs: 167 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations incl. lesson and trip overlap detection, weekday/time ordering, age-window project filter, unit-price ranking; choice-change recompute; bad-input rejection; per-audience heads). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife."
+ },
+ "814": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "prep",
+   "secondary",
+   "college",
+   "bride",
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools242-814-304-1020.cjs: 167 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations incl. lesson and trip overlap detection, weekday/time ordering, age-window project filter, unit-price ranking; choice-change recompute; bad-input rejection; per-audience heads). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: prep, secondary, college, bride, housewife."
+ },
+ "304": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools242-814-304-1020.cjs: 167 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations incl. lesson and trip overlap detection, weekday/time ordering, age-window project filter, unit-price ranking; choice-change recompute; bad-input rejection; per-audience heads). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife."
+ },
+ "1020": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools242-814-304-1020.cjs: 167 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations incl. lesson and trip overlap detection, weekday/time ordering, age-window project filter, unit-price ranking; choice-change recompute; bad-input rejection; per-audience heads). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: none required by segments."
  }
 }
