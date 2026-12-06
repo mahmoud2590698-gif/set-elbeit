@@ -8467,6 +8467,38 @@
     },
     "evidence": "verification/tools83-693-695-732-598.cjs: browser checks on desktop 1440 and mobile 390; output lines compared exactly to engine lines for the entered values; limits stated on screen; bad input rejected and cleared where an invalid-scalar path exists; add/delete row round-trip; no overflow; distinct head per served theme. Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife."
   },
+  "733": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools733-734-737-738-824.cjs ALL PASS"
+  },
+  "734": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools733-734-737-738-824.cjs ALL PASS"
+  },
   "735": {
     "complete": true,
     "date": "2026-12-03",
@@ -8498,6 +8530,38 @@
       "limitsStatedOnScreen": true
     },
     "evidence": "verification/tools908-883-386-736.cjs: 162 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations: 908 fee items between their low and high estimates against her earmarked amount with unknown and excluded items kept out of the sum; 883 family transport log for one month with net spend, budget remainder and per-mode and per-purpose shares; 386 two-season wardrobe sort counting ready, care and storage pieces against her entered capacity; 736 business and home ledgers with matched internal transfers excluded from income and spend. Choice change; bad input rejected and cleared; add/delete row; scalar fields. Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife."
+  },
+  "737": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools733-734-737-738-824.cjs ALL PASS"
+  },
+  "738": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools733-734-737-738-824.cjs ALL PASS"
   },
   "739": {
     "complete": true,
@@ -9023,6 +9087,26 @@
       "limitsStatedOnScreen": true
     },
     "evidence": "verification/tools864-832-838-849-823.cjs: browser checks on desktop 1440 and mobile 390; output lines compared exactly to engine lines for the entered values; limits stated on screen; bad input rejected and cleared where an invalid-scalar path exists; add/delete row round-trip; no overflow; distinct head per served theme. Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: prep/secondary/college/bride/housewife."
+  },
+  "824": {
+    "complete": true,
+    "date": "2026-12-06",
+    "themes": [
+      "prep",
+      "secondary",
+      "college",
+      "bride",
+      "housewife"
+    ],
+    "checks": {
+      "toolSpecificUi": true,
+      "femininePurposeBuiltCopy": true,
+      "themesVerified": true,
+      "endToEndTest": true,
+      "mobileDesktopChecked": true,
+      "limitsStatedOnScreen": true
+    },
+    "evidence": "verification/tools733-734-737-738-824.cjs ALL PASS"
   },
   "825": {
     "complete": true,
