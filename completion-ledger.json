@@ -5749,5 +5749,55 @@
    "limitsStatedOnScreen": true
   },
   "evidence": "verification/tools283-1006-1008-1016.cjs: 85 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations: screen-free activity match against what is at home, air-conditioning cost per hour from her own bills, school-return budget per child, expense ranking against income; bad numeric input rejected; scalar fields). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: none (default)."
+ },
+ "1017": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools1017-575-338.cjs: 129 browser checks across the three tools (desktop 1280/mobile 390; engine-derived expectations: weekday load of household tasks against free minutes, personal routine minutes against available time, monthly child skill plan gated by her own minimum ages; choice change; bad numeric input rejected; scalar fields). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: none (default)."
+ },
+ "575": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "prep",
+   "secondary",
+   "college",
+   "bride",
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools1017-575-338.cjs: 129 browser checks across the three tools (desktop 1280/mobile 390; engine-derived expectations: weekday load of household tasks against free minutes, personal routine minutes against available time, monthly child skill plan gated by her own minimum ages; choice change; bad numeric input rejected; scalar fields). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: prep/secondary/college/bride/housewife."
+ },
+ "338": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools1017-575-338.cjs: 129 browser checks across the three tools (desktop 1280/mobile 390; engine-derived expectations: weekday load of household tasks against free minutes, personal routine minutes against available time, monthly child skill plan gated by her own minimum ages; choice change; bad numeric input rejected; scalar fields). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife."
  }
 }
