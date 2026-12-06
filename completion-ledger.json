@@ -1043,6 +1043,23 @@
   },
   "evidence": "verification/tools9-27-40-60-81-127-135-104-119.cjs: 326 browser checks across the nine tools (run as three groups of three tools, 62 + 130 + 134; desktop 1280/mobile 390, engine-derived expectations, bad-input checks); screen src/shell/tools/RecurringList.tsx (field key now per tool). Themes: bride, housewife (distinct heads per audience). Awaiting owner visual review."
  },
+ "82": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "bride",
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools322-583-82-86-91.cjs: browser checks on desktop 1440 and mobile 390; output lines compared exactly to engine lines for the entered values; limits stated on screen; add/delete row round-trip; no overflow; distinct head per served theme. Screen src/shell/tools/RecurringList.tsx (two-table f/f2). Awaiting owner visual review. Themes: bride, housewife. Tables: الأقسام والمحلات + القايمة"
+ },
  "83": {
   "complete": true,
   "date": "2026-12-06",
@@ -1077,6 +1094,23 @@
   },
   "evidence": "verification/tools84-62-52-36.cjs: 121 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations incl. trip total versus cash, pack counts with margin, pack-price ranking within storage capacity, recipe scaling; bad-input rejection; two scalar fields (sc2 added to RecurringList); per-audience heads). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: bride, housewife."
  },
+ "86": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "bride",
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools322-583-82-86-91.cjs: browser checks on desktop 1440 and mobile 390; output lines compared exactly to engine lines for the entered values; limits stated on screen; add/delete row round-trip; no overflow; distinct head per served theme. Screen src/shell/tools/RecurringList.tsx (two-table f/f2). Awaiting owner visual review. Themes: bride, housewife. Tables: الممرات + القايمة"
+ },
  "87": {
   "complete": true,
   "date": "2026-12-06",
@@ -1110,6 +1144,23 @@
    "limitsStatedOnScreen": true
   },
   "evidence": "verification/tools105-134-98-89.cjs: 168 browser checks across the four tools (two groups: 92 + 76; desktop 1280/mobile 390; engine-derived expectations including the scalar input (month / months / item); bad-input checks; per-audience heads). Screen src/shell/tools/RecurringList.tsx (extended with one scalar field). Themes: bride, housewife. Awaiting owner visual review."
+ },
+ "91": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "bride",
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools322-583-82-86-91.cjs: browser checks on desktop 1440 and mobile 390; output lines compared exactly to engine lines for the entered values; limits stated on screen; add/delete row round-trip; no overflow; distinct head per served theme. Screen src/shell/tools/RecurringList.tsx (two-table f/f2). Awaiting owner visual review. Themes: bride, housewife. Tables: المناسبات + البنود"
  },
  "93": {
   "complete": true,
@@ -3467,6 +3518,22 @@
   },
   "evidence": "verification/tools319-617.cjs: 67 browser checks across the two tools (desktop 1280/mobile 390; engine-derived expectations: screen-free activity plan filling the free hours by weather, handmade-gift ideas within a materials budget by occasion; choice change; bad numeric input rejected; two scalar fields). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife."
  },
+ "322": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools322-583-82-86-91.cjs: browser checks on desktop 1440 and mobile 390; output lines compared exactly to engine lines for the entered values; limits stated on screen; add/delete row round-trip; no overflow; distinct head per served theme. Screen src/shell/tools/RecurringList.tsx (two-table f/f2). Awaiting owner visual review. Themes: housewife. Tables: الأسماء + المهام"
+ },
  "325": {
   "complete": true,
   "date": "2026-12-03",
@@ -5637,6 +5704,22 @@
    "limitsStatedOnScreen": true
   },
   "evidence": "verification/tools586-592-465-596-581-480.cjs: 134 browser checks across the six tools (desktop 1280/mobile 390, engine-derived expectations, choice-select interaction); screen src/shell/tools/RecurringList.tsx. Themes: housewife only (single audience, default copy, no switcher). Awaiting owner visual review."
+ },
+ "583": {
+  "complete": true,
+  "date": "2026-12-06",
+  "themes": [
+   "housewife"
+  ],
+  "checks": {
+   "toolSpecificUi": true,
+   "femininePurposeBuiltCopy": true,
+   "themesVerified": true,
+   "endToEndTest": true,
+   "mobileDesktopChecked": true,
+   "limitsStatedOnScreen": true
+  },
+  "evidence": "verification/tools322-583-82-86-91.cjs: browser checks on desktop 1440 and mobile 390; output lines compared exactly to engine lines for the entered values; limits stated on screen; add/delete row round-trip; no overflow; distinct head per served theme. Screen src/shell/tools/RecurringList.tsx (two-table f/f2). Awaiting owner visual review. Themes: housewife. Tables: الاسمان + المشاوير"
  },
  "584": {
   "complete": true,
