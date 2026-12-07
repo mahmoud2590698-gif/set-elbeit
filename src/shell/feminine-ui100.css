@@ -945,6 +945,11 @@ header.seb-appbar {
   color: var(--seb-brand-deep);
   border-color: rgba(14, 110, 107, .2);
 }
+.seb-badge.guidance {
+  background: var(--seb-rose-soft);
+  color: var(--seb-rose-ink);
+  border-color: rgba(214, 83, 109, .2);
+}
 .seb-badge.lock {
   background: var(--seb-gold-soft);
   color: var(--seb-gold-deep);

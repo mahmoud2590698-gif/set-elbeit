@@ -1,0 +1,11 @@
+name = "set-elbeit-license-worker"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+ALLOWED_ORIGIN = "https://mahmoud2590698-gif.github.io"
+
+# Optional KV namespace for revoking/logging issued license keys:
+# [[kv_namespaces]]
+# binding = "LICENSES"
+# id = "YOUR_KV_NAMESPACE_ID"

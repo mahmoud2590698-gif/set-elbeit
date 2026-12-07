@@ -110,6 +110,14 @@ export const FREE_LIMITS = {
   notebookNotes: 5,
 };
 
+/** Highest-sensitivity categories (health, mental wellbeing, divorce/custody, zakat/worship, doctors)
+ * kept free & guidance-only in v1 so commercial tiers focus on practical low-risk tools. */
+export const GUIDANCE_OPEN_CATS = new Set<number>([25, 26, 29, 33, 39, 40, 41, 47]);
+
+export function isGuidanceOpenTool(tool: ToolMeta): boolean {
+  return GUIDANCE_OPEN_CATS.has(tool.catN);
+}
+
 const ENTITLEMENT_KEY = 'seb.entitlement.v1';
 
 export interface EntitlementState {
@@ -267,13 +275,43 @@ export function requiredPackFor(tool: ToolMeta): Exclude<PlanId, 'free'> {
 
 export function hasToolAccess(tool: ToolMeta, plan: PlanId): boolean {
   if (plan === 'full') return true;
-  if (isFreeTool(tool.id)) return true;
+  if (isFreeTool(tool.id) || isGuidanceOpenTool(tool)) return true;
   if (plan === 'free') return false;
   if (plan === 'business') return tool.catN >= 35 && tool.catN <= 38;
   const segs = segmentsOf(tool);
   if (plan === 'bride') return segs.includes('bride');
   if (plan === 'student') return segs.includes('prep') || segs.includes('secondary') || segs.includes('college');
   return false;
+}
+
+/** Optional remote verification via Cloudflare Worker (VITE_LICENSE_API_URL), with offline signed-key fallback. */
+export async function activateWithCodeAsync(code: string): Promise<{ ok: boolean; state?: EntitlementState; error?: string }> {
+  const endpoint = (import.meta as any).env?.VITE_LICENSE_API_URL as string | undefined;
+  if (endpoint) {
+    try {
+      const res = await fetch(`${endpoint.replace(/\/$/, '')}/verify`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code: String(code || '').trim() }),
+      });
+      const data = await res.json().catch(() => null);
+      if (res.ok && data && data.valid && data.plan) {
+        const state: EntitlementState = {
+          plan: data.plan,
+          cycle: data.cycle === 'annual' ? 'annual' : 'once',
+          activatedAt: new Date().toISOString(),
+          licenseCode: String(data.normalized || code).trim().toUpperCase(),
+          isPreview: false,
+        };
+        setEntitlement(state);
+        return { ok: true, state };
+      }
+      if (data?.error) return { ok: false, error: String(data.error) };
+    } catch {
+      // Network offline or endpoint unreachable: fall back to offline cryptographic check.
+    }
+  }
+  return activateWithCode(code);
 }
 
 export function hasProBackup(plan: PlanId): boolean {

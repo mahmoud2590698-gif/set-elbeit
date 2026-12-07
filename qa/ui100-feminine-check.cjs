@@ -175,6 +175,13 @@ const ok = (id, cond, note = '') => { results[id] = { ok: !!cond, note: String(n
     const legalOk = await dp.evaluate(() => document.body.innerText.includes('سياسة الخصوصية') && document.body.innerText.includes('سياسة الاسترجاع'));
     ok('COMM-04_legal_page', legalOk, legalOk);
 
+    // Check high-sensitivity category 26 (e.g. tool 502) stays open as guidance on Free plan
+    await dp.evaluate(() => localStorage.clear());
+    await dp.goto(`http://127.0.0.1:${PORT}/#/tool/502`, { waitUntil: 'networkidle' });
+    await dp.waitForTimeout(250);
+    const guidanceOpen = (await dp.locator('.seb-lock-card').count()) === 0 && (await dp.locator('a[href="#/legal"]').count()) >= 1;
+    ok('COMM-05_guidance_open_sensitive', guidanceOpen, guidanceOpen);
+
     await dCtx.close();
 
     // 2. Mobile 390x844 checks

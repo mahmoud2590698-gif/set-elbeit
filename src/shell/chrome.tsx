@@ -3,7 +3,7 @@
 import React from 'react';
 import { ToolMeta, searchTools } from './registry';
 import { SebIcon } from './Icons';
-import { isFreeTool, planLabel, requiredPackFor, useEntitlement } from './commercial';
+import { isFreeTool, isGuidanceOpenTool, planLabel, requiredPackFor, useEntitlement } from './commercial';
 
 const INSTALL_DISMISS_KEY = 'seb.install.dismissed.v1';
 
@@ -198,6 +198,7 @@ export function SearchBox({ initial = '', autoFocus = false, big = false }: { in
 
 export function ToolCard({ tool, unlocked = true }: { tool: ToolMeta; unlocked?: boolean }) {
   const free = isFreeTool(tool.id);
+  const guidance = !free && isGuidanceOpenTool(tool);
   const pack = requiredPackFor(tool);
   const packText = pack === 'bride' ? 'العروس' : pack === 'business' ? 'المشروع البيتي' : pack === 'student' ? 'الطالبة' : 'الكاملة';
   const body = (
@@ -208,7 +209,8 @@ export function ToolCard({ tool, unlocked = true }: { tool: ToolMeta; unlocked?:
           {tool.name}
           {tool.extra && <span className="seb-badge extra">إضافة بحثية</span>}
           {free && <span className="seb-badge free">مجانية</span>}
-          {!free && !unlocked && <span className="seb-badge lock">🔒 {packText}</span>}
+          {guidance && <span className="seb-badge guidance">إرشادية مفتوحة</span>}
+          {!free && !guidance && !unlocked && <span className="seb-badge lock">🔒 {packText}</span>}
           {tool.built
             ? <span className="seb-tool-ready-dot" title="جاهزة للتجربة" aria-hidden="true" />
             : <span className="seb-badge todo">لم تنفذ بعد</span>}

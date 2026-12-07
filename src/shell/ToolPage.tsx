@@ -48,13 +48,14 @@ import { LIMITS, LTR_IDS } from './tool-meta';
 import { toolById } from './registry';
 import { ThirtyDays } from './tools/ThirtyDays';
 import { DatedSteps } from './tools/DatedSteps';
-import { RecurringList } from './tools/RecurringList';
-import { ScalarForm } from './tools/ScalarForm';
 import { YesNoLog } from './tools/YesNoLog';
 import { ActivityLog } from './tools/ActivityLog';
 import { CompareMonths, BaselineBudget } from './tools/MonthTools';
 import { EnvelopeBoard } from './tools/EnvelopeBoard';
 import { DailyAllowance } from './tools/DailyAllowance';
+
+const RecurringList = React.lazy(() => import('./tools/RecurringList').then(m => ({ default: m.RecurringList })));
+const ScalarForm = React.lazy(() => import('./tools/ScalarForm').then(m => ({ default: m.ScalarForm })));
 import { themesFor, useTheme } from './themes';
 import { isFavorite, pushRecent, toggleFavorite } from './store';
 import { activatePreview, hasToolAccess, planLabel, requiredPackFor, useEntitlement } from './commercial';
@@ -1262,7 +1263,9 @@ function ToolRunner({ id, def, meta }: { id: number; def: any; meta: any }) {
             {specialNotice(id, specialIdx(specialCats)).map((n: any) => <aside key={n.domain} data-notice={n.domain} className="seb-allow-card"><p className="seb-env-key">{n.title}</p>{n.lines.map((l: string, i: number) => <p key={i}>{l}</p>)}</aside>)}
           </div>); })()}
         {MainSpecial ? (
-          <MainSpecial theme={theme} values={values} onChange={(v: any) => { setValues(v); setOutput([]); setError(''); }} />
+          <React.Suspense fallback={<p role="status" className="seb-loading">جارٍ تجهيز الأداة...</p>}>
+            <MainSpecial theme={theme} values={values} onChange={(v: any) => { setValues(v); setOutput([]); setError(''); }} />
+          </React.Suspense>
         ) : (
           <div className="set-fields">
             {def.fields.filter(([key]: string[]) => !hidden.includes(key)).map(([key, label, example, type]: string[]) =>

@@ -138,16 +138,17 @@ export function Home() {
         </div>
       </section>
 
-      <section className="seb-section" aria-label="عن المشروع">
-        <SectionHead title="الثقة والشفافية" />
+      <section className="seb-section" aria-label="عن ست البيت">
+        <SectionHead title="الثقة والخصوصية والدعم" />
         <div className="seb-chips" style={{ flexWrap: 'wrap', overflow: 'visible' }}>
           <a className="seb-chip" href="#/pricing">الباقات والتفعيل</a>
-          <a className="seb-chip" href="#/legal">الخصوصية والشروط</a>
-          <a className="seb-chip" href="#/plan">توثيق البناء</a>
-          <a className="seb-chip" href="#/catalogue">فهرس الألف أداة</a>
+          <a className="seb-chip" href="#/legal">الخصوصية والشروط والاسترجاع</a>
+          <a className="seb-chip" href="#/tools">تصفحي كل الأدوات</a>
+          <a className="seb-chip" href="#/planner">مخطط بيتي</a>
+          <a className="seb-chip" href="#/notebook">دفتر لا تكرريها</a>
         </div>
         <p className="seb-note seb-honesty-note">
-          خصوصيتكِ أولاً: جميع الأدوات تعمل محلياً داخل جهازكِ ولا تُرسل مدخلاتكِ لأي خادم. الأدوات الصحية والمالية والشرعية والقانونية تساعدكِ على التنظيم والتسجيل فقط وليست بديلاً عن استشارة المختصين.
+          خصوصيتكِ أولاً: جميع الأدوات تعمل محلياً داخل جهازكِ ولا تُرسل مدخلاتكِ لأي خادم. الأقسام الأعلى حساسية (الصحة والطلاق والزكاة) متاحة مجاناً بصفة إرشادية وتنظيمية فقط وليست بديلاً عن استشارة المختصين.
         </p>
       </section>
     </Shell>

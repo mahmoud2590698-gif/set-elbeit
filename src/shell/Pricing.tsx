@@ -8,7 +8,7 @@ import {
   PLANS,
   PlanId,
   activatePreview,
-  activateWithCode,
+  activateWithCodeAsync,
   createLicenseKey,
   hasProBackup,
   planLabel,
@@ -43,11 +43,11 @@ export function PricingPage() {
 
   const focusedPlan = PLANS.find(p => p.id === focusPack);
 
-  function submitKey(e: React.FormEvent) {
+  async function submitKey(e: React.FormEvent) {
     e.preventDefault();
     setActErr('');
     setActMsg('');
-    const res = activateWithCode(code);
+    const res = await activateWithCodeAsync(code);
     if (!res.ok || !res.state) {
       setActErr(res.error || 'تعذر التحقق من الكود.');
       return;
