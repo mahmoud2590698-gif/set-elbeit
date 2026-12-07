@@ -6,6 +6,8 @@ export const RETIRED = {
   172: 'search-box tool (owner: delete)', 208: 'search-box tool (owner: delete)', 106: 'search-box tool (owner: delete)',
   258: 'search-box tool (owner: delete)',
   952: 'owner: delete',
+  117: 'search-box tool (owner: delete 2026-12-07)', 180: 'search-box tool (owner: delete 2026-12-07)', 193: 'search-box tool (owner: delete 2026-12-07)',
+  566: 'search-box tool (owner: delete 2026-12-07)', 655: 'search-box tool (owner: delete 2026-12-07)', 817: 'search-box tool (owner: delete 2026-12-07)',
   261: 'duplicate of 248 (original complete)', 721: 'duplicate of 682 (original complete)', 746: 'duplicate of 685 (original complete)',
   590: 'duplicate of 561 (original complete)', 760: 'duplicate of 747 (original complete)',
 };
