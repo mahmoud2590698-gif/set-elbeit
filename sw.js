@@ -3,7 +3,7 @@
 // shell when offline); static assets are cache-first (Vite fingerprints
 // them, so a cached copy can never go stale under the same URL).
 // Bump VERSION whenever this file's precache list changes.
-const VERSION = 'seb-v3';
+const VERSION = 'seb-v4';
 const SHELL_CACHE = VERSION + '-shell';
 const RUNTIME_CACHE = VERSION + '-runtime';
 const PRECACHE = [
