@@ -1,6 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#0e6e6b"/>
-  <path d="M256 118 108 240h42v154h212V240h42L256 118z" fill="#faf5ef"/>
-  <rect x="226" y="286" width="60" height="108" rx="10" fill="#d6536d"/>
-  <circle cx="256" cy="216" r="22" fill="#0e6e6b"/>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e36d86"/>
+      <stop offset="100%" stop-color="#b8435c"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8eed7"/>
+      <stop offset="100%" stop-color="#e6c88c"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="124" fill="url(#bg)"/>
+  <rect x="24" y="24" width="464" height="464" rx="104" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="6"/>
+  <path d="M256 112 104 238h44v156a18 18 0 0 0 18 18h180a18 18 0 0 0 18-18V238h44L256 112z" fill="#fffaf7"/>
+  <path d="M256 350s-54-34-66-66c-9-24 7-48 32-48 14 0 26 7 34 19 8-12 20-19 34-19 25 0 41 24 32 48-12 32-66 66-66 66z" fill="#d6536d"/>
+  <circle cx="256" cy="186" r="18" fill="url(#gold)"/>
 </svg>
