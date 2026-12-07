@@ -1136,4 +1136,8 @@ header.seb-appbar {
   margin: 0 0 8px;
   font-size: .96rem;
 }
+.seb-env-rows .seb-rec-today,
+.seb-rec-row [data-del] {
+  min-height: 44px;
+}
 

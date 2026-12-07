@@ -942,7 +942,6 @@ export function RecurringList({ id, values, onChange, theme }: { id: 414 | 470 |
   return (
     <div className="seb-env" data-tool={id}>
       <h2>{head}</h2><p className="seb-env-hint">{cf.hint}</p>
-      {noticeFor(id, CAT_IDX).map(n => <aside key={n.domain} data-notice={n.domain} className="seb-allow-card"><p className="seb-env-key">{n.title}</p>{n.lines.map((l: string, i: number) => <p key={i}>{l}</p>)}</aside>)}
       {!cf.noAsof && <label className="set-field">تاريخ اليوم
         <input dir="ltr" aria-label="تاريخ اليوم" value={asof} onChange={e => onChange({ ...values, asof: e.target.value })} />
       </label>}

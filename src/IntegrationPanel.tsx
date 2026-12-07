@@ -10,7 +10,7 @@ const index=buildCategoryIndex(cats);
 export function SensitiveNotice({id}:{id:number}){
  const notes=useMemo(()=>noticeFor(id,index),[id]);
  if(!notes.length)return null;
- return <div role="note">{notes.map((n:any)=><Callout key={n.domain} title={n.title}>{n.lines.map((l:string,i:number)=><p key={i}>{l}</p>)}<p><a href="#/legal">شروط الاستخدام وإخلاء المسؤولية الكامل</a></p></Callout>)}</div>;
+ return <div role="note">{notes.map((n:any)=><div key={n.domain} data-notice={n.domain}><Callout title={n.title}>{n.lines.map((l:string,i:number)=><p key={i}>{l}</p>)}<p><a href="#/legal">شروط الاستخدام وإخلاء المسؤولية الكامل</a></p></Callout></div>)}</div>;
 }
 // Household profile + related tools + send output to another tool. All explicit, local, editable.
 export function IntegrationPanel({id,values,output,onValues,onOpen}:{id:number;values:Record<string,string>;output:string[];onValues:(v:Record<string,string>)=>void;onOpen:(id:number)=>void}){
