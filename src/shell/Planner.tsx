@@ -5,6 +5,8 @@ import React from 'react';
 import { Shell, SectionHead } from './chrome';
 import * as S from './planner-store';
 import type { Freq, Planner as PlannerData, Task } from './planner-store';
+import { FREE_LIMITS, hasProBackup, useEntitlement } from './commercial';
+import { decryptBackupText, encryptBackupText } from './crypto-backup';
 
 type Tab = 'today' | 'week' | 'rooms' | 'kitchen' | 'money' | 'save';
 const TABS: [Tab, string][] = [['today', 'اليوم'], ['week', 'الأسبوع'], ['rooms', 'الغرف والمهام'], ['kitchen', 'المطبخ'], ['money', 'المصاريف'], ['save', 'الحفظ']];
@@ -18,7 +20,7 @@ function freqText(t: Task) {
 
 interface Ctx { p: PlannerData; update: (n: PlannerData) => void; now: string; who: string; setWho: (v: string) => void;
   undo: { id: string; name: string } | null; setUndo: (v: { id: string; name: string } | null) => void; tick: (id: string) => void; untick: (id: string) => void;
-  setTab: (t: Tab) => void; saveOn: boolean; setSaveOn: (v: boolean) => void; roomName: (id: string) => string }
+  setTab: (t: Tab) => void; saveOn: boolean; setSaveOn: (v: boolean) => void; roomName: (id: string) => string; isFree: boolean }
 
 // ---------- Today ----------
 function TodayTab({ c }: { c: Ctx }) {
@@ -107,11 +109,13 @@ function RoomsTab({ c }: { c: Ctx }) {
   const [confirmDel, setConfirmDel] = React.useState('');
   const roomId = p.rooms.some(r => r.id === room) ? room : p.rooms[0]?.id || '';
   function addRoom() {
+    if (c.isFree && p.rooms.length >= FREE_LIMITS.plannerRooms) { setErr(`الباقة المجانية تسمح بإضافة حتى ${FREE_LIMITS.plannerRooms} غرف جديدة. افتحي إحدى الباقات من «الباقات» لإضافة غرف بلا حدود.`); return; }
     const n = roomName_.trim(); if (!n) { setErr('اكتبي اسم الغرفة أولًا.'); return; }
     if (p.rooms.some(r => r.name === n)) { setErr('هذه الغرفة موجودة بالفعل.'); return; }
     const r = { id: S.uid('r'), name: n.slice(0, 40), icon: '🏠' }; update({ ...p, rooms: [...p.rooms, r] }); setRoom(r.id); setRoomName(''); setErr('');
   }
   function addTask() {
+    if (c.isFree && p.tasks.length >= FREE_LIMITS.plannerTasks) { setErr(`الباقة المجانية تدعم حتى ${FREE_LIMITS.plannerTasks} مهام مخصصة. افتحي باقة لإضافة مهام غير محدودة.`); return; }
     const n = name.trim(); if (!roomId) { setErr('أضيفي غرفة أولًا.'); return; } if (!n) { setErr('اكتبي اسم المهمة أولًا.'); return; }
     const e = Number(every); if (freq === 'every' && !(Number.isInteger(e) && e >= 1 && e <= 365)) { setErr('عدد الأيام يكون رقمًا صحيحًا من ١ إلى ٣٦٥.'); return; }
     update({ ...p, tasks: [...p.tasks, S.newTask({ roomId, name: n.slice(0, 120), freq, weekday: wd, everyDays: freq === 'every' ? e : 3, start: now, who: assignee })] }); setName(''); setErr('');
@@ -226,10 +230,29 @@ function MoneyTab({ c }: { c: Ctx }) {
 function SaveTab({ c }: { c: Ctx }) {
   const { p, update, now, who, setWho, undo, setUndo, tick, untick, setTab, saveOn, setSaveOn, roomName } = c;
   const [importText, setImportText] = React.useState(''); const [msg, setMsg] = React.useState(''); const [confirm, setConfirm] = React.useState(false);
+  const [pw, setPw] = React.useState(''); const encFile = React.useRef<HTMLInputElement>(null);
   function turnOn() { if (S.saveNow(p)) { setSaveOn(true); setMsg('فعّلتُ الحفظ. مخططك محفوظ على هذا المتصفح فقط، ويتحدّث مع كل تغيير.'); } else setMsg('تعذر الحفظ على هذا الجهاز (التخزين ممنوع أو ممتلئ).'); }
   function turnOffAndDelete() { const ok = S.wipeSaved(); setSaveOn(false); setConfirm(false); setMsg(ok ? 'حذفتُ النسخة المحفوظة من هذا الجهاز وأوقفت الحفظ. ما تراه الآن مؤقت حتى تغلقي الصفحة.' : 'تعذر تأكيد الحذف. راجعي إعدادات المتصفح.'); }
   function exportFile() { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(p)], { type: 'application/json' })); a.download = 'mokhatat-beity.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); setMsg('نزل ملف غير مشفّر فيه مهامك ومصاريفك. احفظيه في مكان تثقين به.'); }
   function doImport() { try { const n = S.normalize(JSON.parse(importText)); if (!n) throw new Error(); update(n); setMsg('استرجعتُ المخطط من النص.'); setImportText(''); } catch { setMsg('هذا النص ليس مخططًا صالحًا من «مخطط بيتي».'); } }
+  async function exportEnc() {
+    try {
+      const enc = await encryptBackupText(JSON.stringify(p), pw);
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([enc], { type: 'application/json' })); a.download = 'mokhatat-beity.sebenc';
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      setMsg('نزّلت النسخة المشفّرة بكلمة مرورك (.sebenc).');
+    } catch (e: any) { setMsg(e.message || 'تعذر التشفير.'); }
+  }
+  async function importEnc(f?: File) {
+    if (!f) return;
+    try {
+      const plain = await decryptBackupText(await f.text(), pw);
+      const n = S.normalize(JSON.parse(plain));
+      if (!n) throw new Error('محتوى المخطط غير صالح.');
+      update(n); setMsg('تم فك التشفير واستعادة المخطط بنجاح.');
+    } catch (e: any) { setMsg(e.message || 'تعذر فك التشفير.'); }
+    if (encFile.current) encFile.current.value = '';
+  }
   return <div className="seb-panel"><h2>الحفظ والخصوصية</h2>
     <p>كل ما تكتبينه هنا يبقى على جهازك وفي هذا المتصفح فقط. لا حسابات ولا إرسال لأي جهة.</p>
     <p><b>الحفظ مطفأ حتى تفعّليه.</b> بدونه يضيع المخطط عند إغلاق الصفحة. إن فعّلتِه سيبقى مفتوحًا في هذا المتصفح لأي شخص يستعمل هذا الجهاز، فلا تفعّليه على جهاز مشترك.</p>
@@ -240,6 +263,21 @@ function SaveTab({ c }: { c: Ctx }) {
       {confirm ? <><button className="seb-btn" onClick={turnOffAndDelete}>نعم، احذفي النسخة المحفوظة</button><button className="seb-btn" onClick={() => setConfirm(false)}>تراجعي</button></>
         : <button className="seb-btn" onClick={() => setConfirm(true)}>حذف المحفوظ وإيقاف الحفظ</button>}
     </div>
+    <div className="seb-enc-box">
+      <h3>🔐 النسخ الاحتياطي المشفّر</h3>
+      {c.isFree ? (
+        <p className="seb-note">النسخ الاحتياطي المشفّر بكلمة مرور متاح في الباقات المدفوعة. <a href="#/pricing">عرض الباقات</a></p>
+      ) : (
+        <>
+          <label className="set-field">كلمة مرور التشفير<input type="password" value={pw} onChange={e => setPw(e.target.value)} placeholder="4 أحرف على الأقل" /></label>
+          <div className="seb-actions">
+            <button type="button" className="seb-btn" onClick={exportEnc}>تنزيل مشفّر (.sebenc)</button>
+            <button type="button" className="seb-btn" onClick={() => encFile.current?.click()}>استعادة من مشفّر</button>
+            <input ref={encFile} type="file" accept=".sebenc,application/json" hidden onChange={e => importEnc(e.target.files?.[0])} />
+          </div>
+        </>
+      )}
+    </div>
     <label className="set-field" style={{ marginTop: 14 }}>استرجاع من نسخة احتياطية (الصقي النص هنا)<textarea rows={3} value={importText} onChange={e => setImportText(e.target.value)} aria-label="نص النسخة الاحتياطية" /></label>
     <div className="seb-actions"><button className="seb-btn" disabled={!importText.trim()} onClick={doImport}>استرجعي</button></div>
     {msg && <p className="seb-note" role="status">{msg}</p>}
@@ -248,6 +286,7 @@ function SaveTab({ c }: { c: Ctx }) {
 
 
 export function PlannerPage() {
+  const ent = useEntitlement();
   const [p, setP] = React.useState<PlannerData>(() => S.loadSaved() || S.emptyPlanner());
   const [saveOn, setSaveOn] = React.useState<boolean>(() => S.optedIn());
   const [saveMsg, setSaveMsg] = React.useState('');
@@ -277,7 +316,7 @@ export function PlannerPage() {
   function tick(id: string) { const t = p.tasks.find(x => x.id === id); update(S.markDone(p, id, now)); if (t) setUndo({ id, name: t.name }); }
   function untick(id: string) { update(S.undoDone(p, id, now)); setUndo(null); }
 
-  const c: Ctx = { p, update, now, who, setWho, undo, setUndo, tick, untick, setTab, saveOn, setSaveOn, roomName };
+  const c: Ctx = { p, update, now, who, setWho, undo, setUndo, tick, untick, setTab, saveOn, setSaveOn, roomName, isFree: !hasProBackup(ent.plan) };
   return (
     <Shell active="planner">
       <section className="seb-hero">

@@ -1,5 +1,5 @@
 // Library.tsx — the tool directory: live search, category filter,
-// favorites, and an honest built/not-built state per tool.
+// free vs pack filter, favorites, and entitlement status per tool.
 import React from 'react';
 import { Shell, SearchBox, ToolCard, SectionHead, navigate } from './chrome';
 import { catViews, searchTools, tools, ToolMeta } from './registry';
@@ -7,10 +7,12 @@ import { useHashQuery } from '../ui';
 import { getFavorites } from './store';
 import { SEGMENTS, segmentsOf } from './segments';
 import { SebIcon } from './Icons';
+import { FREE_TOOL_IDS, hasToolAccess, isFreeTool, useEntitlement } from './commercial';
 
-type Filter = 'all' | 'built' | 'fav';
+type Filter = 'all' | 'free' | 'unlocked' | 'fav';
 
 export function Library() {
+  const ent = useEntitlement();
   const query = useHashQuery();
   const q = query.get('q') || '';
   const cat = Number(query.get('cat') || 0);
@@ -24,7 +26,8 @@ export function Library() {
   let rows: ToolMeta[] = q ? searchTools(q) : tools;
   if (cat) rows = rows.filter(t => t.catN === cat);
   if (activeSeg) rows = rows.filter(t => segmentsOf(t).includes(activeSeg.key));
-  if (filter === 'built') rows = rows.filter(t => t.built);
+  if (filter === 'free') rows = rows.filter(t => isFreeTool(t.id));
+  if (filter === 'unlocked') rows = rows.filter(t => hasToolAccess(t, ent.plan));
   if (filter === 'fav') {
     const favs = new Set(getFavorites());
     rows = rows.filter(t => favs.has(t.id));
@@ -62,8 +65,11 @@ export function Library() {
       </section>
 
       <div className="seb-chips" role="group" aria-label="تصفية">
-        <button className={'seb-chip' + (filter === 'all' ? ' on' : '')} onClick={() => setFilter('all')}>الكل</button>
-        <button className={'seb-chip' + (filter === 'built' ? ' on' : '')} onClick={() => setFilter('built')}>الجاهزة فقط</button>
+        <button className={'seb-chip' + (filter === 'all' ? ' on' : '')} onClick={() => setFilter('all')}>الكل ({tools.length})</button>
+        <button className={'seb-chip' + (filter === 'free' ? ' on' : '')} onClick={() => setFilter('free')}>مجانية ({FREE_TOOL_IDS.size})</button>
+        {ent.plan !== 'free' && (
+          <button className={'seb-chip' + (filter === 'unlocked' ? ' on' : '')} onClick={() => setFilter('unlocked')}>المفتوحة في باقتي</button>
+        )}
         <button className={'seb-chip' + (filter === 'fav' ? ' on' : '')} onClick={() => setFilter('fav')}>❤️ المفضلة</button>
       </div>
 
@@ -86,7 +92,7 @@ export function Library() {
       <section className="seb-section" style={{ marginTop: 8 }}>
         <div className="seb-lib-bar">
           <SectionHead
-            title={activeSeg ? activeSeg.title : activeCat ? activeCat.title : q ? `نتائج البحث عن «${q}»` : filter === 'fav' ? 'مفضلتك' : 'كل الأدوات'}
+            title={activeSeg ? activeSeg.title : activeCat ? activeCat.title : q ? `نتائج البحث عن «${q}»` : filter === 'fav' ? 'مفضلتك' : filter === 'free' ? 'الأدوات المجانية' : 'كل الأدوات'}
             hint={`${rows.length} أداة`}
           />
           {hasFilters && (
@@ -107,7 +113,9 @@ export function Library() {
             </div>
           </div>
         ) : (
-          <div className="seb-toolgrid">{rows.map(t => <ToolCard key={t.id} tool={t} />)}</div>
+          <div className="seb-toolgrid">
+            {rows.map(t => <ToolCard key={t.id} tool={t} unlocked={hasToolAccess(t, ent.plan)} />)}
+          </div>
         )}
       </section>
     </Shell>

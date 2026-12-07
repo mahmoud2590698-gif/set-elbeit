@@ -2,7 +2,7 @@
 // definitions and the research extras. Display metadata only; the engine
 // stays the source of truth for what a tool does.
 import { cats } from '../data';
-import { definitions } from '../tool-engine.mjs';
+import { definitions } from '../tool-definitions.mjs';
 import { EXTRAS } from './tool-meta';
 import { RETIRED } from '../retired.mjs';
 

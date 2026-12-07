@@ -57,6 +57,7 @@ import { EnvelopeBoard } from './tools/EnvelopeBoard';
 import { DailyAllowance } from './tools/DailyAllowance';
 import { themesFor, useTheme } from './themes';
 import { isFavorite, pushRecent, toggleFavorite } from './store';
+import { activatePreview, hasToolAccess, planLabel, requiredPackFor, useEntitlement } from './commercial';
 
 const CAT_INDEX = buildCategoryIndex(cats);
 
@@ -1153,6 +1154,9 @@ export function ToolPage({ params }: { params?: { id: string } }) {
 }
 
 function ToolRunner({ id, def, meta }: { id: number; def: any; meta: any }) {
+  const ent = useEntitlement();
+  const unlocked = hasToolAccess(meta, ent.plan);
+  const pack = requiredPackFor(meta);
   const [values, setValues] = React.useState<Record<string, string>>({});
   const [output, setOutput] = React.useState<string[]>([]);
   const [error, setError] = React.useState('');
@@ -1230,6 +1234,23 @@ function ToolRunner({ id, def, meta }: { id: number; def: any; meta: any }) {
 
       <section className="seb-panel">
         <SensitiveNotice id={id} />
+        {!unlocked ? (
+          <div className="seb-lock-card" role="region" aria-label="أداة ضمن الباقات المدفوعة">
+            <span className="seb-badge lock">🔒 متاحة في {planLabel(pack)} أو الكاملة</span>
+            <h2>هذه الأداة جزء من {planLabel(pack)}</h2>
+            <p className="seb-hint">
+              أنتِ حالياً على {planLabel(ent.plan)} (تفتح 45 أداة مجانية للتجربة اليومية). يمكنكِ فتح هذه الأداة مع كامل باقتها أو فتح كل الـ 999 أداة دفعة واحدة.
+            </p>
+            <div className="seb-actions">
+              <a className="seb-btn primary" href={`#/pricing?pack=${pack}`}>عرض الباقة والتفعيل</a>
+              <button type="button" className="seb-btn" onClick={() => activatePreview(pack, 'once')}>
+                تجربة الأداة بالمعاينة المحلية
+              </button>
+              <a className="seb-btn" href="#/tools">تصفحي الـ 45 أداة المجانية</a>
+            </div>
+          </div>
+        ) : (
+          <>
         {LIMITS[id] && <Callout title="حدود هذه الوظيفة">{LIMITS[id]}</Callout>}
         {ltr && (
           <Paragraph>كل سجل في سطر مستقل بأعمدته. التاريخ بصيغة 2026-12-01 والوقت 09:00.</Paragraph>
@@ -1320,6 +1341,8 @@ function ToolRunner({ id, def, meta }: { id: number; def: any; meta: any }) {
         )}
 
         <IntegrationPanel id={id} values={values} output={output} onValues={(v: any) => { setValues(v); setOutput([]); setError(''); }} onOpen={(n: number) => { window.location.hash = '#/tool/' + n; }} />
+          </>
+        )}
       </section>
     </Shell>
   );

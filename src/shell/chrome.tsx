@@ -3,6 +3,7 @@
 import React from 'react';
 import { ToolMeta, searchTools } from './registry';
 import { SebIcon } from './Icons';
+import { isFreeTool, planLabel, requiredPackFor, useEntitlement } from './commercial';
 
 const INSTALL_DISMISS_KEY = 'seb.install.dismissed.v1';
 
@@ -55,7 +56,8 @@ export function navigate(to: string) {
   location.hash = '#' + to;
 }
 
-export function Shell({ children, active }: { children: React.ReactNode; active: 'home' | 'tools' | 'favs' | 'plan' | 'notebook' | 'planner' | 'none' }) {
+export function Shell({ children, active }: { children: React.ReactNode; active: 'home' | 'tools' | 'favs' | 'plan' | 'notebook' | 'planner' | 'pricing' | 'none' }) {
+  const ent = useEntitlement();
   return (
     <div className="seb-shell" lang="ar" dir="rtl">
       <header className="seb-appbar">
@@ -64,9 +66,9 @@ export function Shell({ children, active }: { children: React.ReactNode; active:
             <span className="seb-brand-mark" aria-hidden="true"><SebIcon name="home" size={20} /></span>
             ست البيت
           </a>
-          <a className="seb-appbar-pill" href="#/tools">
+          <a className="seb-appbar-pill" href="#/pricing">
             <SebIcon name="sparkle" size={14} />
-            الأدوات الجاهزة
+            {ent.plan === 'free' ? 'الباقات والتفعيل' : planLabel(ent.plan)}
           </a>
           <nav aria-label="التنقل الرئيسي">
             <a href="#/" className={active === 'home' ? 'active' : ''}>الرئيسية</a>
@@ -74,14 +76,15 @@ export function Shell({ children, active }: { children: React.ReactNode; active:
             <a href="#/tools?fav=1" className={active === 'favs' ? 'active' : ''}>المفضلة</a>
             <a href="#/planner" className={'seb-nav-wide' + (active === 'planner' ? ' active' : '')}>مخطط بيتي</a>
             <a href="#/notebook" className={'seb-nav-wide' + (active === 'notebook' ? ' active' : '')}>لا تكرريها</a>
-            <a href="#/plan" className={'seb-nav-wide' + (active === 'plan' ? ' active' : '')}>خطة الألف</a>
+            <a href="#/pricing" className={'seb-nav-wide' + (active === 'pricing' ? ' active' : '')}>الباقات</a>
           </nav>
         </div>
       </header>
       <main className="seb-main">{children}</main>
       <InstallBanner />
       <footer className="seb-footer">
-        ست البيت · نماذج أولية تعمل محليًا على جهازك · لا حسابات ولا إرسال ولا مزامنة
+        ست البيت · 999 أداة بيتية تعمل محليًا على جهازك بخصوصية تامة ·{' '}
+        <a href="#/pricing">الباقات والتفعيل</a> · <a href="#/legal">الخصوصية والشروط</a>
       </footer>
       <nav className="seb-bottomnav" aria-label="تنقل سريع">
         <a href="#/" className={active === 'home' ? 'active' : ''} aria-current={active === 'home' ? 'page' : undefined}>
@@ -99,8 +102,8 @@ export function Shell({ children, active }: { children: React.ReactNode; active:
         <a href="#/notebook" className={active === 'notebook' ? 'active' : ''} aria-current={active === 'notebook' ? 'page' : undefined}>
           <span className="seb-nav-icon" aria-hidden="true"><SebIcon name="notebook" size={20} /></span>لا تكرريها
         </a>
-        <a href="#/plan" className={active === 'plan' ? 'active' : ''} aria-current={active === 'plan' ? 'page' : undefined}>
-          <span className="seb-nav-icon" aria-hidden="true"><SebIcon name="plan" size={20} /></span>الخطة
+        <a href="#/pricing" className={active === 'pricing' ? 'active' : ''} aria-current={active === 'pricing' ? 'page' : undefined}>
+          <span className="seb-nav-icon" aria-hidden="true"><SebIcon name="sparkle" size={20} /></span>الباقات
         </a>
       </nav>
     </div>
@@ -193,7 +196,10 @@ export function SearchBox({ initial = '', autoFocus = false, big = false }: { in
   );
 }
 
-export function ToolCard({ tool }: { tool: ToolMeta }) {
+export function ToolCard({ tool, unlocked = true }: { tool: ToolMeta; unlocked?: boolean }) {
+  const free = isFreeTool(tool.id);
+  const pack = requiredPackFor(tool);
+  const packText = pack === 'bride' ? 'العروس' : pack === 'business' ? 'المشروع البيتي' : pack === 'student' ? 'الطالبة' : 'الكاملة';
   const body = (
     <>
       <span className="seb-tool-id" aria-hidden="true">{tool.id}</span>
@@ -201,6 +207,8 @@ export function ToolCard({ tool }: { tool: ToolMeta }) {
         <h3>
           {tool.name}
           {tool.extra && <span className="seb-badge extra">إضافة بحثية</span>}
+          {free && <span className="seb-badge free">مجانية</span>}
+          {!free && !unlocked && <span className="seb-badge lock">🔒 {packText}</span>}
           {tool.built
             ? <span className="seb-tool-ready-dot" title="جاهزة للتجربة" aria-hidden="true" />
             : <span className="seb-badge todo">لم تنفذ بعد</span>}
@@ -212,7 +220,7 @@ export function ToolCard({ tool }: { tool: ToolMeta }) {
   if (!tool.built) {
     return <div className="seb-tool" aria-disabled="true">{body}</div>;
   }
-  return <a className="seb-tool built" href={`#/tool/${tool.id}`}>{body}</a>;
+  return <a className={'seb-tool built' + (!unlocked ? ' is-locked' : '')} href={`#/tool/${tool.id}`}>{body}</a>;
 }
 
 export function SectionHead({ title, hint }: { title: string; hint?: string }) {

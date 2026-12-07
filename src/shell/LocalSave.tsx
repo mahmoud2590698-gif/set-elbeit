@@ -1,15 +1,22 @@
 // LocalSave.tsx — optional, explicit on-device save for one tool's inputs.
-// Nothing is written until the user presses save. Restore, delete, export
-// (JSON download) and import (JSON file) are always visible.
+// Standard JSON export/import works on all plans; password-encrypted (.sebenc)
+// backup is unlocked on paid packs via Web Crypto AES-GCM.
 import React from 'react';
 import { clearDraft, getDraft, saveDraft, parseDraftText, draftToText } from './store';
+import { hasProBackup, useEntitlement } from './commercial';
+import { decryptBackupText, encryptBackupText } from './crypto-backup';
 
 export function LocalSave({ id, values, sensitive, onRestore }: {
   id: number; values: Record<string, string>; sensitive: boolean; onRestore: (v: Record<string, string>) => void;
 }) {
+  const ent = useEntitlement();
+  const proBackup = hasProBackup(ent.plan);
   const [saved, setSaved] = React.useState(() => getDraft(id));
   const [msg, setMsg] = React.useState('');
+  const [pw, setPw] = React.useState('');
+  const [showEnc, setShowEnc] = React.useState(false);
   const file = React.useRef<HTMLInputElement>(null);
+  const encFile = React.useRef<HTMLInputElement>(null);
   const hasInput = Object.values(values).some(v => String(v || '').trim() !== '');
 
   function save() {
@@ -50,6 +57,30 @@ export function LocalSave({ id, values, sensitive, onRestore }: {
     if (file.current) file.current.value = '';
   }
 
+  async function exportEncrypted() {
+    try {
+      if (!hasInput) { setMsg('لا توجد مدخلات لتشفيرها.'); return; }
+      const enc = await encryptBackupText(draftToText(id, values), pw);
+      const blob = new Blob([enc], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = `set-elbeit-${id}-encrypted.sebenc`; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      setMsg('نزّلت النسخة المشفّرة بكلمة مرورك (.sebenc).');
+    } catch (e: any) { setMsg(e.message || 'تعذر التشفير.'); }
+  }
+
+  async function importEncrypted(f: File | undefined) {
+    if (!f) return;
+    try {
+      const plain = await decryptBackupText(await f.text(), pw);
+      const inputs = parseDraftText(plain, id);
+      onRestore(inputs);
+      setMsg('فككت تشفير الملف واستعدت المدخلات على الشاشة.');
+    } catch (e: any) { setMsg(e.message || 'تعذر فك التشفير.'); }
+    if (encFile.current) encFile.current.value = '';
+  }
+
   return (
     <section className="seb-save" aria-label="حفظ اختياري على جهازك">
       <h2>حفظ اختياري على جهازك</h2>
@@ -66,8 +97,33 @@ export function LocalSave({ id, values, sensitive, onRestore }: {
         <button type="button" className="seb-btn" onClick={remove} disabled={!saved}>حذف المحفوظ</button>
         <button type="button" className="seb-btn" onClick={exportJson}>تنزيل نسخة JSON</button>
         <button type="button" className="seb-btn" onClick={() => file.current?.click()}>استيراد نسخة JSON</button>
+        <button type="button" className="seb-btn" onClick={() => setShowEnc(v => !v)}>
+          {proBackup ? '🔐 نسخة مشفّرة' : '🔒 نسخة مشفّرة (باقة مدفوعة)'}
+        </button>
         <input ref={file} type="file" accept="application/json,.json" hidden aria-label="استيراد ملف مدخلات" onChange={e => importJson(e.target.files?.[0])} />
       </div>
+      {showEnc && (
+        <div className="seb-enc-box">
+          {!proBackup ? (
+            <p className="seb-note">
+              النسخ الاحتياطي المشفّر بكلمة مرور متاح في الباقات المدفوعة.{' '}
+              <a href="#/pricing">عرض الباقات والتفعيل</a>
+            </p>
+          ) : (
+            <>
+              <label className="set-field">
+                كلمة مرور التشفير (4 أحرف على الأقل)
+                <input type="password" value={pw} onChange={e => setPw(e.target.value)} placeholder="كلمة مرور حماية الملف" aria-label="كلمة مرور النسخة المشفرة" />
+              </label>
+              <div className="seb-actions">
+                <button type="button" className="seb-btn" onClick={exportEncrypted}>تصدير مشفّر (.sebenc)</button>
+                <button type="button" className="seb-btn" onClick={() => encFile.current?.click()}>استيراد مشفّر</button>
+                <input ref={encFile} type="file" accept=".sebenc,application/json" hidden aria-label="استيراد ملف مشفر" onChange={e => importEncrypted(e.target.files?.[0])} />
+              </div>
+            </>
+          )}
+        </div>
+      )}
       <p className="seb-note" role="status">{msg}</p>
     </section>
   );

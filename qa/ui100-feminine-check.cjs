@@ -142,6 +142,39 @@ const ok = (id, cond, note = '') => { results[id] = { ok: !!cond, note: String(n
     }));
     ok('UI-62_no_nested_main_legacy_card', planCheck.nestedMains === 1 && planCheck.hasLegacyCard && planCheck.factsCols === 'grid', JSON.stringify(planCheck));
 
+    // Check Pricing, Legal, and Commercial Lock/Unlock Flow
+    await dp.goto(`http://127.0.0.1:${PORT}/#/pricing`, { waitUntil: 'networkidle' });
+    await dp.waitForTimeout(300);
+    await dp.screenshot({ path: path.join(OUT, 'pricing-1280.png'), fullPage: false });
+    const pricingCheck = await dp.evaluate(() => ({
+      planCards: document.querySelectorAll('.seb-plan-card').length,
+      hasKeyInput: !!document.querySelector('input[aria-label="كود التفعيل"]'),
+      overflow: document.documentElement.scrollWidth > innerWidth + 1,
+    }));
+    ok('COMM-01_pricing_5_plans', pricingCheck.planCards === 5 && pricingCheck.hasKeyInput && !pricingCheck.overflow, JSON.stringify(pricingCheck));
+
+    // Locked tool check (tool 2 is paid)
+    await dp.goto(`http://127.0.0.1:${PORT}/#/tool/2`, { waitUntil: 'networkidle' });
+    await dp.waitForTimeout(250);
+    const lockedCount = await dp.locator('.seb-lock-card').count();
+    ok('COMM-02_paid_tool_locked_on_free', lockedCount === 1, lockedCount);
+
+    // Activate Full license key from Pricing and confirm tool 2 unlocks
+    await dp.goto(`http://127.0.0.1:${PORT}/#/pricing`, { waitUntil: 'networkidle' });
+    await dp.getByRole('button', { name: 'تجهيز كود للمراجعة' }).last().click();
+    await dp.getByRole('button', { name: 'فعّلي الكود الآن' }).click();
+    await dp.waitForTimeout(250);
+    await dp.goto(`http://127.0.0.1:${PORT}/#/tool/2`, { waitUntil: 'networkidle' });
+    await dp.waitForTimeout(250);
+    const unlockedHasRun = await dp.getByRole('button', { name: 'احسبي أو جهزي النص' }).count();
+    ok('COMM-03_license_unlocks_all_tools', unlockedHasRun === 1, unlockedHasRun);
+
+    // Check Legal page
+    await dp.goto(`http://127.0.0.1:${PORT}/#/legal`, { waitUntil: 'networkidle' });
+    await dp.waitForTimeout(200);
+    const legalOk = await dp.evaluate(() => document.body.innerText.includes('سياسة الخصوصية') && document.body.innerText.includes('سياسة الاسترجاع'));
+    ok('COMM-04_legal_page', legalOk, legalOk);
+
     await dCtx.close();
 
     // 2. Mobile 390x844 checks

@@ -1,19 +1,22 @@
 import React from 'react';
 import { Callout, Closing, Facts, FileCard, Group, Header, Paragraph, Row, Rows, Text, TextLink, Link, Routes, Route } from './ui';
-import { Validation } from './Validation';
-import { Vision } from './Vision';
-import {Plan} from './Plan';
-const Workshop=React.lazy(()=>import('./Workshop').then(module=>({default:module.Workshop}))); 
-import {definitions} from './tool-definitions.mjs';
-import {FileButton,TextField} from './ui';
-import { Brief } from './Brief';
+import { definitions } from './tool-definitions.mjs';
+import { FileButton, TextField } from './ui';
 import { Home } from './shell/Home';
 import { Shell } from './shell/chrome';
-import { Library } from './shell/Library';
-import { Notebook } from './shell/Notebook';
-import { PlannerPage } from './shell/Planner';
-import { ToolPage } from './shell/ToolPage';
-import { cats, picks, tagCounts } from './data';
+import { cats } from './data';
+
+const Workshop = React.lazy(() => import('./Workshop').then(m => ({ default: m.Workshop })));
+const Validation = React.lazy(() => import('./Validation').then(m => ({ default: m.Validation })));
+const Vision = React.lazy(() => import('./Vision').then(m => ({ default: m.Vision })));
+const Plan = React.lazy(() => import('./Plan').then(m => ({ default: m.Plan })));
+const Brief = React.lazy(() => import('./Brief').then(m => ({ default: m.Brief })));
+const Library = React.lazy(() => import('./shell/Library').then(m => ({ default: m.Library })));
+const Notebook = React.lazy(() => import('./shell/Notebook').then(m => ({ default: m.Notebook })));
+const PlannerPage = React.lazy(() => import('./shell/Planner').then(m => ({ default: m.PlannerPage })));
+const ToolPage = React.lazy(() => import('./shell/ToolPage').then(m => ({ default: m.ToolPage })));
+const PricingPage = React.lazy(() => import('./shell/Pricing').then(m => ({ default: m.PricingPage })));
+const LegalPage = React.lazy(() => import('./shell/Legal').then(m => ({ default: m.LegalPage })));
 
 const legend = [
     { label: '● مشكلة أو مهمة موثقة', value: 'شكوى أو مهمة مباشرة في مصدر مفتوح؛ لا يعني طلب المنتج المقترح أو فاعليته أو الاستعداد لدفع ثمنه' },
@@ -64,4 +67,4 @@ export function Catalogue() {
  const rows=all.filter(i=>(!category||i.category===category)&&(!query||`${i.n} ${i.name} ${i.detail}`.includes(query))),size=20,pages=Math.max(1,Math.ceil(rows.length/size)),safe=Math.min(page,pages-1);
  return <Shell active="plan"><FileCard lang="ar" dir="rtl"><Header title="سجل تنفيذ الأدوات الألف" fact={`${all.length} رقم أصلي محفوظ`} intro="لكل رقم مكان في هدف التنفيذ الكامل. اسم الفكرة ووصفها الأصليان محفوظان حتى لو احتاجت المواصفة إلى تمييز التداخل أو مراجعة متخصصة."/><Paragraph><Link to="/">الرئيسية</Link> · <Link to="/plan">خطة التنفيذ</Link> · <Link to="/tools">تصفحي الأدوات</Link></Paragraph><Callout title="النص الأصلي ليس حالة البناء">الأوصاف التالية من الكتالوج البحثي، وليست وعدًا أن كل وظيفة أو إشعار أو تكامل يعمل الآن. الحالة أسفل كل أداة هي المرجع. النصوص القديمة التي تقترح الدمج تبقى دليلًا على التداخل، لا قرارًا بإلغاء أرقام.</Callout><Group label="البحث والتصفح" heading><TextField label="ابحثي برقم الأداة أو نصها" value={query} onChange={v=>{setQuery(v);setPage(0);}}/><label className="set-field">القسم<select aria-label="القسم" value={category} onChange={e=>{setCategory(Number(e.target.value));setPage(0);}}><option value={0}>كل الأقسام</option>{cats.map(c=><option key={c.n} value={c.n}>{c.n} · {c.title}</option>)}</select></label><FileButton onClick={()=>{setQuery('');setCategory(0);setPage(0);}}>إلغاء الفلاتر</FileButton><Paragraph>{rows.length} نتيجة، الصفحة {safe+1} من {pages}</Paragraph>{!rows.length&&<Paragraph>لا توجد نتائج. جربي رقمًا آخر أو امسحي الفلاتر.</Paragraph>}<Rows>{rows.slice(safe*size,(safe+1)*size).map(i=><Row key={i.n} number={i.n} name={i.name} detail={`${i.detail} الحالة: ${ready.has(i.n)?'نموذج أولي محلي يعمل، ليس إصدارًا مكتملًا.':'لم تنفذ بعد.'}`}/>)}</Rows><div className="set-actions"><FileButton disabled={safe===0} onClick={()=>setPage(safe-1)}>السابقة</FileButton><FileButton disabled={safe===pages-1} onClick={()=>setPage(safe+1)}>التالية</FileButton></div></Group><Closing>كل الأرقام من ١ إلى ١٠٠٠ محفوظة. قوة الدليل الأصلية لا تساوي حالة التنفيذ.</Closing></FileCard></Shell>;
 }
-export function App(){return <React.Suspense fallback={<p role="status" className="seb-loading">جار تحميل الأداة المحلية...</p>}><Routes><Route path="/" element={<Home/>}/><Route path="/tools" element={<Library/>}/><Route path="/tool/:id" element={<ToolPage/>}/><Route path="/notebook" element={<Notebook/>}/><Route path="/planner" element={<PlannerPage/>}/><Route path="/plan" element={<Plan/>}/><Route path="/catalogue" element={<Catalogue/>}/><Route path="/workshop" element={<Workshop/>}/><Route path="/validation" element={<Validation/>}/><Route path="/vision" element={<Vision/>}/><Route path="/brief" element={<Brief/>}/></Routes></React.Suspense>}
+export function App(){return <React.Suspense fallback={<p role="status" className="seb-loading">جار تحميل الأداة المحلية...</p>}><Routes><Route path="/" element={<Home/>}/><Route path="/tools" element={<Library/>}/><Route path="/tool/:id" element={<ToolPage/>}/><Route path="/notebook" element={<Notebook/>}/><Route path="/planner" element={<PlannerPage/>}/><Route path="/pricing" element={<PricingPage/>}/><Route path="/legal" element={<LegalPage/>}/><Route path="/plan" element={<Plan/>}/><Route path="/catalogue" element={<Catalogue/>}/><Route path="/workshop" element={<Workshop/>}/><Route path="/validation" element={<Validation/>}/><Route path="/vision" element={<Vision/>}/><Route path="/brief" element={<Brief/>}/></Routes></React.Suspense>}

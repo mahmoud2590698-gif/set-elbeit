@@ -3,6 +3,7 @@
 import React from 'react';
 import { Shell, SectionHead } from './chrome';
 import { Note, addDays, addNote, deleteNote, getAudio, getNotes, isDue, localDate, markReviewed, putAudio, reviewIcs } from './notebook-store';
+import { FREE_LIMITS, useEntitlement } from './commercial';
 
 const WHEN: [string, string][] = [['', 'بدون تذكير'], ['1', 'غدًا'], ['3', 'بعد ٣ أيام'], ['7', 'بعد أسبوع'], ['30', 'بعد شهر'], ['custom', 'تاريخ أحدده']];
 
@@ -21,6 +22,7 @@ function AudioPlayer({ id }: { id: string }) {
 }
 
 export function Notebook() {
+  const ent = useEntitlement();
   const [notes, setNotes] = React.useState<Note[]>(getNotes());
   const [what, setWhat] = React.useState('');
   const [lesson, setLesson] = React.useState('');
@@ -62,6 +64,10 @@ export function Notebook() {
   function dropAudio() { setAudio(null); setAudioUrl(prev => { if (prev) URL.revokeObjectURL(prev); return ''; }); }
 
   async function save() {
+    if (ent.plan === 'free' && notes.length >= FREE_LIMITS.notebookNotes) {
+      setStatus(`وصلتِ إلى الحد المجاني (${FREE_LIMITS.notebookNotes} ملاحظات). افتحي أي باقة مدفوعة لتسجيل ملاحظات وصوتيات بلا حدود.`);
+      return;
+    }
     if (!what.trim() && !lesson.trim() && !audio) { setStatus('اكتبي ما حدث أو سجلي ملاحظة صوتية أولًا.'); return; }
     const reviewOn = when === '' ? '' : when === 'custom' ? custom : addDays(Number(when));
     const base = { what: what.trim(), lesson: lesson.trim(), reviewOn, hasAudio: false };
@@ -156,6 +162,12 @@ export function Notebook() {
           </label>
           {when === 'custom' && <input type="date" aria-label="تاريخ المراجعة" min={today} value={custom} onChange={e => setCustom(e.target.value)} />}
           <button className="seb-btn primary" onClick={save}>حفظ الملاحظة</button>
+          {ent.plan === 'free' && (
+            <p className="seb-hint">
+              الباقة المجانية تتيح حتى {FREE_LIMITS.notebookNotes} ملاحظات ({notes.length}/{FREE_LIMITS.notebookNotes}).{' '}
+              <a href="#/pricing">ترقية لملاحظات غير محدودة</a>
+            </p>
+          )}
           {status && <p className="seb-note saved" role="status">{status}</p>}
         </div>
       </section>
