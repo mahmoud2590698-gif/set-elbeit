@@ -2,8 +2,10 @@
 //  - duplicate engine id 763 (found 2026-11-30): ids must be unique.
 //  - 15 ledger-prototypes without engines (found 2026-11-30): ledger and app must agree.
 import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import {definitions} from '../src/tool-engine.mjs';
-const root=new URL('..',import.meta.url).pathname;
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..')+path.sep;
 const ledger=JSON.parse(fs.readFileSync(root+'implementation-ledger.json','utf8'));
 const failures=[];
 const seen={};for(const d of definitions)seen[d.id]=(seen[d.id]||0)+1;

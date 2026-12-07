@@ -4,11 +4,11 @@ import React from 'react';
 import { Shell, SectionHead } from './chrome';
 import {
   BillingCycle,
-  COMMERCIAL_CONFIG,
   PLANS,
   PlanId,
   activatePreview,
   activateWithCodeAsync,
+  canPreviewDemo,
   createLicenseKey,
   hasProBackup,
   planLabel,
@@ -191,7 +191,7 @@ export function PricingPage() {
                         <a className="seb-btn primary" href={p.checkoutUrl} target="_blank" rel="noopener noreferrer">
                           اشتركي الآن
                         </a>
-                      ) : (
+                      ) : canPreviewDemo() ? (
                         <button
                           type="button"
                           className={'seb-btn' + (p.recommended ? ' primary' : '')}
@@ -199,10 +199,14 @@ export function PricingPage() {
                         >
                           {isCurrent ? 'مفعّلة الآن' : 'تفعيل معاينة الباقة'}
                         </button>
+                      ) : (
+                        <span className="seb-hint">رابط الدفع قيد الإعداد.</span>
                       )}
-                      <button type="button" className="seb-btn" onClick={() => trySampleKey(p.id as Exclude<PlanId, 'free'>)}>
-                        تجهيز كود للمراجعة
-                      </button>
+                      {canPreviewDemo() && (
+                        <button type="button" className="seb-btn" onClick={() => trySampleKey(p.id as Exclude<PlanId, 'free'>)}>
+                          تجهيز كود للمراجعة
+                        </button>
+                      )}
                     </>
                   )}
                 </div>
@@ -210,7 +214,7 @@ export function PricingPage() {
             );
           })}
         </div>
-        {!COMMERCIAL_CONFIG.checkoutConfigured && (
+        {canPreviewDemo() && (
           <p className="seb-note seb-honesty-note">
             ملاحظة الشفافية التجارية: هذه نسخة معاينة متكاملة قبل ربط بوابة الدفع الإلكتروني. يمكنكِ تجربة أي باقة عبر «تفعيل معاينة الباقة» أو تجربة أكواد التفعيل أدناه للاطلاع على كامل التجربة.
           </p>

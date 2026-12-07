@@ -58,7 +58,7 @@ const RecurringList = React.lazy(() => import('./tools/RecurringList').then(m =>
 const ScalarForm = React.lazy(() => import('./tools/ScalarForm').then(m => ({ default: m.ScalarForm })));
 import { themesFor, useTheme } from './themes';
 import { isFavorite, pushRecent, toggleFavorite } from './store';
-import { activatePreview, hasToolAccess, isGuidanceOpenTool, planLabel, requiredPackFor, useEntitlement } from './commercial';
+import { activatePreview, canPreviewDemo, hasToolAccess, isGuidanceOpenTool, planLabel, requiredPackFor, useEntitlement } from './commercial';
 
 const CAT_INDEX = buildCategoryIndex(cats);
 
@@ -1240,7 +1240,7 @@ function ToolRunner({ id, def, meta }: { id: number; def: any; meta: any }) {
       </section>
 
       <section className="seb-panel">
-        <SensitiveNotice id={id} />
+        {(!unlocked || !SPECIAL_HEADS[id]) && <SensitiveNotice id={id} />}
         {!unlocked ? (
           <div className="seb-lock-card" role="region" aria-label="أداة ضمن الباقات المدفوعة">
             <span className="seb-badge lock">
@@ -1252,9 +1252,11 @@ function ToolRunner({ id, def, meta }: { id: number; def: any; meta: any }) {
             </p>
             <div className="seb-actions">
               <a className="seb-btn primary" href={`#/pricing?pack=${pack}`}>عرض الباقة والتفعيل</a>
-              <button type="button" className="seb-btn" onClick={() => activatePreview(pack, 'once')}>
-                تجربة الأداة بالمعاينة المحلية
-              </button>
+              {canPreviewDemo() && (
+                <button type="button" className="seb-btn" onClick={() => activatePreview(pack, 'once')}>
+                  تجربة الأداة بالمعاينة المحلية
+                </button>
+              )}
               <a className="seb-btn" href="#/tools">تصفحي الـ 45 أداة المجانية</a>
             </div>
           </div>

@@ -94,17 +94,42 @@ export function collectFullBackupPayload(): string {
   return JSON.stringify({ schema: 'set-elbeit.full-backup.v1', exportedAt: new Date().toISOString(), entries: data });
 }
 
+const THEME_KEYS = new Set(['housewife', 'prep', 'secondary', 'college', 'bride']);
+
 export function restoreFullBackupPayload(plainJson: string): number {
   const parsed = JSON.parse(plainJson);
-  if (!parsed || parsed.schema !== 'set-elbeit.full-backup.v1' || !parsed.entries || typeof parsed.entries !== 'object') {
-    throw new Error('هذا الملف ليس نسخة شاملة من «ست البيت».');
+  if (!parsed || parsed.schema !== 'set-elbeit.full-backup.v1' || !parsed.entries || typeof parsed.entries !== 'object' || Array.isArray(parsed.entries)) {
+    throw new Error('هذا الملف ليس نسخة شاملة صالحة من «ست البيت».');
+  }
+  const staged: [string, string][] = [];
+  for (const [k, v] of Object.entries(parsed.entries)) {
+    if (typeof v !== 'string' || v.length > 500_000) continue;
+    // Never restore preview/unverified entitlements from a backup file
+    if (k === 'seb.entitlement.v1') continue;
+    if (k === 'seb-theme') {
+      if (THEME_KEYS.has(v)) staged.push([k, v]);
+      continue;
+    }
+    if (k.startsWith('seb.') || k.startsWith('set-elbeit.') || k.startsWith('setelbeit.')) {
+      try {
+        JSON.parse(v);
+        staged.push([k, v]);
+      } catch {
+        // Ignore malformed JSON store entry
+      }
+    }
+  }
+  if (staged.length === 0) {
+    throw new Error('لم يُعثر على بيانات صالحة قابلة للاستعادة داخل الملف.');
   }
   let count = 0;
-  for (const [k, v] of Object.entries(parsed.entries)) {
-    if (typeof v === 'string' && (k.startsWith('seb.') || k.startsWith('set-elbeit.') || k.startsWith('setelbeit.') || k === 'seb-theme')) {
+  try {
+    for (const [k, v] of staged) {
       localStorage.setItem(k, v);
       count++;
     }
+  } catch {
+    throw new Error('امتلأت مساحة التخزين في المتصفح أثناء الاستعادة. احذفي بعض البيانات غير المستخدمة ثم أعيدي المحاولة.');
   }
   window.dispatchEvent(new CustomEvent('seb-entitlement-change'));
   return count;

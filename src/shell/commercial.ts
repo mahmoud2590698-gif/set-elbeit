@@ -284,7 +284,10 @@ export function hasToolAccess(tool: ToolMeta, plan: PlanId): boolean {
   return false;
 }
 
-/** Optional remote verification via Cloudflare Worker (VITE_LICENSE_API_URL), with offline signed-key fallback. */
+/** Remote verification via Cloudflare Worker (VITE_LICENSE_API_URL).
+ * When VITE_LICENSE_API_URL is configured, server verification is strict (no offline bypass
+ * so KV revocations cannot be circumvented). Static-only builds without VITE_LICENSE_API_URL
+ * verify signed demo/offline keys locally. */
 export async function activateWithCodeAsync(code: string): Promise<{ ok: boolean; state?: EntitlementState; error?: string }> {
   const endpoint = (import.meta as any).env?.VITE_LICENSE_API_URL as string | undefined;
   if (endpoint) {
@@ -303,12 +306,14 @@ export async function activateWithCodeAsync(code: string): Promise<{ ok: boolean
           licenseCode: String(data.normalized || code).trim().toUpperCase(),
           isPreview: false,
         };
-        setEntitlement(state);
+        if (!setEntitlement(state)) {
+          return { ok: false, error: 'تم التحقق من الكود، لكن تعذر حفظ التفعيل على هذا المتصفح.' };
+        }
         return { ok: true, state };
       }
-      if (data?.error) return { ok: false, error: String(data.error) };
+      return { ok: false, error: String(data?.error || 'كود التفعيل غير صالح أو ملغى.') };
     } catch {
-      // Network offline or endpoint unreachable: fall back to offline cryptographic check.
+      return { ok: false, error: 'تعذر الاتصال بخادم التفعيل. تحققي من الإنترنت وحاولي مجدداً.' };
     }
   }
   return activateWithCode(code);
@@ -328,3 +333,8 @@ export const COMMERCIAL_CONFIG = {
   whatsappNote: 'يمكن ربط بوابات Paymob أو InstaPay أو Lemon Squeezy قبل الإطلاق التجاري.',
   checkoutConfigured: false,
 };
+
+export function canPreviewDemo(): boolean {
+  const liveFlag = (import.meta as any).env?.VITE_COMMERCIAL_LIVE === '1';
+  return !COMMERCIAL_CONFIG.checkoutConfigured && !liveFlag;
+}
