@@ -4,6 +4,7 @@ import React from 'react';
 import { Shell, SectionHead } from './chrome';
 import { Note, addDays, addNote, deleteNote, getAudio, getNotes, isDue, localDate, markReviewed, putAudio, reviewIcs } from './notebook-store';
 import { FREE_LIMITS, useEntitlement } from './commercial';
+import { HeroFloralOrnament, SebIcon } from './Icons';
 
 const WHEN: [string, string][] = [['', 'بدون تذكير'], ['1', 'غدًا'], ['3', 'بعد ٣ أيام'], ['7', 'بعد أسبوع'], ['30', 'بعد شهر'], ['custom', 'تاريخ أحدده']];
 
@@ -134,6 +135,7 @@ export function Notebook() {
   return (
     <Shell active="notebook">
       <section className="seb-hero">
+        <HeroFloralOrnament />
         <h1>لا تكرريها</h1>
         <p>استفيدي من أخطائك: سجلي ما حدث بصوتك أو بالكتابة، واختاري يوم مراجعة تعودين فيه إلى الدرس.</p>
       </section>
@@ -182,7 +184,7 @@ export function Notebook() {
       <section className="seb-section" aria-label="ملاحظاتك">
         <SectionHead title="ملاحظاتك" hint={`${rest.length}`} />
         {rest.length === 0
-          ? <div className="seb-empty"><span className="seb-empty-icon" aria-hidden="true">📓</span>لا ملاحظات بعد. أول درس تكتبينه اليوم يوفر عليك تكراره غدًا.</div>
+          ? <div className="seb-empty"><span className="seb-empty-icon" aria-hidden="true" style={{ display: 'inline-grid', placeItems: 'center', marginInline: 'auto' }}><SebIcon name="notebook" size={32} /></span>لا ملاحظات بعد. أول درس تكتبينه اليوم يوفر عليك تكراره غدًا.</div>
           : <div className="seb-toolgrid">{rest.map(card)}</div>}
       </section>
 

@@ -105,8 +105,8 @@ export const FREE_TOOL_IDS = new Set<number>([
 ]);
 
 export const FREE_LIMITS = {
-  plannerRooms: 3,
-  plannerTasks: 10,
+  plannerRooms: 8,
+  plannerTasks: 20,
   notebookNotes: 5,
 };
 
@@ -324,7 +324,7 @@ export function planLabel(plan: PlanId): string {
 
 /** Payment configuration — replace URLs when connecting Paymob, InstaPay, Moyasar, or Lemon Squeezy. */
 export const COMMERCIAL_CONFIG = {
-  supportEmail: 'support@set-elbeit.example',
-  whatsappNote: 'أضيفي رابط الدفع أو واتساب التفعيل الخاص بكِ في commercial.ts عند الإطلاق.',
+  supportEmail: 'support@setelbeit.com',
+  whatsappNote: 'يمكن ربط بوابات Paymob أو InstaPay أو Lemon Squeezy قبل الإطلاق التجاري.',
   checkoutConfigured: false,
 };

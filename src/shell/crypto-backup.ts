@@ -17,14 +17,14 @@ function fromBase64(b64: string): Uint8Array {
   return out;
 }
 
-async function deriveKey(password: string, salt: Uint8Array, usage: KeyUsage[]): Promise<CryptoKey> {
+async function deriveKey(password: string, salt: Uint8Array, usage: KeyUsage[], iterations = ITERATIONS): Promise<CryptoKey> {
   if (!window.crypto?.subtle) {
     throw new Error('التشفير غير متاح في هذا المتصفح (يتطلب HTTPS أو بيئة محلية آمنة).');
   }
   const enc = new TextEncoder();
   const base = await window.crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
   return window.crypto.subtle.deriveKey(
-    { name: 'PBKDF2', salt: salt as BufferSource, iterations: ITERATIONS, hash: 'SHA-256' },
+    { name: 'PBKDF2', salt: salt as BufferSource, iterations, hash: 'SHA-256' },
     base,
     { name: 'AES-GCM', length: 256 },
     false,
@@ -34,10 +34,10 @@ async function deriveKey(password: string, salt: Uint8Array, usage: KeyUsage[]):
 
 export async function encryptBackupText(plainJson: string, password: string): Promise<string> {
   const pw = String(password || '');
-  if (pw.length < 4) throw new Error('اختاري كلمة مرور من ٤ أحرف أو أرقام على الأقل.');
+  if (pw.length < 6) throw new Error('اختاري كلمة مرور من ٦ أحرف أو أرقام على الأقل.');
   const salt = window.crypto.getRandomValues(new Uint8Array(16));
   const iv = window.crypto.getRandomValues(new Uint8Array(12));
-  const key = await deriveKey(pw, salt, ['encrypt']);
+  const key = await deriveKey(pw, salt, ['encrypt'], ITERATIONS);
   const pt = new TextEncoder().encode(plainJson);
   const ctBuf = await window.crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv as BufferSource }, key, pt);
   const envelope = {
@@ -55,6 +55,9 @@ export async function encryptBackupText(plainJson: string, password: string): Pr
 export async function decryptBackupText(rawText: string, password: string): Promise<string> {
   const pw = String(password || '');
   if (!pw) throw new Error('أدخلي كلمة مرور فك التشفير.');
+  if (typeof rawText !== 'string' || rawText.length > 2_500_000) {
+    throw new Error('حجم الملف المشفّر أكبر من الحد المسموح.');
+  }
   let env: any;
   try {
     env = JSON.parse(rawText);
@@ -64,11 +67,12 @@ export async function decryptBackupText(rawText: string, password: string): Prom
   if (!env || env.schema !== SCHEMA || !env.salt || !env.iv || !env.ct) {
     throw new Error('صيغة النسخة المشفرة غير مدعومة.');
   }
+  const iter = Number.isInteger(env.iter) && env.iter >= 10_000 && env.iter <= 1_000_000 ? env.iter : ITERATIONS;
   try {
     const salt = fromBase64(env.salt);
     const iv = fromBase64(env.iv);
     const ct = fromBase64(env.ct);
-    const key = await deriveKey(pw, salt, ['decrypt']);
+    const key = await deriveKey(pw, salt, ['decrypt'], iter);
     const ptBuf = await window.crypto.subtle.decrypt({ name: 'AES-GCM', iv: iv as BufferSource }, key, ct as BufferSource);
     return new TextDecoder().decode(ptBuf);
   } catch {

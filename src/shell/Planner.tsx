@@ -7,6 +7,7 @@ import * as S from './planner-store';
 import type { Freq, Planner as PlannerData, Task } from './planner-store';
 import { FREE_LIMITS, hasProBackup, useEntitlement } from './commercial';
 import { decryptBackupText, encryptBackupText } from './crypto-backup';
+import { HeroFloralOrnament } from './Icons';
 
 type Tab = 'today' | 'week' | 'rooms' | 'kitchen' | 'money' | 'save';
 const TABS: [Tab, string][] = [['today', 'اليوم'], ['week', 'الأسبوع'], ['rooms', 'الغرف والمهام'], ['kitchen', 'المطبخ'], ['money', 'المصاريف'], ['save', 'الحفظ']];
@@ -246,6 +247,7 @@ function SaveTab({ c }: { c: Ctx }) {
   async function importEnc(f?: File) {
     if (!f) return;
     try {
+      if (f.size > 2_000_000) throw new Error('حجم الملف أكبر من الحد المسموح.');
       const plain = await decryptBackupText(await f.text(), pw);
       const n = S.normalize(JSON.parse(plain));
       if (!n) throw new Error('محتوى المخطط غير صالح.');
@@ -320,6 +322,7 @@ export function PlannerPage() {
   return (
     <Shell active="planner">
       <section className="seb-hero">
+        <HeroFloralOrnament />
         <h1>مخطط بيتي</h1>
         <p>مهام البيت لكل غرفة، تتكرر وتتصفّر وحدها، مع خطة الأسبوع والمطبخ والمصاريف في مكان واحد. على جهازك فقط، بلا حساب ولا إرسال.</p>
       </section>

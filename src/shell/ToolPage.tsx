@@ -43,7 +43,7 @@ import { HabitTracker } from '../HabitTracker';
 import { MealPlanner } from '../MealPlanner';
 import { SavingsVisuals } from '../SavingsVisuals';
 import { Shell } from './chrome';
-import { SebIcon } from './Icons';
+import { SebIcon, SegmentEmblem } from './Icons';
 import { LIMITS, LTR_IDS } from './tool-meta';
 import { toolById } from './registry';
 import { ThirtyDays } from './tools/ThirtyDays';
@@ -58,7 +58,7 @@ const RecurringList = React.lazy(() => import('./tools/RecurringList').then(m =>
 const ScalarForm = React.lazy(() => import('./tools/ScalarForm').then(m => ({ default: m.ScalarForm })));
 import { themesFor, useTheme } from './themes';
 import { isFavorite, pushRecent, toggleFavorite } from './store';
-import { activatePreview, hasToolAccess, planLabel, requiredPackFor, useEntitlement } from './commercial';
+import { activatePreview, hasToolAccess, isGuidanceOpenTool, planLabel, requiredPackFor, useEntitlement } from './commercial';
 
 const CAT_INDEX = buildCategoryIndex(cats);
 
@@ -1145,7 +1145,7 @@ export function ToolPage({ params }: { params?: { id: string } }) {
             : `لا توجد أداة برقم ${id}.`}
           <div className="seb-actions" style={{ justifyContent: 'center' }}>
             <a className="seb-btn" href="#/tools">تصفحي الأدوات الجاهزة</a>
-            <a className="seb-btn" href="#/catalogue">سجل الألف</a>
+            <a className="seb-btn" href="#/pricing">الباقات والتفعيل</a>
           </div>
         </div>
       </Shell>
@@ -1214,7 +1214,10 @@ function ToolRunner({ id, def, meta }: { id: number; def: any; meta: any }) {
         </p>
         <div className="seb-toolhead-row">
           <div>
-            <h1>{meta.name}</h1>
+            <h1>
+              {meta.name}
+              {isGuidanceOpenTool(meta) && <span className="seb-badge guidance">إرشادية مفتوحة</span>}
+            </h1>
             <p>{meta.detail}</p>
           </div>
           <button className={'seb-fav' + (fav ? ' on' : '')} onClick={toggleFav} aria-pressed={fav} aria-label={fav ? 'إزالة من المفضلة' : 'إضافة إلى المفضلة'}>
@@ -1226,7 +1229,10 @@ function ToolRunner({ id, def, meta }: { id: number; def: any; meta: any }) {
           <div className="seb-themes" role="group" aria-label="اختاري مظهر الأداة">
             <span>المظهر:</span>
             {themeOptions.map(o => (
-              <button key={o.key} type="button" data-theme-btn={o.key} aria-pressed={theme === o.key} onClick={() => chooseTheme(o.key)}>{o.icon} {o.label}</button>
+              <button key={o.key} type="button" data-theme-btn={o.key} aria-pressed={theme === o.key} onClick={() => chooseTheme(o.key)}>
+                <span className="seb-chip-ico"><SegmentEmblem seg={o.key} size={20} /></span>
+                {o.label}
+              </button>
             ))}
           </div>
         )}
@@ -1237,7 +1243,9 @@ function ToolRunner({ id, def, meta }: { id: number; def: any; meta: any }) {
         <SensitiveNotice id={id} />
         {!unlocked ? (
           <div className="seb-lock-card" role="region" aria-label="أداة ضمن الباقات المدفوعة">
-            <span className="seb-badge lock">🔒 متاحة في {planLabel(pack)} أو الكاملة</span>
+            <span className="seb-badge lock">
+              🔒 متاحة في {pack === 'full' ? 'باقة ست البيت الكاملة' : `${planLabel(pack)} أو الباقة الكاملة`}
+            </span>
             <h2>هذه الأداة جزء من {planLabel(pack)}</h2>
             <p className="seb-hint">
               أنتِ حالياً على {planLabel(ent.plan)} (تفتح 45 أداة مجانية للتجربة اليومية). يمكنكِ فتح هذه الأداة مع كامل باقتها أو فتح كل الـ 999 أداة دفعة واحدة.
@@ -1321,7 +1329,7 @@ function ToolRunner({ id, def, meta }: { id: number; def: any; meta: any }) {
           <section aria-live="polite" className="seb-output">
             {id === 142 && (
               <div className="set-progress">
-                <label htmlFor="weeks-progress">الأسابيع المعلّمة منتهية: {done} من52</label>
+                <label htmlFor="weeks-progress">الأسابيع المعلّمة منتهية: {done} من 52</label>
                 <progress id="weeks-progress" aria-label="تقدم الأسابيع المدخل يدويًا" max={52} value={done} />
                 <Paragraph>هذا تقدم الأسابيع فقط، وليس نسبة الأموال المودعة.</Paragraph>
               </div>

@@ -1,15 +1,16 @@
 // Library.tsx — the tool directory: live search, category filter,
-// free vs pack filter, favorites, and entitlement status per tool.
+// free vs pack filter, favorites, entitlement status, and fast DOM pagination.
 import React from 'react';
 import { Shell, SearchBox, ToolCard, SectionHead, navigate } from './chrome';
 import { catViews, searchTools, tools, ToolMeta } from './registry';
 import { useHashQuery } from '../ui';
 import { getFavorites } from './store';
 import { SEGMENTS, segmentsOf } from './segments';
-import { SebIcon } from './Icons';
+import { SebIcon, SegmentEmblem, categoryIconName } from './Icons';
 import { FREE_TOOL_IDS, hasToolAccess, isFreeTool, useEntitlement } from './commercial';
 
 type Filter = 'all' | 'free' | 'unlocked' | 'fav';
+const PAGE_SIZE = 60;
 
 export function Library() {
   const ent = useEntitlement();
@@ -20,8 +21,11 @@ export function Library() {
   const aud = query.get('aud') || '';
   const activeSeg = SEGMENTS.find(x => x.key === aud);
   const [filter, setFilter] = React.useState<Filter>(favOnly ? 'fav' : 'all');
+  const [limit, setLimit] = React.useState(PAGE_SIZE);
   const cats = catViews();
   const activeCat = cats.find(c => c.n === cat);
+
+  React.useEffect(() => { setLimit(PAGE_SIZE); }, [q, cat, aud, filter]);
 
   let rows: ToolMeta[] = q ? searchTools(q) : tools;
   if (cat) rows = rows.filter(t => t.catN === cat);
@@ -33,6 +37,8 @@ export function Library() {
     rows = rows.filter(t => favs.has(t.id));
   }
 
+  const visibleRows = rows.slice(0, limit);
+  const remaining = Math.max(0, rows.length - visibleRows.length);
   const hasFilters = !!(q || cat || aud || filter !== 'all');
 
   function setCat(n: number) {
@@ -70,13 +76,19 @@ export function Library() {
         {ent.plan !== 'free' && (
           <button className={'seb-chip' + (filter === 'unlocked' ? ' on' : '')} onClick={() => setFilter('unlocked')}>المفتوحة في باقتي</button>
         )}
-        <button className={'seb-chip' + (filter === 'fav' ? ' on' : '')} onClick={() => setFilter('fav')}>❤️ المفضلة</button>
+        <button className={'seb-chip' + (filter === 'fav' ? ' on' : '')} onClick={() => setFilter('fav')}>
+          <span className="seb-chip-ico"><SebIcon name="heart" size={16} filled={filter === 'fav'} /></span>
+          المفضلة
+        </button>
       </div>
 
       <div className="seb-chips" role="group" aria-label="لمن الأداة">
         <button className={'seb-chip' + (!aud ? ' on' : '')} onClick={() => setAud('')}>للجميع</button>
         {SEGMENTS.map(x => (
-          <button key={x.key} data-aud={x.key} className={'seb-chip' + (aud === x.key ? ' on' : '')} onClick={() => setAud(x.key)}>{x.icon} {x.title}</button>
+          <button key={x.key} data-aud={x.key} className={'seb-chip' + (aud === x.key ? ' on' : '')} onClick={() => setAud(x.key)}>
+            <span className="seb-chip-ico"><SegmentEmblem seg={x.key} size={22} /></span>
+            {x.title}
+          </button>
         ))}
       </div>
 
@@ -84,7 +96,8 @@ export function Library() {
         <button className={'seb-chip' + (!cat ? ' on' : '')} onClick={() => setCat(0)}>كل الأقسام</button>
         {cats.map(c => (
           <button key={c.n} className={'seb-chip' + (cat === c.n ? ' on' : '')} onClick={() => setCat(c.n === cat ? 0 : c.n)}>
-            {c.icon} {c.title}
+            <span className="seb-chip-ico"><SebIcon name={categoryIconName(c.n, c.title)} size={16} /></span>
+            {c.title}
           </button>
         ))}
       </div>
@@ -113,9 +126,18 @@ export function Library() {
             </div>
           </div>
         ) : (
-          <div className="seb-toolgrid">
-            {rows.map(t => <ToolCard key={t.id} tool={t} unlocked={hasToolAccess(t, ent.plan)} />)}
-          </div>
+          <>
+            <div className="seb-toolgrid">
+              {visibleRows.map(t => <ToolCard key={t.id} tool={t} unlocked={hasToolAccess(t, ent.plan)} />)}
+            </div>
+            {remaining > 0 && (
+              <div className="seb-actions" style={{ justifyContent: 'center', marginTop: 18 }}>
+                <button type="button" className="seb-btn" onClick={() => setLimit(l => l + PAGE_SIZE)}>
+                  عرض المزيد ({Math.min(PAGE_SIZE, remaining)} من أصل {remaining} متبقية)
+                </button>
+              </div>
+            )}
+          </>
         )}
       </section>
     </Shell>

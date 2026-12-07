@@ -3,11 +3,13 @@
 import React from 'react';
 import { Shell, SectionHead } from './chrome';
 import { COMMERCIAL_CONFIG } from './commercial';
+import { HeroFloralOrnament } from './Icons';
 
 export function LegalPage() {
   return (
     <Shell active="none">
       <section className="seb-hero">
+        <HeroFloralOrnament />
         <h1>الخصوصية والشروط والدعم</h1>
         <p>كل ما تحتاجين معرفته حول حماية بياناتكِ، حدود استخدام الأدوات، وسياسة الاسترجاع قبل الاشتراك أو الشراء.</p>
       </section>

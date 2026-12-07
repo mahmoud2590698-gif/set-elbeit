@@ -41,7 +41,8 @@ export function LocalSave({ id, values, sensitive, onRestore }: {
       const blob = new Blob([draftToText(id, values)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url; a.download = `set-elbeit-${id}-inputs.json`; a.click();
+      a.href = url; a.download = `set-elbeit-${id}-inputs.json`;
+      document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 5000);
       setMsg('نزلت نسخة JSON بالمدخلات. احفظيها في مكان خاص.');
     } catch { setMsg('تعذر تجهيز النسخة على هذا المتصفح.'); }
@@ -64,7 +65,8 @@ export function LocalSave({ id, values, sensitive, onRestore }: {
       const blob = new Blob([enc], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url; a.download = `set-elbeit-${id}-encrypted.sebenc`; a.click();
+      a.href = url; a.download = `set-elbeit-${id}-encrypted.sebenc`;
+      document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 5000);
       setMsg('نزّلت النسخة المشفّرة بكلمة مرورك (.sebenc).');
     } catch (e: any) { setMsg(e.message || 'تعذر التشفير.'); }
@@ -73,6 +75,7 @@ export function LocalSave({ id, values, sensitive, onRestore }: {
   async function importEncrypted(f: File | undefined) {
     if (!f) return;
     try {
+      if (f.size > 2_000_000) throw new Error('حجم الملف المشفر أكبر من الحد المسموح.');
       const plain = await decryptBackupText(await f.text(), pw);
       const inputs = parseDraftText(plain, id);
       onRestore(inputs);

@@ -1,22 +1,49 @@
 /* feminine-ui100.css — 100 feminine & womanly interface refinements (UI-51..UI-150) for ست البيت.
-   Loaded after themes.css in main.tsx. Preserves all UI-01..UI-50 checks and WCAG AA contrast. */
+   Loaded after themes.css in main.tsx. Royal Velvet Rose, Blush Ivory & Champagne Gold palette. */
+
+:root {
+  --seb-bg: #fff8f6;
+  --seb-surface: #ffffff;
+  --seb-ink: #3b222c;
+  --seb-muted: #785966;
+  --seb-line: #f1dce2;
+  --seb-brand: #b83b5e;
+  --seb-brand-deep: #942646;
+  --seb-brand-soft: #fdebf0;
+  --seb-brand-bright: #e57998;
+  --seb-rose: #d94f75;
+  --seb-rose-deep: #b5355a;
+  --seb-rose-ink: #8f2243;
+  --seb-rose-soft: #fdebf0;
+  --seb-gold: #c68d34;
+  --seb-gold-deep: #6e4e13;
+  --seb-gold-soft: #fdf2dc;
+  --seb-output-bg: #fffbfc;
+  --seb-shadow: 0 2px 6px rgba(184, 59, 94, .06), 0 10px 28px -14px rgba(184, 59, 94, .2);
+}
 
 /* ===== Pillar 1: Feminine Color Harmony & Luminous Surfaces (UI-51..UI-60) ===== */
 /* UI-51 */
 .seb-shell {
   background-color: var(--seb-bg);
   background-image:
-    radial-gradient(640px circle at 92% 4%, rgba(251, 231, 236, .68), transparent 60%),
-    radial-gradient(560px circle at 8% 18%, rgba(248, 238, 215, .52), transparent 58%),
-    radial-gradient(720px circle at 80% 78%, rgba(224, 240, 238, .35), transparent 62%);
+    radial-gradient(640px circle at 92% 4%, rgba(253, 226, 236, .8), transparent 60%),
+    radial-gradient(560px circle at 8% 18%, rgba(253, 242, 220, .65), transparent 58%),
+    radial-gradient(720px circle at 80% 78%, rgba(246, 227, 250, .42), transparent 62%);
 }
 
 /* UI-52 */
 .seb-hero {
-  background: var(--seb-hero, linear-gradient(135deg, #fffaf8 0%, #fbe7ec 54%, #f8eed7 100%));
+  background: var(--seb-hero, linear-gradient(135deg, #fffaf9 0%, #fde8ef 52%, #fdf2dc 100%));
   color: var(--seb-ink);
-  border: 1px solid rgba(214, 83, 109, .22);
-  box-shadow: 0 4px 12px rgba(51, 39, 43, .04), 0 18px 40px -20px rgba(214, 83, 109, .26);
+  border: 1px solid rgba(184, 59, 94, .22);
+  box-shadow: 0 4px 14px rgba(184, 59, 94, .06), 0 18px 40px -20px rgba(184, 59, 94, .28);
+}
+
+/* Ensure all hero text & controls stay crisply ABOVE decorative orbs/florals */
+.seb-hero > * {
+  position: relative;
+  z-index: 1;
 }
 
 /* UI-53 */
@@ -28,12 +55,30 @@
   width: 240px;
   height: 240px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(214, 83, 109, .14), transparent 70%);
+  background: radial-gradient(circle, rgba(217, 79, 117, .14), transparent 70%);
   pointer-events: none;
+  z-index: 0;
 }
 .seb-hero::after {
-  background: radial-gradient(circle, rgba(255, 255, 255, .65), rgba(248, 238, 215, .18) 60%, transparent 72%);
+  background: radial-gradient(circle, rgba(255, 255, 255, .45), rgba(253, 242, 220, .18) 60%, transparent 72%);
   pointer-events: none;
+  z-index: 0;
+}
+.seb-hero-floral {
+  position: absolute;
+  inset-inline-end: 8px;
+  top: 4px;
+  width: 190px;
+  height: auto;
+  pointer-events: none;
+  z-index: 0;
+  opacity: .9;
+}
+@media (max-width: 600px) {
+  .seb-hero-floral {
+    width: 130px;
+    opacity: .6;
+  }
 }
 
 /* UI-54 */
@@ -342,12 +387,37 @@ header.seb-appbar {
   }
 }
 
-/* UI-75: individualized pastel tints per audience segment card */
-.seb-cat[data-seg="prep"] .seb-cat-icon { background: #fde3f2; color: #9c2772; }
-.seb-cat[data-seg="secondary"] .seb-cat-icon { background: #ebe4fb; color: #5236a8; }
-.seb-cat[data-seg="college"] .seb-cat-icon { background: #dff1ea; color: #1f5a4b; }
-.seb-cat[data-seg="bride"] .seb-cat-icon { background: #f8eed7; color: #8c5d11; }
-.seb-cat[data-seg="housewife"] .seb-cat-icon { background: #fbe7ec; color: #b8435c; }
+/* UI-75: individualized pastel cards & illustrated emblems per audience segment */
+.seb-cat[data-seg] {
+  align-items: center;
+  text-align: center;
+  padding: 18px 14px;
+}
+.seb-cat[data-seg] .seb-seg-emblem {
+  display: inline-grid;
+  place-items: center;
+  margin-bottom: 4px;
+}
+.seb-cat[data-seg="prep"] { background: linear-gradient(165deg, #ffffff 0%, #fff2f9 100%); border-color: #f4cae2; }
+.seb-cat[data-seg="secondary"] { background: linear-gradient(165deg, #ffffff 0%, #f6f1ff 100%); border-color: #dcd0f7; }
+.seb-cat[data-seg="college"] { background: linear-gradient(165deg, #ffffff 0%, #fdf2f6 100%); border-color: #edd0db; }
+.seb-cat[data-seg="bride"] { background: linear-gradient(165deg, #ffffff 0%, #fff6eb 100%); border-color: #f3d8b8; }
+.seb-cat[data-seg="housewife"] { background: linear-gradient(165deg, #ffffff 0%, #fff3f1 100%); border-color: #f2cec7; }
+
+.seb-chip-ico {
+  display: inline-flex;
+  align-items: center;
+  margin-inline-end: 6px;
+}
+
+.seb-btn.primary {
+  background: linear-gradient(135deg, var(--seb-brand), var(--seb-brand-deep));
+  border-color: var(--seb-brand);
+  box-shadow: 0 6px 16px -6px rgba(184, 59, 94, .46);
+}
+.seb-btn.primary:hover {
+  background: linear-gradient(135deg, var(--seb-rose), var(--seb-brand-deep));
+}
 
 /* UI-76: delicate slender rose-gold progress bar instead of 50 heavy teal blocks */
 .seb-cat .seb-progress {

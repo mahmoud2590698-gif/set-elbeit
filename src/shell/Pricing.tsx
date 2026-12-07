@@ -22,7 +22,7 @@ import {
   restoreFullBackupPayload,
 } from './crypto-backup';
 import { useHashQuery } from '../ui';
-import { SebIcon } from './Icons';
+import { SebIcon, HeroFloralOrnament } from './Icons';
 
 export function PricingPage() {
   const query = useHashQuery();
@@ -99,6 +99,7 @@ export function PricingPage() {
     setBkMsg('');
     if (!f) return;
     try {
+      if (f.size > 2_000_000) throw new Error('حجم الملف المشفّر أكبر من الحد المسموح.');
       const text = await f.text();
       const plain = await decryptBackupText(text, pw);
       const count = restoreFullBackupPayload(plain);
@@ -113,6 +114,7 @@ export function PricingPage() {
   return (
     <Shell active="pricing">
       <section className="seb-hero">
+        <HeroFloralOrnament />
         <span className="seb-eyebrow">
           <SebIcon name="sparkle" size={14} />
           تجربة مجانية دائمة · باقات مرنة للسوق المصري والعربي
@@ -210,7 +212,7 @@ export function PricingPage() {
         </div>
         {!COMMERCIAL_CONFIG.checkoutConfigured && (
           <p className="seb-note seb-honesty-note">
-            ملاحظة الشفافية التجارية: الدفع الإلكتروني الخارجي غير مربوط بعد في هذه النسخة. يمكنكِ تجربة كل باقة عبر «تفعيل معاينة الباقة» أو اختبار أكواد التفعيل أدناه؛ ولربط Paymob أو InstaPay أو Lemon Squeezy أضيفي روابط الدفع في <code>src/shell/commercial.ts</code>.
+            ملاحظة الشفافية التجارية: هذه نسخة معاينة متكاملة قبل ربط بوابة الدفع الإلكتروني. يمكنكِ تجربة أي باقة عبر «تفعيل معاينة الباقة» أو تجربة أكواد التفعيل أدناه للاطلاع على كامل التجربة.
           </p>
         )}
       </section>
@@ -258,7 +260,7 @@ export function PricingPage() {
           ) : (
             <>
               <label className="set-field">
-                كلمة مرور التشفير وفك التشفير (4 أحرف على الأقل)
+                كلمة مرور التشفير وفك التشفير (6 أحرف على الأقل)
                 <input
                   type="password"
                   value={pw}

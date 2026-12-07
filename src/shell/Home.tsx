@@ -6,7 +6,7 @@ import { builtCount, catViews, extraBuiltCount, toolById } from './registry';
 import { getFavorites, getRecents } from './store';
 import { SEGMENTS, segmentCounts } from './segments';
 import { dueCount } from './notebook-store';
-import { SebIcon, categoryIconName, segmentIconName } from './Icons';
+import { SebIcon, SegmentEmblem, HeroFloralOrnament, categoryIconName } from './Icons';
 import { FREE_TOOL_IDS, PLANS, hasToolAccess, planLabel, useEntitlement } from './commercial';
 
 const CAT_TONES = ['rose', 'sage', 'gold', 'plum'] as const;
@@ -25,6 +25,7 @@ export function Home() {
   return (
     <Shell active="home">
       <section className="seb-hero">
+        <HeroFloralOrnament />
         <div className="seb-hero-grid">
           <div className="seb-hero-copy">
             <span className="seb-eyebrow">
@@ -98,7 +99,7 @@ export function Home() {
             const c = segmentCounts(x.key);
             return (
               <a key={x.key} className="seb-cat" data-seg={x.key} href={`#/tools?aud=${x.key}`}>
-                <span className="seb-cat-icon" aria-hidden="true"><SebIcon name={segmentIconName(x.key)} size={24} /></span>
+                <span className="seb-seg-emblem" aria-hidden="true"><SegmentEmblem seg={x.key} size={62} /></span>
                 <h3>{x.title}</h3>
                 <span className="seb-cat-count">{x.blurb}</span>
                 <span className="seb-cat-count">{c.built} أداة متاحة لمرحلتك</span>

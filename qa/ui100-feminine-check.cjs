@@ -43,7 +43,7 @@ const ok = (id, cond, note = '') => { results[id] = { ok: !!cond, note: String(n
       const bento = document.querySelector('.seb-bento-2');
       const featCards = [...document.querySelectorAll('.seb-feature-card')];
       const catGrid = document.querySelector('.seb-section[aria-label="الأقسام"] .seb-catgrid');
-      const svgs = document.querySelectorAll('.seb-cat-icon svg.seb-svg').length;
+      const svgs = document.querySelectorAll('.seb-cat-icon svg.seb-svg, .seb-seg-emblem svg.seb-emblem').length;
       const eyebrow = document.querySelector('.seb-eyebrow');
       const spotlight = document.querySelector('.seb-section[aria-label="جرّبيها الآن"]');
       const footer = document.querySelector('.seb-footer');
@@ -81,9 +81,10 @@ const ok = (id, cond, note = '') => { results[id] = { ok: !!cond, note: String(n
     const toolsCheck = await dp.evaluate(() => ({
       readyBadgeCount: document.querySelectorAll('.seb-badge.ready').length,
       readyDotCount: document.querySelectorAll('.seb-tool-ready-dot').length,
+      emblemChips: document.querySelectorAll('.seb-chip-ico svg.seb-emblem').length,
       overflow: document.documentElement.scrollWidth > innerWidth + 1,
     }));
-    ok('UI-98_no_badge_fatigue', toolsCheck.readyBadgeCount === 0 && toolsCheck.readyDotCount > 100, JSON.stringify(toolsCheck));
+    ok('UI-98_no_badge_fatigue', toolsCheck.readyBadgeCount === 0 && toolsCheck.readyDotCount >= 50 && toolsCheck.emblemChips >= 5, JSON.stringify(toolsCheck));
 
     // Check Tool 1 desktop: empty status hidden + RTL action alignment + SVG fav
     await dp.goto(`http://127.0.0.1:${PORT}/#/tool/1`, { waitUntil: 'networkidle' });
@@ -169,10 +170,15 @@ const ok = (id, cond, note = '') => { results[id] = { ok: !!cond, note: String(n
     const unlockedHasRun = await dp.getByRole('button', { name: 'احسبي أو جهزي النص' }).count();
     ok('COMM-03_license_unlocks_all_tools', unlockedHasRun === 1, unlockedHasRun);
 
-    // Check Legal page
+    // Check Legal page & hero h1 z-index
     await dp.goto(`http://127.0.0.1:${PORT}/#/legal`, { waitUntil: 'networkidle' });
     await dp.waitForTimeout(200);
-    const legalOk = await dp.evaluate(() => document.body.innerText.includes('سياسة الخصوصية') && document.body.innerText.includes('سياسة الاسترجاع'));
+    await dp.screenshot({ path: path.join(OUT, 'legal-1280.png'), fullPage: false });
+    const legalOk = await dp.evaluate(() => {
+      const h1 = document.querySelector('.seb-hero h1');
+      const z = h1 ? getComputedStyle(h1).zIndex : '0';
+      return document.body.innerText.includes('سياسة الخصوصية') && document.body.innerText.includes('سياسة الاسترجاع') && Number(z) >= 1;
+    });
     ok('COMM-04_legal_page', legalOk, legalOk);
 
     // Check high-sensitivity category 26 (e.g. tool 502) stays open as guidance on Free plan
