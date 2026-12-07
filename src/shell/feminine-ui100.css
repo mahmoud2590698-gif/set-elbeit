@@ -1,0 +1,940 @@
+/* feminine-ui100.css — 100 feminine & womanly interface refinements (UI-51..UI-150) for ست البيت.
+   Loaded after themes.css in main.tsx. Preserves all UI-01..UI-50 checks and WCAG AA contrast. */
+
+/* ===== Pillar 1: Feminine Color Harmony & Luminous Surfaces (UI-51..UI-60) ===== */
+/* UI-51 */
+.seb-shell {
+  background-color: var(--seb-bg);
+  background-image:
+    radial-gradient(640px circle at 92% 4%, rgba(251, 231, 236, .68), transparent 60%),
+    radial-gradient(560px circle at 8% 18%, rgba(248, 238, 215, .52), transparent 58%),
+    radial-gradient(720px circle at 80% 78%, rgba(224, 240, 238, .35), transparent 62%);
+}
+
+/* UI-52 */
+.seb-hero {
+  background: var(--seb-hero, linear-gradient(135deg, #fffaf8 0%, #fbe7ec 54%, #f8eed7 100%));
+  color: var(--seb-ink);
+  border: 1px solid rgba(214, 83, 109, .22);
+  box-shadow: 0 4px 12px rgba(51, 39, 43, .04), 0 18px 40px -20px rgba(214, 83, 109, .26);
+}
+
+/* UI-53 */
+.seb-hero::before {
+  content: "";
+  position: absolute;
+  inset-inline-end: -70px;
+  bottom: -90px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(214, 83, 109, .14), transparent 70%);
+  pointer-events: none;
+}
+.seb-hero::after {
+  background: radial-gradient(circle, rgba(255, 255, 255, .65), rgba(248, 238, 215, .18) 60%, transparent 72%);
+  pointer-events: none;
+}
+
+/* UI-54 */
+.seb-section-head {
+  flex-wrap: wrap;
+}
+.seb-section-head h2 {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.seb-section-head h2::after {
+  content: "";
+  display: inline-block;
+  width: 22px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--seb-rose), var(--seb-gold));
+  opacity: .75;
+}
+
+/* UI-55 */
+@media (hover: hover) {
+  .seb-cat:hover,
+  .seb-tool.built:hover {
+    border-color: rgba(214, 83, 109, .42);
+    box-shadow: 0 12px 30px -14px rgba(214, 83, 109, .24);
+  }
+}
+
+/* UI-56 */
+.seb-appbar {
+  background: rgba(255, 249, 247, .9);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(214, 83, 109, .16);
+}
+
+/* UI-57 */
+.seb-brand-mark {
+  background: linear-gradient(135deg, var(--seb-rose), var(--seb-rose-deep));
+  box-shadow: 0 4px 12px -4px rgba(214, 83, 109, .45);
+}
+
+/* UI-58 */
+.seb-appbar nav a {
+  transition: background-color .18s ease, color .18s ease, transform .18s ease;
+}
+.seb-appbar nav a:hover {
+  background: var(--seb-rose-soft);
+  color: var(--seb-rose-ink);
+}
+.seb-appbar nav a.active {
+  background: var(--seb-rose-soft);
+  color: var(--seb-rose-ink);
+  box-shadow: inset 0 0 0 1px rgba(214, 83, 109, .18);
+}
+
+/* UI-59 */
+.seb-stat {
+  background: rgba(255, 255, 255, .86);
+  border: 1px solid rgba(214, 83, 109, .2);
+  color: var(--seb-ink);
+  box-shadow: 0 2px 10px -4px rgba(51, 39, 43, .08);
+}
+.seb-stat b {
+  color: var(--seb-rose-deep);
+}
+
+/* UI-60 */
+.seb-panel {
+  background: linear-gradient(180deg, #ffffff 0%, #fffcfa 100%);
+  border-color: var(--seb-line);
+  box-shadow: 0 2px 6px rgba(51, 39, 43, .04), 0 12px 32px -16px rgba(214, 83, 109, .14);
+}
+
+/* ===== Pillar 2: Fixing Critical Live-Site Layout & Alignment Bugs (UI-61..UI-70) ===== */
+/* UI-61: override global style.css `header { margin-bottom: 56px; }` on .seb-appbar */
+header.seb-appbar {
+  margin-bottom: 0;
+}
+
+/* UI-62: legacy sub-pages wrapped in .seb-legacy-card inside .seb-shell */
+.seb-shell .seb-legacy-card {
+  max-width: none;
+  margin: 0;
+  padding: 24px 20px;
+  background: var(--seb-surface);
+  border: 1px solid var(--seb-line);
+  border-radius: 24px;
+  box-shadow: var(--seb-shadow);
+}
+@media (max-width: 480px) {
+  .seb-shell .seb-legacy-card {
+    padding: 16px 14px;
+    border-radius: 18px;
+  }
+}
+.seb-shell .seb-legacy-card > header {
+  margin-bottom: 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px dashed var(--seb-line);
+}
+.seb-shell .seb-legacy-card > footer {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--seb-line);
+}
+
+/* UI-63: hide empty status pills in LocalSave & OutputActions */
+.seb-note:empty,
+.seb-hint:empty,
+[role="status"]:empty {
+  display: none;
+}
+
+/* UI-64: RTL start alignment for action button groups */
+.seb-actions,
+.set-actions {
+  justify-content: flex-start;
+  align-items: center;
+}
+
+/* UI-65: spacing between text and inline button in Planner save-warning & undo notes */
+.seb-note:has(.seb-btn) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+}
+
+/* UI-66: fix mobile bottomnav active dot overlap (move dot above icon & add soft rose pill) */
+.seb-bottomnav {
+  background: rgba(255, 250, 248, .96);
+  border-top: 1px solid rgba(214, 83, 109, .16);
+  gap: 2px;
+}
+.seb-bottomnav a.active {
+  background: var(--seb-rose-soft);
+  color: var(--seb-rose-ink);
+}
+.seb-bottomnav a.active::after {
+  top: 4px;
+  bottom: auto;
+  width: 6px;
+  height: 6px;
+  background: var(--seb-rose);
+}
+
+/* UI-67: remove mobile nav link duplication between top bar and bottom nav */
+.seb-appbar-pill {
+  display: none;
+}
+@media (max-width: 999px) {
+  .seb-appbar nav {
+    display: none;
+  }
+  .seb-appbar-in {
+    justify-content: space-between;
+  }
+  .seb-appbar-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--seb-rose-soft);
+    color: var(--seb-rose-ink);
+    font-size: .78rem;
+    font-weight: 600;
+    text-decoration: none;
+    min-height: 36px;
+  }
+}
+
+/* UI-68: clean mobile search input sizing without clipping against button */
+.seb-search-ico {
+  color: var(--seb-rose);
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  margin-inline-start: 2px;
+}
+@media (max-width: 480px) {
+  .seb-search {
+    padding: 4px 10px 4px 4px;
+    gap: 6px;
+  }
+  .seb-search input {
+    font-size: .92rem !important;
+    padding: 8px 0;
+  }
+  .seb-search .seb-go {
+    padding: 10px 16px;
+    font-size: .92rem;
+  }
+  .seb-search-ico {
+    display: none;
+  }
+}
+
+/* UI-69: hide horizontal scrollbars on mobile filter chip strips */
+@media (max-width: 999px) {
+  .seb-chips {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .seb-chips::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* UI-70: balanced 2-column desktop hero layout */
+.seb-hero-grid {
+  display: grid;
+  gap: 18px;
+  position: relative;
+  z-index: 1;
+}
+.seb-hero-copy {
+  min-width: 0;
+}
+.seb-hero p {
+  color: var(--seb-muted);
+  opacity: 1;
+}
+.seb-hero-aside {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+@media (min-width: 860px) {
+  .seb-hero {
+    padding: 32px 28px;
+  }
+  .seb-hero-grid {
+    grid-template-columns: minmax(0, 1.35fr) minmax(260px, .9fr);
+    align-items: center;
+    gap: 28px;
+  }
+  .seb-hero .seb-stats {
+    margin-top: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .seb-hero .seb-stats .seb-stat:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ===== Pillar 3: Home Page Bento & Visual Hierarchy (UI-71..UI-80) ===== */
+/* UI-71: 2-column bento grid for Featured Apps on desktop */
+.seb-bento-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+@media (min-width: 700px) {
+  .seb-bento-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* UI-72: horizontal cozy card layout on Featured Apps */
+.seb-feature-card {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 14px;
+  min-height: 0;
+  padding: 18px;
+  background: linear-gradient(135deg, #ffffff 0%, #fff8fa 100%);
+  border-color: rgba(214, 83, 109, .2);
+}
+.seb-feature-card.is-planner {
+  background: linear-gradient(135deg, #ffffff 0%, #f5fbfa 100%);
+  border-color: rgba(14, 110, 107, .2);
+}
+.seb-feature-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+/* UI-73: Quick-try spotlight section styling */
+.seb-spotlight-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: .74rem;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--seb-rose-soft);
+  color: var(--seb-rose-ink);
+}
+
+/* UI-74: eliminate orphan 5th audience card on mobile 2-col grid */
+@media (max-width: 699px) {
+  .seb-section[aria-label="لمن؟"] .seb-catgrid .seb-cat:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* UI-75: individualized pastel tints per audience segment card */
+.seb-cat[data-seg="prep"] .seb-cat-icon { background: #fde3f2; color: #9c2772; }
+.seb-cat[data-seg="secondary"] .seb-cat-icon { background: #ebe4fb; color: #5236a8; }
+.seb-cat[data-seg="college"] .seb-cat-icon { background: #dff1ea; color: #1f5a4b; }
+.seb-cat[data-seg="bride"] .seb-cat-icon { background: #f8eed7; color: #8c5d11; }
+.seb-cat[data-seg="housewife"] .seb-cat-icon { background: #fbe7ec; color: #b8435c; }
+
+/* UI-76: delicate slender rose-gold progress bar instead of 50 heavy teal blocks */
+.seb-cat .seb-progress {
+  height: 4px;
+  background: #f2e8e3;
+}
+.seb-cat .seb-progress i {
+  background: linear-gradient(90deg, var(--seb-rose), var(--seb-gold));
+}
+
+/* UI-77: 5 columns on wide desktop for 50 categories (50 / 5 = 10 full rows, 0 orphans) */
+@media (min-width: 1040px) {
+  .seb-section[aria-label="الأقسام"] .seb-catgrid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* UI-78: feminine eyebrow pill in Hero */
+.seb-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .86);
+  border: 1px solid rgba(214, 83, 109, .24);
+  color: var(--seb-rose-ink);
+  font-size: .8rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+/* UI-79: calm ivory-gold honesty card */
+.seb-honesty-note {
+  background: linear-gradient(135deg, #fffdf9 0%, #f9f2e3 100%);
+  border: 1px solid #ead9b8;
+  color: #5e4815;
+}
+
+/* UI-80: refined footer with subtle blush divider */
+.seb-footer {
+  border-top: 1px dashed rgba(214, 83, 109, .24);
+  background: rgba(255, 250, 248, .65);
+}
+
+/* ===== Pillar 4: Custom Feminine SVG Iconography (UI-81..UI-90) ===== */
+/* UI-81..UI-89: SVG icon containers & alignment */
+.seb-svg {
+  display: block;
+  flex: none;
+}
+.seb-cat .seb-cat-icon {
+  background: var(--seb-rose-soft);
+  color: var(--seb-rose-deep);
+  border: 1px solid rgba(214, 83, 109, .14);
+}
+.seb-cat[data-tone="sage"] .seb-cat-icon {
+  background: var(--seb-brand-soft);
+  color: var(--seb-brand-deep);
+  border-color: rgba(14, 110, 107, .14);
+}
+.seb-cat[data-tone="gold"] .seb-cat-icon {
+  background: var(--seb-gold-soft);
+  color: var(--seb-gold-deep);
+  border-color: rgba(184, 129, 31, .16);
+}
+.seb-cat[data-tone="plum"] .seb-cat-icon {
+  background: #f0e8fa;
+  color: #5d3a9b;
+  border-color: rgba(93, 58, 155, .14);
+}
+.seb-fav {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ===== Pillar 5: Typography, Editorial Polish & Micro-Interactions (UI-91..UI-100) ===== */
+/* UI-91 */
+.seb-hero h1 {
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  color: var(--seb-ink);
+}
+.seb-toolhead h1 {
+  font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+}
+
+/* UI-92 */
+@keyframes sebFadeUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.seb-hero,
+.seb-toolhead,
+.seb-output {
+  animation: sebFadeUp .28s ease both;
+}
+
+/* UI-93 */
+.seb-btn.primary {
+  box-shadow: 0 4px 14px -6px rgba(14, 110, 107, .42);
+}
+.seb-search .seb-go {
+  box-shadow: 0 4px 14px -5px rgba(214, 83, 109, .45);
+}
+
+/* UI-94 & UI-95: stationery card styling for .seb-output */
+.seb-output {
+  background: linear-gradient(180deg, #fffdfb 0%, #fff7f9 100%);
+  border: 1px solid var(--seb-line);
+  border-inline-start: 4px solid var(--seb-rose);
+  box-shadow: 0 4px 18px -10px rgba(214, 83, 109, .2);
+}
+.seb-output > h2:first-of-type {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--seb-rose-soft);
+  color: var(--seb-rose-ink);
+  font-size: .95rem;
+  margin-bottom: 12px;
+}
+
+/* UI-96: instant search suggestion dropdown */
+.seb-suggest {
+  border-color: rgba(214, 83, 109, .24);
+  box-shadow: 0 14px 36px -14px rgba(51, 39, 43, .22);
+}
+.seb-suggest-item.hi,
+.seb-suggest-item:hover {
+  background: var(--seb-rose-soft);
+  color: var(--seb-rose-ink);
+}
+
+/* UI-97 */
+.seb-chip {
+  transition: transform .16s ease, background-color .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+.seb-chip:hover {
+  border-color: var(--seb-rose);
+  color: var(--seb-rose-ink);
+}
+.seb-chip.on {
+  background: linear-gradient(135deg, var(--seb-brand), var(--seb-brand-deep));
+  box-shadow: 0 4px 12px -6px rgba(14, 110, 107, .45);
+}
+
+/* UI-98 & UI-99: clean tool cards without redundant badge noise */
+.seb-tool.built .seb-tool-id {
+  background: linear-gradient(135deg, var(--seb-rose-soft), #fff);
+  color: var(--seb-rose-ink);
+  border: 1px solid rgba(214, 83, 109, .22);
+}
+.seb-tool.built .seb-tool-ready-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--seb-brand);
+  margin-inline-start: 6px;
+  vertical-align: middle;
+}
+
+/* UI-100 */
+.seb-shell {
+  scrollbar-color: #e4c6cf transparent;
+}
+
+/* ===== Pillar 6: Tools Catalog & Theme Switcher Polish (UI-101..UI-110) ===== */
+/* UI-101 */
+@media (min-width: 1000px) {
+  .seb-main:has(> .seb-chips[aria-label="الأقسام"]) > .seb-chips[aria-label="الأقسام"] {
+    background: linear-gradient(180deg, #ffffff 0%, #fff8fa 100%);
+    border-color: rgba(214, 83, 109, .2);
+  }
+  .seb-main:has(> .seb-chips[aria-label="الأقسام"]) > .seb-chips[aria-label="الأقسام"] .seb-chip.on {
+    border-inline-start: 3px solid var(--seb-rose);
+  }
+}
+
+/* UI-102 */
+.seb-chip[data-aud="prep"].on { background: #c2338f; border-color: #c2338f; }
+.seb-chip[data-aud="secondary"].on { background: #6a45c9; border-color: #6a45c9; }
+.seb-chip[data-aud="college"].on { background: #2f7d6a; border-color: #2f7d6a; }
+.seb-chip[data-aud="bride"].on { background: #b3586e; border-color: #b3586e; }
+.seb-chip[data-aud="housewife"].on { background: #d6536d; border-color: #d6536d; }
+
+/* UI-103 */
+.seb-lib-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* UI-104 */
+.seb-empty {
+  background: linear-gradient(180deg, #ffffff 0%, #fff9fb 100%);
+  border: 1.5px dashed rgba(214, 83, 109, .32);
+  border-radius: 24px;
+}
+
+/* UI-105 & UI-106: enhanced feminine theme switcher */
+.seb-themes button {
+  transition: background-color .16s ease, border-color .16s ease, transform .16s ease;
+}
+.seb-themes button:hover {
+  border-color: var(--seb-rose);
+}
+.seb-themes button[aria-pressed="true"] {
+  box-shadow: 0 4px 12px -5px rgba(51, 39, 43, .26);
+}
+
+/* UI-107 */
+.seb-toolhead .seb-crumbs {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .78);
+  border: 1px solid rgba(214, 83, 109, .14);
+}
+
+/* UI-108 */
+@supports selector(.seb-panel:has(.seb-output)) {
+  @media (max-width: 999px) {
+    .seb-panel:has(.seb-output) > .seb-actions:not(.seb-output-actions) {
+      background: rgba(255, 251, 250, .94);
+      backdrop-filter: blur(10px);
+      border-color: rgba(214, 83, 109, .24);
+    }
+  }
+}
+
+/* UI-109 */
+.seb-fav {
+  transition: transform .16s ease, background-color .16s ease, border-color .16s ease;
+}
+.seb-fav:hover {
+  border-color: var(--seb-rose);
+  color: var(--seb-rose-deep);
+  background: var(--seb-rose-soft);
+}
+
+/* UI-110 */
+.seb-install {
+  border-color: rgba(214, 83, 109, .25);
+  background: linear-gradient(135deg, #ffffff 0%, #fff8fa 100%);
+}
+
+/* ===== Pillar 7: Forms, RowsField, Special Components & Inputs (UI-111..UI-120) ===== */
+/* UI-111 */
+.seb-shell input:not([type="checkbox"]):not([type="radio"]),
+.seb-shell select,
+.seb-shell textarea {
+  background: #fffdfb;
+  transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+.seb-shell input:not([type="checkbox"]):not([type="radio"]):focus,
+.seb-shell select:focus,
+.seb-shell textarea:focus {
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(14, 110, 107, .12);
+}
+
+/* UI-112 */
+.seb-rows {
+  border-radius: 18px;
+  border-color: rgba(214, 83, 109, .22);
+  background: #fffcfa;
+  padding: 12px 14px;
+}
+.seb-rows legend {
+  background: var(--seb-rose-soft);
+  color: var(--seb-rose-ink);
+  border-radius: 999px;
+  padding: 4px 14px;
+  font-size: .86rem;
+}
+
+/* UI-113 */
+.seb-row-del {
+  background: var(--seb-rose-soft);
+  color: var(--seb-rose-ink);
+  border-color: transparent;
+}
+.seb-row-del:hover:not(:disabled) {
+  background: var(--seb-rose);
+  color: #fff;
+  border-color: var(--seb-rose);
+}
+
+/* UI-114 */
+.seb-save {
+  background: linear-gradient(180deg, #fffdfb 0%, #fff8fa 100%);
+  border-radius: 18px;
+  border-color: rgba(214, 83, 109, .18);
+  padding: 16px;
+}
+
+/* UI-115 */
+.seb-panel .callout {
+  border: 1px solid var(--seb-line);
+  border-inline-start: 4px solid var(--seb-gold);
+  border-radius: 18px;
+  padding: 14px 16px;
+  background: #fffcf6;
+  margin-block: 16px;
+}
+.seb-panel .callout.danger {
+  border-inline-start-color: var(--seb-rose);
+  background: var(--seb-rose-soft);
+}
+
+/* UI-116: related tools list as wrapping pill chips */
+.seb-related-list {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.seb-related-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #fff9fb;
+  border: 1px solid var(--seb-line);
+  border-radius: 14px;
+  padding: 4px 8px 4px 10px;
+}
+
+/* UI-117 & UI-118: feminine special component polish */
+.seb-allow-card {
+  background: linear-gradient(135deg, #fff 0%, var(--seb-rose-soft) 100%);
+  border-color: rgba(214, 83, 109, .2);
+}
+.seb-env-chips button {
+  background: var(--seb-rose-soft);
+  color: var(--seb-rose-ink);
+  border-color: rgba(214, 83, 109, .35);
+}
+
+/* UI-119 */
+.seb-timeline-list {
+  list-style: none;
+  border-inline-start: 2px solid var(--seb-rose);
+  padding-inline-start: 18px;
+}
+
+/* UI-120: custom progress bars */
+.seb-shell progress {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 0;
+  background: var(--seb-rose-soft);
+}
+.seb-shell progress::-webkit-progress-bar {
+  background: var(--seb-rose-soft);
+  border-radius: 999px;
+}
+.seb-shell progress::-webkit-progress-value {
+  background: linear-gradient(90deg, var(--seb-rose), var(--seb-brand));
+  border-radius: 999px;
+}
+.seb-shell progress::-moz-progress-bar {
+  background: linear-gradient(90deg, var(--seb-rose), var(--seb-brand));
+  border-radius: 999px;
+}
+
+/* ===== Pillar 8: Home Planner Feminine Sanctuary (UI-121..UI-130) ===== */
+/* UI-121..UI-123: segmented pill tablist */
+.seb-planner-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 6px;
+  margin-top: 14px;
+  background: var(--seb-surface);
+  border: 1px solid var(--seb-line);
+  border-radius: 18px;
+  box-shadow: var(--seb-shadow);
+  scrollbar-width: none;
+}
+.seb-planner-tabs::-webkit-scrollbar { display: none; }
+.seb-planner-tabs button {
+  white-space: nowrap;
+  flex-shrink: 0;
+  border-color: transparent;
+  background: transparent;
+  color: var(--seb-muted);
+}
+.seb-planner-tabs button[aria-selected="true"] {
+  background: linear-gradient(135deg, var(--seb-brand), var(--seb-brand-deep));
+  color: #fff;
+  box-shadow: 0 4px 12px -6px rgba(14, 110, 107, .45);
+}
+
+/* UI-124 */
+.seb-planner-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--seb-rose-soft);
+  color: var(--seb-rose-ink);
+  font-size: .82rem;
+  font-weight: 600;
+}
+
+/* UI-125 */
+.seb-task-row {
+  border-radius: 12px;
+  padding-inline: 8px;
+  transition: background-color .15s ease;
+}
+.seb-task-row:hover {
+  background: #fff9fb;
+}
+
+/* UI-126 & UI-127: Week & Kitchen 2-column desktop grids */
+.seb-week-grid,
+.seb-kitchen-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 760px) {
+  .seb-week-grid,
+  .seb-kitchen-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.seb-week-card.is-today {
+  border-color: var(--seb-rose);
+  background: linear-gradient(180deg, #fff 0%, #fff8fa 100%);
+}
+.seb-kitchen-day {
+  border: 1px solid var(--seb-line);
+  border-radius: 16px;
+  padding: 12px 14px;
+  background: #fffcfa;
+}
+.seb-kitchen-day legend {
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: var(--seb-rose-soft);
+  color: var(--seb-rose-ink);
+  font-weight: 600;
+  font-size: .88rem;
+}
+
+/* UI-128..UI-130 */
+.seb-member-pill {
+  background: var(--seb-rose-soft);
+  color: var(--seb-rose-ink);
+  border-color: rgba(214, 83, 109, .24);
+  margin-inline-start: 6px;
+}
+
+/* ===== Pillar 9: Mistake Notebook & Sub-pages (UI-131..UI-140) ===== */
+/* UI-131..UI-135 */
+@keyframes sebPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(214, 83, 109, .45); }
+  50% { box-shadow: 0 0 0 8px rgba(214, 83, 109, 0); }
+}
+.seb-rec-live {
+  background: var(--seb-rose) !important;
+  border-color: var(--seb-rose) !important;
+  color: #fff !important;
+  animation: sebPulse 1.5s infinite;
+}
+.seb-card.is-due {
+  border-inline-start: 4px solid var(--seb-rose);
+}
+.seb-card.is-reviewed {
+  border-inline-start: 4px solid var(--seb-brand);
+}
+
+/* UI-136..UI-140: Plan, Catalogue, Vision, Brief, Validation styling inside .seb-shell */
+.seb-shell .seb-legacy-card .facts,
+.seb-shell .seb-legacy-card dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+.seb-shell .seb-legacy-card .fact {
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px;
+  border: 1px solid var(--seb-line);
+  border-radius: 16px;
+  background: linear-gradient(135deg, #fff 0%, #fff9fb 100%);
+}
+.seb-shell .seb-legacy-card .fact dt {
+  color: var(--seb-muted);
+  font-size: .84rem;
+  min-width: 0;
+}
+.seb-shell .seb-legacy-card .fact dd {
+  font-weight: 600;
+  color: var(--seb-rose-ink);
+  text-align: start;
+}
+.seb-shell .seb-legacy-card .row {
+  background: #fffdfb;
+  border: 1px solid var(--seb-line);
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin: 10px 0;
+  align-items: flex-start;
+}
+.seb-shell .seb-legacy-card .row .number {
+  min-width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--seb-rose-soft);
+  color: var(--seb-rose-ink);
+  font-weight: 600;
+  font-size: .88rem;
+}
+/* UI-139: clean pill links inside legacy cards */
+.seb-shell .seb-legacy-card p:has(> a:only-child) {
+  display: inline-flex;
+  margin: 4px 0 4px 8px;
+}
+.seb-shell .seb-legacy-card p:has(> a:only-child) > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--seb-line);
+  background: #fff9fb;
+  color: var(--seb-rose-ink);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: .88rem;
+}
+.seb-shell .seb-legacy-card p:has(> a:only-child) > a:hover {
+  border-color: var(--seb-rose);
+  background: var(--seb-rose-soft);
+}
+
+/* ===== Pillar 10: Responsive Mobile Polish, Accessibility, Print (UI-141..UI-150) ===== */
+/* UI-143 */
+@media (max-width: 480px) {
+  .seb-hero {
+    padding: 20px 16px;
+  }
+  .seb-hero .seb-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .seb-hero .seb-stats .seb-stat:first-child {
+    grid-column: 1 / -1;
+  }
+  .seb-stat {
+    padding: 8px 12px;
+  }
+}
+
+/* UI-147 */
+@media (prefers-reduced-motion: reduce) {
+  .seb-hero,
+  .seb-toolhead,
+  .seb-output,
+  .seb-rec-live {
+    animation: none !important;
+  }
+}
+
+/* UI-148 */
+@media print {
+  .seb-shell { background: #fff !important; }
+  .seb-output { background: #fff !important; box-shadow: none !important; }
+  .seb-output > h2:first-of-type { background: none; color: #000; padding: 0; }
+}

@@ -43,6 +43,7 @@ import { HabitTracker } from '../HabitTracker';
 import { MealPlanner } from '../MealPlanner';
 import { SavingsVisuals } from '../SavingsVisuals';
 import { Shell } from './chrome';
+import { SebIcon } from './Icons';
 import { LIMITS, LTR_IDS } from './tool-meta';
 import { toolById } from './registry';
 import { ThirtyDays } from './tools/ThirtyDays';
@@ -1134,7 +1135,9 @@ export function ToolPage({ params }: { params?: { id: string } }) {
     return (
       <Shell active="tools">
         <div className="seb-empty">
-          <span className="seb-empty-icon" aria-hidden="true">🧩</span>
+          <span className="seb-empty-icon" aria-hidden="true" style={{ display: 'inline-grid', placeItems: 'center', marginInline: 'auto' }}>
+            <SebIcon name="tools" size={34} />
+          </span>
           {meta
             ? `الأداة ${id} (${meta.name}) لم تنفذ بعد. حالتها الحقيقية في سجل الألف.`
             : `لا توجد أداة برقم ${id}.`}
@@ -1210,7 +1213,8 @@ function ToolRunner({ id, def, meta }: { id: number; def: any; meta: any }) {
             <p>{meta.detail}</p>
           </div>
           <button className={'seb-fav' + (fav ? ' on' : '')} onClick={toggleFav} aria-pressed={fav} aria-label={fav ? 'إزالة من المفضلة' : 'إضافة إلى المفضلة'}>
-            {fav ? '❤️ في المفضلة' : '☆ احفظيها'}
+            <SebIcon name={fav ? 'heart' : 'heartOutline'} size={18} filled={fav} />
+            {fav ? 'في المفضلة' : 'احفظيها'}
           </button>
         </div>
         {themeOptions.length > 1 && (

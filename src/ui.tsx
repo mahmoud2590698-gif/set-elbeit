@@ -8,7 +8,7 @@ export function Routes({children}:any){const path=useContext(Location);const [cl
 export function Route({element,params}:any){return params?React.cloneElement(element,{params}):element}
 export function Link({to,children}:any){return <a href={'#'+to}>{children}</a>}
 export function TextLink({href,children}:any){return <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>}
-export function FileCard({children,...props}:any){return <main className="page" lang={props.lang} dir={props.dir}>{children}</main>}
+export function FileCard({children,...props}:any){return <article className="page seb-legacy-card" lang={props.lang} dir={props.dir}>{children}</article>}
 export function Header({title,fact,intro}:any){return <header><h1>{title}</h1><p className="muted">{fact}</p>{intro&&<p>{intro}</p>}</header>}
 export function Group({label,heading,children}:any){return <section className="group">{typeof heading==='string'?<><p className="muted">{label}</p><h2>{heading}</h2></>:<h2>{label}</h2>}{children}</section>}
 export function Paragraph({children}:any){return <p>{typeof children==='string'?children.split(/(\d{4}-\d{2}-\d{2})/g).map((s:string,i:number)=>/^\d{4}-\d{2}-\d{2}$/.test(s)?<bdi key={i} dir="ltr" className="set-date">{s}</bdi>:s):children}</p>}

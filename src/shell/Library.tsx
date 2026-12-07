@@ -2,10 +2,11 @@
 // favorites, and an honest built/not-built state per tool.
 import React from 'react';
 import { Shell, SearchBox, ToolCard, SectionHead, navigate } from './chrome';
-import { catViews, normalize, searchTools, tools, ToolMeta } from './registry';
+import { catViews, searchTools, tools, ToolMeta } from './registry';
 import { useHashQuery } from '../ui';
 import { getFavorites } from './store';
 import { SEGMENTS, segmentsOf } from './segments';
+import { SebIcon } from './Icons';
 
 type Filter = 'all' | 'built' | 'fav';
 
@@ -29,6 +30,8 @@ export function Library() {
     rows = rows.filter(t => favs.has(t.id));
   }
 
+  const hasFilters = !!(q || cat || aud || filter !== 'all');
+
   function setCat(n: number) {
     const params = new URLSearchParams();
     if (q) params.set('q', q);
@@ -47,6 +50,11 @@ export function Library() {
     navigate('/tools' + (params.toString() ? '?' + params : ''));
   }
 
+  function clearAll() {
+    setFilter('all');
+    navigate('/tools');
+  }
+
   return (
     <Shell active={filter === 'fav' ? 'favs' : 'tools'}>
       <section className="seb-section" style={{ marginTop: 0 }}>
@@ -62,7 +70,7 @@ export function Library() {
       <div className="seb-chips" role="group" aria-label="لمن الأداة">
         <button className={'seb-chip' + (!aud ? ' on' : '')} onClick={() => setAud('')}>للجميع</button>
         {SEGMENTS.map(x => (
-          <button key={x.key} className={'seb-chip' + (aud === x.key ? ' on' : '')} onClick={() => setAud(x.key)}>{x.icon} {x.title}</button>
+          <button key={x.key} data-aud={x.key} className={'seb-chip' + (aud === x.key ? ' on' : '')} onClick={() => setAud(x.key)}>{x.icon} {x.title}</button>
         ))}
       </div>
 
@@ -76,18 +84,27 @@ export function Library() {
       </div>
 
       <section className="seb-section" style={{ marginTop: 8 }}>
-        <SectionHead
-          title={activeSeg ? activeSeg.title : activeCat ? activeCat.title : q ? `نتائج البحث عن «${q}»` : filter === 'fav' ? 'مفضلتك' : 'كل الأدوات'}
-          hint={`${rows.length} ${rows.length === 1 ? 'أداة' : 'أداة'}`}
-        />
+        <div className="seb-lib-bar">
+          <SectionHead
+            title={activeSeg ? activeSeg.title : activeCat ? activeCat.title : q ? `نتائج البحث عن «${q}»` : filter === 'fav' ? 'مفضلتك' : 'كل الأدوات'}
+            hint={`${rows.length} أداة`}
+          />
+          {hasFilters && (
+            <button type="button" className="seb-chip" onClick={clearAll}>مسح التصفية</button>
+          )}
+        </div>
         {rows.length === 0 ? (
           <div className="seb-empty">
-            <span className="seb-empty-icon" aria-hidden="true">🔍</span>
-            {filter === 'fav'
-              ? 'لا مفضلة بعد. افتحي أي أداة واضغطي القلب لتحفظيها هنا.'
-              : q
-                ? 'لا نتائج مطابقة. جربي كلمة أعم أو رقم الأداة.'
-                : 'لا أدوات هنا بعد.'}
+            <span className="seb-empty-icon" aria-hidden="true" style={{ display: 'inline-grid', placeItems: 'center', marginInline: 'auto' }}>
+              <SebIcon name={filter === 'fav' ? 'heartOutline' : 'search'} size={34} />
+            </span>
+            <div>
+              {filter === 'fav'
+                ? 'لا مفضلة بعد. افتحي أي أداة واضغطي القلب لتحفظيها هنا.'
+                : q
+                  ? 'لا نتائج مطابقة. جربي كلمة أعم أو رقم الأداة.'
+                  : 'لا أدوات هنا بعد.'}
+            </div>
           </div>
         ) : (
           <div className="seb-toolgrid">{rows.map(t => <ToolCard key={t.id} tool={t} />)}</div>

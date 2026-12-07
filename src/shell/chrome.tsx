@@ -2,6 +2,7 @@
 // navigation, footer, search box and tool cards.
 import React from 'react';
 import { ToolMeta, searchTools } from './registry';
+import { SebIcon } from './Icons';
 
 const INSTALL_DISMISS_KEY = 'seb.install.dismissed.v1';
 
@@ -39,7 +40,7 @@ export function InstallBanner() {
   }
   return (
     <div className="seb-install" role="region" aria-label="تثبيت التطبيق">
-      <span className="seb-install-icon" aria-hidden="true">🏠</span>
+      <span className="seb-install-icon" aria-hidden="true"><SebIcon name="home" size={26} /></span>
       <div className="seb-install-text">
         <strong>ثبّتي «ست البيت» على شاشتك الرئيسية</strong>
         <span>تفتح كتطبيق، وتشتغل حتى من غير إنترنت، وبياناتك على جهازك.</span>
@@ -60,8 +61,12 @@ export function Shell({ children, active }: { children: React.ReactNode; active:
       <header className="seb-appbar">
         <div className="seb-appbar-in">
           <a className="seb-brand" href="#/">
-            <span className="seb-brand-mark" aria-hidden="true">🏠</span>
+            <span className="seb-brand-mark" aria-hidden="true"><SebIcon name="home" size={20} /></span>
             ست البيت
+          </a>
+          <a className="seb-appbar-pill" href="#/tools">
+            <SebIcon name="sparkle" size={14} />
+            الأدوات الجاهزة
           </a>
           <nav aria-label="التنقل الرئيسي">
             <a href="#/" className={active === 'home' ? 'active' : ''}>الرئيسية</a>
@@ -80,22 +85,22 @@ export function Shell({ children, active }: { children: React.ReactNode; active:
       </footer>
       <nav className="seb-bottomnav" aria-label="تنقل سريع">
         <a href="#/" className={active === 'home' ? 'active' : ''} aria-current={active === 'home' ? 'page' : undefined}>
-          <span className="seb-nav-icon" aria-hidden="true">🏠</span>الرئيسية
+          <span className="seb-nav-icon" aria-hidden="true"><SebIcon name="home" size={20} /></span>الرئيسية
         </a>
         <a href="#/tools" className={active === 'tools' ? 'active' : ''} aria-current={active === 'tools' ? 'page' : undefined}>
-          <span className="seb-nav-icon" aria-hidden="true">🛠️</span>الأدوات
+          <span className="seb-nav-icon" aria-hidden="true"><SebIcon name="tools" size={20} /></span>الأدوات
         </a>
         <a href="#/tools?fav=1" className={active === 'favs' ? 'active' : ''} aria-current={active === 'favs' ? 'page' : undefined}>
-          <span className="seb-nav-icon" aria-hidden="true">❤️</span>المفضلة
+          <span className="seb-nav-icon" aria-hidden="true"><SebIcon name="heart" size={20} filled={active === 'favs'} /></span>المفضلة
         </a>
         <a href="#/planner" className={active === 'planner' ? 'active' : ''} aria-current={active === 'planner' ? 'page' : undefined}>
-          <span className="seb-nav-icon" aria-hidden="true">🗓️</span>مخططي
+          <span className="seb-nav-icon" aria-hidden="true"><SebIcon name="planner" size={20} /></span>مخططي
         </a>
         <a href="#/notebook" className={active === 'notebook' ? 'active' : ''} aria-current={active === 'notebook' ? 'page' : undefined}>
-          <span className="seb-nav-icon" aria-hidden="true">📓</span>لا تكرريها
+          <span className="seb-nav-icon" aria-hidden="true"><SebIcon name="notebook" size={20} /></span>لا تكرريها
         </a>
         <a href="#/plan" className={active === 'plan' ? 'active' : ''} aria-current={active === 'plan' ? 'page' : undefined}>
-          <span className="seb-nav-icon" aria-hidden="true">🧭</span>الخطة
+          <span className="seb-nav-icon" aria-hidden="true"><SebIcon name="plan" size={20} /></span>الخطة
         </a>
       </nav>
     </div>
@@ -136,6 +141,7 @@ export function SearchBox({ initial = '', autoFocus = false, big = false }: { in
   return (
     <div className="seb-search-wrap">
       <form className="seb-search" role="search" onSubmit={submit} aria-label="البحث في الأدوات">
+        <span className="seb-search-ico" aria-hidden="true"><SebIcon name="search" size={18} /></span>
         <input
           type="search"
           value={q}
@@ -143,7 +149,7 @@ export function SearchBox({ initial = '', autoFocus = false, big = false }: { in
           onFocus={() => setOpen(true)}
           onBlur={() => window.setTimeout(() => setOpen(false), 150)}
           onKeyDown={onKeyDown}
-          placeholder="ابحثي باسم الأداة أو رقمها أو موضوعها…"
+          placeholder="ابحثي باسم الأداة أو رقمها…"
           aria-label="ابحثي في الأدوات"
           aria-expanded={showList}
           aria-controls="seb-suggest-list"
@@ -196,7 +202,7 @@ export function ToolCard({ tool }: { tool: ToolMeta }) {
           {tool.name}
           {tool.extra && <span className="seb-badge extra">إضافة بحثية</span>}
           {tool.built
-            ? <span className="seb-badge ready">جاهزة للتجربة</span>
+            ? <span className="seb-tool-ready-dot" title="جاهزة للتجربة" aria-hidden="true" />
             : <span className="seb-badge todo">لم تنفذ بعد</span>}
         </h3>
         <p>{tool.detail}</p>

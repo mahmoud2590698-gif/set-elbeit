@@ -41,8 +41,8 @@ function TodayTab({ c }: { c: Ctx }) {
       {undo && <p className="seb-note" role="status">تم: {undo.name} <button className="seb-btn" onClick={() => untick(undo.id)}>تراجعي</button></p>}
     </div>
     {groups.map(({ r, items }) => <section key={r.id} className="seb-panel" aria-label={r.name}>
-      <h2><span aria-hidden="true">{r.icon}</span> {r.name} <small className="seb-hint">{items.filter(x => x.doneToday).length}/{items.length}</small></h2>
-      {items.map(({ t, status, doneToday }) => <div key={t.id} style={{ display: 'flex', gap: 10, alignItems: 'flex-start', padding: '10px 0', borderTop: '1px solid var(--seb-line)' }}>
+      <h2><span aria-hidden="true">{r.icon}</span> {r.name} <small className="seb-planner-pill">{items.filter(x => x.doneToday).length}/{items.length}</small></h2>
+      {items.map(({ t, status, doneToday }) => <div key={t.id} className="seb-task-row" style={{ display: 'flex', gap: 10, alignItems: 'flex-start', padding: '10px 8px', borderTop: '1px solid var(--seb-line)' }}>
         <input type="checkbox" aria-label={t.name} checked={doneToday} onChange={e => (e.target.checked ? tick(t.id) : untick(t.id))} style={{ width: 24, height: 24, flexShrink: 0, marginTop: 2 }} />
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ textDecoration: doneToday ? 'line-through' : 'none', opacity: doneToday ? .6 : 1 }}>{t.name}</div>
@@ -78,15 +78,17 @@ function WeekTab({ c }: { c: Ctx }) {
     </div>
     {copied && <p className="seb-note saved" role="status">{copied}</p>}
     <p className="seb-hint">المهام المتأخرة تظهر في «اليوم». المهام التي تتكرر بعد إنجازها (كل شهر مثلًا) تظهر في موعدها المتوقع من آخر مرة أنجزتِها.</p>
+    <div className="seb-week-grid">
     {days.map((d, i) => {
       const items = S.tasksOnDay(p, d, now).filter(x => !who || x.t.who === who); const meal = p.meals[S.weekdayOf(d)];
-      return <section key={d} className="seb-panel" aria-label={S.WEEKDAYS[S.weekdayOf(d)]} data-day={d}>
+      return <section key={d} className={'seb-panel seb-week-card' + (i === 0 ? ' is-today' : '')} aria-label={S.WEEKDAYS[S.weekdayOf(d)]} data-day={d} style={{ marginTop: 0 }}>
         <h2>{S.WEEKDAYS[S.weekdayOf(d)]} <small className="seb-hint">{fmtDay(d)}{i === 0 ? ' · اليوم' : ''}</small></h2>
         {items.length === 0 && <p className="seb-hint">لا مهام.</p>}
         {items.map(x => <p key={x.t.id} style={{ margin: '6px 0', opacity: x.done ? .6 : 1 }}>{x.done ? '✓ ' : '• '}{x.t.name} <span className="seb-hint">· {roomName(x.t.roomId)}{x.t.who ? ' · ' + x.t.who : ''}</span></p>)}
         {meal && (meal.lunch || meal.dinner) && <p className="seb-hint" style={{ marginTop: 8 }}>🍽️ {meal.lunch && 'غداء: ' + meal.lunch}{meal.lunch && meal.dinner && ' · '}{meal.dinner && 'عشاء: ' + meal.dinner}</p>}
       </section>;
     })}
+    </div>
   </>;
 }
 
@@ -138,7 +140,7 @@ function RoomsTab({ c }: { c: Ctx }) {
         <label className="set-field">اسم الغرفة<input value={roomName_} onChange={e => setRoomName(e.target.value)} maxLength={40} placeholder="مثال: الشرفة أو السطح" /></label>
         <div><button className="seb-btn" onClick={addRoom}>أضيفي الغرفة</button></div>
         <label className="set-field">اسم فرد من الأسرة لتوزيع المهام<input value={member} onChange={e => setMember(e.target.value)} maxLength={30} /></label>
-        <div><button className="seb-btn" onClick={addMember}>أضيفي الاسم</button> {p.members.map(m => <span key={m} className="seb-badge" style={{ marginInlineStart: 6 }}>{m} <button aria-label={'حذف ' + m} style={{ border: 0, background: 'none', cursor: 'pointer' }} onClick={() => update({ ...p, members: p.members.filter(x => x !== m), tasks: p.tasks.map(t => (t.who === m ? { ...t, who: '' } : t)) })}>✕</button></span>)}</div>
+        <div><button className="seb-btn" onClick={addMember}>أضيفي الاسم</button> {p.members.map(m => <span key={m} className="seb-badge seb-member-pill">{m} <button aria-label={'حذف ' + m} style={{ border: 0, background: 'none', cursor: 'pointer', minHeight: 36, padding: '0 6px' }} onClick={() => update({ ...p, members: p.members.filter(x => x !== m), tasks: p.tasks.map(t => (t.who === m ? { ...t, who: '' } : t)) })}>✕</button></span>)}</div>
       </div>
     </div>
     {p.rooms.map(r => <section key={r.id} className="seb-panel" aria-label={r.name}>
@@ -164,8 +166,8 @@ function KitchenTab({ c }: { c: Ctx }) {
   function addItem() { const n = item.trim().slice(0, 60); if (!n) return; update({ ...p, shop: [...p.shop, { id: S.uid('s'), name: n, done: false }] }); setItem(''); }
   return <>
     <div className="seb-panel"><h2>أكل الأسبوع</h2>
-      <div style={{ display: 'grid', gap: 12 }}>
-        {order.map(i => <fieldset key={i} style={{ border: '1px solid var(--seb-line)', borderRadius: 14, padding: 10 }}>
+      <div className="seb-kitchen-grid">
+        {order.map(i => <fieldset key={i} className="seb-kitchen-day">
           <legend>{S.WEEKDAYS[i]}</legend>
           <label className="set-field">غداء<input value={p.meals[i]?.lunch || ''} onChange={e => setMeal(i, 'lunch', e.target.value)} aria-label={'غداء ' + S.WEEKDAYS[i]} /></label>
           <label className="set-field">عشاء<input value={p.meals[i]?.dinner || ''} onChange={e => setMeal(i, 'dinner', e.target.value)} aria-label={'عشاء ' + S.WEEKDAYS[i]} /></label>
@@ -291,8 +293,8 @@ export function PlannerPage() {
         <div className="seb-panel"><h2>سبق أن حفظتِ نسخة احتياطية؟</h2><div className="seb-actions"><button className="seb-btn" onClick={() => setTab('save')}>استرجعيها من تبويب الحفظ</button></div></div>
         {tab === 'save' && <SaveTab c={c} />}
       </section> : <>
-        <div role="tablist" aria-label="أقسام المخطط" style={{ display: 'flex', gap: 8, overflowX: 'auto', padding: '4px 0' }}>
-          {TABS.map(([k, label]) => <button key={k} role="tab" aria-selected={tab === k} className={'seb-btn' + (tab === k ? ' primary' : '')} style={{ whiteSpace: 'nowrap', flexShrink: 0 }} onClick={() => setTab(k)}>{label}</button>)}
+        <div role="tablist" aria-label="أقسام المخطط" className="seb-planner-tabs">
+          {TABS.map(([k, label]) => <button key={k} role="tab" aria-selected={tab === k} className={'seb-btn' + (tab === k ? ' primary' : '')} onClick={() => setTab(k)}>{label}</button>)}
         </div>
         {!saveOn && <p className="seb-note" role="note">الحفظ مطفأ: سيضيع المخطط عند إغلاق الصفحة. <button className="seb-btn" onClick={() => setTab('save')}>فعّلي الحفظ</button></p>}
         {saveMsg && <p className="seb-note danger" role="alert">{saveMsg}</p>}

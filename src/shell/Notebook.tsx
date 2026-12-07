@@ -107,7 +107,7 @@ export function Notebook() {
   const rest = notes.filter(n => !isDue(n, today));
 
   const card = (n: Note) => (
-    <article key={n.id} className="seb-card" data-note={n.id} style={{ padding: 14, display: 'block' }}>
+    <article key={n.id} className={'seb-card' + (isDue(n, today) ? ' is-due' : n.reviewed ? ' is-reviewed' : '')} data-note={n.id} style={{ padding: 14, display: 'block' }}>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', marginBottom: 6 }}>
         <span className="seb-hint">{fmt(n.createdAt)}</span>
         {isDue(n, today) && <span className="seb-badge todo">حان موعد المراجعة</span>}
@@ -144,7 +144,7 @@ export function Notebook() {
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
             {rec === 'idle'
               ? <button type="button" className="seb-btn" onClick={startRec}>🎙️ سجلي ملاحظة صوتية</button>
-              : <button type="button" className="seb-btn primary" onClick={stopRec} aria-live="polite">⏹ إيقاف التسجيل</button>}
+              : <button type="button" className="seb-btn primary seb-rec-live" onClick={stopRec} aria-live="polite">⏹ إيقاف التسجيل</button>}
             {rec === 'recording' && <span role="status">جارٍ التسجيل…</span>}
             {audio && rec === 'idle' && <button type="button" className="seb-btn" onClick={dropAudio}>حذف التسجيل</button>}
           </div>

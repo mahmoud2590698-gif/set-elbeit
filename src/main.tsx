@@ -9,6 +9,7 @@ import './shell/design.css';
 import './shell/navigation-overrides.css';
 import './shell/refinements.css';
 import './shell/themes.css';
+import './shell/feminine-ui100.css';
 
 createRoot(document.getElementById('root')!).render(<FileRouter><App /></FileRouter>);
 
