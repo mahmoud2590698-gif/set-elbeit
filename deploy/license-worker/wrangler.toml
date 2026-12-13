@@ -5,7 +5,8 @@ compatibility_date = "2026-12-01"
 [vars]
 ALLOWED_ORIGIN = "https://mahmoud2590698-gif.github.io"
 
-# Optional KV namespace for revoking/logging issued license keys:
-# [[kv_namespaces]]
-# binding = "LICENSES"
-# id = "YOUR_KV_NAMESPACE_ID"
+# KV namespace for revoking and logging issued license keys.
+# LICENSE_SECRET and ADMIN_TOKEN remain Wrangler secrets and are not stored here.
+[[kv_namespaces]]
+binding = "LICENSES"
+id = "13f59ca6f084429abdac887716e18877"
