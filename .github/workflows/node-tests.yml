@@ -28,6 +28,9 @@ jobs:
       - name: Install locked dependencies
         run: npm ci
       - name: Build production app
+        env:
+          # Preview mode stays on until checkout is wired. Do not set VITE_COMMERCIAL_LIVE.
+          VITE_LICENSE_API_URL: https://set-elbeit-license-worker.mahmoud2590698.workers.dev
         run: npm run build
       - name: Verify Pages paths are relative
         run: |
