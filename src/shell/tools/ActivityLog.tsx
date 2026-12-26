@@ -1,3 +1,4 @@
+import { editRows, writeRows } from '../../editRows.mjs';
 // ActivityLog.tsx: purpose-built screen for tools 557, 541 (١٥ دقيقة في الصالة) and 542 (رياضة المشي اليومية).
 // A dated log with a 7-day strip. Numbers and messages come from the tested engine; rows serialize to its pipe format.
 import React from 'react';
@@ -36,8 +37,8 @@ export function ActivityLog({ id, values, onChange, theme }: { id: 541 | 542 | 5
   const c = C[id][theme && AUD.includes(theme) ? theme : 'housewife'];
   const cols = id === 542 ? 3 : 2;
   const asof = values.asof ?? iso(new Date());
-  const rows = String(values.rows ?? '').split('\n').filter(l => l.trim()).map(l => { const a = l.split('|').map(x => x.trim()); while (a.length < cols) a.push(''); return a; });
-  const write = (r: string[][], extra: any = {}) => onChange({ ...values, asof, ...extra, rows: r.map(x => x.join(' | ')).join('\n') });
+  const rows: string[][] = editRows(values.rows, cols);
+  const write = (r: string[][], extra: any = {}) => onChange({ ...values, asof, ...extra, rows: writeRows(r) });
   const set = (i: number, j: number, v: string) => write(rows.map((r, k) => k === i ? r.map((x, m) => m === j ? v : x) : r));
   const blank = (d: string) => id === 542 ? [d, '', ''] : [d, ''];
   let out: string[] = [], err = '';

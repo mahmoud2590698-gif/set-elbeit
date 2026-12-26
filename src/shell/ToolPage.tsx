@@ -6,7 +6,7 @@
 // Adds what the workshop lacks: a per-tool URL, autosaved on-device drafts,
 // favorites, and a back path into the library.
 import React from 'react';
-import { definitions, run, renewalCalendar } from '../tool-engine.mjs';
+import { definitions, run, renewalCalendar, drawSavingsOrder } from '../tool-engine.mjs';
 import { FileButton, TextField, CopyButton, Paragraph, Callout } from '../ui';
 import { SensitiveNotice, IntegrationPanel } from '../IntegrationPanel';
 import { noticeFor } from '../sensitive.mjs';
@@ -63,7 +63,7 @@ import { activatePreview, canPreviewDemo, hasToolAccess, isGuidanceOpenTool, pla
 const CAT_INDEX = buildCategoryIndex(cats);
 
 // SYNC-WITH-WORKSHOP: special components replacing the generic fields.
-const MAIN_SPECIALS: Record<number, React.ComponentType<{ values: any; onChange: (v: any) => void; theme?: string }>> = {
+const MAIN_SPECIALS: Record<number, React.ComponentType<{ values: any; drawOutput?: string[]; onChange: (v: any) => void; theme?: string }>> = {
   122: DailyAllowance,
   541: (p) => <ActivityLog id={541} {...p} />,
   542: (p) => <ActivityLog id={542} {...p} />,
@@ -1182,9 +1182,34 @@ function ToolRunner({ id, def, meta }: { id: number; def: any; meta: any }) {
     setOutput([]);
     setError('');
   }
-  function compute() {
+  function updateForm(v: Record<string,string>) {
+    if (id === 145) {
+      const {drawTime, drawOrder, agreement, ...inputs} = v;
+      v = inputs;
+    }
+    setValues(v);
+    setOutput([]);
+    setError('');
+  }
+  function restoreForm(v: Record<string,string>) {
+    if (id === 702) v = {...v, photos: 'لا صور'};
+    setValues(v);
+    setError('');
+    setOutput([]);
+    if (id === 145 && v.drawOrder) {
+      try { setOutput(run(145, v)); }
+      catch (e: any) { setError(e.message); }
+    }
+  }
+  function compute(redraw = false) {
     try {
-      setOutput(run(id, values));
+      let current = values;
+      if (id === 145 && (redraw || !values.drawOrder)) {
+        const order = drawSavingsOrder(values).map(row => row.ref);
+        current = { ...values, drawOrder: JSON.stringify(order), drawTime: new Date().toISOString(), agreement: '' };
+        setValues(current);
+      }
+      setOutput(run(id, current));
       setError('');
     } catch (e: any) {
       setError(e.message);
@@ -1274,7 +1299,7 @@ function ToolRunner({ id, def, meta }: { id: number; def: any; meta: any }) {
           </div>); })()}
         {MainSpecial ? (
           <React.Suspense fallback={<p role="status" className="seb-loading">جارٍ تجهيز الأداة...</p>}>
-            <MainSpecial theme={theme} values={values} onChange={(v: any) => { setValues(v); setOutput([]); setError(''); }} />
+            <MainSpecial theme={theme} values={values} drawOutput={output} onChange={updateForm} />
           </React.Suspense>
         ) : (
           <div className="set-fields">
@@ -1303,11 +1328,20 @@ function ToolRunner({ id, def, meta }: { id: number; def: any; meta: any }) {
 
         <div className="seb-actions">
           <button className="seb-btn" onClick={fillExample}>تجربة بمثال جاهز</button>
-          <button className="seb-btn primary" onClick={compute}>احسبي أو جهزي النص</button>
+          <button className="seb-btn primary" onClick={() => compute()}>احسبي أو جهزي النص</button>
+          {id === 145 && values.drawOrder && <button type="button" className="seb-btn" onClick={() => {
+            if (window.confirm('إجراء سحب جديد يلغي الترتيب ومحضر الاتفاق على الشاشة. هل تريدين المتابعة؟')) compute(true);
+          }}>إجراء قرعة جديدة</button>}
           <button className="seb-btn" onClick={reset}>مسح المدخلات من الشاشة</button>
         </div>
 
-        <LocalSave key={'ls' + id} id={id} values={values} sensitive={noticeFor(id, CAT_INDEX).length > 0} onRestore={(v: any) => { setValues(v); setOutput([]); setError(''); }} />
+        {id === 145 && output.length > 0 && <label className="set-field">محضر اتفاق الأعضاء على الترتيب (اختياري)
+          <textarea maxLength={1000} value={values.agreement || ''} rows={3}
+            placeholder="دوّني تاريخ الاجتماع ومن وافق أو اعترض بأسماء مستعارة"
+            onChange={event => restoreForm({...values, agreement: event.target.value})} />
+          <small>يحفظ زر الحفظ أدناه آخر ترتيب ومحضر مع الأعضاء على هذا الجهاز. يمكنكِ تنزيل نسخة لكل سحب.</small>
+        </label>}
+        <LocalSave key={'ls' + id} id={id} values={values} sensitive={noticeFor(id, CAT_INDEX).length > 0} onRestore={restoreForm} />
 
         {id === 902 && output.length > 0 && (
           <FileButton onClick={() => {
