@@ -101,6 +101,21 @@ export default function MediaPanel({id,values,onRestore}:{id:number;values:Field
     } catch(e:any){if(alive.current)say(e instanceof DOMException?'لم يُقرأ الملف. جرّبي ملفًا آخر.':e.message)}
     finally {if(alive.current)setBusy(false)}
   }
+  const [voiceArmed,arm]=useState(false);
+  useEffect(()=>{
+    if(id!==442||!voiceArmed)return;
+    const play=(e:CustomEvent)=>{
+      const alarms=e.detail.filter(a=>a.id===442&&Date.now()-Date.parse(a.at)<60000);
+      if(!alarms.length)return;
+      const first=alarms[0];
+      const idx=items.findIndex(v=>v.key.split('|')[1]?.trim()===first.at.slice(-5));
+      if(idx===-1){say('حان موعد بدون تسجيل مطابق. راجعي الجدول.');return}
+      const player=document.querySelectorAll<HTMLAudioElement>('[data-media="442"] [data-attachment] audio')[idx];
+      if(player)player.play().catch(()=>say('حان الموعد. المتصفح منع التشغيل، شغّلي التسجيل يدويًا.'));
+    };
+    window.addEventListener('seb-due',play);
+    return ()=>window.removeEventListener('seb-due',play);
+  },[voiceArmed,items,id]);
   const accept=sound?'audio/*':'image/png,image/webp,image/jpeg'+(doc?',application/pdf':'');
   return <section className="seb-plus" data-media={id}>
     <h2>{title}</h2><p>{hint}</p>
@@ -113,9 +128,10 @@ export default function MediaPanel({id,values,onRestore}:{id:number;values:Field
     <label className="set-field">اختيار من الجهاز<input data-media-file type="file" multiple accept={accept} disabled={busy} onChange={e=>{void add(Array.from(e.target.files||[]));e.target.value=''}}/></label>
     {sound&&<Recorder receive={f=>add([f])} busy={busy} fail={say}/>}
     <p role="status">{busy?'جارٍ التحقق…':msg}</p>
+    {id===442&&!!items.length&&<label><input type="checkbox" checked={voiceArmed} onChange={e=>{arm(e.target.checked);search('')}}/> تشغيل الرسالة عند حلول موعد مطابق للساعة المسجلة أدناه ما دامت هذه الشاشة مفتوحة. قد يمنع الجهاز التشغيل. جرّبي الصوت أولًا.</label>}
     {id===169&&<AudioQueue items={items} minutes={values.minutes}/>}
     {!!items.length&&<>
-      <label className="set-field">بحث في الألبوم<input type="search" value={query} onChange={e=>search(e.target.value)}/></label>
+      <label className="set-field">بحث في الألبوم<input type="search" disabled={voiceArmed} value={query} onChange={e=>search(e.target.value)}/></label>
       <div className="seb-plus-grid">{filtered.map(item=>{
         const i=items.indexOf(item),label=item.caption||tag(item.key);
         return <article key={i} data-attachment>

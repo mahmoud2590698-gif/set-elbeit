@@ -12,3 +12,9 @@
 .seb-plus .set-field {margin-block:.65rem}
 .seb-plus select {width:100%; padding:.55rem; border-radius:.55rem; font:inherit}
 @media(max-width:440px){.seb-plus,.seb-album-actions{padding:.75rem}.seb-plus .seb-actions>.seb-btn, .seb-album-actions .seb-actions>.seb-btn{flex:1 1 auto}}
+.seb-reminder-banner{position:fixed;inset-inline-end:1rem;bottom:1rem;width:min(25rem,calc(100vw - 2rem));max-height:40vh;overflow:auto;background:#fffaf1;color:#163e39;box-shadow:0 6px 40px #263e3950;border:2px solid #1c584a;border-radius:1rem;padding:1rem;z-index:1000;box-sizing:border-box;overflow-wrap:anywhere}
+.seb-reminder-banner a{color:#075449;text-decoration:underline}
+.seb-plus .seb-alarm{padding-block:.6rem;border-bottom:1px solid #9fbbb650;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem}
+.seb-plus .seb-alarm>*{max-width:100%;min-width:0}
+.seb-countdown{display:block; font-variant-numeric:tabular-nums; color:#105a50; text-align:center; font-size:clamp(2rem,10vw,3.75rem)}
+.seb-plus [data-chart] svg{width:100%;max-height:16rem}

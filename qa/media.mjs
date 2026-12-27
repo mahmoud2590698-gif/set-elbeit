@@ -35,6 +35,21 @@ await inApp(async({page,width,go,btn,calc,fits})=>{
       await input.setInputFiles(record);
       await media.nth(1).waitFor();
     }
+    if(id===442) {
+      await page.locator('[data-media] input[type=checkbox]').check();
+      await page.evaluate(()=>{
+        window.audioAttempted=0;
+        const play=HTMLAudioElement.prototype.play;
+        HTMLAudioElement.prototype.play=function(){window.audioAttempted++;return play.call(this)};
+        const when=new Date();when.setHours(8,0,0,0);
+        if(when.getTime()<Date.now())when.setDate(when.getDate()+1);
+        window.__testAt=when.toISOString();
+      });
+      const date=await page.evaluate(()=>window.__testAt);
+      await page.clock.setFixedTime(new Date(date));
+      await page.evaluate(()=>{const d=new Date();window.dispatchEvent(new CustomEvent('seb-due',{detail:[{id:442,at:new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,16)}]}))});
+      assert.equal(await page.evaluate(()=>window.audioAttempted),1);
+    }
     if(id===169) {
       await btn('تشغيل بالمؤقت').click();
       await btn('إيقاف القائمة').click();
@@ -52,6 +67,10 @@ await inApp(async({page,width,go,btn,calc,fits})=>{
     await btn('استعادة الألبوم').click();
     await media.first().waitFor();
     assert.equal(await media.count(),count);
+    if(audio.includes(id)){
+      const sound=page.locator('[data-attachment] audio').first();
+      await sound.evaluate(async el=>{await el.play();el.pause()});
+    }
     await calc.click();
     await page.locator('.seb-output').waitFor();
     await fits();

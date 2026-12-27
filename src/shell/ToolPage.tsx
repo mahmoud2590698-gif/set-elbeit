@@ -7,6 +7,9 @@
 // favorites, and a back path into the library.
 import React from 'react';
 import { mediaConfigs } from './plus/mediaConfigs';
+import { reminderIds } from './plus/schedules.mjs';
+const Activities=React.lazy(()=>import('./plus/Activities'));
+const Reminders=React.lazy(()=>import('./plus/Reminders'));
 const MediaPanel = React.lazy(()=>import('./plus/MediaPanel'));
 import { definitions, run, renewalCalendar, drawSavingsOrder } from '../tool-engine.mjs';
 import { FileButton, TextField, CopyButton, Paragraph, Callout } from '../ui';
@@ -1360,6 +1363,12 @@ function ToolRunner({ id, def, meta }: { id: number; def: any; meta: any }) {
         </label>}
         {mediaConfigs[id] && <React.Suspense fallback={<p className="seb-loading">تجهيز الألبوم…</p>}>
           <MediaPanel key={mediaVersion} id={id} values={values} onRestore={restoreForm}/>
+        </React.Suspense>}
+        {[166,218,444,509,563,580,842].includes(id)&&<React.Suspense fallback={<p className="seb-loading">تجهيز النشاط…</p>}>
+          <Activities key={mediaVersion} id={id} values={values} output={output}/>
+        </React.Suspense>}
+        {reminderIds.includes(id) && <React.Suspense fallback={<p className="seb-loading">تجهيز المواعيد…</p>}>
+          <Reminders id={id} values={values} output={output} change={change}/>
         </React.Suspense>}
         <LocalSave key={'ls' + id} id={id} values={values} sensitive={noticeFor(id, CAT_INDEX).length > 0} onRestore={v=>{resetMedia();restoreForm(v)}} />
 

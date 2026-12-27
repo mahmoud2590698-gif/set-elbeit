@@ -65,3 +65,19 @@ self.addEventListener('fetch', event => {
     })
   );
 });
+
+
+self.addEventListener('notificationclick', event => {
+  const id=Number(event.notification.data?.tool);
+  event.notification.close();
+  if (!Number.isInteger(id)||id<1||id>1021) return;
+  const target=new URL('./#/tool/'+id,self.registration.scope);
+  event.waitUntil((async()=>{
+    const clients=await self.clients.matchAll({type:'window'});
+    const existing=clients.find(c=>c.url.startsWith(self.registration.scope));
+    if(existing) {
+      await existing.focus();
+      existing.postMessage({type:'seb-open-reminder',id});
+    } else await self.clients.openWindow(target.href);
+  })());
+});
