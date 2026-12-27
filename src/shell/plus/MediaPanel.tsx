@@ -3,6 +3,8 @@ import { Attachment, download, Fields, makeAlbum, validateFile } from './mediaSt
 import { AlbumControls } from './AlbumControls';
 import { mediaConfigs } from './mediaConfigs';
 
+const PhotoReader=React.lazy(()=>import('./PhotoReader'));
+
 function Preview({file,role,caption}:{file:Blob;role:string;caption:string}) {
   const [url,setUrl]=useState('');
   useEffect(()=>{const src=URL.createObjectURL(file);setUrl(src);return()=>URL.revokeObjectURL(src)},[file]);
@@ -14,7 +16,7 @@ function Preview({file,role,caption}:{file:Blob;role:string;caption:string}) {
   return <a href={url} target="_blank" rel="noopener noreferrer"><img alt={caption} src={url} loading="lazy"/></a>;
 }
 
-function Recorder({receive,busy,fail}:{receive:(file:Blob)=>void;busy:boolean;fail:(s:string)=>void}) {
+export function Recorder({receive,busy,fail}:{receive:(file:Blob)=>void;busy:boolean;fail:(s:string)=>void}) {
   const ref=useRef<MediaRecorder>(),alive=useRef(false),timeout=useRef<number>();
   const [state,setState]=useState<'idle'|'asking'|'recording'>('idle');
   const release=()=>{window.clearTimeout(timeout.current);ref.current?.stream.getTracks().forEach(t=>t.stop());ref.current=undefined};
@@ -70,7 +72,7 @@ function AudioQueue({items,minutes}:{items:Attachment[];minutes:string}) {
   </div>
 }
 
-export default function MediaPanel({id,values,onRestore}:{id:number;values:Fields;onRestore:(v:Fields)=>void}) {
+export default function MediaPanel({id,values,onRestore,apply}:{id:number;values:Fields;apply:(v:Fields)=>void;onRestore:(v:Fields)=>void}) {
   const [keys,title,hint,kind='image']=mediaConfigs[id];
   const sound=kind==='audio', doc=kind==='document';
   const [items,setItems]=useState<Attachment[]>([]),[selected,pick]=useState(''),[caption,describe]=useState('');
@@ -138,6 +140,9 @@ export default function MediaPanel({id,values,onRestore}:{id:number;values:Field
           <strong>{item.role} {tag(item.key)}</strong>
           {item.caption&&<p>{item.caption}</p>}
           <Preview {...item} caption={label}/>
+          {[8,203,363].includes(id)&&<React.Suspense fallback={<p className="seb-loading">تحميل قارئ الصورة…</p>}>
+            <PhotoReader id={id} file={item.file} values={values} apply={apply}/>
+          </React.Suspense>}
           {item.key&&!rows.includes(item.key)&&<p>تغيّر السجل الأصلي. يظهر هنا وصفه وقت الإضافة.</p>}
           {chosen&&item.key!==chosen&&<button type="button" className="seb-btn" onClick={()=>setItems(items.map(v=>v===item?{...v,key:chosen}:v))}>ربط بالسطر المحدد</button>}
           <button type="button" className="seb-btn" onClick={()=>setItems(items.filter(v=>v!==item))}>إزالة المرفق {i+1}</button>

@@ -13,6 +13,7 @@ import { extendedLimits } from './plus/notices';
 const CalendarTools=React.lazy(()=>import('./plus/CalendarTools'));
 const Garden=React.lazy(()=>import('./plus/Garden'));
 const Exchange=React.lazy(()=>import('./plus/Exchange'));
+const Expenses=React.lazy(()=>import('./plus/Expenses'));
 const Daily=React.lazy(()=>import('./plus/Daily'));
 const Paper=React.lazy(()=>import('./plus/Paper'));
 const Plans=React.lazy(()=>import('./plus/Plans'));
@@ -1395,6 +1396,9 @@ function ToolRunner({ id, def, meta, initial={}, diary }: {
         {[582,635,683,687,731].includes(id)&&<React.Suspense fallback={<p className="seb-loading">تجهيز الرابط…</p>}>
           <Exchange key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>
         </React.Suspense>}
+        {id===140&&<React.Suspense fallback={<p className="seb-loading">تجهيز اليومية…</p>}>
+          <Expenses key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>
+        </React.Suspense>}
         {[74,762,781,787,790].includes(id)&&<React.Suspense fallback={<p className="seb-loading">إعداد التقويم…</p>}>
           <CalendarTools key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>
         </React.Suspense>}
@@ -1408,7 +1412,7 @@ function ToolRunner({ id, def, meta, initial={}, diary }: {
           <Household key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>
         </React.Suspense>}
         {mediaConfigs[id] && <React.Suspense fallback={<p className="seb-loading">تجهيز الألبوم…</p>}>
-          <MediaPanel key={mediaVersion} id={id} values={values} onRestore={restoreForm}/>
+          <MediaPanel key={mediaVersion} id={id} values={values} onRestore={restoreForm} apply={applyValues}/>
         </React.Suspense>}
         {[166,218,444,509,563,580,842].includes(id)&&<React.Suspense fallback={<p className="seb-loading">تجهيز النشاط…</p>}>
           <Activities key={mediaVersion} id={id} values={values} output={output}/>
