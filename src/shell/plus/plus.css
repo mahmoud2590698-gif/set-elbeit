@@ -25,3 +25,10 @@
  .seb-shell [data-paper] .set-worksheet h3{font-size:15pt!important;margin-block:4mm!important}
  .seb-shell [data-paper] .set-worksheet>svg{display:block;margin-inline:auto}
 }
+.seb-shell .seb-guest{max-width:38rem;margin:2rem auto;padding:clamp(1rem,5vw,2.4rem);font-size:1rem;line-height:1.85}
+.seb-guest .set-field{display:grid;gap:.35rem}
+.seb-guest :is(input,textarea){width:100%;font:inherit;border-radius:.7rem;padding:.75rem;border:1px solid #a2bcb5}
+.seb-invitation{text-align:center;background:radial-gradient(circle at 8% 15%,#fff0cc,transparent 25%),radial-gradient(circle at 92% 84%,#f2e2cf,transparent 24%),#fffcf5;outline:1px solid #ba985f;outline-offset:-9px;border-radius:2rem .6rem;padding:1.8rem .9rem;margin:1rem 0;border:1px solid #c9ac78;color:#274d40}
+.seb-invitation h2{font-size:clamp(1.4rem,5vw,2.4rem);margin:.7rem 0;line-height:1.7}
+.seb-invitation>span{color:#70521e}
+.seb-shell [data-exchange] :is(textarea,input){min-width:0;width:100%;box-sizing:border-box}
