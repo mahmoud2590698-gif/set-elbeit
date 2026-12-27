@@ -24,6 +24,7 @@ const HomeCare=React.lazy(()=>import('./plus/HomeCare'));
 const UtilityDesk=React.lazy(()=>import('./plus/UtilityDesk'));
 const FoodGuide=React.lazy(()=>import('./plus/FoodGuide'));
 const Movement=React.lazy(()=>import('./plus/Movement'));
+const FamilyReading=React.lazy(()=>import('./plus/FamilyReading'));
 const Illustrations=React.lazy(()=>import('./plus/Illustrations'));
 const Garden=React.lazy(()=>import('./plus/Garden'));
 const Exchange=React.lazy(()=>import('./plus/Exchange'));
@@ -1448,6 +1449,9 @@ function ToolRunner({ id, def, meta, initial={}, diary }: {
         </React.Suspense>}
         {[541,545,554,557,559].includes(id)&&<React.Suspense fallback={<p className="seb-loading">تجهيز الحركة…</p>}>
           <Movement key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>
+        </React.Suspense>}
+        {[607,629,805,863,864,873].includes(id)&&<React.Suspense fallback={<p className="seb-loading">تجهيز رف الأسرة…</p>}>
+          <FamilyReading key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>
         </React.Suspense>}
         {[36,707].includes(id)&&<React.Suspense fallback={<p className="seb-loading">تجهيز الخطوات…</p>}>
           <Illustrations key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>
