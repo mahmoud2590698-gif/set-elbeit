@@ -3,7 +3,7 @@ import {anniversaries,fastCalendar} from './lunar.mjs';
 import {localEvent,shortList} from './timetables.mjs';
 // Use local wall time for both on-device and imported reminders. Prepare
 // proposals only after the parent calculator has accepted the inputs.
-export const reminderIds=[46,74,103,176,194,200,203,213,236,282,299,325,333,337,386,409,422,426,441,442,443,446,447,477,532,583,588,597,601,612,616,664,675,762,765,770,781,787,789,790,824,902,921,925,961,962,964,966];
+export const reminderIds=[46,74,103,176,194,200,203,213,236,282,299,325,333,337,353,386,409,414,422,426,441,442,443,446,447,477,532,583,588,597,601,612,616,664,675,762,765,770,781,787,789,790,824,902,921,925,961,962,964,966];
 const digits=s=>String(s??'').replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632)).replace(/[۰-۹]/g,c=>String(c.charCodeAt(0)-1776)).replace(/٫/g,'.');
 const num=s=>Number(digits(s));
 const pad=n=>String(n).padStart(2,'0');
@@ -86,6 +86,7 @@ export function proposals(id,v,output,now=new Date()){
     case 325: for(const [task,owner,date,done] of rows(v.tasks))if(done!=='نعم')add(owner+' · '+task,date);break;
     case 333: case 409: for(const [name,month] of rows(v.tasks||v.rows))annual(name,month);break;
     case 337: for(const person of new Set(rows(v.tasks).map(t=>t[1])))weekly('شكر '+person);break;
+    case 353: case 414: for(const [name,period,last] of rows(id===353?v.items:v.rows))add((id===353?'تنظيف ':'وقاية · ')+name,last,'09:00','once',num(period));break;
     case 386: annual('تبديل ملابس '+v.season, v.season==='شتاء'?10:4);break;
     case 422: for(const [item,date,,paid] of rows(v.bills))if(paid!=='نعم')add(item,date,'09:00','once',-1);break;
     case 426: {
