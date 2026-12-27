@@ -1,3 +1,4 @@
+import {potSchedule} from './garden.mjs';
 import {anniversaries,fastCalendar} from './lunar.mjs';
 import {localEvent,shortList} from './timetables.mjs';
 // Use local wall time for both on-device and imported reminders. Prepare
@@ -152,7 +153,10 @@ export function proposals(id,v,output,now=new Date()){
     case 961: for(const [pet,item,date,days]of rs)add(pet+' · '+item,date,'09:00','once',days);break;
     case 962: for(const item of new Set(rs.map(([,item,pet])=>pet+' · '+item)))daily(item);break;
     case 964: for(const [pet,item,,date]of rs)add(pet+' · '+item,date);break;
-    case 966: for(const [name,date,days]of rs)add(name,date,'09:00','once',days);break;
+    case 966:
+      if(output.length)for(const [name,date,days]of rs)add(name,date,'09:00','once',days);
+      try{for(const {date,names}of potSchedule(v))if(names.length)add('فحص التربة · '+names.join('، '),date)}catch{}
+      break;
   }
   return result;
 }

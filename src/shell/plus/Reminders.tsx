@@ -11,7 +11,7 @@ export default function Reminders({id,values,output,change}:Props) {
   const [saved,setSaved]=useState(()=>readAlarms().filter(a=>a.id===id));
   const [msg,say]=useState(''),[details,include]=useState(false),[show,setShow]=useState('');
   const [draft,edit]=useState<Suggestion>({label:'',at:'',repeat:'once'});
-  const suggestions:Suggestion[]=React.useMemo(()=>output.length||id===787?proposals(id,values,output):[],[id,values,output]);
+  const suggestions:Suggestion[]=React.useMemo(()=>output.length||id===787||(id===966&&values.pots)?proposals(id,values,output):[],[id,values,output]);
   const next=suggestions.filter(a=>new Date(a.at)>new Date());
   const [index,focus]=useState(-1);
   function select(i:number){
