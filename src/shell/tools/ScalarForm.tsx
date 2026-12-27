@@ -489,7 +489,7 @@ export function ScalarForm({ id, values, onChange, theme }: { id: 47 | 50 | 107 
   let out: string[] = [], err = '';
   if (complete) {
     try {
-      out = run(id, Object.fromEntries(cf.fields.map(([k]) => [k, val(k)])));
+      out = run(id, {...Object.fromEntries(cf.fields.map(([k]) => [k, val(k)])), ...(id===437?{solarKwh:values.solarKwh}:{})});
     } catch (e: any) { err = e.message; }
   }
   return (
@@ -497,11 +497,11 @@ export function ScalarForm({ id, values, onChange, theme }: { id: 47 | 50 | 107 
       <h2>{head}</h2><p className="seb-env-hint">{cf.hint}</p>
       {cf.fields.map(([k, label, kind]) => (
         <label key={k} className="set-field">{label}
-          <input aria-label={label} dir={kind === 'num' ? 'ltr' : undefined} inputMode={kind === 'num' ? 'decimal' : undefined} value={val(k)} onChange={e => onChange({ ...values, [k]: e.target.value })} />
+          <input aria-label={label} dir={kind === 'num' ? 'ltr' : undefined} inputMode={kind === 'num' ? 'decimal' : undefined} value={val(k)} onChange={e => onChange({ ...values, ...(id===437&&k==="bill"?{solarKwh:""}:{}), [k]: e.target.value })} />
         </label>
       ))}
       <div className="seb-actions">
-        <button type="button" className="seb-btn" data-ex onClick={() => onChange({ ...values, ...cf.ex })}>جرّبي بمثال</button>
+        <button type="button" className="seb-btn" data-ex onClick={() => onChange({ ...values, ...(id===437?{solarKwh:""}:{}), ...cf.ex })}>جرّبي بمثال</button>
       </div>
       {err && <p role="alert" className="seb-allow-err" data-err>{err}</p>}
       {out.length > 0 && !err && <div className="seb-allow-card" role="status" aria-live="polite" data-out>{out.map((l, i) => <p key={i} className={i === 0 ? 'seb-env-key' : ''}>{l}</p>)}</div>}
