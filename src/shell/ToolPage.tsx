@@ -8,6 +8,8 @@
 import React from 'react';
 import { mediaConfigs } from './plus/mediaConfigs';
 import { reminderIds } from './plus/schedules.mjs';
+const Household=React.lazy(()=>import('./plus/Household'));
+const RecipeImport=React.lazy(()=>import('./plus/RecipeImport'));
 const Activities=React.lazy(()=>import('./plus/Activities'));
 const Reminders=React.lazy(()=>import('./plus/Reminders'));
 const MediaPanel = React.lazy(()=>import('./plus/MediaPanel'));
@@ -1221,6 +1223,11 @@ function ToolRunner({ id, def, meta }: { id: number; def: any; meta: any }) {
       catch (e: any) { setError(e.message); }
     }
   }
+  function applyValues(v:Record<string,string>){
+    setValues(v);
+    try{setOutput(run(id,v));setError('')}
+    catch{setOutput([]);setError('')}
+  }
   function compute(redraw = false) {
     try {
       let current = values;
@@ -1361,6 +1368,12 @@ function ToolRunner({ id, def, meta }: { id: number; def: any; meta: any }) {
             onChange={event => restoreForm({...values, agreement: event.target.value})} />
           <small>يحفظ زر الحفظ أدناه آخر ترتيب ومحضر مع الأعضاء على هذا الجهاز. يمكنكِ تنزيل نسخة لكل سحب.</small>
         </label>}
+        {id===25&&<React.Suspense fallback={<p className="seb-loading">تحميل الاستيراد…</p>}>
+          <RecipeImport key={mediaVersion} values={values} onChange={updateForm}/>
+        </React.Suspense>}
+        {[44,61,159,201,219,232,244,266,424].includes(id)&&<React.Suspense fallback={<p className="seb-loading">تحميل التفاصيل…</p>}>
+          <Household key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>
+        </React.Suspense>}
         {mediaConfigs[id] && <React.Suspense fallback={<p className="seb-loading">تجهيز الألبوم…</p>}>
           <MediaPanel key={mediaVersion} id={id} values={values} onRestore={restoreForm}/>
         </React.Suspense>}
