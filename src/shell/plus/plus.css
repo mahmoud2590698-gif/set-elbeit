@@ -1,0 +1,14 @@
+.seb-plus,.seb-album-actions { margin:1.15rem 0; padding:1rem; border-radius:1rem; border:1px solid #9fbbb64d; background:var(--seb-surface,#f7fbfa); color:var(--seb-ink,#203c37); overflow-wrap:anywhere; min-width:0 }
+.seb-plus :is(input,textarea,select,audio,video,img,fieldset,svg), .seb-album-actions button { min-width:0; max-width:100%; box-sizing:border-box }
+.seb-plus :is(h2,h3,p),.seb-album-actions p {margin-block:.35rem .65rem}
+.seb-plus :is(summary,button){cursor:pointer}
+.seb-plus summary {font-weight:700; padding:.4rem}
+.seb-plus-grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:.75rem; margin-block:.9rem}
+.seb-plus-grid>article {background:#fff; border:1px solid #b2c8c555; border-radius:.8rem; padding:.8rem; min-width:0 }
+.seb-plus img {display:block; width:100%;object-fit:contain;max-height:15rem;border-radius:.6rem}
+.seb-plus button:disabled,.seb-album-actions button:disabled{opacity:.55;cursor:default}
+.seb-plus .seb-actions, .seb-album-actions .seb-actions {display:flex; flex-wrap:wrap; gap:.55rem}
+.seb-plus .seb-btn,.seb-album-actions .seb-btn {white-space:normal;min-width:0;height:auto;min-height:44px;line-height:1.6;}
+.seb-plus .set-field {margin-block:.65rem}
+.seb-plus select {width:100%; padding:.55rem; border-radius:.55rem; font:inherit}
+@media(max-width:440px){.seb-plus,.seb-album-actions{padding:.75rem}.seb-plus .seb-actions>.seb-btn, .seb-album-actions .seb-actions>.seb-btn{flex:1 1 auto}}

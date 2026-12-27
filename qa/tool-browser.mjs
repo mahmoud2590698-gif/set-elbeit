@@ -5,7 +5,7 @@ export async function inApp(suite, widths=[320,390,1280]) {
   const server = await preview({preview:{host:'127.0.0.1',port:0,open:false}});
   let browser;
   try {
-    browser = await chromium.launch({executablePath:process.env.CHROME || '/usr/bin/google-chrome',headless:true});
+    browser = await chromium.launch({executablePath:process.env.CHROME || '/usr/bin/google-chrome',headless:true,args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']});
     for (const width of widths) {
       const page = await browser.newPage({locale:'ar-EG',viewport:{width,height:844}, reducedMotion:'reduce',acceptDownloads:true});
       const errors=[];

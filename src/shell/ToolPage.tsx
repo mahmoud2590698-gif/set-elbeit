@@ -6,6 +6,8 @@
 // Adds what the workshop lacks: a per-tool URL, autosaved on-device drafts,
 // favorites, and a back path into the library.
 import React from 'react';
+import { mediaConfigs } from './plus/mediaConfigs';
+const MediaPanel = React.lazy(()=>import('./plus/MediaPanel'));
 import { definitions, run, renewalCalendar, drawSavingsOrder } from '../tool-engine.mjs';
 import { FileButton, TextField, CopyButton, Paragraph, Callout } from '../ui';
 import { SensitiveNotice, IntegrationPanel } from '../IntegrationPanel';
@@ -1172,17 +1174,25 @@ function ToolRunner({ id, def, meta }: { id: number; def: any; meta: any }) {
     setOutput([]);
     setError('');
   }
+  const [mediaVersion,resetMedia] = React.useReducer((v:number)=>v+1,0);
   function fillExample() {
+    resetMedia();
     setValues(Object.fromEntries(def.fields.map(([key, , example]: string[]) => [key, example])));
     setOutput([]);
     setError('');
   }
   function reset() {
+    resetMedia();
     setValues({});
     setOutput([]);
     setError('');
   }
   function updateForm(v: Record<string,string>) {
+    if (id===702 && v.photos && v.photos!=='لا صور') {
+      const keys = new Set((v.items||'').split('\n').map(row=>row.split('|')[0].trim()));
+      const photos = v.photos.split('\n').filter(row=>keys.has(row.split('|')[0].trim())).join('\n');
+      v={...v,photos:photos||'لا صور'};
+    }
     if (id === 145) {
       const {drawTime, drawOrder, agreement, ...inputs} = v;
       v = inputs;
@@ -1192,6 +1202,13 @@ function ToolRunner({ id, def, meta }: { id: number; def: any; meta: any }) {
     setError('');
   }
   function restoreForm(v: Record<string,string>) {
+    if(id===381 && v.records) {
+      try {
+        const rows=JSON.parse(v.records);
+        if(Array.isArray(rows))v={...v,records:JSON.stringify(rows.map(r=>({...r,photo:false})))};
+      } catch { /* The original validator displays the invalid record error. */ }
+    }
+    if(id===405) v={...v,beforePhoto:'لا',afterPhoto:'لا',receiptPhoto:'لا'};
     if (id === 702) v = {...v, photos: 'لا صور'};
     setValues(v);
     setError('');
@@ -1299,7 +1316,7 @@ function ToolRunner({ id, def, meta }: { id: number; def: any; meta: any }) {
           </div>); })()}
         {MainSpecial ? (
           <React.Suspense fallback={<p role="status" className="seb-loading">جارٍ تجهيز الأداة...</p>}>
-            <MainSpecial theme={theme} values={values} drawOutput={output} onChange={updateForm} />
+            <MainSpecial key={mediaVersion} theme={theme} values={values} drawOutput={output} onChange={updateForm} />
           </React.Suspense>
         ) : (
           <div className="set-fields">
@@ -1324,7 +1341,7 @@ function ToolRunner({ id, def, meta }: { id: number; def: any; meta: any }) {
           </div>
         )}
 
-        {ExtraBlock && <ExtraBlock values={values} onChange={(v: any) => { setValues(v); setOutput([]); setError(''); }} />}
+        {ExtraBlock && <ExtraBlock key={mediaVersion} values={values} onChange={(v: any) => { setValues(v); setOutput([]); setError(''); }} />}
 
         <div className="seb-actions">
           <button className="seb-btn" onClick={fillExample}>تجربة بمثال جاهز</button>
@@ -1341,7 +1358,10 @@ function ToolRunner({ id, def, meta }: { id: number; def: any; meta: any }) {
             onChange={event => restoreForm({...values, agreement: event.target.value})} />
           <small>يحفظ زر الحفظ أدناه آخر ترتيب ومحضر مع الأعضاء على هذا الجهاز. يمكنكِ تنزيل نسخة لكل سحب.</small>
         </label>}
-        <LocalSave key={'ls' + id} id={id} values={values} sensitive={noticeFor(id, CAT_INDEX).length > 0} onRestore={restoreForm} />
+        {mediaConfigs[id] && <React.Suspense fallback={<p className="seb-loading">تجهيز الألبوم…</p>}>
+          <MediaPanel key={mediaVersion} id={id} values={values} onRestore={restoreForm}/>
+        </React.Suspense>}
+        <LocalSave key={'ls' + id} id={id} values={values} sensitive={noticeFor(id, CAT_INDEX).length > 0} onRestore={v=>{resetMedia();restoreForm(v)}} />
 
         {id === 902 && output.length > 0 && (
           <FileButton onClick={() => {
