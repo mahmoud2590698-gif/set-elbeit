@@ -6,7 +6,8 @@ import { clearDraft, getDraft, saveDraft, parseDraftText, draftToText } from './
 import { hasProBackup, useEntitlement } from './commercial';
 import { decryptBackupText, encryptBackupText } from './crypto-backup';
 
-export function LocalSave({ id, values, sensitive, onRestore }: {
+export function LocalSave({ id, values, sensitive, onRestore, protectedMode }: {
+  protectedMode?: boolean;
   id: number; values: Record<string, string>; sensitive: boolean; onRestore: (v: Record<string, string>) => void;
 }) {
   const ent = useEntitlement();
@@ -84,6 +85,10 @@ export function LocalSave({ id, values, sensitive, onRestore }: {
     if (encFile.current) encFile.current.value = '';
   }
 
+  if(protectedMode) return saved?<section className="seb-save">
+    <p>توجد مسودة نصية قديمة منفصلة عن الدفتر المقفل.</p>
+    <button type="button" className="seb-btn" onClick={()=>{if(confirm('حذف المسودة النصية القديمة فقط؟'))remove()}}>حذف المحفوظ</button>
+  </section>:null;
   return (
     <section className="seb-save" aria-label="حفظ اختياري على جهازك">
       <h2>حفظ اختياري على جهازك</h2>

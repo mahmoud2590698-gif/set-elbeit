@@ -6,8 +6,10 @@
 // Adds what the workshop lacks: a per-tool URL, autosaved on-device drafts,
 // favorites, and a back path into the library.
 import React from 'react';
+import { DiaryGate, DiaryLock } from './plus/Diary';
 import { mediaConfigs } from './plus/mediaConfigs';
 import { reminderIds } from './plus/schedules.mjs';
+const Plans=React.lazy(()=>import('./plus/Plans'));
 const Household=React.lazy(()=>import('./plus/Household'));
 const RecipeImport=React.lazy(()=>import('./plus/RecipeImport'));
 const Activities=React.lazy(()=>import('./plus/Activities'));
@@ -1158,14 +1160,20 @@ export function ToolPage({ params }: { params?: { id: string } }) {
       </Shell>
     );
   }
+  if(id===514)return <DiaryGate>{(initial,control,version)=>
+    <ToolRunner key={'diary-'+version} id={id} def={def} meta={meta} initial={initial} diary={control}/>
+  }</DiaryGate>;
   return <ToolRunner key={id} id={id} def={def} meta={meta} />;
 }
 
-function ToolRunner({ id, def, meta }: { id: number; def: any; meta: any }) {
+function ToolRunner({ id, def, meta, initial={}, diary }: {
+  id:number; def:any; meta:any; initial?:Record<string,string>;
+  diary?: React.ComponentProps<typeof DiaryLock>['control'];
+}) {
   const ent = useEntitlement();
   const unlocked = hasToolAccess(meta, ent.plan);
   const pack = requiredPackFor(meta);
-  const [values, setValues] = React.useState<Record<string, string>>({});
+  const [values, setValues] = React.useState<Record<string, string>>(initial);
   const [output, setOutput] = React.useState<string[]>([]);
   const [error, setError] = React.useState('');
   const [fav, setFav] = React.useState(() => isFavorite(id));
@@ -1371,6 +1379,9 @@ function ToolRunner({ id, def, meta }: { id: number; def: any; meta: any }) {
         {id===25&&<React.Suspense fallback={<p className="seb-loading">تحميل الاستيراد…</p>}>
           <RecipeImport key={mediaVersion} values={values} onChange={updateForm}/>
         </React.Suspense>}
+        {[465,649,653,660,714,844,847,890,900,982,986].includes(id)&&<React.Suspense fallback={<p className="seb-loading">تجهيز الخطة…</p>}>
+          <Plans key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>
+        </React.Suspense>}
         {[44,61,159,201,219,232,244,266,424].includes(id)&&<React.Suspense fallback={<p className="seb-loading">تحميل التفاصيل…</p>}>
           <Household key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>
         </React.Suspense>}
@@ -1383,7 +1394,8 @@ function ToolRunner({ id, def, meta }: { id: number; def: any; meta: any }) {
         {reminderIds.includes(id) && <React.Suspense fallback={<p className="seb-loading">تجهيز المواعيد…</p>}>
           <Reminders id={id} values={values} output={output} change={change}/>
         </React.Suspense>}
-        <LocalSave key={'ls' + id} id={id} values={values} sensitive={noticeFor(id, CAT_INDEX).length > 0} onRestore={v=>{resetMedia();restoreForm(v)}} />
+        {diary&&<DiaryLock key={mediaVersion} control={diary} values={values}/>}
+        <LocalSave protectedMode={diary?.enabled} key={'ls' + id} id={id} values={values} sensitive={noticeFor(id, CAT_INDEX).length > 0} onRestore={v=>{resetMedia();restoreForm(v)}} />
 
         {id === 902 && output.length > 0 && (
           <FileButton onClick={() => {
