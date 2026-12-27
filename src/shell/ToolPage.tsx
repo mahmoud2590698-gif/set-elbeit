@@ -9,6 +9,9 @@ import React from 'react';
 import { DiaryGate, DiaryLock } from './plus/Diary';
 import { mediaConfigs } from './plus/mediaConfigs';
 import { reminderIds } from './plus/schedules.mjs';
+import { extendedLimits } from './plus/notices';
+const Daily=React.lazy(()=>import('./plus/Daily'));
+const Paper=React.lazy(()=>import('./plus/Paper'));
 const Plans=React.lazy(()=>import('./plus/Plans'));
 const Household=React.lazy(()=>import('./plus/Household'));
 const RecipeImport=React.lazy(()=>import('./plus/RecipeImport'));
@@ -1231,6 +1234,7 @@ function ToolRunner({ id, def, meta, initial={}, diary }: {
       catch (e: any) { setError(e.message); }
     }
   }
+  const paperMode=(id===316&&['letters','color'].includes(values.paper))||(id===708&&['skirt','curtain'].includes(values.paper));
   function applyValues(v:Record<string,string>){
     setValues(v);
     try{setOutput(run(id,v));setError('')}
@@ -1322,7 +1326,7 @@ function ToolRunner({ id, def, meta, initial={}, diary }: {
           </div>
         ) : (
           <>
-        {LIMITS[id] && <Callout title="حدود هذه الوظيفة">{LIMITS[id]}</Callout>}
+        {(extendedLimits[id]||LIMITS[id]) && <Callout title="حدود هذه الوظيفة">{extendedLimits[id]||LIMITS[id]}</Callout>}
         {ltr && (
           <Paragraph>كل سجل في سطر مستقل بأعمدته. التاريخ بصيغة 2026-12-01 والوقت 09:00.</Paragraph>
         )}
@@ -1332,7 +1336,10 @@ function ToolRunner({ id, def, meta, initial={}, diary }: {
             <h2>{h[0]}</h2><p className="seb-env-hint">{h[1]}</p>
             {specialNotice(id, specialIdx(specialCats)).map((n: any) => <aside key={n.domain} data-notice={n.domain} className="seb-allow-card"><p className="seb-env-key">{n.title}</p>{n.lines.map((l: string, i: number) => <p key={i}>{l}</p>)}</aside>)}
           </div>); })()}
-        {MainSpecial ? (
+        {[316,708].includes(id)&&<React.Suspense fallback={<p className="seb-loading">تجهيز الورقة…</p>}>
+          <Paper id={id} values={values} change={change}/>
+        </React.Suspense>}
+        {paperMode?null:MainSpecial ? (
           <React.Suspense fallback={<p role="status" className="seb-loading">جارٍ تجهيز الأداة...</p>}>
             <MainSpecial key={mediaVersion} theme={theme} values={values} drawOutput={output} onChange={updateForm} />
           </React.Suspense>
@@ -1362,8 +1369,8 @@ function ToolRunner({ id, def, meta, initial={}, diary }: {
         {ExtraBlock && <ExtraBlock key={mediaVersion} values={values} onChange={(v: any) => { setValues(v); setOutput([]); setError(''); }} />}
 
         <div className="seb-actions">
-          <button className="seb-btn" onClick={fillExample}>تجربة بمثال جاهز</button>
-          <button className="seb-btn primary" onClick={() => compute()}>احسبي أو جهزي النص</button>
+          <button hidden={paperMode} className="seb-btn" onClick={fillExample}>تجربة بمثال جاهز</button>
+          <button hidden={paperMode} className="seb-btn primary" onClick={() => compute()}>احسبي أو جهزي النص</button>
           {id === 145 && values.drawOrder && <button type="button" className="seb-btn" onClick={() => {
             if (window.confirm('إجراء سحب جديد يلغي الترتيب ومحضر الاتفاق على الشاشة. هل تريدين المتابعة؟')) compute(true);
           }}>إجراء قرعة جديدة</button>}
@@ -1378,6 +1385,9 @@ function ToolRunner({ id, def, meta, initial={}, diary }: {
         </label>}
         {id===25&&<React.Suspense fallback={<p className="seb-loading">تحميل الاستيراد…</p>}>
           <RecipeImport key={mediaVersion} values={values} onChange={updateForm}/>
+        </React.Suspense>}
+        {[34,518,530,569,773,994].includes(id)&&<React.Suspense fallback={<p className="seb-loading">تجهيز التفاصيل…</p>}>
+          <Daily key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>
         </React.Suspense>}
         {[465,649,653,660,714,844,847,890,900,982,986].includes(id)&&<React.Suspense fallback={<p className="seb-loading">تجهيز الخطة…</p>}>
           <Plans key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>
@@ -1415,7 +1425,7 @@ function ToolRunner({ id, def, meta, initial={}, diary }: {
 
         {error && <div role="alert"><Callout title="راجعي المدخلات" tone="danger">{error}</Callout></div>}
 
-        {output.length > 0 && (
+        {!paperMode && output.length > 0 && (
           <section aria-live="polite" className="seb-output">
             {id === 142 && (
               <div className="set-progress">

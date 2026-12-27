@@ -18,3 +18,10 @@
 .seb-plus .seb-alarm>*{max-width:100%;min-width:0}
 .seb-countdown{display:block; font-variant-numeric:tabular-nums; color:#105a50; text-align:center; font-size:clamp(2rem,10vw,3.75rem)}
 .seb-plus [data-chart] svg{width:100%;max-height:16rem}
+.seb-shell [hidden].seb-btn{display:none!important}
+@media print {
+ .seb-shell [data-paper] .set-worksheet :is(p,li){font-size:14pt!important;line-height:1.65!important}
+ .seb-shell [data-paper] .set-worksheet h2{font-size:19pt!important;margin-block:5mm!important}
+ .seb-shell [data-paper] .set-worksheet h3{font-size:15pt!important;margin-block:4mm!important}
+ .seb-shell [data-paper] .set-worksheet>svg{display:block;margin-inline:auto}
+}
