@@ -11,6 +11,7 @@ import { mediaConfigs } from './plus/mediaConfigs';
 import { reminderIds } from './plus/schedules.mjs';
 import { extendedLimits } from './plus/notices';
 const CalendarTools=React.lazy(()=>import('./plus/CalendarTools'));
+const Illustrations=React.lazy(()=>import('./plus/Illustrations'));
 const Garden=React.lazy(()=>import('./plus/Garden'));
 const Exchange=React.lazy(()=>import('./plus/Exchange'));
 const Expenses=React.lazy(()=>import('./plus/Expenses'));
@@ -1395,6 +1396,9 @@ function ToolRunner({ id, def, meta, initial={}, diary }: {
         </React.Suspense>}
         {[582,635,683,687,731].includes(id)&&<React.Suspense fallback={<p className="seb-loading">تجهيز الرابط…</p>}>
           <Exchange key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>
+        </React.Suspense>}
+        {[36,707].includes(id)&&<React.Suspense fallback={<p className="seb-loading">تجهيز الخطوات…</p>}>
+          <Illustrations key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>
         </React.Suspense>}
         {id===140&&<React.Suspense fallback={<p className="seb-loading">تجهيز اليومية…</p>}>
           <Expenses key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>

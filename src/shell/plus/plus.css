@@ -32,3 +32,8 @@
 .seb-invitation h2{font-size:clamp(1.4rem,5vw,2.4rem);margin:.7rem 0;line-height:1.7}
 .seb-invitation>span{color:#70521e}
 .seb-shell [data-exchange] :is(textarea,input){min-width:0;width:100%;box-sizing:border-box}
+.seb-plus button.seb-btn[aria-pressed=true]{background:#106258;color:#fff;border-color:#106258}
+/* Leave the full viewport for the controls and pictures below the main form. */
+@media(max-width:999px){
+  .seb-shell .seb-panel:has(.seb-output):has(.seb-plus) > .seb-actions:not(.seb-output-actions){position:static}
+}
