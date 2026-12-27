@@ -10,6 +10,7 @@ import { DiaryGate, DiaryLock } from './plus/Diary';
 import { mediaConfigs } from './plus/mediaConfigs';
 import { reminderIds } from './plus/schedules.mjs';
 import { extendedLimits } from './plus/notices';
+const CalendarTools=React.lazy(()=>import('./plus/CalendarTools'));
 const Daily=React.lazy(()=>import('./plus/Daily'));
 const Paper=React.lazy(()=>import('./plus/Paper'));
 const Plans=React.lazy(()=>import('./plus/Plans'));
@@ -1385,6 +1386,9 @@ function ToolRunner({ id, def, meta, initial={}, diary }: {
         </label>}
         {id===25&&<React.Suspense fallback={<p className="seb-loading">تحميل الاستيراد…</p>}>
           <RecipeImport key={mediaVersion} values={values} onChange={updateForm}/>
+        </React.Suspense>}
+        {[74,762,781,787,790].includes(id)&&<React.Suspense fallback={<p className="seb-loading">إعداد التقويم…</p>}>
+          <CalendarTools key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>
         </React.Suspense>}
         {[34,518,530,569,773,994].includes(id)&&<React.Suspense fallback={<p className="seb-loading">تجهيز التفاصيل…</p>}>
           <Daily key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>

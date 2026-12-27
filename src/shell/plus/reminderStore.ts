@@ -1,7 +1,7 @@
 import { nextTime, repeats, stamp } from './schedules.mjs';
 
 export interface Alarm {
-  uid:string; id:number; label:string; at:string; repeat:string;
+  uid:string; id:number; label:string; at:string; repeat:string; prayer?:string; standard?:boolean;
 }
 const KEY='seb.reminders.v1';
 let volatile:Alarm[]|null=null;

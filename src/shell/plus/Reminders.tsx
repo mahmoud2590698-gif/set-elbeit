@@ -1,4 +1,5 @@
 import React,{useEffect,useState} from 'react';
+import {run} from '../../tool-engine.mjs';
 import {calendar,proposals,stamp} from './schedules.mjs';
 import {addAlarms,Alarm,cancelAlarm,readAlarms} from './reminderStore';
 import {download,Fields} from './mediaStore';
@@ -8,9 +9,9 @@ type Props={id:number;values:Fields;output:string[];change:(key:string,value:str
 
 export default function Reminders({id,values,output,change}:Props) {
   const [saved,setSaved]=useState(()=>readAlarms().filter(a=>a.id===id));
-  const [msg,say]=useState(''),[details,include]=useState(false),[show,setShow]=useState(false);
+  const [msg,say]=useState(''),[details,include]=useState(false),[show,setShow]=useState('');
   const [draft,edit]=useState<Suggestion>({label:'',at:'',repeat:'once'});
-  const suggestions:Suggestion[]=React.useMemo(()=>output.length?proposals(id,values,output):[],[id,values,output]);
+  const suggestions:Suggestion[]=React.useMemo(()=>output.length||id===787?proposals(id,values,output):[],[id,values,output]);
   const next=suggestions.filter(a=>new Date(a.at)>new Date());
   const [index,focus]=useState(-1);
   function select(i:number){
@@ -20,11 +21,11 @@ export default function Reminders({id,values,output,change}:Props) {
   }
   useEffect(()=>{
     select(Math.max(suggestions.findIndex(a=>new Date(a.at)>new Date()),suggestions.length?0:-1));
-    setShow(false);
+    setShow('');
   },[suggestions]);
   useEffect(()=>{
     const refresh=()=>setSaved(readAlarms().filter(a=>a.id===id));
-    const due=(e:CustomEvent<Alarm[]>)=>{if(id===790&&e.detail.some(a=>a.id===790))setShow(true)};
+    const due=(e:CustomEvent<Alarm[]>)=>{if(id===790){const current=e.detail.find(a=>a.id===790);if(current)setShow(current.prayer||'current')}};
     for(const k of ['storage','seb-reminders-changed'])window.addEventListener(k,refresh);
     window.addEventListener('seb-due',due);
     return ()=>{for(const k of ['storage','seb-reminders-changed'])window.removeEventListener(k,refresh);window.removeEventListener('seb-due',due)};
@@ -57,6 +58,8 @@ export default function Reminders({id,values,output,change}:Props) {
       say(granted==='granted'?'سُمح بتنبيهات عامة دون أسماء على هذا الجهاز.':'يمكن استخدام القائمة داخل التطبيق أو تقويم الجهاز.');
     }catch{say('هذا المتصفح لا يتيح الإشعارات هنا. استخدمي تقويم الجهاز.')}
   }
+  let card=output;
+  if(id===790&&show&&show!=='current')try{card=run(790,{...values,prayer:show})}catch{}
   const meals=id===441?(values.rows||'').split('\n').map(s=>s.trim()).filter(Boolean):[];
   return <section data-reminders={id} className="seb-plus">
     <h2>تذكير بالمواعيد</h2>
@@ -65,8 +68,8 @@ export default function Reminders({id,values,output,change}:Props) {
     {[200,441,442,443,446,447,921,925,964].includes(id)&&<strong>للتنظيم فقط. لا تعتمدي على المتصفح وحده في المواعيد الصحية أو الطارئة.</strong>}
     {id===103&&<p>يُقترح تنبيه عند اكتشاف عرض من السعر الذي أدخلتِه، ولا تجري متابعة المتاجر تلقائيًا.</p>}
     {id===426&&<p>تقدير من آخر رصيد مسجل. لا توجد قراءة حيّة للعداد.</p>}
-    {id===790&&<label className="set-field">وقت مراجعة القائمة بعد الصلاة<input type="time" value={values.remindAt||''} onChange={e=>change('remindAt',e.target.value)}/></label>}
-    {show&&output.length>0&&<article role="status">{output.map((line,i)=><p key={i}>{line}</p>)}</article>}
+    {id===790&&!values.prayerTimes&&<label className="set-field">وقت مراجعة القائمة بعد الصلاة<input type="time" value={values.remindAt||''} onChange={e=>change('remindAt',e.target.value)}/></label>}
+    {show&&output.length>0&&<article data-due-prayer role="status">{card.map((line,i)=><p key={i}>{line}</p>)}</article>}
     {meals.map((line,i)=>{
       const key='meal-'+line;
       return <label key={i} className="set-field">تعليمات الوجبة كما كُتبت لكِ · {line.split('|').slice(0,2).join(' · ')}

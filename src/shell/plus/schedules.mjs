@@ -1,6 +1,8 @@
+import {anniversaries,fastCalendar} from './lunar.mjs';
+import {localEvent,shortList} from './timetables.mjs';
 // Use local wall time for both on-device and imported reminders. Prepare
 // proposals only after the parent calculator has accepted the inputs.
-export const reminderIds=[46,74,103,176,194,200,203,213,236,325,333,337,386,409,422,426,441,442,443,446,447,477,532,583,588,597,601,612,616,664,675,762,765,770,781,789,790,824,902,921,925,961,962,964,966];
+export const reminderIds=[46,74,103,176,194,200,203,213,236,325,333,337,386,409,422,426,441,442,443,446,447,477,532,583,588,597,601,612,616,664,675,762,765,770,781,787,789,790,824,902,921,925,961,962,964,966];
 const digits=s=>String(s??'').replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632)).replace(/[۰-۹]/g,c=>String(c.charCodeAt(0)-1776)).replace(/٫/g,'.');
 const num=s=>Number(digits(s));
 const pad=n=>String(n).padStart(2,'0');
@@ -50,6 +52,12 @@ export function proposals(id,v,output,now=new Date()){
     const at=nextTime(stamp(d),repeat,now)||stamp(d);
     result.push({label:String(label).slice(0,180),at,repeat});
   }
+  function inCity(label,date,time,zone,delay){
+    try{
+      const event=localEvent(date,time,zone);
+      add(label,event.date,event.now,'once',0,delay);
+    }catch{ /* invalid or unsupported zone must not be treated as device time */ }
+  }
   const daily=(label,clock='09:00')=>add(label,today,clock,'daily');
   function weekly(label,weekday='الجمعة',time='09:00'){
     add(label,futureWeekday(weekday,time,now),time,'weekly');
@@ -61,7 +69,7 @@ export function proposals(id,v,output,now=new Date()){
   };
   switch (id) {
     case 46: daily('مراجعة تواريخ الأكل القريب من الانتهاء'); break;
-    case 74: for(const [date,iftar] of rs)add('الاستعداد للإفطار',date,iftar,'once',0,-num(v.lead));break;
+    case 74: for(const [date,iftar] of rs)inCity('الاستعداد للإفطار',date,iftar,v.sourceTable===v.rows?v.sourceZone:'',-num(v.lead));break;
     case 103: if(output.some(l=>l.includes('يعد عرضًا بحسب')))add('انخفاض سعر '+v.item, today,stamp(now).slice(11),'once',0,1);break;
     case 176: add('صورة الشهر الجديد',today,'10:00','monthly'); break;
     case 194: for(const [item,days,done] of rows(v.items))if(done!=='نعم')add(item,v.start,'09:00','once',-num(days));break;
@@ -107,12 +115,37 @@ export function proposals(id,v,output,now=new Date()){
     case 616: for(const [name,event,date,annual]of rows(v.items))annual==='نعم'?upcoming(name+' · '+event,date,1):add(name+' · '+event,date,'09:00','once',-1);break;
     case 664: weekly('تسجيل موقف إيجابي');break;
     case 675: for(const [name,date] of rs)upcoming(name,date,7);break;
-    case 762: for(const [name,date,days]of rs)add(name,date,'09:00','once',days);break;
+    case 762: for(const [name,date,days]of rs){
+      const mode=v['annual-'+name];
+      if(!mode)add(name,date,'09:00','once',days);
+      else try{
+        for(const at of anniversaries(date,mode,v.asof>today?v.asof:today))add(name,at);
+      }catch{}
+    }break;
     case 765: add('مراجعة التجهيز للعيد',v.eid,'09:00','once',-1);break;
     case 770: daily('تذكير بالصدقة');break;
-    case 781: for(const [name,time]of rows(v.times))add(name,today,time,'once',0,-num(v.alert));break;
+    case 781: for(const [name,time]of rows(v.times)){
+      const imported=v.sourceTable===v.times&&v.sourceDay;
+      inCity(name,imported||today,time,imported?v.sourceZone:'',-num(v.alert));
+    }break;
+    case 787:
+      try {
+        for(const e of fastCalendar(v.fastMonth||today.slice(0,7),num(v.adjust))){
+          if(e.labels.length)add('مراجعة تقويم الغد · '+e.labels.join(' و'),e.date,'20:00','once',-1);
+        }
+      }catch{}
+      break;
     case 789: weekly('سورة الكهف','الجمعة');break;
-    case 790: if(v.remindAt)daily('الأذكار · '+v.prayer,v.remindAt);break;
+    case 790:
+      if(v.prayerTimes){
+        if(!/^\d{1,3}$/.test(digits(v.prayerDelay))||num(v.prayerDelay)>120)break;
+        for(const [prayer,time] of rows(v.prayerTimes)){
+          const before=result.length;
+          inCity('الأذكار · '+prayer,v.prayerDay,time,v.prayerZone,num(v.prayerDelay));
+          if(before<result.length)Object.assign(result.at(-1),{prayer,standard:v.adhkar===shortList});
+        }
+      }else if(v.remindAt)daily('الأذكار · '+v.prayer,v.remindAt);
+      break;
     case 824: for(const [,name,date,,done]of rows(v.courses))if(done!=='نعم')add('عودة إلى '+name,date,'10:00','once',v.threshold);break;
     case 921: for(const [date,person,what]of rs)add(person+' · '+what,date,'09:00','once',-1);break;
     case 925: for(const [person,name,,date,done]of rs)if(done!=='نعم')add(person+' · '+name,date);break;
