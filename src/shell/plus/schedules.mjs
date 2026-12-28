@@ -3,7 +3,7 @@ import {anniversaries,fastCalendar} from './lunar.mjs';
 import {localEvent,shortList} from './timetables.mjs';
 // Use local wall time for both on-device and imported reminders. Prepare
 // proposals only after the parent calculator has accepted the inputs.
-export const reminderIds=[46,74,103,176,194,200,203,213,236,282,299,325,333,337,353,386,409,414,422,426,441,442,443,446,447,477,532,583,588,597,601,612,616,664,675,762,765,770,781,787,789,790,824,902,921,925,961,962,964,966];
+export const reminderIds=[46,74,103,176,194,200,203,213,236,282,299,325,333,337,353,386,409,414,422,426,441,442,443,446,447,477,519,532,583,588,597,601,612,616,664,675,762,765,770,781,787,789,790,824,902,921,925,961,962,964,966];
 const digits=s=>String(s??'').replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632)).replace(/[۰-۹]/g,c=>String(c.charCodeAt(0)-1776)).replace(/٫/g,'.');
 const num=s=>Number(digits(s));
 const pad=n=>String(n).padStart(2,'0');
@@ -104,6 +104,7 @@ export function proposals(id,v,output,now=new Date()){
     case 446: for(const [name,time,done]of rs)if(done!=='نعم')add('مراجعة حالة '+name,v.asof,time);break;
     case 447: for(const [name,have,use]of rows(v.items))add(name,v.asof,'09:00','once',Math.floor(num(have)/num(use))-num(v.lead));break;
     case 477: for(const [person,days,date]of rs)add('اتصال · '+person,date,'10:00','once',days);break;
+    case 519: add('موعد متابعة شخصي',today.slice(0,8)+pad(num(v.day)),'09:00','monthly');break;
     case 532: for(const hour of ['09','13','17'])daily('مراجعة سجل المياه',hour+':00');break;
     case 583: for(const line of output){
       const match=line.match(/^(\S+) (\d\d:\d\d)-(\d\d:\d\d): (.+)/);
