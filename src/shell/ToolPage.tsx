@@ -33,6 +33,7 @@ const Wholesale=React.lazy(()=>import('./plus/Wholesale'));
 const Specialists=React.lazy(()=>import('./plus/Specialists'));
 const PriceDesk=React.lazy(()=>import('./plus/PriceDesk'));
 const Readings=React.lazy(()=>import('./plus/Readings'));
+const OfficialGuides=React.lazy(()=>import('./plus/OfficialGuides'));
 const Nearby=React.lazy(()=>import('./plus/Nearby'));
 const Illustrations=React.lazy(()=>import('./plus/Illustrations'));
 const Garden=React.lazy(()=>import('./plus/Garden'));
@@ -1485,6 +1486,9 @@ function ToolRunner({ id, def, meta, initial={}, diary }: {
         </React.Suspense>}
         {[774,775,783,786,794,797,799,809,858].includes(id)&&<React.Suspense fallback={<p className="seb-loading">جارٍ التحميل…</p>}>
           <Readings key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>
+        </React.Suspense>}
+        {[641,654,693,752,918,936].includes(id)&&<React.Suspense fallback={<p className="seb-loading">جارٍ التحميل…</p>}>
+          <OfficialGuides key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>
         </React.Suspense>}
         {[896,933].includes(id)&&<React.Suspense fallback={<p className="seb-loading">تحميل الدليل المحلي…</p>}>
           <Nearby key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>
