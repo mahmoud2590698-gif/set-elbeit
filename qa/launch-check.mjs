@@ -19,6 +19,9 @@ try{
  assert.doesNotMatch(worker,/\/\* (REVISION|BUILT_ASSETS) \*\//);
  const html=await readFile(new URL('index.html',dist),'utf8');
  assert.doesNotMatch(html,/(?:src|href)=["']\//);
+ assert.match(html,/og:locale" content="ar_EG"/);
+ const missing=await readFile(new URL('404.html',dist),'utf8');
+ assert.match(missing,/location\.replace/);
  const files=(await readdir(dist,{recursive:true,withFileTypes:true})).filter(f=>f.isFile());
  let audio=0;
  for(const entry of files){

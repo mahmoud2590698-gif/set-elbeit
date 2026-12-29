@@ -4,7 +4,7 @@ await inApp(async({page,go,fits})=>{
  await go(572);
  const p=page.locator('[data-specialists]'),card=p.locator('article').first(),fee=card.locator('input'),q=p.locator('[type=search]');
  await p.waitFor();
- for(const [country,currency] of Object.entries({مصر:'جنيه',السعودية:'ريال سعودي',الأردن:'دينار',الإمارات:'درهم',قطر:'ريال قطري'})){
+ for(const [country,currency] of Object.entries({مصر:'جنيه',السعودية:'ريال سعودي',الأردن:'دينار',الإمارات:'درهم',قطر:'ريال قطري',البحرين:'دينار بحريني',الكويت:'دينار كويتي',عمان:'ريال عماني'})){
   await p.locator('select').first().selectOption(country);
   assert.equal(await p.locator('article').count(),2);
   assert.ok((await p.locator('a').evaluateAll(a=>a.every(e=>e.protocol==='https:'&&e.rel.includes('noreferrer')))));
