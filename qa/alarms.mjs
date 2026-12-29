@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {inApp} from './tool-browser.mjs';
+import {HIDDEN_FOR_LAUNCH} from '../src/hidden-launch.mjs';
 import {enter,defaults} from './from-empty.mjs';
 import {calendar,nextTime,proposals,reminderIds,stamp} from '../src/shell/plus/schedules.mjs';
 import {run} from '../src/tool-engine.mjs';
@@ -41,7 +42,7 @@ await inApp(async({page,go,width,fits,btn,calc})=>{
     Object.defineProperty(window,'Notification',{configurable:true,value:Fake});
     if(navigator.serviceWorker)Object.defineProperty(navigator.serviceWorker,'getRegistration',{configurable:true,value:async()=>undefined});
   });
-  for(const id of reminderIds.filter(id=>process.env.SET?process.env.SET.split(',').map(Number).includes(id):width===390||[46,176,441,442,583,902].includes(id))){
+  for(const id of reminderIds.filter(id=>!(id in HIDDEN_FOR_LAUNCH)).filter(id=>process.env.SET?process.env.SET.split(',').map(Number).includes(id):width===390||[46,176,441,442,583,902].includes(id))){
     console.log(width,id);
     await go(id);
     if(id===612){

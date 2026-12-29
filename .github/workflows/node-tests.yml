@@ -10,6 +10,7 @@ on:
   push:
     branches:
       - main
+  pull_request:
 
 permissions:
   contents: write
@@ -42,7 +43,17 @@ jobs:
         run: npm test
       - name: Audit catalog and sensitive wording
         run: npm run audit
+      - name: Install Chrome for browser tests
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y google-chrome-stable || sudo apt-get install -y chromium-browser
+          if [ -x /usr/bin/google-chrome ]; then echo "CHROME=/usr/bin/google-chrome" >> "$GITHUB_ENV";
+          elif [ -x /usr/bin/google-chrome-stable ]; then echo "CHROME=/usr/bin/google-chrome-stable" >> "$GITHUB_ENV";
+          else echo "CHROME=/usr/bin/chromium-browser" >> "$GITHUB_ENV"; fi
+      - name: Run the browser suite
+        run: npm run test:browser
       - name: Publish tested build to gh-pages
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

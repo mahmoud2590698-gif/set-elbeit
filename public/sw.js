@@ -7,7 +7,7 @@ const PREFIX = 'seb:' + self.registration.scope + ':';
 const VERSION = PREFIX + '/* REVISION */';
 const SHELL_CACHE = VERSION + '-shell';
 const RUNTIME_CACHE = VERSION + '-runtime';
-const RUNTIME_ASSETS = [/* RUNTIME_ASSETS */];
+const RUNTIME_ASSETS = /* RUNTIME_ASSETS */;
 const PRECACHE = [
   ...[/* BUILT_ASSETS */].flat(),
   './',
@@ -60,7 +60,8 @@ self.addEventListener('fetch', event => {
     caches.open(SHELL_CACHE).then(c=>c.match(req,{ignoreVary:true})).then(hit=>hit||caches.open(RUNTIME_CACHE).then(c=>c.match(req))).then(hit => {
       if (hit) return hit;
       return fetch(req).then(res => {
-        const runtimeHit = RUNTIME_ASSETS.some(path => url.pathname.endsWith(path.replace(/^\./,'')));
+        const runtimeList = Array.isArray(RUNTIME_ASSETS?.[0]) ? RUNTIME_ASSETS[0] : (RUNTIME_ASSETS || []);
+        const runtimeHit = runtimeList.some(path => url.pathname.endsWith(String(path).replace(/^\./,'')));
         if (res.status === 200 && (runtimeHit || ['image','font','style','script','audio'].includes(req.destination)) && !/no-store|private/i.test(res.headers.get('Cache-Control')||'')) {
           const copy = res.clone();
           caches.open(RUNTIME_CACHE).then(cache => cache.put(req, copy));

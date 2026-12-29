@@ -106,7 +106,7 @@ import { DailyAllowance } from './tools/DailyAllowance';
 const RecurringList = React.lazy(() => import('./tools/RecurringList').then(m => ({ default: m.RecurringList })));
 const ScalarForm = React.lazy(() => import('./tools/ScalarForm').then(m => ({ default: m.ScalarForm })));
 import { themesFor, useTheme } from './themes';
-import { getDraft, isFavorite, pushRecent, saveDraft, toggleFavorite } from './store';
+import { clearDraft, getDraft, isFavorite, pushRecent, saveDraft, toggleFavorite } from './store';
 import { plainArabic } from './plain-arabic';
 import { activatePreview, canPreviewDemo, hasToolAccess, isGuidanceOpenTool, planLabel, requiredPackFor, useEntitlement, visibleFreeCount, visibleToolCount } from './commercial';
 
@@ -1232,6 +1232,8 @@ function ToolRunner({ id, def, meta, initial={}, diary }: {
   const pack = requiredPackFor(meta);
   const savePrefKey = 'seb.toolsave.v1';
   const [saveOn, setSaveOn] = React.useState(() => { try { return localStorage.getItem(savePrefKey) !== '0'; } catch { return true; } });
+  const exampleHold = React.useRef(false);
+  const [exampleNote, setExampleNote] = React.useState('');
   const [values, setValues] = React.useState<Record<string, string>>(() => {
     if (Object.keys(initial).length) return initial;
     try { if (localStorage.getItem(savePrefKey) === '0') return initial; } catch { /* storage blocked */ }
@@ -1245,8 +1247,11 @@ function ToolRunner({ id, def, meta, initial={}, diary }: {
   const [theme, chooseTheme] = useTheme(themeOptions);
   React.useEffect(() => { pushRecent(id); }, [id]);
   React.useEffect(() => {
-    if (!saveOn || diary?.enabled) return;
-    if (!Object.values(values).some(v => String(v || '').trim())) return;
+    if (!saveOn || diary?.enabled || id === 514 || exampleHold.current) return;
+    if (!Object.values(values).some(v => String(v || '').trim())) {
+      clearDraft(id);
+      return;
+    }
     saveDraft(id, values);
   }, [id, values, saveOn, diary?.enabled]);
 
@@ -1256,19 +1261,39 @@ function ToolRunner({ id, def, meta, initial={}, diary }: {
     setError('');
   }
   const [mediaVersion,resetMedia] = React.useReducer((v:number)=>v+1,0);
+  function exampleValues() {
+    return Object.fromEntries(def.fields.map(([key, , example]: string[]) => [key, example]));
+  }
+  function sameInputs(a: Record<string, string>, b: Record<string, string>) {
+    const keys = new Set([...Object.keys(a), ...Object.keys(b)]);
+    for (const key of keys) if (String(a[key] ?? '') !== String(b[key] ?? '')) return false;
+    return true;
+  }
   function fillExample() {
     resetMedia();
-    setValues(Object.fromEntries(def.fields.map(([key, , example]: string[]) => [key, example])));
+    exampleHold.current = true;
+    setExampleNote(getDraft(id) ? 'المثال معروض للمراجعة ولم يستبدل المدخلات المحفوظة. أي تعديل بعد المثال يُحفظ.' : 'المثال معروض للمراجعة. لن يُحفظ حتى تعدّليه.');
+    setValues(exampleValues());
     setOutput([]);
     setError('');
   }
   function reset() {
     resetMedia();
+    exampleHold.current = false;
+    setExampleNote('');
     setValues({});
     setOutput([]);
     setError('');
+    if (saveOn && !diary?.enabled) clearDraft(id);
   }
   function updateForm(v: Record<string,string>) {
+    if (sameInputs(v, exampleValues())) {
+      exampleHold.current = true;
+      setExampleNote(getDraft(id) ? 'المثال معروض للمراجعة ولم يستبدل المدخلات المحفوظة. أي تعديل بعد المثال يُحفظ.' : 'المثال معروض للمراجعة. لن يُحفظ حتى تعدّليه.');
+    } else if (exampleHold.current) {
+      exampleHold.current = false;
+      setExampleNote('');
+    }
     if (id===702 && v.photos && v.photos!=='لا صور') {
       const keys = new Set((v.items||'').split('\n').map(row=>row.split('|')[0].trim()));
       const photos = v.photos.split('\n').filter(row=>keys.has(row.split('|')[0].trim())).join('\n');
@@ -1444,13 +1469,14 @@ function ToolRunner({ id, def, meta, initial={}, diary }: {
         {ExtraBlock && <ExtraBlock key={mediaVersion} values={values} onChange={(v: any) => { setValues(v); setOutput([]); setError(''); }} />}
 
         <div className="seb-actions">
-          <button hidden={paperMode} className="seb-btn" onClick={fillExample}>تجربة بمثال جاهز</button>
+          <button hidden={paperMode} className="seb-btn" data-testid="load-example" onClick={fillExample}>تجربة بمثال جاهز</button>
           <button hidden={paperMode} className="seb-btn primary" onClick={() => compute()}>احسبي أو جهزي النص</button>
           {id === 145 && values.drawOrder && <button type="button" className="seb-btn" onClick={() => {
             if (window.confirm('إجراء سحب جديد يلغي الترتيب ومحضر الاتفاق على الشاشة. هل تريدين المتابعة؟')) compute(true);
           }}>إجراء قرعة جديدة</button>}
-          <button className="seb-btn" onClick={reset}>مسح المدخلات من الشاشة</button>
+          <button className="seb-btn" data-testid="clear-inputs" onClick={reset}>مسح المدخلات من الشاشة</button>
         </div>
+        {exampleNote && <p className="seb-note" role="status" data-testid="example-note">{exampleNote}</p>}
 
         {id === 145 && output.length > 0 && <label className="set-field">محضر اتفاق الأعضاء على الترتيب (اختياري)
           <textarea maxLength={1000} value={values.agreement || ''} rows={3}

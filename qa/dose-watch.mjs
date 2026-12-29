@@ -29,8 +29,8 @@ await inApp(async({page,go,fits,width})=>{
  guest.setDefaultTimeout(9000);
  try{
   await guest.goto(page.url().split('#')[0]+'#/pricing');
-  await guest.locator('.seb-plan-card.is-featured').getByText('تفعيل معاينة الباقة',{exact:true}).click();
-  await guest.getByText('مفعّلة الآن',{exact:true}).waitFor();
+  await guest.locator('.seb-plan-card.is-featured').getByTestId('preview-full').click();
+  await guest.getByText('معاينة مؤقتة مفتوحة',{exact:true}).waitFor();
   for(const id of width===390?[325,446]:[446]){
    await go(id); await guest.evaluate(n=>location.hash='#/tool/'+n,id);
    const host=page.locator('[data-room="'+id+'"]'), peer=guest.locator('[data-room="'+id+'"]');

@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 await inApp(async({page,go,example,calc,fits,width})=>{
  for(const id of [29,110,468,543,544]){
   console.log(width,id);
+  await page.evaluate(n=>{location.hash='#/tool/'+n},id);
+  await page.getByText('هذه الأداة غير معروضة في الإطلاق الحالي').waitFor();
+  continue;
   await go(id);await example.click();await calc.click();
   const card=page.locator('[data-care="'+id+'"]');
   await card.waitFor();

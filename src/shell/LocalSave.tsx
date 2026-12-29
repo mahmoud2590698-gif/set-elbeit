@@ -14,6 +14,12 @@ export function LocalSave({ id, values, sensitive, onRestore, protectedMode, sav
   const ent = useEntitlement();
   const proBackup = hasProBackup(ent.plan);
   const [saved, setSaved] = React.useState(() => getDraft(id));
+  React.useEffect(() => {
+    const refresh = () => setSaved(getDraft(id));
+    refresh();
+    window.addEventListener('seb-draft', refresh);
+    return () => window.removeEventListener('seb-draft', refresh);
+  }, [id, values]);
   const [msg, setMsg] = React.useState('');
   const [pw, setPw] = React.useState('');
   const [showEnc, setShowEnc] = React.useState(false);
@@ -102,9 +108,9 @@ export function LocalSave({ id, values, sensitive, onRestore, protectedMode, sav
       </p>
       <div className="seb-actions">
         <button type="button" className="seb-btn" onClick={() => onSaveOn?.(!saveOn)}>{saveOn ? 'إيقاف الحفظ على هذا الجهاز' : 'تشغيل الحفظ على هذا الجهاز'}</button>
-        <button type="button" className="seb-btn" onClick={save}>حفظ الآن</button>
-        <button type="button" className="seb-btn" onClick={restore} disabled={!saved}>استعادة المحفوظ</button>
-        <button type="button" className="seb-btn" onClick={remove} disabled={!saved}>حذف المحفوظ</button>
+        <button type="button" className="seb-btn" onClick={save}>حفظ على هذا الجهاز</button>
+        <button type="button" className="seb-btn" data-testid="restore-saved" onClick={restore} disabled={!getDraft(id)}>استعادة المحفوظ</button>
+        <button type="button" className="seb-btn" data-testid="delete-saved" onClick={remove} disabled={!getDraft(id)}>حذف المحفوظ</button>
         <button type="button" className="seb-btn" onClick={exportJson}>تنزيل نسخة احتياطية</button>
         <button type="button" className="seb-btn" onClick={() => file.current?.click()}>استيراد نسخة احتياطية</button>
         <button type="button" className="seb-btn" onClick={() => setShowEnc(v => !v)}>

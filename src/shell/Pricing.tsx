@@ -199,7 +199,7 @@ export function PricingPage() {
                           className={'seb-btn' + (p.recommended ? ' primary' : '')}
                           onClick={() => selectPreview(p.id)}
                         >
-                          {isCurrent ? 'معاينة مؤقتة مفتوحة' : 'فتح معاينة مؤقتة'}
+                          <span data-testid={p.recommended ? 'preview-full' : 'preview-pack'}>{isCurrent ? 'معاينة مؤقتة مفتوحة' : 'فتح معاينة مؤقتة'}</span>
                         </button>
                       ) : (
                         <span className="seb-hint">رابط الدفع قيد الإعداد.</span>

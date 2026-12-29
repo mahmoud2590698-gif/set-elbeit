@@ -18,6 +18,11 @@ for(let day=1;day<=28;day++){
 }
 await inApp(async({page,width,go,btn,calc,fits})=>{
  for(const [id,rows] of Object.entries(cards)){
+  if([188,851,866].includes(+id)){
+   await page.evaluate(n=>{location.hash='#/tool/'+n},+id);
+   await page.getByText('هذه الأداة غير معروضة في الإطلاق الحالي').waitFor();
+   continue;
+  }
   await go(+id);const p=page.locator('[data-health="'+id+'"]');await p.waitFor();await fits();
   assert.equal(await p.locator('article').count(),rows.length);
   await p.locator('select').selectOption('1');

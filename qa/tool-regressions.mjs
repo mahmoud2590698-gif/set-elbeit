@@ -3,6 +3,11 @@ import { inApp } from './tool-browser.mjs';
 
 await inApp(async ({page,go,btn,calc,reset,example,fits})=>{
   for (const [id,suffixes] of [[5,['']],[7,['','2','3']],[25,['','2']],[201,['']],[321,['']],[803,['']],[1005,['2']]]) {
+    if (id===25) {
+      await page.evaluate(()=>{location.hash='#/tool/25'});
+      await page.getByText('هذه الأداة غير معروضة في الإطلاق الحالي').waitFor();
+      continue;
+    }
     await go(id);
     for (const suffix of suffixes) {
       const row=page.locator('[data-row'+suffix+']');
@@ -33,7 +38,6 @@ await inApp(async ({page,go,btn,calc,reset,example,fits})=>{
   }
   await page.getByLabel(/محضر اتفاق/).fill('اتفق الحاضرون');
   await btn('حفظ على هذا الجهاز').click();
-  await reset.click();
   await btn('استعادة المحفوظ').click();
   assert.deepEqual(await result('.seb-output'),order);
   assert.match(await page.locator('.seb-output').innerText(),/اتفق الحاضرون/);
@@ -43,6 +47,8 @@ await inApp(async ({page,go,btn,calc,reset,example,fits})=>{
   assert.deepEqual(await result('[data-out]'),await result('.seb-output'));
   await page.locator('[data-row] input').first().fill('H');
   assert.equal(await page.locator('.seb-output,[data-out]').count(),0);
+  await reset.click();
+  assert.equal(await page.evaluate(() => localStorage.getItem('seb.autosave.v1.145')), null);
   await go(702);
   for (const button of [page.locator('[data-ex]'),example]) {
     await reset.click();

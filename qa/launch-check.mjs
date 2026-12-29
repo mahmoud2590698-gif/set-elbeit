@@ -31,7 +31,8 @@ try{
   assert.equal(r.status,200,url);
   assert.ok(Buffer.from(await r.arrayBuffer()).equals(await readFile(path)),url);
   if(url.startsWith('assets/')&&/\.(js|css)$/.test(url))assert.ok(worker.includes('"./'+url+'"'),url);
-  if(url.endsWith('.mp3')||url.startsWith('ocr-v7.0.0-1/'))assert.ok(worker.includes('"./'+url+'"'),url+' runtime');
+  if(url.endsWith('.mp3'))assert.ok(worker.includes('"./'+url+'"'),url+' precache');
+  if(url.startsWith('ocr-v7.0.0-1/'))assert.ok(worker.includes('"./'+url+'"'),url+' runtime');
   if(url.endsWith('.mp3')){audio++;assert.equal(r.headers.get('content-type'),'audio/mpeg')}
  }
  assert.ok(audio>=2);

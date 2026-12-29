@@ -108,7 +108,7 @@ export default function FamilyRoom({id,values,apply}:ActionProps){
   <p>يُحسب الدور من أسماء الأعضاء وأول شهر في النموذج أعلاه. لا تُرسل المبالغ إلى الغرفة.</p>
   {turn?<p data-turn>{turn.state==='الدور الحالي'?'الدور هذا الشهر: '+turn.name+' · '+turn.month:turn.state==='قبل البداية'?'لم يبدأ الجدول بعد. أول دور: '+turn.name: 'انتهت أدوار هذه الجمعية حسب الجدول.'}</p>:<p>أكملي الأعضاء وأول شهر ثم احسبي الجدول.</p>}
  </section>}
- {!auth?<><label className="set-field">اسم مستعار<input value={alias} maxLength={24} onChange={e=>name(e.target.value)}/></label>
+ {!supported?<p role="status" data-room-local>الغرفة المشتركة تحتاج خادمًا مستضافًا، وهي غير متاحة على هذه النسخة. الدفتر المحلي يعمل على جهازك.</p>:!auth?<><label className="set-field">اسم مستعار<input value={alias} maxLength={24} onChange={e=>name(e.target.value)}/></label>
  {button('إنشاء غرفة',()=>request('create',{name:alias}),!alias.trim())}
  <label className="set-field">أو أدخلي رمز صاحبة الغرفة<input dir="ltr" autoComplete="off" value={invite} onChange={e=>code(e.target.value.trim())}/></label>
  {button('دخول الغرفة',()=>request('join',{name:alias,code:invite}),!alias.trim()||!invite)}</>:<>

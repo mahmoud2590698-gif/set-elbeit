@@ -92,7 +92,7 @@ export default function WeddingAlbum(){
   }catch(e){say(failure(e));if((e as any).status===410)reset()}
   finally{lock(false)}
  }
- if(!ready)return null;
+ if(!ready)return <section className="seb-plus" data-album-local><h2>ألبوم الفرح المؤقت</h2><p role="status">رفع صور الضيوف يحتاج خادمًا مستضافًا، وهو غير متاح على هذه النسخة. قائمة المتابعة المحلية أعلاه تعمل على جهازك.</p></section>;
  const url=album?.invite?location.origin+location.pathname+'#/album/'+album.invite:'';
  const button=(label:string,task:()=>void,disabled=false)=><button type="button" className="seb-btn" disabled={busy||disabled} onClick={task}>{label}</button>;
  return <section className="seb-plus" data-album><h2>ألبوم الفرح المؤقت</h2>
