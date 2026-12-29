@@ -18,7 +18,7 @@ const catalog={branch,head,counts,appTools:{unique:eng.size,withinOriginal1000:[
 // Coverage of the 302 tracked gaps is separate from catalog size and go-live.
 const gaps=Object.values(JSON.parse(fs.readFileSync(root+'qa/completion/scope.json','utf8')));
 const tested=gaps.filter(g=>g.state==='tested');
-const needsRoomHost=tested.filter(g=>g.proof==='qa/family-room.mjs').length;
+const needsRoomHost=tested.filter(g=>['qa/family-room.mjs','qa/wedding-album.mjs'].includes(g.proof)).length;
 const percent=n=>Math.round(1000*n/gaps.length)/10;
 const commercial=fs.readFileSync(root+'src/shell/commercial.ts','utf8');
 console.log(JSON.stringify({...catalog,trackedGaps:gaps.length,tested:tested.length,

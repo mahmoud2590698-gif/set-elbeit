@@ -13,7 +13,9 @@ import './shell/refinements.css';
 import './shell/themes.css';
 import './shell/feminine-ui100.css';
 
-createRoot(document.getElementById('root')!).render(<><FileRouter><App /></FileRouter><ReminderBanner /></>);
+const albumInvite=location.hash.match(/^#\/album\/([a-f0-9]{48})$/)?.[1];
+const Guest=React.lazy(()=>import('./shell/plus/WeddingAlbum').then(m=>({default:m.GuestUpload})));
+createRoot(document.getElementById('root')!).render(albumInvite?<React.Suspense fallback={<p>تحميل الألبوم…</p>}><Guest invite={albumInvite}/></React.Suspense>:<><FileRouter><App /></FileRouter><ReminderBanner /></>);
 
 // Offline support (MiniSaaS): register the service worker in production
 // builds only, after load, and never let a failure reach the user — the

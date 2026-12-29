@@ -1,3 +1,4 @@
+import {albumService} from './album.mjs';
 import {randomBytes} from 'node:crypto';
 import {layouts,moderated,entry,clean} from '../../src/shell/plus/room-model.mjs';
 const token=()=>randomBytes(24).toString('hex');
@@ -67,5 +68,5 @@ export function roomService(now=Date.now){
  };
 }
 export function roomsPlugin(){
- return {name:'private-family-rooms',configurePreviewServer(server){server.middlewares.use(roomService())}};
+ return {name:'private-family-rooms',configurePreviewServer(server){server.middlewares.use(roomService());server.middlewares.use(albumService())}};
 }
