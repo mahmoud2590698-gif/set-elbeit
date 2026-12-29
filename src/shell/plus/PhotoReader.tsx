@@ -5,6 +5,24 @@ import {marksFromBlob} from './careMarks.mjs';
 import {looksFromBlob} from './foodLooks.mjs';
 import type {Fields} from './mediaStore';
 
+async function readSymbols(file:Blob,signal:AbortSignal):Promise<string[]>{
+  if(!('OffscreenCanvas' in window)||!('Worker' in window))return marksFromBlob(file);
+  const w=new Worker(new URL('./careWorker.mjs',import.meta.url),{type:'module'});
+  return new Promise<string[]>((resolve,reject)=>{
+    function finish(data:string[]|null){
+      signal.removeEventListener('abort',cancel);
+      w.terminate();
+      if(data)resolve(data);
+      else reject(new Error('تعذرت قراءة الرموز'));
+    }
+    function cancel(){finish(null)}
+    signal.addEventListener('abort',cancel,{once:true});
+    w.onmessage=e=>finish(e.data);
+    w.onerror=()=>finish(null);
+    w.postMessage(file);
+  });
+}
+
 export default function PhotoReader({file,id,values:v,apply}:{file:Blob;id:number;values:Fields;apply:(v:Fields)=>void}){
   const [message,say]=useState(''),[text,edit]=useState(''),[busy,wait]=useState(false),[chosen,select]=useState<string[]>([]);
   const [start,at]=useState('08:00'),[duration,span]=useState('45'),[schedule,revise]=useState('');
@@ -28,16 +46,16 @@ export default function PhotoReader({file,id,values:v,apply}:{file:Blob;id:numbe
       }
     }catch(e:any){say(e.message)}
   }
-  async function scan(){
+  async function scan(symbolsOnly=false){
     if(busy)return;
-    wait(true);say('تجهيز قارئ النص المحلي…');edit('');revise('');select([]);remember([]);
+    wait(true);say(symbolsOnly?'قراءة أشكال الرموز على جهازك…':'تجهيز قارئ النص المحلي…');edit('');revise('');select([]);remember([]);
     const task=new AbortController();pending.current=task;
     try{
       let s='';
-      try{s=await readPhoto(file,lang,n=>say('قراءة النص · '+n+'٪'),task.signal)}
-      catch(e){if(id!==8||task.signal.aborted)throw e}
+      try{if(!symbolsOnly)s=await readPhoto(file,lang,n=>say('قراءة النص · '+n+'٪'),task.signal)}
+      catch(e){if(id===203||task.signal.aborted)throw e}
       if(task.signal.aborted)return;
-      const found=id===363?await marksFromBlob(file):[];
+      const found=id===363?await readSymbols(file,task.signal):[];
       const looks=id===8?await looksFromBlob(file):null;
       if(task.signal.aborted)return;
       remember(found);edit(s);
@@ -66,14 +84,15 @@ export default function PhotoReader({file,id,values:v,apply}:{file:Blob;id:numbe
     }catch(e:any){say(e.message)}
   }
   return <section data-photo-reader>
-    <h3>قراءة نص الصورة</h3>
+    <h3>{id===363?"قراءة رموز الغسيل":"قراءة نص الصورة"}</h3>
     <p>تتم القراءة على جهازك. تُحمّل ملفات القارئ من الموقع عند أول استخدام. استخدمي صورة مستقيمة بخط مطبوع واضح، وراجعي النتيجة مع الأصل.</p>
     {id===203?<p>أفضل تنسيق يوم واحد في كل سطر مع أسماء المواد، مثل «الأحد رياضيات علوم». لا نعتمد ترتيب أعمدة مجهولة. راجعي وقت الحصص والأدوات المقترحة.</p>:
       id===8?<p>يقرأ أسماء البواقي المكتوبة، ويحاول تمييز أطباق واضحة بلا تسمية مثل الأرز والدجاج والمكرونة والبطاطس والسلطة. عدس وأطباق غير واضحة تُختار يدويًا. تأكدي من سلامة البواقي قبل استخدامها.</p>:
-      <p>اختيار الرمز يدويًا مع صورته هو الطريق الأساسي. قراءة الصورة مساعدة فقط، وقد لا تتعرف على ليبل حقيقي. راجعي كل اختيار قبل الإدراج، ولا تعتمدي على الصورة وحدها.</p>}
+      <p>صوّري مجموعة الرموز من قريب مع إضاءة متساوية. الاقتراحات تقريبية. قارني كل رمز ودرجته بالملصق، خصوصًا الخطوط أسفل الرموز، وأكملي الناقص يدويًا.</p>}
     <label className="set-field">لغة النص<select value={lang} disabled={busy} onChange={e=>language(e.target.value)}><option value="ara">العربية</option><option value="eng">الإنجليزية</option><option value="ara+eng">الاثنتان</option></select></label>
+    {id===363&&!busy&&<button type="button" className="seb-btn" data-read-symbols onClick={()=>scan(true)}>قراءة الرموز فقط</button>}
     {busy?<button type="button" className="seb-btn" onClick={()=>{pending.current?.abort();wait(false);say('أُلغيت القراءة.')}}>إلغاء قراءة الصورة</button>:
-      <button data-read-photo type="button" className="seb-btn" onClick={scan}>قراءة الصورة محليًا</button>}
+      <button data-read-photo type="button" className="seb-btn" onClick={()=>scan()}>قراءة الصورة محليًا</button>}
     <label className="set-field">النص المستخرج للتصحيح<textarea data-read-text rows={3} maxLength={6000} value={text} disabled={busy}
       onChange={e=>{edit(e.target.value);revise('');select([]);say('')}}/></label>
     {id===203&&<>

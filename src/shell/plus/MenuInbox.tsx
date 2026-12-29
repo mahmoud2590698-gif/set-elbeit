@@ -1,3 +1,4 @@
+import {sharingFetch} from './sharing';
 import React,{useState} from 'react';
 import {encode,reply} from './exchange.mjs';
 type Credentials={invite:string;owner:string};
@@ -6,7 +7,7 @@ export function boxFor(id:string):Credentials|null{
  try{return JSON.parse(sessionStorage.getItem(storageKey(id))||'null')}catch{return null}
 }
 async function api(body:object){
- const r=await fetch('/api/menu',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),credentials:'omit',redirect:'error',cache:'no-store',signal:AbortSignal.timeout(8000)});
+ const r=await sharingFetch('/api/menu',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),credentials:'omit',redirect:'error',cache:'no-store',signal:AbortSignal.timeout(8000)});
  if(!r.ok||!r.headers.get('content-type')?.includes('application/json')){
   throw Error(r.status===409?'سبق وصول طلب بهذا الرابط.':r.status===410?'انتهت القناة أو أُعيد تشغيل الخادم.':'تعذر الاتصال بقناة الطلبات. استخدمي رمز الرد عند الحاجة.');
  }

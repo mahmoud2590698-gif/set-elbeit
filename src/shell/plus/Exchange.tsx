@@ -1,3 +1,4 @@
+import {sharingFetch} from './sharing';
 import {Delivery,SendOrder,boxFor} from './MenuInbox';
 import React,{useState} from 'react';
 import {CopyButton,useHashQuery} from '../../ui';
@@ -69,8 +70,8 @@ export default function Exchange({id,values:v,apply}:ActionProps){
   const [,refresh]=useState(0);
   const [direct,enable]=useState(false);
   React.useEffect(()=>{
-    if(id!==683||location.hostname.endsWith('.github.io'))return;
-    fetch('/api/menu',{method:'HEAD',cache:'no-store',credentials:'omit',redirect:'error'}).then(r=>enable(r.status===204&&r.headers.get('X-Menu')==='1')).catch(()=>{});
+    if(id!==683)return;
+    sharingFetch('/api/menu',{method:'HEAD',cache:'no-store',credentials:'omit',redirect:'error'}).then(r=>enable(r.status===204&&r.headers.get('X-Menu')==='1')).catch(()=>{});
   },[id]);
   const state=JSON.stringify([v,code]);
   const names=namesFor(id,v),who=[582,635].includes(id)?v.receiver:v.sendTo;

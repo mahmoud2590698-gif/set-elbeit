@@ -1,3 +1,4 @@
+import {sharingFetch} from './sharing';
 import React,{useEffect,useState} from 'react';
 import {download} from './mediaStore';
 
@@ -5,7 +6,7 @@ type Album={ids:string[];invite:string;until:number;size:number};
 const storage='seb.album.owner';
 const errors:Record<number,string>={410:'انتهت الجلسة أو أُغلق الرابط.',413:'تجاوزت الصورة أو المجموعة السعة المتاحة.',429:'الخدمة مشغولة. انتظري قليلًا ثم أعيدي المحاولة.'};
 async function api(action:string,key='',file?:Blob,id=''){
- const res=await fetch('/api/album',{method:'POST',cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(30000),
+ const res=await sharingFetch('/api/album',{method:'POST',cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(30000),
   headers:{'X-Action':action,'X-Key':key,'X-Photo':id,'Content-Type':file?'image/jpeg':'application/json'},body:file});
  if(!res.ok)throw Object.assign(Error(errors[res.status]||'تعذّر إتمام الطلب. راجعي الملف والخدمة.'),{status:res.status});
  return res;
@@ -61,8 +62,7 @@ export default function WeddingAlbum(){
  const [ready,enable]=useState(false),[owner,manage]=useState(()=>{try{return sessionStorage.getItem(storage)||''}catch{return ''}});
  const [album,show]=useState<Album|null>(null),[msg,say]=useState(''),[busy,lock]=useState(false),[selected,select]=useState('');
  useEffect(()=>{
-  if(location.hostname.endsWith('.github.io'))return;
-  fetch('/api/album',{method:'HEAD',credentials:'omit',redirect:'error',cache:'no-store'}).then(r=>enable(r.status===204&&r.headers.get('X-Album')==='1')).catch(()=>{});
+  sharingFetch('/api/album',{method:'HEAD',credentials:'omit',redirect:'error',cache:'no-store'}).then(r=>enable(r.status===204&&r.headers.get('X-Album')==='1')).catch(()=>{});
  },[]);
  function reset(){try{sessionStorage.removeItem(storage)}catch{}manage('');show(null);select('')}
  useEffect(()=>{
