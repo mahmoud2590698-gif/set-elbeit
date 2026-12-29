@@ -59,10 +59,10 @@ function Photo({owner,id}:{owner:string;id:string}){
  return url&&url!=='error'?<img alt="معاينة الصورة" src={url} style={{maxWidth:'100%',maxHeight:360}}/>:<p>{url?'تعذرت المعاينة':'تجهيز المعاينة…'}</p>
 }
 export default function WeddingAlbum(){
- const [ready,enable]=useState(false),[owner,manage]=useState(()=>{try{return sessionStorage.getItem(storage)||''}catch{return ''}});
+ const [ready,enable]=useState<boolean|null>(null),[owner,manage]=useState(()=>{try{return sessionStorage.getItem(storage)||''}catch{return ''}});
  const [album,show]=useState<Album|null>(null),[msg,say]=useState(''),[busy,lock]=useState(false),[selected,select]=useState('');
  useEffect(()=>{
-  sharingFetch('/api/album',{method:'HEAD',credentials:'omit',redirect:'error',cache:'no-store'}).then(r=>enable(r.status===204&&r.headers.get('X-Album')==='1')).catch(()=>{});
+  sharingFetch('/api/album',{method:'HEAD',credentials:'omit',redirect:'error',cache:'no-store'}).then(r=>enable(r.status===204&&r.headers.get('X-Album')==='1')).catch(()=>enable(false));
  },[]);
  function reset(){try{sessionStorage.removeItem(storage)}catch{}manage('');show(null);select('')}
  useEffect(()=>{
@@ -92,6 +92,7 @@ export default function WeddingAlbum(){
   }catch(e){say(failure(e));if((e as any).status===410)reset()}
   finally{lock(false)}
  }
+ if(ready===null)return <section className="seb-plus" data-album-wait><h2>ألبوم الفرح المؤقت</h2><p role="status">جارٍ التحقق من خدمة الألبوم…</p></section>;
  if(!ready)return <section className="seb-plus" data-album-local><h2>ألبوم الفرح المؤقت</h2><p role="status">رفع صور الضيوف يحتاج خادمًا مستضافًا، وهو غير متاح على هذه النسخة. قائمة المتابعة المحلية أعلاه تعمل على جهازك.</p></section>;
  const url=album?.invite?location.origin+location.pathname+'#/album/'+album.invite:'';
  const button=(label:string,task:()=>void,disabled=false)=><button type="button" className="seb-btn" disabled={busy||disabled} onClick={task}>{label}</button>;

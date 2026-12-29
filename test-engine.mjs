@@ -4362,6 +4362,8 @@ for(let n=1;n<=100;n++)test('weekly-menu-whole-order-'+n,()=>{const r=run(683,{.
 test('weekly-menu-cutoff-minute',()=>assert.ok(run(683,{...defaults(683),orders:'O | 2026-12-03T18:00 | نشط | A:1'}).some(v=>v.startsWith('طلبات مخصصة حسابيًا 1'))));
 test('weekly-menu-cancelled-free',()=>assert.ok(run(683,{...defaults(683),orders:'O | 2026-12-02T12:00 | ملغى | A:10'}).includes('A: مخصص 0، متبق حسابيًا 10.')));
 for(const patch of [{orders:'O | 2026-12-04T12:00 | نشط | A:1'},{orders:'O | 2026-12-02T12:00 | نشط | A:1,A:2'},{orders:'O | 2026-12-02T12:00 | نشط | Z:1'},{cutoff:'2026-02-30T12:00'}])test('weekly-menu-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(683,{...defaults(683),...patch})));
+test('weekly-menu-asof-date-only',()=>assert.ok(run(683,{...defaults(683),asof:'2026-12-04'}).some(v=>v.startsWith('طلبات مخصصة حسابيًا'))));
+test('weekly-menu-asof-arabic-error',()=>assert.throws(()=>run(683,{...defaults(683),asof:'غدًا'}),/اختاري التاريخ والوقت/));
 for(let n=0;n<=100;n++)test('business-stock-milli-'+n,()=>{const shortage=new Intl.NumberFormat('ar-EG',{maximumFractionDigits:3}).format((100-n)/1000);const r=run(684,{asof:'2026-12-01',needs:'F | كجم | 0.100',lots:`L | F | ${(n/1000).toFixed(3)} | 2026-12-01 | متاح | مشروع`});assert.ok(r.some(v=>v.startsWith('F:')&&v.includes('نقص '+shortage)));});
 test('business-stock-home-excluded',()=>assert.ok(run(684,defaults(684)).some(v=>v.startsWith('F:')&&v.includes('نقص ٣'))));
 for(const patch of [{lots:'L | F | 1.0001 | مجهول | متاح | مشروع'},{lots:'L | X | 1 | مجهول | متاح | مشروع'},{lots:'L | F | 1 | 2026-02-30 | متاح | مشروع'},{needs:'F | كجم | 1\nF | كجم | 2'}])test('business-stock-reject-'+JSON.stringify(patch),()=>assert.throws(()=>run(684,{...defaults(684),...patch})));

@@ -1,0 +1,539 @@
+/* soft-ui.css — neumorphic controls for ست البيت.
+   Same mechanics as the Farid al-Ansari library soft-ui system
+   (raised / inset shadows, segmented track + puck, press-in active state),
+   remapped onto a warm blush / rose / berry palette.
+   Reading text and content areas stay flat and high-contrast. */
+
+:root {
+  --sui-surface: #fbf1f1;
+  --sui-surface-hi: #fff7f7;
+  --sui-puck: #fff8f8;
+  --sui-track: #f0dde0;
+  --sui-light: rgba(255, 252, 252, 0.96);
+  --sui-dark: rgba(138, 86, 98, 0.32);
+  --sui-dark-strong: rgba(122, 70, 84, 0.42);
+  --sui-rim: rgba(255, 255, 255, 0.82);
+  --sui-border: rgba(178, 58, 98, 0.16);
+  --sui-ink: #3b222c;
+  --sui-accent: #b23a62;
+  --sui-accent2: #c4466f;
+  --sui-accent-ink: #fff8f6;
+  --sui-berry: #942646;
+
+  --sui-raised:
+    8px 8px 18px var(--sui-dark),
+    -7px -7px 16px var(--sui-light),
+    inset 1px 1px 0 var(--sui-rim);
+  --sui-raised-sm:
+    6px 6px 14px var(--sui-dark),
+    -5px -5px 12px var(--sui-light),
+    inset 1px 1px 0 var(--sui-rim);
+  --sui-raised-hover:
+    10px 10px 22px var(--sui-dark-strong),
+    -8px -8px 18px var(--sui-light),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.92);
+  --sui-inset:
+    inset 6px 6px 14px var(--sui-dark-strong),
+    inset -5px -5px 12px var(--sui-light);
+  --sui-track-inset:
+    inset 6px 6px 13px rgba(138, 86, 98, 0.30),
+    inset -5px -5px 12px rgba(255, 252, 252, 0.94);
+  --sui-puck-shadow:
+    5px 5px 13px rgba(138, 86, 98, 0.32),
+    -4px -4px 10px rgba(255, 252, 252, 0.98),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.95);
+  --sui-primary-raised:
+    8px 8px 18px rgba(148, 38, 70, 0.34),
+    -6px -6px 15px var(--sui-light),
+    inset 1px 1px 2px rgba(255, 236, 240, 0.34),
+    inset -2px -2px 6px rgba(92, 22, 42, 0.42);
+  --sui-primary-inset:
+    inset 6px 6px 14px rgba(92, 22, 42, 0.62),
+    inset -4px -4px 10px rgba(196, 70, 111, 0.38);
+
+  --sui-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --sui-dur: 210ms;
+
+  --sui-tint-blush: #f8dce4;
+  --sui-tint-blush-ink: #9c3350;
+  --sui-tint-lavender: #ece4f8;
+  --sui-tint-lavender-ink: #5d3a9b;
+  --sui-tint-peach: #fde6d4;
+  --sui-tint-peach-ink: #8a4b22;
+  --sui-tint-mint: #dcefe6;
+  --sui-tint-mint-ink: #1f5a4b;
+}
+
+html[data-seb-theme] {
+  --sui-surface: var(--seb-bg);
+  --sui-surface-hi: #fff;
+  --sui-accent: var(--seb-brand);
+  --sui-accent2: var(--seb-brand-bright);
+  --sui-berry: var(--seb-brand-deep);
+}
+
+.seb-shell {
+  background-color: var(--sui-surface);
+  background-image: none;
+  color: var(--sui-ink);
+}
+
+/* ---------- header + segmented top nav ---------- */
+.seb-appbar {
+  background: var(--sui-surface);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: 1px solid var(--sui-border);
+  box-shadow: 0 6px 18px rgba(138, 86, 98, 0.12);
+}
+.seb-brand-mark {
+  background: linear-gradient(145deg, var(--sui-accent2), var(--sui-accent));
+  box-shadow: var(--sui-primary-raised);
+}
+.seb-appbar-pill {
+  background: var(--sui-surface);
+  color: var(--sui-berry);
+  border: 1px solid var(--sui-border);
+  box-shadow: var(--sui-raised-sm);
+  font-weight: 700;
+  transition:
+    transform var(--sui-dur) var(--sui-ease),
+    box-shadow var(--sui-dur) var(--sui-ease),
+    background var(--sui-dur) var(--sui-ease);
+}
+.seb-appbar-pill:hover {
+  background: var(--sui-surface-hi);
+  box-shadow: var(--sui-raised-hover);
+  transform: translateY(-1px);
+}
+.seb-appbar-pill:active {
+  background: var(--sui-track);
+  box-shadow: var(--sui-inset);
+  transform: scale(0.97);
+}
+
+@media (min-width: 1000px) {
+  .seb-appbar nav {
+    gap: 4px;
+    padding: 6px;
+    border-radius: 999px;
+    background: var(--sui-track);
+    box-shadow: var(--sui-track-inset);
+    border: 1px solid var(--sui-border);
+  }
+  .seb-appbar nav a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 14px;
+    border-radius: 999px;
+    color: var(--sui-ink);
+    font-weight: 700;
+    background: transparent;
+    box-shadow: none;
+    transition:
+      color var(--sui-dur) var(--sui-ease),
+      transform var(--sui-dur) var(--sui-ease),
+      box-shadow var(--sui-dur) var(--sui-ease),
+      background var(--sui-dur) var(--sui-ease);
+  }
+  .seb-appbar nav a:hover {
+    background: transparent;
+    color: var(--sui-berry);
+  }
+  .seb-appbar nav a.active {
+    background: var(--sui-puck);
+    color: var(--sui-accent);
+    font-weight: 800;
+    box-shadow: var(--sui-puck-shadow);
+    border: 1px solid var(--sui-border);
+  }
+  .seb-appbar nav a:active {
+    transform: scale(0.96);
+  }
+}
+
+/* ---------- inset search ---------- */
+.seb-search {
+  background: var(--sui-track);
+  border: 1px solid var(--sui-border);
+  box-shadow: var(--sui-track-inset);
+}
+.seb-hero .seb-search { border: 1px solid var(--sui-border); }
+.seb-search:focus-within {
+  background: var(--sui-surface-hi);
+  outline: 3px solid var(--sui-accent);
+  outline-offset: 3px;
+}
+.seb-search input {
+  color: var(--sui-ink);
+  background: transparent;
+}
+.seb-search .seb-go {
+  background: linear-gradient(145deg, var(--sui-accent2), var(--sui-accent));
+  color: var(--sui-accent-ink);
+  box-shadow: var(--sui-primary-raised);
+  font-weight: 800;
+  transition:
+    transform var(--sui-dur) var(--sui-ease),
+    box-shadow var(--sui-dur) var(--sui-ease);
+}
+.seb-search .seb-go:hover { filter: brightness(1.05); transform: translateY(-1px); }
+.seb-search .seb-go:active {
+  box-shadow: var(--sui-primary-inset);
+  transform: scale(0.97);
+  filter: none;
+}
+
+/* ---------- section cards: raised, press inset ---------- */
+.seb-cat,
+.seb-tool.built,
+.seb-pack-mini {
+  background: var(--sui-surface);
+  border: 1px solid var(--sui-border);
+  box-shadow: var(--sui-raised-sm);
+  transition:
+    transform var(--sui-dur) var(--sui-ease),
+    box-shadow var(--sui-dur) var(--sui-ease),
+    background var(--sui-dur) var(--sui-ease);
+}
+.seb-cat:hover,
+.seb-tool.built:hover,
+.seb-pack-mini:hover {
+  background: var(--sui-surface-hi);
+  box-shadow: var(--sui-raised-hover);
+  transform: translateY(-1px);
+}
+.seb-cat:active,
+.seb-tool.built:active,
+.seb-pack-mini:active {
+  background: var(--sui-track);
+  box-shadow: var(--sui-inset);
+  transform: scale(0.97);
+}
+
+.seb-cat .seb-cat-icon,
+.seb-feature-card .seb-cat-icon,
+.seb-tool .seb-tool-id {
+  background: var(--sui-tint-blush);
+  color: var(--sui-tint-blush-ink);
+  border: 0;
+  box-shadow:
+    inset 4px 4px 10px rgba(138, 86, 98, 0.22),
+    inset -3px -3px 8px rgba(255, 252, 252, 0.9);
+}
+.seb-cat[data-tone="rose"] .seb-cat-icon,
+.seb-cat:not([data-tone]) .seb-cat-icon {
+  background: var(--sui-tint-blush);
+  color: var(--sui-tint-blush-ink);
+}
+.seb-cat[data-tone="sage"] .seb-cat-icon {
+  background: var(--sui-tint-mint);
+  color: var(--sui-tint-mint-ink);
+}
+.seb-cat[data-tone="gold"] .seb-cat-icon {
+  background: var(--sui-tint-peach);
+  color: var(--sui-tint-peach-ink);
+}
+.seb-cat[data-tone="plum"] .seb-cat-icon {
+  background: var(--sui-tint-lavender);
+  color: var(--sui-tint-lavender-ink);
+}
+.seb-feature-card.is-planner .seb-cat-icon {
+  background: var(--sui-tint-mint);
+  color: var(--sui-tint-mint-ink);
+}
+.seb-feature-card:not(.is-planner) .seb-cat-icon {
+  background: var(--sui-tint-lavender);
+  color: var(--sui-tint-lavender-ink);
+}
+
+.seb-cat .seb-progress {
+  height: 8px;
+  background: var(--sui-track);
+  box-shadow: var(--sui-track-inset);
+  overflow: hidden;
+}
+.seb-cat .seb-progress i {
+  background: linear-gradient(90deg, var(--sui-accent2), var(--sui-accent));
+  box-shadow: none;
+}
+
+/* Keep reading / result areas flat */
+.seb-hero,
+.seb-toolhead,
+.seb-panel,
+.seb-output,
+.seb-note,
+.seb-card,
+.seb-legacy-card,
+.seb-plan-card,
+.seb-honesty-note {
+  box-shadow: none;
+}
+.seb-panel,
+.seb-output,
+.seb-toolhead,
+.seb-plan-card {
+  background: #fffdfc;
+  border: 1px solid var(--sui-border);
+}
+.seb-output,
+.seb-output p,
+.seb-panel p,
+.seb-toolhead p,
+.seb-hero p {
+  box-shadow: none;
+}
+
+/* ---------- buttons, chips, toggles, icon buttons ---------- */
+.seb-shell button,
+.seb-btn,
+.seb-chip,
+.seb-fav,
+.seb-themes button,
+.seb-install-x,
+.seb-planner-tabs button,
+.seb-yn-btns button,
+.seb-30 button,
+.seb-env-chips button,
+.seb-row-del,
+.seb-suggest-item,
+.seb-suggest-all {
+  background: var(--sui-surface);
+  color: var(--sui-ink);
+  border: 1px solid var(--sui-border);
+  box-shadow: var(--sui-raised-sm);
+  transition:
+    transform var(--sui-dur) var(--sui-ease),
+    box-shadow var(--sui-dur) var(--sui-ease),
+    background var(--sui-dur) var(--sui-ease),
+    color var(--sui-dur) var(--sui-ease);
+}
+.seb-shell button:hover:not(:disabled),
+.seb-btn:hover,
+.seb-chip:hover,
+.seb-fav:hover,
+.seb-themes button:hover,
+.seb-planner-tabs button:hover {
+  background: var(--sui-surface-hi);
+  box-shadow: var(--sui-raised-hover);
+  transform: translateY(-1px);
+}
+.seb-shell button:active:not(:disabled),
+.seb-btn:active,
+.seb-chip:active,
+.seb-fav:active,
+.seb-themes button:active,
+.seb-planner-tabs button:active,
+.seb-yn-btns button:active,
+.seb-30 button:active {
+  background: var(--sui-track);
+  box-shadow: var(--sui-inset);
+  transform: scale(0.97);
+}
+
+.seb-btn.primary,
+.seb-shell button.primary,
+.seb-shell button.selected,
+.seb-chip.on,
+.seb-fav.on,
+.seb-themes button[aria-pressed="true"],
+.seb-planner-tabs button[aria-selected="true"],
+.seb-yn-btns button.sel,
+.seb-30 button[data-state="yes"],
+.seb-plus button.seb-btn[aria-pressed="true"] {
+  background: linear-gradient(145deg, var(--sui-accent2), var(--sui-accent));
+  color: var(--sui-accent-ink);
+  border-color: transparent;
+  box-shadow: var(--sui-primary-raised);
+  font-weight: 800;
+}
+.seb-btn.primary:hover,
+.seb-chip.on:hover,
+.seb-fav.on:hover,
+.seb-themes button[aria-pressed="true"]:hover,
+.seb-planner-tabs button[aria-selected="true"]:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+.seb-btn.primary:active,
+.seb-chip.on:active,
+.seb-fav.on:active,
+.seb-themes button[aria-pressed="true"]:active,
+.seb-planner-tabs button[aria-selected="true"]:active,
+.seb-yn-btns button.sel:active,
+.seb-30 button[data-state="yes"]:active {
+  box-shadow: var(--sui-primary-inset);
+  transform: scale(0.97);
+  filter: none;
+}
+
+.seb-chip.on,
+.seb-fav.on {
+  color: var(--sui-accent-ink);
+}
+
+/* Inset active chips keep a colour cue besides the shadow */
+.seb-chip[aria-pressed="true"],
+.seb-chip.on {
+  font-weight: 800;
+}
+
+.seb-fav {
+  border-radius: 999px;
+  font-weight: 700;
+}
+.seb-install-x {
+  border-radius: 50%;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* Tool-page fields sit in the surface */
+.seb-shell input:not([type="checkbox"]):not([type="radio"]),
+.seb-shell select,
+.seb-shell textarea,
+.seb-panel .set-field input,
+.seb-panel .set-field textarea,
+.seb-panel .set-field select {
+  background: var(--sui-track);
+  border: 1px solid var(--sui-border);
+  box-shadow: var(--sui-track-inset);
+  color: var(--sui-ink);
+}
+.seb-shell input:not([type="checkbox"]):not([type="radio"]):focus,
+.seb-shell select:focus,
+.seb-shell textarea:focus {
+  background: var(--sui-surface-hi);
+  box-shadow: var(--sui-track-inset);
+}
+
+.seb-planner-tabs {
+  background: var(--sui-track);
+  box-shadow: var(--sui-track-inset);
+  border: 1px solid var(--sui-border);
+}
+.seb-planner-tabs button {
+  background: transparent;
+  box-shadow: none;
+  border-color: transparent;
+}
+.seb-planner-tabs button[aria-selected="true"] {
+  background: var(--sui-puck);
+  color: var(--sui-accent);
+  box-shadow: var(--sui-puck-shadow);
+}
+
+/* ---------- mobile bottom nav: inset track + raised puck ---------- */
+@media (max-width: 999px) {
+  .seb-bottomnav {
+    inset-inline: 10px;
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+    padding: 6px;
+    gap: 0;
+    border: 1px solid var(--sui-border);
+    border-radius: 26px;
+    background: var(--sui-surface);
+    box-shadow:
+      0 12px 28px var(--sui-dark-strong),
+      0 -4px 12px var(--sui-light),
+      inset 1px 1px 0 var(--sui-rim);
+    backdrop-filter: none;
+  }
+  .seb-bottomnav::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border-radius: 20px;
+    background: var(--sui-track);
+    box-shadow: var(--sui-track-inset);
+    pointer-events: none;
+  }
+  .seb-bottomnav a {
+    position: relative;
+    z-index: 1;
+    color: var(--sui-ink);
+    font-weight: 700;
+    border-radius: 16px;
+    background: transparent;
+    transition:
+      color var(--sui-dur) var(--sui-ease),
+      transform var(--sui-dur) var(--sui-ease),
+      box-shadow var(--sui-dur) var(--sui-ease);
+  }
+  .seb-bottomnav a.active {
+    background: var(--sui-puck);
+    color: var(--sui-accent);
+    font-weight: 800;
+    box-shadow: var(--sui-puck-shadow);
+  }
+  .seb-bottomnav a.active .seb-nav-icon {
+    color: var(--sui-accent);
+    transform: translateY(-1px);
+  }
+  .seb-bottomnav a:active { transform: scale(0.95); }
+  .seb-main {
+    margin-bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(28px + 72px + env(safe-area-inset-bottom, 0px));
+  }
+  .seb-install { bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
+}
+
+.seb-install {
+  background: var(--sui-surface);
+  border: 1px solid var(--sui-border);
+  box-shadow: var(--sui-raised);
+}
+
+/* Visible focus, never shadow-only */
+.seb-shell :is(a, button, input, select, textarea, summary):focus-visible,
+.seb-cat:focus-visible,
+.seb-chip:focus-visible,
+.seb-tool.built:focus-visible,
+.seb-search:focus-within {
+  outline: 3px solid var(--sui-accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seb-appbar nav a,
+  .seb-appbar-pill,
+  .seb-search .seb-go,
+  .seb-cat,
+  .seb-tool.built,
+  .seb-pack-mini,
+  .seb-shell button,
+  .seb-btn,
+  .seb-chip,
+  .seb-fav,
+  .seb-themes button,
+  .seb-bottomnav a,
+  .seb-planner-tabs button {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .seb-cat,
+  .seb-tool,
+  .seb-btn,
+  .seb-chip,
+  .seb-search,
+  .seb-bottomnav,
+  .seb-appbar nav {
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+}
+
+@media print {
+  .seb-bottomnav,
+  .seb-appbar,
+  .seb-install { display: none !important; }
+  .seb-cat,
+  .seb-btn,
+  .seb-chip,
+  .seb-shell button { box-shadow: none !important; }
+}
