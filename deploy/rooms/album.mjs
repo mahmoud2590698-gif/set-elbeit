@@ -1,3 +1,4 @@
+import {sameSite} from './origin.mjs';
 import {randomBytes,createHash} from 'node:crypto';
 import {zipSync} from 'fflate';
 import jpeg from 'jpeg-js';
@@ -5,7 +6,7 @@ import jpeg from 'jpeg-js';
 const key=()=>randomBytes(24).toString('hex');
 const reject=status=>{throw Object.assign(Error(),{status})};
 const MB=1024*1024;
-export function albumService(now=Date.now){
+export function albumService(now=Date.now,allowed=""){
  const albums=new Map(),invites=new Map(),limits=new Map();
  let used=0,active=0;
  function drop(a){
@@ -26,8 +27,7 @@ export function albumService(now=Date.now){
   if(active>=8){res.statusCode=429;return send({})}
   active++;
   try{
-   if(req.method!=='POST'||!req.headers.origin||new URL(req.headers.origin).host!==req.headers.host||
-    !['same-origin',undefined].includes(req.headers['sec-fetch-site']))reject(403);
+   if(req.method!=='POST'||!sameSite(req,allowed))reject(403);
    const op=req.headers['x-action'],secret=req.headers['x-key'];
    expire();
    const ip=req.socket.remoteAddress;

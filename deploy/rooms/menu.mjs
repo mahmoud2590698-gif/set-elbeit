@@ -1,7 +1,8 @@
+import {sameSite} from './origin.mjs';
 import {randomBytes} from 'node:crypto';
 const key=()=>randomBytes(24).toString('hex');
 const week=7*86400000;
-export function menuService(now=Date.now){
+export function menuService(now=Date.now,allowed=""){
  const boxes=new Map(),limits=new Map();
  function expire(){
   for(const [k,b] of boxes)if(b.until<=now())boxes.delete(k);
@@ -15,7 +16,7 @@ export function menuService(now=Date.now){
   const send=(status,data={})=>{res.statusCode=status;res.end(JSON.stringify(data))};
   if(req.method==='HEAD'){res.setHeader('X-Menu','1');return send(204)}
   try{
-   if(req.method!=='POST'||req.headers['content-type']!=='application/json'||!req.headers.origin||new URL(req.headers.origin).host!==req.headers.host||!['same-origin',undefined].includes(req.headers['sec-fetch-site']))return send(403);
+   if(req.method!=='POST'||req.headers['content-type']!=='application/json'||!sameSite(req,allowed))return send(403);
    const ip=req.socket.remoteAddress;
    let limit=limits.get(ip);
    if(!limit||limit.until<=now()){

@@ -1,10 +1,11 @@
+import {sameSite} from './origin.mjs';
 import {menuService} from './menu.mjs';
 import {albumService} from './album.mjs';
 import {randomBytes} from 'node:crypto';
 import {layouts,moderated,entry,clean,watchPlan,watchStatus,watchOk} from '../../src/shell/plus/room-model.mjs';
 const token=()=>randomBytes(24).toString('hex');
 const deny=(status=400)=>{throw Object.assign(Error('Invalid request'),{status})};
-export function roomService(now=Date.now){
+export function roomService(now=Date.now,allowed=""){
  const rooms=new Map(),limits=new Map();
  function expire(){
   for(const [k,r] of rooms)if(r.until<=now())rooms.delete(k);
@@ -64,7 +65,7 @@ export function roomService(now=Date.now){
    res.setHeader('X-Family-Room','1');res.statusCode=204;res.end();return;
   }
   try{
-   if(req.method!=='POST'||req.headers['content-type']!=='application/json'||!req.headers.origin||new URL(req.headers.origin).host!==req.headers.host||!['same-origin',undefined].includes(req.headers['sec-fetch-site']))deny(403);
+   if(req.method!=='POST'||req.headers['content-type']!=='application/json'||!sameSite(req,allowed))deny(403);
    const ip=req.socket.remoteAddress;let limit=limits.get(ip);
    if(!limit||limit.until<=now()){if(limits.size>=4096)deny(429);limit={n:0,until:now()+60000};limits.set(ip,limit)}
    if(++limit.n>900)deny(429);

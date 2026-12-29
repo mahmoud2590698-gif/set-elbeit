@@ -1,3 +1,4 @@
+import {sharingFetch} from './sharing';
 import RoomLedger from './RoomLedger';
 import React,{useEffect,useState,useRef} from 'react';
 import type {ActionProps} from './Household';
@@ -20,10 +21,9 @@ export default function FamilyRoom({id,values,apply}:ActionProps){
  const [supported,enable]=useState(false);
  const turn=id===154?jam3iyaTurn(values.members,values.start):null;
  useEffect(()=>{
-  if(location.hostname.endsWith('.github.io'))return;
   const controller=new AbortController();
   const timer=setTimeout(()=>controller.abort(),4500);
-  fetch('/api/family-room',{method:'HEAD',credentials:'omit',cache:'no-store',redirect:'error',signal:controller.signal})
+  sharingFetch('/api/family-room',{method:'HEAD',credentials:'omit',cache:'no-store',redirect:'error',signal:controller.signal})
    .then(r=>{if(r.status===204&&r.headers.get('X-Family-Room')==='1')enable(true)})
    .catch(()=>{}).finally(()=>clearTimeout(timer));
   return ()=>{controller.abort();clearTimeout(timer)};
@@ -38,7 +38,7 @@ export default function FamilyRoom({id,values,apply}:ActionProps){
   try{
    const postedSubject=String(extra.subject??subject),postedDetail=String(extra.detail??detail);
    if(action==='put')entry(id,postedSubject,postedDetail);
-   const response=await fetch('/api/family-room',{method:'POST',credentials:'omit',cache:'no-store',redirect:'error',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,action,...auth,...extra}),signal:AbortSignal.timeout(8000)});
+   const response=await sharingFetch('/api/family-room',{method:'POST',credentials:'omit',cache:'no-store',redirect:'error',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,action,...auth,...extra}),signal:AbortSignal.timeout(8000)});
    if(n!==sequence.current)return;
    if(!response.headers.get('content-type')?.includes('application/json'))throw Error('خدمة الغرف غير مفعلة على هذه الاستضافة. يظل الدفتر المحلي متاحًا.');
    if(!response.ok){
