@@ -9,6 +9,15 @@ import { dueCount } from './notebook-store';
 import { SebIcon, SegmentEmblem, HeroFloralOrnament, categoryIconName } from './Icons';
 import { PLANS, hasToolAccess, planLabel, useEntitlement, visibleFreeCount } from './commercial';
 
+const daily = [
+  [1, 'meal', 'أطبخ إيه؟'],
+  [82, 'shopping', 'قايمة السوق'],
+  [341, 'homeClean', 'أنضّف إيه؟'],
+  [122, 'wallet', 'مصروف اليوم'],
+  [123, 'savings', 'ميزانية الشهر'],
+  [321, 'family', 'نقسّم الشغل'],
+] as const;
+
 const CAT_TONES = ['rose', 'sage', 'gold', 'plum'] as const;
 const SPOTLIGHT_IDS = [1, 122, 953];
 
@@ -51,8 +60,16 @@ export function Home() {
               مساحتكِ الهادئة لتنظيم البيت والحياة · {planLabel(ent.plan)}
             </span>
             <h1>ست البيت</h1>
-            <p>أدوات بيتية عملية بالعربي، تشتغل على جهازك مباشرة: خططي، سجلي، احسبي، وجهزي نصوصك، بلا حساب، مع مشاركة اختيارية.</p>
+            <p>اختاري مهمة أو ابحثي باسمها. أدواتك بتشتغل على جهازك من غير حساب، والمشاركة اختيارية.</p>
             <SearchBox big />
+            <nav className="daily-links" aria-label="مهام يومية مجانية">
+              {daily.map(([id, icon, text]) => (
+                <a key={id} href={`#/tool/${id}`}>
+                  <span aria-hidden="true"><SebIcon name={icon} size={25} /></span>
+                  {text}
+                </a>
+              ))}
+            </nav>
           </div>
           <div className="seb-hero-aside">
             <div className="seb-stats">
