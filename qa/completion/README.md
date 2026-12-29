@@ -187,7 +187,8 @@ CHROME=/usr/bin/google-chrome node qa/tool-regressions.mjs
 
 عرّفي CHROME بمسار المتصفح وSTANDALONE=1 لاختبار الخادم المبني. شغّلي بواسطة Node ملفات qa التالية كلًا على حدة.
 
-- wedding-album.mjs وfamily-room.mjs وroom-ledger.mjs وmenu-inbox.mjs للجلسات المستقلة. يختبر exchange.mjs كذلك استقبال الرد بالرمز.
+- wedding-album.mjs وfamily-room.mjs وroom-ledger.mjs وmenu-inbox.mjs وcheckin-watch.mjs وjam3iya.mjs للجلسات المستقلة. يختبر exchange.mjs كذلك استقبال الرد بالرمز.
+- care-marks.mjs لتمييز رسوم العناية القياسية بلا كتابة ثم مراجعتها قبل الترجمة.
 - early-years.mjs وcare-review.mjs لفحص التفاعل مع النماذج. تتطلب المراجعة السريرية مختصين.
 - lullabies.mjs لتشغيل الملفين دون شبكة مع تسريع نهاية التسجيل وتقديم الساعة لفحص التوقف. يختبر privacy-check.cjs استعادة المدخلات الحساسة بعد الحفظ الصريح.
 - offline-launch.mjs لاختبار تثبيت الواجهة وفتح الأدوات بعد قطع الشبكة.
