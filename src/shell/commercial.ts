@@ -1,8 +1,8 @@
 // commercial.ts — product tiers, segment packs, entitlements, license activation,
 // and configurable checkout links for ست البيت.
-// All 999 active tools work locally on-device; tiers control which packs and
+// Visible tools work locally on-device; tiers control which packs and
 // pro features (encrypted backups, unlimited planner/notebook) are unlocked.
-import { ToolMeta } from './registry';
+import { ToolMeta, tools, toolById } from './registry';
 import { segmentsOf } from './segments';
 
 export type PlanId = 'free' | 'bride' | 'business' | 'student' | 'full';
@@ -21,81 +21,23 @@ export interface PlanSpec {
   checkoutUrl?: string;
 }
 
-export const PLANS: PlanSpec[] = [
-  {
-    id: 'free',
-    name: 'الباقة المجانية',
-    badge: 'للتجربة اليومية',
-    tagline: 'جرّبي جودة التطبيق بنفسك قبل دفع أي مبلغ.',
-    priceEgp: { once: 0 },
-    priceUsd: { once: '0$' },
-    highlights: [
-      '45 أداة يومية مجانية في كل أقسام البيت والميزانية والأذكار',
-      '«مخطط بيتي» بحد أساسي (حتى 3 غرف و10 مهام)',
-      'دفتر «لا تكرريها» بحد 5 ملاحظات محلية',
-      'نسخ احتياطي بصيغة JSON القياسية',
-    ],
-  },
-  {
-    id: 'bride',
-    name: 'باقة العروس',
-    badge: '390 أداة متخصصة',
-    tagline: 'تجهيزات الجهاز، ميزانية الفرح، وتنظيم البيت الجديد في مكان واحد.',
-    priceEgp: { once: 179 },
-    priceUsd: { once: '5.99$' },
-    highlights: [
-      'فتح جميع أدوات العروس (390 أداة شاملة)',
-      'أقسام الجهاز والخطوبة والفرح والعلاقة وتنظيم البيت والميزانية',
-      'مخطط بيتي + دفتر لا تكرريها بلا حدود',
-      'نسخ احتياطي مشفّر بكلمة مرور',
-    ],
-  },
-  {
-    id: 'business',
-    name: 'باقة المشروع البيتي',
-    badge: '75+ أداة ربحية',
-    tagline: 'تسعير المنتجات، إدارة الطلبات، وحساب الأرباح بدقة لصاحبة المشروع.',
-    priceEgp: { once: 199 },
-    priceUsd: { once: '6.99$' },
-    highlights: [
-      'فتح أقسام المشروع البيتي (35–38) كاملة + الأدوات المجانية',
-      'أدوات الأكل البيتي، الحرف والكروشيه، العملاء، والتسعير والأرباح',
-      'مخطط بيتي + دفتر لا تكرريها بلا حدود',
-      'نسخ احتياطي مشفّر بكلمة مرور',
-    ],
-  },
-  {
-    id: 'student',
-    name: 'باقة الطالبة',
-    badge: 'إعدادي · ثانوي · جامعة',
-    tagline: 'تنظيم المذاكرة والامتحانات ومصروف الشهر بسعر طلابي مخفّض.',
-    priceEgp: { annual: 79, once: 129 },
-    priceUsd: { annual: '2.99$', once: '4.49$' },
-    highlights: [
-      'فتح أدوات الطالبات في المراحل الثلاث (حتى 268 أداة)',
-      'جداول المذاكرة، العد التنازلي للامتحانات، وميزانية الطالبة',
-      'مخطط بيتي + دفتر لا تكرريها بلا حدود',
-      'نسخ احتياطي مشفّر بكلمة مرور',
-    ],
-  },
-  {
-    id: 'full',
-    name: 'ست البيت الكاملة',
-    badge: 'الأكثر توفيراً · 999 أداة',
-    tagline: 'التطبيق الكامل بكل أقسامه الخمسين وشرائحه الخمس بلا أي قيود.',
-    priceEgp: { annual: 149, once: 299 },
-    priceUsd: { annual: '4.99$', once: '9.99$' },
-    recommended: true,
-    highlights: [
-      'فتح جميع الأدوات الـ 999 في كل الـ 50 قسماً',
-      'تفعيل كل المظاهر والشرائح (ربة البيت، العروس، الجامعة، الثانوي، الإعدادي)',
-      'مخطط بيتي + دفتر لا تكرريها + التسجيل الصوتي بلا حدود',
-      'نسخ احتياطي مشفّر بكلمة مرور + استعادة شاملة لكل بيانات التطبيق',
-    ],
-  },
-];
+export function visibleFreeToolIds(): number[] {
+  return [...FREE_TOOL_IDS].filter(id => !!toolById(id));
+}
 
-/** 45 curated free daily tools spanning the catalog so every visitor gets genuine value. */
+export function visibleFreeCount(): number {
+  return visibleFreeToolIds().length;
+}
+
+export function visibleToolCount(): number {
+  return tools.length;
+}
+
+function countAccessible(plan: PlanId): number {
+  return tools.filter(t => hasToolAccess(t, plan)).length;
+}
+
+/** Curated free daily tools spanning the catalog so every visitor gets genuine value. Hidden launch tools stay in this set and drop out of the public count until unhidden. */
 export const FREE_TOOL_IDS = new Set<number>([
   1, 9, 21, 41, 61, 82, 101, 122, 123, 124,
   143, 166, 181, 201, 222, 241, 262, 281, 301, 321,
@@ -261,7 +203,7 @@ function ReactStateShim(): [EntitlementState, React.Dispatch<React.SetStateActio
 }
 
 export function isFreeTool(id: number): boolean {
-  return FREE_TOOL_IDS.has(id);
+  return FREE_TOOL_IDS.has(id) && !!toolById(id);
 }
 
 /** Which packs grant access to a given tool (beyond `full`, which grants all). */
@@ -338,3 +280,83 @@ export function canPreviewDemo(): boolean {
   const liveFlag = (import.meta as any).env?.VITE_COMMERCIAL_LIVE === '1';
   return !COMMERCIAL_CONFIG.checkoutConfigured && !liveFlag;
 }
+
+const VISIBLE_TOOL_COUNT = visibleToolCount();
+const VISIBLE_FREE_COUNT = visibleFreeCount();
+const BRIDE_TOOL_COUNT = countAccessible('bride');
+const BUSINESS_TOOL_COUNT = countAccessible('business');
+const STUDENT_TOOL_COUNT = countAccessible('student');
+
+export const PLANS: PlanSpec[] = [
+  {
+    id: 'free',
+    name: 'الباقة المجانية',
+    badge: 'للتجربة اليومية',
+    tagline: 'جرّبي جودة التطبيق بنفسك قبل دفع أي مبلغ.',
+    priceEgp: { once: 0 },
+    priceUsd: { once: '0$' },
+    highlights: [
+      `${VISIBLE_FREE_COUNT} أداة يومية مجانية في كل أقسام البيت والميزانية والأذكار`,
+      '«مخطط بيتي» بحد أساسي (حتى 3 غرف و10 مهام)',
+      'دفتر «لا تكرريها» بحد 5 ملاحظات محلية',
+      'نسخ احتياطي بصيغة JSON القياسية',
+    ],
+  },
+  {
+    id: 'bride',
+    name: 'باقة العروس',
+    badge: `${BRIDE_TOOL_COUNT} أداة متخصصة`,
+    tagline: 'تجهيزات الجهاز، ميزانية الفرح، وتنظيم البيت الجديد في مكان واحد.',
+    priceEgp: { once: 179 },
+    priceUsd: { once: '5.99$' },
+    highlights: [
+      `فتح جميع أدوات العروس (${BRIDE_TOOL_COUNT} أداة شاملة)`,
+      'أقسام الجهاز والخطوبة والفرح والعلاقة وتنظيم البيت والميزانية',
+      'مخطط بيتي + دفتر لا تكرريها بلا حدود',
+      'نسخ احتياطي مشفّر بكلمة مرور',
+    ],
+  },
+  {
+    id: 'business',
+    name: 'باقة المشروع البيتي',
+    badge: `${BUSINESS_TOOL_COUNT} أداة ربحية`,
+    tagline: 'تسعير المنتجات، إدارة الطلبات، وحساب الأرباح بدقة لصاحبة المشروع.',
+    priceEgp: { once: 199 },
+    priceUsd: { once: '6.99$' },
+    highlights: [
+      'فتح أقسام المشروع البيتي (35–38) كاملة + الأدوات المجانية',
+      'أدوات الأكل البيتي، الحرف والكروشيه، العملاء، والتسعير والأرباح',
+      'مخطط بيتي + دفتر لا تكرريها بلا حدود',
+      'نسخ احتياطي مشفّر بكلمة مرور',
+    ],
+  },
+  {
+    id: 'student',
+    name: 'باقة الطالبة',
+    badge: 'إعدادي · ثانوي · جامعة',
+    tagline: 'تنظيم المذاكرة والامتحانات ومصروف الشهر بسعر طلابي مخفّض.',
+    priceEgp: { annual: 79, once: 129 },
+    priceUsd: { annual: '2.99$', once: '4.49$' },
+    highlights: [
+      `فتح أدوات الطالبات في المراحل الثلاث (${STUDENT_TOOL_COUNT} أداة)`,
+      'جداول المذاكرة، العد التنازلي للامتحانات، وميزانية الطالبة',
+      'مخطط بيتي + دفتر لا تكرريها بلا حدود',
+      'نسخ احتياطي مشفّر بكلمة مرور',
+    ],
+  },
+  {
+    id: 'full',
+    name: 'ست البيت الكاملة',
+    badge: `الأكثر توفيراً · ${VISIBLE_TOOL_COUNT} أداة`,
+    tagline: 'التطبيق الكامل بكل أقسامه الخمسين وشرائحه الخمس بلا أي قيود.',
+    priceEgp: { annual: 149, once: 299 },
+    priceUsd: { annual: '4.99$', once: '9.99$' },
+    recommended: true,
+    highlights: [
+      `فتح جميع الأدوات الـ ${VISIBLE_TOOL_COUNT} في كل الـ 50 قسماً`,
+      'تفعيل كل المظاهر والشرائح (ربة البيت، العروس، الجامعة، الثانوي، الإعدادي)',
+      'مخطط بيتي + دفتر لا تكرريها + التسجيل الصوتي بلا حدود',
+      'نسخ احتياطي مشفّر بكلمة مرور + استعادة شاملة لكل بيانات التطبيق',
+    ],
+  },
+];

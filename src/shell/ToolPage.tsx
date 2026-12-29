@@ -94,7 +94,7 @@ import { SavingsVisuals } from '../SavingsVisuals';
 import { Shell } from './chrome';
 import { SebIcon, SegmentEmblem } from './Icons';
 import { LIMITS, LTR_IDS } from './tool-meta';
-import { toolById } from './registry';
+import { isHiddenForLaunch, toolById } from './registry';
 import { ThirtyDays } from './tools/ThirtyDays';
 import { DatedSteps } from './tools/DatedSteps';
 import { YesNoLog } from './tools/YesNoLog';
@@ -107,7 +107,7 @@ const RecurringList = React.lazy(() => import('./tools/RecurringList').then(m =>
 const ScalarForm = React.lazy(() => import('./tools/ScalarForm').then(m => ({ default: m.ScalarForm })));
 import { themesFor, useTheme } from './themes';
 import { isFavorite, pushRecent, toggleFavorite } from './store';
-import { activatePreview, canPreviewDemo, hasToolAccess, isGuidanceOpenTool, planLabel, requiredPackFor, useEntitlement } from './commercial';
+import { activatePreview, canPreviewDemo, hasToolAccess, isGuidanceOpenTool, planLabel, requiredPackFor, useEntitlement, visibleFreeCount, visibleToolCount } from './commercial';
 
 const CAT_INDEX = buildCategoryIndex(cats);
 
@@ -1182,6 +1182,22 @@ export function ToolPage({ params }: { params?: { id: string } }) {
   const meta = toolById(id);
   const def = (definitions as any[]).find(d => d.id === id);
 
+  if (isHiddenForLaunch(id)) {
+    return (
+      <Shell active="tools">
+        <div className="seb-empty">
+          <span className="seb-empty-icon" aria-hidden="true" style={{ display: 'inline-grid', placeItems: 'center', marginInline: 'auto' }}>
+            <SebIcon name="tools" size={34} />
+          </span>
+          هذه الأداة غير معروضة في الإطلاق الحالي. يمكنكِ تصفح الأدوات المتاحة.
+          <div className="seb-actions" style={{ justifyContent: 'center' }}>
+            <a className="seb-btn" href="#/tools">تصفحي الأدوات الجاهزة</a>
+            <a className="seb-btn" href="#/">الرئيسية</a>
+          </div>
+        </div>
+      </Shell>
+    );
+  }
   if (!meta || !def) {
     return (
       <Shell active="tools">
@@ -1349,7 +1365,7 @@ function ToolRunner({ id, def, meta, initial={}, diary }: {
             </span>
             <h2>هذه الأداة جزء من {planLabel(pack)}</h2>
             <p className="seb-hint">
-              أنتِ حالياً على {planLabel(ent.plan)} (تفتح 45 أداة مجانية للتجربة اليومية). يمكنكِ فتح هذه الأداة مع كامل باقتها أو فتح كل الـ 999 أداة دفعة واحدة.
+              أنتِ حالياً على {planLabel(ent.plan)} (تفتح {visibleFreeCount()} أداة مجانية للتجربة اليومية). يمكنكِ فتح هذه الأداة مع كامل باقتها أو فتح كل الـ {visibleToolCount()} أداة دفعة واحدة.
             </p>
             <div className="seb-actions">
               <a className="seb-btn primary" href={`#/pricing?pack=${pack}`}>عرض الباقة والتفعيل</a>
@@ -1358,7 +1374,7 @@ function ToolRunner({ id, def, meta, initial={}, diary }: {
                   تجربة الأداة بالمعاينة المحلية
                 </button>
               )}
-              <a className="seb-btn" href="#/tools">تصفحي الـ 45 أداة المجانية</a>
+              <a className="seb-btn" href="#/tools">تصفحي الـ {visibleFreeCount()} أداة المجانية</a>
             </div>
           </div>
         ) : (

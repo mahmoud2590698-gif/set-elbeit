@@ -1,7 +1,7 @@
 // chrome.tsx — shared frame for the product shell: app bar, bottom
 // navigation, footer, search box and tool cards.
 import React from 'react';
-import { ToolMeta, searchTools } from './registry';
+import { ToolMeta, searchTools, tools } from './registry';
 import { SebIcon } from './Icons';
 import { isFreeTool, isGuidanceOpenTool, planLabel, requiredPackFor, useEntitlement } from './commercial';
 
@@ -83,7 +83,7 @@ export function Shell({ children, active }: { children: React.ReactNode; active:
       <main className="seb-main">{children}</main>
       <InstallBanner />
       <footer className="seb-footer">
-        ست البيت · 999 أداة بيتية تعمل محليًا على جهازك بخصوصية تامة ·{' '}
+        ست البيت · {tools.length} أداة بيتية تعمل محليًا على جهازك بخصوصية تامة ·{' '}
         <a href="#/pricing">الباقات والتفعيل</a> · <a href="#/legal">الخصوصية والشروط</a>
       </footer>
       <nav className="seb-bottomnav" aria-label="تنقل سريع">

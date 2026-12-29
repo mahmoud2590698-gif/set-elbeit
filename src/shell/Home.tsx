@@ -7,7 +7,7 @@ import { getFavorites, getRecents } from './store';
 import { SEGMENTS, segmentCounts } from './segments';
 import { dueCount } from './notebook-store';
 import { SebIcon, SegmentEmblem, HeroFloralOrnament, categoryIconName } from './Icons';
-import { FREE_TOOL_IDS, PLANS, hasToolAccess, planLabel, useEntitlement } from './commercial';
+import { PLANS, hasToolAccess, planLabel, useEntitlement, visibleFreeCount } from './commercial';
 
 const CAT_TONES = ['rose', 'sage', 'gold', 'plum'] as const;
 const SPOTLIGHT_IDS = [1, 122, 953];
@@ -39,7 +39,7 @@ export function Home() {
           <div className="seb-hero-aside">
             <div className="seb-stats">
               <span className="seb-stat"><b>{built + extras}</b>أداة مكتملة تعمل محلياً</span>
-              <span className="seb-stat"><b>{FREE_TOOL_IDS.size}</b>أداة مجانية للتجربة</span>
+              <span className="seb-stat"><b>{visibleFreeCount()}</b>أداة مجانية للتجربة</span>
               <span className="seb-stat"><b>50</b>قسماً لكل احتياجات البيت</span>
             </div>
           </div>

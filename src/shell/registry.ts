@@ -5,6 +5,7 @@ import { cats } from '../data';
 import { definitions } from '../tool-definitions.mjs';
 import { EXTRAS } from './tool-meta';
 import { RETIRED } from '../retired.mjs';
+import { HIDDEN_FOR_LAUNCH } from '../hidden-launch.mjs';
 
 export interface ToolMeta {
   id: number;
@@ -53,10 +54,18 @@ for (const raw of Object.values(EXTRAS) as any[]) {
   });
 }
 
-export const tools: ToolMeta[] = [...byId.values()].filter(t => !(t.id in RETIRED)).sort((a, b) => a.id - b.id);
+function withheldFromPublic(id: number): boolean {
+  return id in RETIRED || id in HIDDEN_FOR_LAUNCH;
+}
+
+export function isHiddenForLaunch(id: number): boolean {
+  return id in HIDDEN_FOR_LAUNCH;
+}
+
+export const tools: ToolMeta[] = [...byId.values()].filter(t => !withheldFromPublic(t.id)).sort((a, b) => a.id - b.id);
 
 export function toolById(id: number): ToolMeta | undefined {
-  return id in RETIRED ? undefined : byId.get(id);
+  return withheldFromPublic(id) ? undefined : byId.get(id);
 }
 
 export function builtCount(): number {

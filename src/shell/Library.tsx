@@ -7,7 +7,7 @@ import { useHashQuery } from '../ui';
 import { getFavorites } from './store';
 import { SEGMENTS, segmentsOf } from './segments';
 import { SebIcon, SegmentEmblem, categoryIconName } from './Icons';
-import { FREE_TOOL_IDS, hasToolAccess, isFreeTool, useEntitlement } from './commercial';
+import { hasToolAccess, isFreeTool, useEntitlement, visibleFreeCount } from './commercial';
 
 type Filter = 'all' | 'free' | 'unlocked' | 'fav';
 const PAGE_SIZE = 60;
@@ -72,7 +72,7 @@ export function Library() {
 
       <div className="seb-chips" role="group" aria-label="تصفية">
         <button className={'seb-chip' + (filter === 'all' ? ' on' : '')} onClick={() => setFilter('all')}>الكل ({tools.length})</button>
-        <button className={'seb-chip' + (filter === 'free' ? ' on' : '')} onClick={() => setFilter('free')}>مجانية ({FREE_TOOL_IDS.size})</button>
+        <button className={'seb-chip' + (filter === 'free' ? ' on' : '')} onClick={() => setFilter('free')}>مجانية ({visibleFreeCount()})</button>
         {ent.plan !== 'free' && (
           <button className={'seb-chip' + (filter === 'unlocked' ? ' on' : '')} onClick={() => setFilter('unlocked')}>المفتوحة في باقتي</button>
         )}

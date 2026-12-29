@@ -8,6 +8,7 @@ import { webcrypto } from 'node:crypto';
 import { build } from 'esbuild';
 import { definitions } from '../src/tool-definitions.mjs';
 import { RETIRED } from '../src/retired.mjs';
+import { HIDDEN_FOR_LAUNCH } from '../src/hidden-launch.mjs';
 import { starterPlanner } from '../src/shell/planner-store.ts';
 import worker from '../deploy/license-worker/worker.js';
 
@@ -56,6 +57,11 @@ await t('45 free tools all exist and are not retired', () => {
   for (const id of commercial.FREE_TOOL_IDS) {
     assert.ok(builtIds.has(id), `Free tool ${id} missing from definitions`);
     assert.ok(!(id in RETIRED), `Free tool ${id} is retired`);
+  }
+  assert.equal(commercial.visibleFreeCount(), 43);
+  assert.equal(commercial.visibleToolCount(), 975);
+  for (const id of Object.keys(HIDDEN_FOR_LAUNCH).map(Number)) {
+    assert.equal(commercial.isFreeTool(id), false, `Hidden tool ${id} must not count as a public free tool`);
   }
 });
 

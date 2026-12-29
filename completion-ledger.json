@@ -397,7 +397,9 @@
       "mobileDesktopChecked": true,
       "limitsStatedOnScreen": true
     },
-    "evidence": "verification/tools5-6-25-39-67.cjs: browser checks on desktop 1440 and mobile 390; output lines compared exactly to engine lines for the entered values; limits stated on screen; add/delete row round-trip; no overflow; distinct head per served theme. Screen src/shell/tools/RecurringList.tsx (two-table + scalars). Awaiting owner visual review. Themes: housewife. المقادير + الخطوات + 3 حقول"
+    "evidence": "verification/tools5-6-25-39-67.cjs: browser checks on desktop 1440 and mobile 390; output lines compared exactly to engine lines for the entered values; limits stated on screen; add/delete row round-trip; no overflow; distinct head per served theme. Screen src/shell/tools/RecurringList.tsx (two-table + scalars). Awaiting owner visual review. Themes: housewife. المقادير + الخطوات + 3 حقول",
+    "launchHidden": true,
+    "launchHiddenReason": "external blocker: needs a live service or specialist review before the first public launch"
   },
   "26": {
     "complete": true,
@@ -461,7 +463,9 @@
       "mobileDesktopChecked": true,
       "limitsStatedOnScreen": true
     },
-    "evidence": "verification/tools41-46-29-17-13.cjs: browser checks on desktop 1440 and mobile 390; output lines compared exactly to engine lines for the entered values; limits stated on screen; bad input rejected and cleared; add/delete row round-trip; no overflow. Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife."
+    "evidence": "verification/tools41-46-29-17-13.cjs: browser checks on desktop 1440 and mobile 390; output lines compared exactly to engine lines for the entered values; limits stated on screen; bad input rejected and cleared; add/delete row round-trip; no overflow. Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife.",
+    "launchHidden": true,
+    "launchHiddenReason": "external blocker: needs a live service or specialist review before the first public launch"
   },
   "30": {
     "complete": true,
@@ -1501,7 +1505,9 @@
       "mobileDesktopChecked": true,
       "limitsStatedOnScreen": true
     },
-    "evidence": "verification/tools1000-403-7-61-92.cjs ALL PASS"
+    "evidence": "verification/tools1000-403-7-61-92.cjs ALL PASS",
+    "launchHidden": true,
+    "launchHiddenReason": "external blocker: needs a live service or specialist review before the first public launch"
   },
   "93": {
     "complete": true,
@@ -1688,7 +1694,9 @@
       "mobileDesktopChecked": true,
       "limitsStatedOnScreen": true
     },
-    "evidence": "verification/s10.cjs ALL PASS"
+    "evidence": "verification/s10.cjs ALL PASS",
+    "launchHidden": true,
+    "launchHiddenReason": "external blocker: needs a live service or specialist review before the first public launch"
   },
   "104": {
     "complete": true,
@@ -1790,7 +1798,9 @@
       "mobileDesktopChecked": true,
       "limitsStatedOnScreen": true
     },
-    "evidence": "verification/s10.cjs ALL PASS"
+    "evidence": "verification/s10.cjs ALL PASS",
+    "launchHidden": true,
+    "launchHiddenReason": "external blocker: needs a live service or specialist review before the first public launch"
   },
   "111": {
     "complete": true,
@@ -1943,7 +1953,9 @@
       "mobileDesktopChecked": true,
       "limitsStatedOnScreen": true
     },
-    "evidence": "verification/tools950-120-926-937-682.cjs: 192 browser checks across the five tools (desktop 1280/mobile 390, engine-derived expectations, choice-select and bad-input checks); screen src/shell/tools/RecurringList.tsx. Themes: bride, housewife (distinct heads per audience). Awaiting owner visual review."
+    "evidence": "verification/tools950-120-926-937-682.cjs: 192 browser checks across the five tools (desktop 1280/mobile 390, engine-derived expectations, choice-select and bad-input checks); screen src/shell/tools/RecurringList.tsx. Themes: bride, housewife (distinct heads per audience). Awaiting owner visual review.",
+    "launchHidden": true,
+    "launchHiddenReason": "external blocker: needs a live service or specialist review before the first public launch"
   },
   "121": {
     "complete": true,
@@ -2303,7 +2315,9 @@
       "mobileDesktopChecked": true,
       "limitsStatedOnScreen": true
     },
-    "evidence": "verification/tools125-140-148-152-235-277-279-217-20.cjs: 356 browser checks across the nine tools (three groups: 162 + 94 + 100; desktop 1280/mobile 390, engine-derived expectations, bad-input checks); screen src/shell/tools/RecurringList.tsx. Themes: college, bride, housewife (distinct heads per audience). Awaiting owner visual review."
+    "evidence": "verification/tools125-140-148-152-235-277-279-217-20.cjs: 356 browser checks across the nine tools (three groups: 162 + 94 + 100; desktop 1280/mobile 390, engine-derived expectations, bad-input checks); screen src/shell/tools/RecurringList.tsx. Themes: college, bride, housewife (distinct heads per audience). Awaiting owner visual review.",
+    "launchHidden": true,
+    "launchHiddenReason": "external blocker: needs a live service or specialist review before the first public launch"
   },
   "141": {
     "complete": true,
@@ -2967,7 +2981,9 @@
       "mobileDesktopChecked": true,
       "limitsStatedOnScreen": true
     },
-    "evidence": "verification/s1.cjs ALL PASS"
+    "evidence": "verification/s1.cjs ALL PASS",
+    "launchHidden": true,
+    "launchHiddenReason": "external blocker: needs a live service or specialist review before the first public launch"
   },
   "182": {
     "complete": true,
@@ -3079,7 +3095,9 @@
       "mobileDesktopChecked": true,
       "limitsStatedOnScreen": true
     },
-    "evidence": "verification/tools165-166-168-183-163-188-177-184.cjs: 176 browser checks across the eight tools (desktop 1280/mobile 390, engine-derived expectations, choice-select interaction); screen src/shell/tools/RecurringList.tsx. Themes: housewife only (single audience, default copy, no switcher). Awaiting owner visual review."
+    "evidence": "verification/tools165-166-168-183-163-188-177-184.cjs: 176 browser checks across the eight tools (desktop 1280/mobile 390, engine-derived expectations, choice-select interaction); screen src/shell/tools/RecurringList.tsx. Themes: housewife only (single audience, default copy, no switcher). Awaiting owner visual review.",
+    "launchHidden": true,
+    "launchHiddenReason": "external blocker: needs a live service or specialist review before the first public launch"
   },
   "189": {
     "complete": true,
@@ -3095,7 +3113,9 @@
       "mobileDesktopChecked": true,
       "limitsStatedOnScreen": true
     },
-    "evidence": "verification/s1.cjs ALL PASS"
+    "evidence": "verification/s1.cjs ALL PASS",
+    "launchHidden": true,
+    "launchHiddenReason": "external blocker: needs a live service or specialist review before the first public launch"
   },
   "190": {
     "complete": true,
@@ -3471,7 +3491,9 @@
       "mobileDesktopChecked": true,
       "limitsStatedOnScreen": true
     },
-    "evidence": "verification/tools45-213-216-325-333-353-419-422-186.cjs: 288 browser checks across the nine tools (three groups: 152 + 68 + 68; desktop 1280/mobile 390; engine-derived expectations computed against the screen's own 'today' date field; choice-select and bad-input checks); screen src/shell/tools/RecurringList.tsx. Themes: prep, secondary, housewife (distinct heads per audience). Awaiting owner visual review."
+    "evidence": "verification/tools45-213-216-325-333-353-419-422-186.cjs: 288 browser checks across the nine tools (three groups: 152 + 68 + 68; desktop 1280/mobile 390; engine-derived expectations computed against the screen's own 'today' date field; choice-select and bad-input checks); screen src/shell/tools/RecurringList.tsx. Themes: prep, secondary, housewife (distinct heads per audience). Awaiting owner visual review.",
+    "launchHidden": true,
+    "launchHiddenReason": "external blocker: needs a live service or specialist review before the first public launch"
   },
   "214": {
     "complete": true,
@@ -3771,7 +3793,9 @@
       "mobileDesktopChecked": true,
       "limitsStatedOnScreen": true
     },
-    "evidence": "verification/tools231-72-219-214-76.cjs: browser checks on desktop 1440 and mobile 390; output lines compared exactly to engine lines for the entered values; limits stated on screen; bad input rejected and cleared; add/delete row round-trip; no overflow; distinct head per served theme. Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife."
+    "evidence": "verification/tools231-72-219-214-76.cjs: browser checks on desktop 1440 and mobile 390; output lines compared exactly to engine lines for the entered values; limits stated on screen; bad input rejected and cleared; add/delete row round-trip; no overflow; distinct head per served theme. Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife.",
+    "launchHidden": true,
+    "launchHiddenReason": "external blocker: needs a live service or specialist review before the first public launch"
   },
   "232": {
     "complete": true,
@@ -6859,7 +6883,9 @@
       "mobileDesktopChecked": true,
       "limitsStatedOnScreen": true
     },
-    "evidence": "verification/tools406-410-426-428-429.cjs ALL PASS"
+    "evidence": "verification/tools406-410-426-428-429.cjs ALL PASS",
+    "launchHidden": true,
+    "launchHiddenReason": "external blocker: needs a live service or specialist review before the first public launch"
   },
   "427": {
     "complete": true,
@@ -7531,7 +7557,9 @@
       "mobileDesktopChecked": true,
       "limitsStatedOnScreen": true
     },
-    "evidence": "verification/s13.cjs ALL PASS"
+    "evidence": "verification/s13.cjs ALL PASS",
+    "launchHidden": true,
+    "launchHiddenReason": "external blocker: needs a live service or specialist review before the first public launch"
   },
   "469": {
     "complete": true,
@@ -7739,7 +7767,9 @@
       "mobileDesktopChecked": true,
       "limitsStatedOnScreen": true
     },
-    "evidence": "verification/tools521-498-481.cjs: 91 browser checks across the three tools (desktop 1280/mobile 390; engine-derived expectations incl. best-fit meal plan, month window filtering, hidden unreviewed cards; choice-change recompute; bad-input rejection; scalar field). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife."
+    "evidence": "verification/tools521-498-481.cjs: 91 browser checks across the three tools (desktop 1280/mobile 390; engine-derived expectations incl. best-fit meal plan, month window filtering, hidden unreviewed cards; choice-change recompute; bad-input rejection; scalar field). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife.",
+    "launchHidden": true,
+    "launchHiddenReason": "external blocker: needs a live service or specialist review before the first public launch"
   },
   "482": {
     "complete": true,
@@ -8747,7 +8777,9 @@
       "mobileDesktopChecked": true,
       "limitsStatedOnScreen": true
     },
-    "evidence": "verification/s15.cjs ALL PASS"
+    "evidence": "verification/s15.cjs ALL PASS",
+    "launchHidden": true,
+    "launchHiddenReason": "external blocker: needs a live service or specialist review before the first public launch"
   },
   "544": {
     "complete": true,
@@ -8767,7 +8799,9 @@
       "mobileDesktopChecked": true,
       "limitsStatedOnScreen": true
     },
-    "evidence": "verification/s4.cjs ALL PASS"
+    "evidence": "verification/s4.cjs ALL PASS",
+    "launchHidden": true,
+    "launchHiddenReason": "external blocker: needs a live service or specialist review before the first public launch"
   },
   "545": {
     "complete": true,
@@ -12574,7 +12608,9 @@
       "mobileDesktopChecked": true,
       "limitsStatedOnScreen": true
     },
-    "evidence": "verification/s7.cjs ALL PASS"
+    "evidence": "verification/s7.cjs ALL PASS",
+    "launchHidden": true,
+    "launchHiddenReason": "external blocker: needs a live service or specialist review before the first public launch"
   },
   "773": {
     "complete": true,
@@ -12591,7 +12627,9 @@
       "mobileDesktopChecked": true,
       "limitsStatedOnScreen": true
     },
-    "evidence": "verification/s17.cjs ALL PASS"
+    "evidence": "verification/s17.cjs ALL PASS",
+    "launchHidden": true,
+    "launchHiddenReason": "external blocker: needs a live service or specialist review before the first public launch"
   },
   "774": {
     "complete": true,
@@ -13538,7 +13576,9 @@
       "mobileDesktopChecked": true,
       "limitsStatedOnScreen": true
     },
-    "evidence": "verification/tools825-402-587-317-49.cjs: browser checks on desktop 1440 and mobile 390; output lines compared exactly to engine lines for the entered values; limits stated on screen; bad input rejected and cleared; add/delete row round-trip; no overflow; distinct head per served theme. Screen src/shell/tools/RecurringList.tsx. Engine 587 now accepts \"-\" as empty in its optional off-weeks column (matches its own documented example shape). Awaiting owner visual review. Themes: prep/secondary/college/bride/housewife."
+    "evidence": "verification/tools825-402-587-317-49.cjs: browser checks on desktop 1440 and mobile 390; output lines compared exactly to engine lines for the entered values; limits stated on screen; bad input rejected and cleared; add/delete row round-trip; no overflow; distinct head per served theme. Screen src/shell/tools/RecurringList.tsx. Engine 587 now accepts \"-\" as empty in its optional off-weeks column (matches its own documented example shape). Awaiting owner visual review. Themes: prep/secondary/college/bride/housewife.",
+    "launchHidden": true,
+    "launchHiddenReason": "external blocker: needs a live service or specialist review before the first public launch"
   },
   "826": {
     "complete": true,
@@ -14032,7 +14072,9 @@
       "mobileDesktopChecked": true,
       "limitsStatedOnScreen": true
     },
-    "evidence": "verification/tools828-829-834-850-851.cjs ALL PASS"
+    "evidence": "verification/tools828-829-834-850-851.cjs ALL PASS",
+    "launchHidden": true,
+    "launchHiddenReason": "external blocker: needs a live service or specialist review before the first public launch"
   },
   "852": {
     "complete": true,
@@ -14310,7 +14352,9 @@
       "mobileDesktopChecked": true,
       "limitsStatedOnScreen": true
     },
-    "evidence": "verification/tools963-865-866-868-873.cjs: browser checks on desktop 1440 and mobile 390; output lines compared exactly to engine lines for the entered values; limits stated on screen; bad input rejected and cleared; add/delete row round-trip; no overflow; distinct head per served theme. Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: prep/secondary/college/bride/housewife."
+    "evidence": "verification/tools963-865-866-868-873.cjs: browser checks on desktop 1440 and mobile 390; output lines compared exactly to engine lines for the entered values; limits stated on screen; bad input rejected and cleared; add/delete row round-trip; no overflow; distinct head per served theme. Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: prep/secondary/college/bride/housewife.",
+    "launchHidden": true,
+    "launchHiddenReason": "external blocker: needs a live service or specialist review before the first public launch"
   },
   "867": {
     "complete": true,
@@ -15396,7 +15440,9 @@
       "mobileDesktopChecked": true,
       "limitsStatedOnScreen": true
     },
-    "evidence": "verification/s4.cjs ALL PASS"
+    "evidence": "verification/s4.cjs ALL PASS",
+    "launchHidden": true,
+    "launchHiddenReason": "external blocker: needs a live service or specialist review before the first public launch"
   },
   "928": {
     "complete": true,
@@ -15492,7 +15538,9 @@
       "mobileDesktopChecked": true,
       "limitsStatedOnScreen": true
     },
-    "evidence": "verification/tools449-896-890-933-986-885.cjs: 252 browser checks across the six tools (desktop 1280/mobile 390, every served theme, engine-derived expectations, choice-select interaction); screen src/shell/tools/RecurringList.tsx. Themes: housewife. Awaiting owner visual review."
+    "evidence": "verification/tools449-896-890-933-986-885.cjs: 252 browser checks across the six tools (desktop 1280/mobile 390, every served theme, engine-derived expectations, choice-select interaction); screen src/shell/tools/RecurringList.tsx. Themes: housewife. Awaiting owner visual review.",
+    "launchHidden": true,
+    "launchHiddenReason": "external blocker: needs a live service or specialist review before the first public launch"
   },
   "934": {
     "complete": true,
