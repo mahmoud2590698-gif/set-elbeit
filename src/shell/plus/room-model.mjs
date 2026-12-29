@@ -21,11 +21,38 @@ export const layouts={
  973:['تبادل النباتات','النبات وشكله والمنطقة العامة','متاح|مطلوب|تم التبادل']
 };
 export const moderated=[171,564,646,859];
+const digits=s=>s.replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632)).replace(/٫/g,'.');
+export function watchPlan(person,deadline){
+ person=clean(person,24);
+ deadline=digits(String(deadline??'').trim());
+ if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(deadline))throw Error('اكتبي موعد الاطمئنان بصيغة HH:MM.');
+ return {person,deadline};
+}
+export function dayStamp(now=Date.now()){
+ const d=new Date(now);
+ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+export function watchStatus(plan,okAt,now=Date.now()){
+ if(!plan)return null;
+ const today=dayStamp(now),[hh,mm]=plan.deadline.split(':').map(Number);
+ const due=new Date(today+'T00:00:00');due.setHours(hh,mm,0,0);
+ const checked=!!(okAt&&dayStamp(okAt)===today);
+ return {person:plan.person,deadline:plan.deadline,checked,missed:now>=+due&&!checked,due:+due};
+}
+export function jam3iyaTurn(members,start,now=new Date()){
+ const names=String(members??'').split(/[،,]/).map(v=>v.trim()).filter(Boolean);
+ const mt=/^(\d{4})-(0[1-9]|1[0-2])$/.exec(String(start??'').trim());
+ if(!mt||names.length<2||names.length>30||new Set(names).size!==names.length)return null;
+ const origin=Number(mt[1])*12+Number(mt[2])-1,current=now.getFullYear()*12+now.getMonth(),offset=current-origin;
+ const month=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
+ if(offset<0)return {month,name:names[0],state:'قبل البداية',index:-1};
+ if(offset>=names.length)return {month,name:'',state:'انتهت الأدوار',index:offset};
+ return {month,name:names[offset],state:'الدور الحالي',index:offset};
+}
 export function clean(value,limit=80){
  if(typeof value!=='string'||!value.trim()||value.length>limit||/[<>\x00-\x1f\u202a-\u202e\u2066-\u2069]/.test(value))throw Error('راجعي الحقول والطول وتجنبي الأسطر والرموز الخاصة.');
  return value.trim();
 }
-const digits=s=>s.replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632)).replace(/٫/g,'.');
 export function entry(id,subject,detail){
  subject=clean(subject);detail=clean(detail,480);
  const choices=layouts[id][2].split('|');

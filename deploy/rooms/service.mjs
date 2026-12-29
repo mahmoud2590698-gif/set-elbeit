@@ -1,7 +1,7 @@
 import {menuService} from './menu.mjs';
 import {albumService} from './album.mjs';
 import {randomBytes} from 'node:crypto';
-import {layouts,moderated,entry,clean} from '../../src/shell/plus/room-model.mjs';
+import {layouts,moderated,entry,clean,watchPlan,watchStatus} from '../../src/shell/plus/room-model.mjs';
 const token=()=>randomBytes(24).toString('hex');
 const deny=(status=400)=>{throw Object.assign(Error('Invalid request'),{status})};
 export function roomService(now=Date.now){
@@ -17,7 +17,7 @@ export function roomService(now=Date.now){
   if(action==='create'){
    expire();if(rooms.size>=64)deny(429);
    const code=token(),key=token(),name=clean(b.name,24);
-   rooms.set(code,{id,until:now()+3600000,owner:key,users:new Map([[key,name]]),rows:[],seq:0});
+   rooms.set(code,{id,until:now()+3600000,owner:key,users:new Map([[key,name]]),rows:[],seq:0,watch:null,ok:{}});
    return {code,key};
   }
   if(typeof b.code!=='string'||b.code.length!==48)deny();
@@ -43,13 +43,19 @@ export function roomService(now=Date.now){
    }else if(r.rows.length>=100)deny(429);
    const row={...fields,no:prev?.no??++r.seq,rev:(prev?.rev||0)+1,owner:b.key,author:r.users.get(b.key),pending:!host&&moderated.includes(id)};
    if(prev)r.rows[r.rows.indexOf(prev)]=row;else r.rows.push(row);
+   if(id===452&&fields.detail==='بخير')r.ok[row.author]=now();
+  }else if(action==='watch'){
+   if(id!==452||!host)deny(403);
+   const plan=watchPlan(b.person,b.deadline);
+   if(![...r.users.values()].includes(plan.person))deny();
+   r.watch=plan;
   }else if(action==='remove'||action==='approve'){
    const row=r.rows.find(x=>x.no===b.no);
    if(!row||row.rev!==b.rev)deny(409);
    if(action==='approve'){if(!host)deny(403);row.pending=false;row.rev++}
    else{if(!host&&row.owner!==b.key)deny(403);r.rows=r.rows.filter(x=>x!==row)}
   }else if(action!=='read')deny();
-  return {host,until:r.until,people:r.users.size,rows:r.rows.filter(x=>host||!x.pending||x.owner===b.key).map(({owner,...x})=>({...x,mine:owner===b.key}))};
+  return {host,until:r.until,people:r.users.size,watch:id===452?watchStatus(r.watch,r.watch?r.ok[r.watch.person]:0,now()):null,rows:r.rows.filter(x=>host||!x.pending||x.owner===b.key).map(({owner,...x})=>({...x,mine:owner===b.key}))};
  }
  return async(req,res,next)=>{
   if(req.url!=='/api/family-room')return next();

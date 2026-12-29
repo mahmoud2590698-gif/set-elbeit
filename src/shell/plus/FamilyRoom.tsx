@@ -1,9 +1,13 @@
 import RoomLedger from './RoomLedger';
 import React,{useEffect,useState,useRef} from 'react';
 import type {ActionProps} from './Household';
-import {layouts,moderated,entry} from './room-model.mjs';
+import {layouts,moderated,entry,jam3iyaTurn} from './room-model.mjs';
+import {calendar,stamp} from './schedules.mjs';
+import {addAlarms} from './reminderStore';
+import {download} from './mediaStore';
 type Row={subject:string;detail:string;author:string;pending:boolean;mine:boolean;no:number;rev:number};
-type State={host:boolean;people:number;until:number;rows:Row[]};
+type Watch={person:string;deadline:string;checked:boolean;missed:boolean;due:number};
+type State={host:boolean;people:number;until:number;rows:Row[];watch:Watch|null};
 type Auth={key:string;code:string};
 const messages:Record<number,string>={400:'راجعي المدخلات ورمز الغرفة.',403:'لا تملكين صلاحية هذا الإجراء.',404:'الغرفة غير موجودة أو انتهت. راجعي رقم الأداة والرمز.',409:'اسم مستخدم أو تعديل متزامن. ألغِي التعديل وراجعي أحدث نسخة.',429:'بلغت الغرفة أو الطلبات حد السعة.'};
 export default function FamilyRoom({id,values,apply}:ActionProps){
@@ -11,8 +15,10 @@ export default function FamilyRoom({id,values,apply}:ActionProps){
  const [alias,name]=useState(''),[invite,code]=useState(''),[auth,session]=useState<Auth|null>(null),[view,set]=useState<State|null>(null);
  const [subject,first]=useState(''),[detail,second]=useState(''),[draft,edit]=useState<Row|null>(null);
  const [err,warn]=useState(''),[busy,lock]=useState(false),[offline,network]=useState(false);
- const sequence=useRef(0);
+ const [person,setPerson]=useState(''),[deadline,setDeadline]=useState('09:00'),[note,say]=useState('');
+ const sequence=useRef(0),alerted=useRef('');
  const [supported,enable]=useState(false);
+ const turn=id===154?jam3iyaTurn(values.members,values.start):null;
  useEffect(()=>{
   if(location.hostname.endsWith('.github.io'))return;
   const controller=new AbortController();
@@ -23,14 +29,15 @@ export default function FamilyRoom({id,values,apply}:ActionProps){
   return ()=>{controller.abort();clearTimeout(timer)};
  },[]);
  function clear(){first('');second('');edit(null)}
- function close(){session(null);set(null);clear();code('');warn('');network(false)}
+ function close(){session(null);set(null);clear();code('');warn('');network(false);say('');alerted.current=''}
  async function request(action:string,extra:Record<string,unknown>={}){
   const read=action==='read';
   if(busy&&!read)return;
   if(!read){lock(true);warn('')}
   const n=++sequence.current;
   try{
-   if(action==='put')entry(id,subject,detail);
+   const postedSubject=String(extra.subject??subject),postedDetail=String(extra.detail??detail);
+   if(action==='put')entry(id,postedSubject,postedDetail);
    const response=await fetch('/api/family-room',{method:'POST',credentials:'omit',cache:'no-store',redirect:'error',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,action,...auth,...extra}),signal:AbortSignal.timeout(8000)});
    if(n!==sequence.current)return;
    if(!response.headers.get('content-type')?.includes('application/json'))throw Error('خدمة الغرف غير مفعلة على هذه الاستضافة. يظل الدفتر المحلي متاحًا.');
@@ -42,7 +49,7 @@ export default function FamilyRoom({id,values,apply}:ActionProps){
    network(false);
    if(action==='create'||action==='join'){session(data);code('')}
    else if(action==='leave')close();
-   else{set(data);if(action==='put')clear()}
+   else{set(data);if(action==='put')clear();if(action==='watch')say('حُفظ موعد الاطمئنان. يظهر الغياب للمستلم بعد الموعد إن لم تصل رسالة بخير.')}
   }catch(e){
    if(n!==sequence.current)return;
    if(read)network(true);
@@ -57,7 +64,37 @@ export default function FamilyRoom({id,values,apply}:ActionProps){
   void refresh();return ()=>{stopped=true;clearTimeout(timer)};
  },[auth,busy]);
  useEffect(()=>()=>{sequence.current++},[]);
+ useEffect(()=>{
+  const watch=view?.watch;
+  if(id!==452||!watch?.missed)return;
+  const key=watch.person+'@'+watch.deadline;
+  if(alerted.current===key)return;
+  alerted.current=key;
+  if('Notification' in window&&Notification.permission==='granted'){
+   try{new Notification('ست البيت',{body:'فات موعد الاطمئنان دون رسالة بخير. افتحي الأداة للمراجعة.'})}catch{}
+  }
+ },[id,view?.watch?.missed,view?.watch?.person,view?.watch?.deadline]);
  const button=(text:string,fn:()=>void,disabled=false)=><button type="button" className="seb-btn" disabled={busy||disabled} onClick={fn}>{text}</button>;
+ function remindTurn(){
+  if(!turn||turn.state!=='الدور الحالي')return say('احسبي جدول الجمعية وحددي شهرًا ضمن الأدوار أولًا.');
+  const subject='دور '+turn.name+' · '+turn.month;
+  first(subject);second('تذكير');
+  void request('put',{subject,detail:'تذكير'});
+ }
+ function scheduleWatch(){
+  const watch=view?.watch;if(!watch)return say('احفظي موعد الاطمئنان أولًا.');
+  const at=stamp(new Date(watch.due>Date.now()?watch.due:watch.due+86400000));
+  try{
+   addAlarms([{uid:crypto.randomUUID(),id:452,label:'تذكير الأداة 452',at,repeat:'once'}]);
+   say('تم حفظ تذكير المراجعة على هذا الجهاز. عند إغلاق الصفحة نزّلي ملف التقويم.');
+  }catch(e){say((e as Error).message)}
+ }
+ function exportWatch(){
+  const watch=view?.watch;if(!watch)return say('احفظي موعد الاطمئنان أولًا.');
+  const at=stamp(new Date(watch.due>Date.now()?watch.due:watch.due+86400000));
+  download(new Blob([calendar([{at,repeat:'daily',uid:crypto.randomUUID(),label:'تذكير الأداة 452'}])],{type:'text/calendar;charset=utf-8'}),'reminders-452.ics');
+  say('استوردي الملف في التقويم وتحققي من تشغيل التنبيهات فيه.');
+ }
  if(!supported)return null;
  const rows=view?.rows.slice()||[];
  if(id===581)rows.sort((a,b)=>a.subject.localeCompare(b.subject));
@@ -66,6 +103,11 @@ export default function FamilyRoom({id,values,apply}:ActionProps){
  return <details className="seb-plus" data-room={id} style={{overflowWrap:'anywhere'}}><summary>غرفة مؤقتة • {title}</summary>
  <p>تعمل على استضافة تدعم الغرف. المحتوى في ذاكرة الخادم لمدة ساعة كحد أقصى. لا نرسل دفتر الأداة. كل من لديه الرمز يمكنه الدخول وقراءة المنشور. شاركيه مع أشخاص موثوقين فقط.</p>
  <p>استخدمي اسمًا مستعارًا وتجنبي بيانات الاتصال والصحة والمال. الأسماء غير موثّقة. {supervised?'تراجع صاحبة الغرفة مشاركات الأعضاء قبل عرضها.':'يرى الأعضاء المشاركات مباشرة.'} التحديث أثناء فتح الصفحة، دون ضمان وصول التنبيه أو الاستجابة في الطوارئ.</p>
+ {id===154&&<section data-jam3iya>
+  <h3>تذكير الدور من الجدول</h3>
+  <p>يُحسب الدور من أسماء الأعضاء وأول شهر في النموذج أعلاه. لا تُرسل المبالغ إلى الغرفة.</p>
+  {turn?<p data-turn>{turn.state==='الدور الحالي'?'الدور هذا الشهر: '+turn.name+' · '+turn.month:turn.state==='قبل البداية'?'لم يبدأ الجدول بعد. أول دور: '+turn.name: 'انتهت أدوار هذه الجمعية حسب الجدول.'}</p>:<p>أكملي الأعضاء وأول شهر ثم احسبي الجدول.</p>}
+ </section>}
  {!auth?<><label className="set-field">اسم مستعار<input value={alias} maxLength={24} onChange={e=>name(e.target.value)}/></label>
  {button('إنشاء غرفة',()=>request('create',{name:alias}),!alias.trim())}
  <label className="set-field">أو أدخلي رمز صاحبة الغرفة<input dir="ltr" autoComplete="off" value={invite} onChange={e=>code(e.target.value.trim())}/></label>
@@ -73,6 +115,17 @@ export default function FamilyRoom({id,values,apply}:ActionProps){
  {view?.host&&<label className="set-field">رمز خاص • أرسليه لمن تختارين داخل نفس الأداة<input data-code readOnly dir="ltr" onFocus={e=>e.target.select()} value={auth.code}/></label>}
  {view&&<p data-people>{view.people} عضويات • تنتهي {new Date(view.until).toLocaleTimeString('ar-EG')}</p>}
  {offline&&<p role="alert">الاتصال منقطع، آخر عرض قديم.</p>}
+ {id===452&&<section data-watch>
+  <h3>متابعة موعد الاطمئنان</h3>
+  <p>حددي الاسم المستعار لمن يطمئن وموعد اليوم. إذا فات الموعد دون رسالة بخير يظهر إشعار الغياب لكل من تفتح الغرفة. لا يغني هذا عن الاتصال عند الحاجة.</p>
+  {view?.host&&<><label className="set-field">اسم من يطمئن<input data-watch-person maxLength={24} value={person} onChange={e=>setPerson(e.target.value)}/></label>
+  <label className="set-field">موعد الاطمئنان<input data-watch-deadline type="time" value={deadline} onChange={e=>setDeadline(e.target.value)}/></label>
+  {button('حفظ موعد الاطمئنان',()=>request('watch',{person,deadline}),!person.trim()||!deadline)}</>}
+  {view?.watch&&<p data-watch-status>{view.watch.checked?'وصل اطمئنان اليوم من '+view.watch.person+'.':view.watch.missed?'فات الموعد دون اطمئنان.':'بانتظار الاطمئنان قبل '+view.watch.deadline+'.'}</p>}
+  {view?.watch?.missed&&<p role="alert" data-absence>إشعار غياب: لم يصل اطمئنان من {view.watch.person} بعد {view.watch.deadline}.</p>}
+  {view?.watch&&<div className="seb-actions">{button('تذكير المراجعة على هذا الجهاز',scheduleWatch)}{button('تنزيل موعد بمنبّه',exportWatch)}</div>}
+ </section>}
+ {id===154&&button('إرسال تذكير الدور',remindTurn,!turn||turn.state!=='الدور الحالي'||offline)}
  <div className="seb-plus-grid"><label className="set-field">{one}<input data-subject disabled={busy} type={id===581?'date':'text'} maxLength={80} value={subject} onChange={e=>first(e.target.value)}/></label>
  <label className="set-field">{options.length>1?'الحالة':two}{options.length>1?<select data-detail disabled={busy} value={detail} onChange={e=>second(e.target.value)}><option value="">اختاري</option>{options.map((s:string)=><option key={s}>{s}</option>)}</select>:<input data-detail disabled={busy} maxLength={480} value={detail} onChange={e=>second(e.target.value)}/>}</label></div>
  <div className="seb-actions">{button(draft?'حفظ التعديل':'إرسال للغرفة',()=>request('put',{subject,detail,no:draft?.no,rev:draft?.rev}),!view||offline)}
@@ -88,6 +141,6 @@ export default function FamilyRoom({id,values,apply}:ActionProps){
    {(view?.host||r.mine)&&button('حذف المشاركة',()=>request('remove',{no:r.no,rev:r.rev}))}
   </div></article>)}
  </>}
- <p role="status">{err}</p>
+ <p role="status">{err||note}</p>
  </details>
 }

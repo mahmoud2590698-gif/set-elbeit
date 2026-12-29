@@ -3,7 +3,7 @@ import {anniversaries,fastCalendar} from './lunar.mjs';
 import {localEvent,shortList} from './timetables.mjs';
 // Use local wall time for both on-device and imported reminders. Prepare
 // proposals only after the parent calculator has accepted the inputs.
-export const reminderIds=[46,74,103,176,194,200,203,213,236,282,299,325,333,337,353,386,409,414,422,426,441,442,443,446,447,477,503,510,519,532,583,588,597,601,612,616,664,675,762,765,770,781,787,789,790,824,902,921,925,961,962,964,966];
+export const reminderIds=[46,74,103,154,176,194,200,203,213,236,282,299,325,333,337,353,386,409,414,422,426,441,442,443,446,447,477,503,510,519,532,583,588,597,601,612,616,664,675,762,765,770,781,787,789,790,824,902,921,925,961,962,964,966];
 const digits=s=>String(s??'').replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632)).replace(/[۰-۹]/g,c=>String(c.charCodeAt(0)-1776)).replace(/٫/g,'.');
 const num=s=>Number(digits(s));
 const pad=n=>String(n).padStart(2,'0');
@@ -72,6 +72,12 @@ export function proposals(id,v,output,now=new Date()){
     case 46: daily('مراجعة تواريخ الأكل القريب من الانتهاء'); break;
     case 74: for(const [date,iftar] of rs)inCity('الاستعداد للإفطار',date,iftar,v.sourceTable===v.rows?v.sourceZone:'',-num(v.lead));break;
     case 103: if(output.some(l=>l.includes('يعد عرضًا بحسب')))add('انخفاض سعر '+v.item, today,stamp(now).slice(11),'once',0,1);break;
+    case 154: for(const line of output){
+      const m=line.match(/^(\d{4}-\d\d): يقبض (.+)$/);
+      if(!m)continue;
+      if(m[1]===today.slice(0,7))add('تذكير جمعية · دور '+m[2],today,'09:00');
+      else if(m[1]>today.slice(0,7))add('تذكير جمعية · دور '+m[2],m[1]+'-01','09:00');
+    }break;
     case 176: add('صورة الشهر الجديد',today,'10:00','monthly'); break;
     case 194: for(const [item,days,done] of rows(v.items))if(done!=='نعم')add(item,v.start,'09:00','once',-num(days));break;
     case 200: for(const [name,units,use,lead] of rows(v.meds))add('مراجعة مخزون '+name,v.asof,'09:00','once',Math.floor(num(units)/num(use))-num(lead));break;
