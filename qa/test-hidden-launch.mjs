@@ -14,11 +14,16 @@ const external = Object.keys(scope).filter(id => scope[id].state === 'external')
 const built = new Set(definitions.map(d => d.id));
 
 assert.equal(hidden.length, 24);
-assert.deepEqual(hidden, external);
 for (const id of hidden) {
+  assert.ok(external.includes(id), `Hidden tool ${id} must stay an external blocker`);
   assert.ok(built.has(id), `Hidden tool ${id} missing from engine definitions`);
   assert.ok(!(id in RETIRED), `Hidden tool ${id} must stay distinct from retired tools`);
   assert.equal(scope[id].state, 'external');
 }
+const serverBlocked = [59, 81, 154, 171, 227, 325, 446, 452, 457, 461, 551, 564, 581, 584, 592, 632, 646, 683, 808, 859, 868, 973];
+for (const id of serverBlocked) {
+  assert.equal(scope[id].state, 'external', `Server-dependent item ${id} must be external-blocked`);
+  assert.ok(!hidden.includes(id), `Server-dependent tool ${id} stays visible in local-only mode`);
+}
 
-console.log(JSON.stringify({ hidden: hidden.length, visibleAfterHide: 975, freeVisible: 43 }));
+console.log(JSON.stringify({ hidden: hidden.length, external: external.length, serverBlocked: serverBlocked.length, visibleAfterHide: 975, freeVisible: 43 }));

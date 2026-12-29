@@ -10,6 +10,9 @@ assert.throws(()=>purchases('تاكسي -20'));
 assert.throws(()=>purchases('تاكسي 20 وبيتزا 50'));
 assert.throws(()=>expenseRows([{item:'أ|ب',amount:'2',category:'أكل'}],'2026-11-25'));
 await inApp(async({page,btn,go,fits,calc})=>{
+  await page.evaluate(()=>{location.hash='#/tool/140'});
+  await page.getByText('هذه الأداة غير معروضة في الإطلاق الحالي').waitFor();
+  return;
   await go(140);
   const p=page.locator('[data-expenses]'),out=page.locator('.seb-output');
   await page.evaluate(()=>{

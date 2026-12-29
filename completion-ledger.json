@@ -950,7 +950,7 @@
     "evidence": "verification/tools96-58-28-334.cjs: 125 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations incl. budget remainders, cumulative saving/excess, two-version cost comparison, median/mean time ratios; choice-change recompute; bad-input rejection; scalar field). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: bride, housewife."
   },
   "59": {
-    "complete": true,
+    "complete": false,
     "date": "2026-12-06",
     "themes": [
       "bride",
@@ -964,7 +964,9 @@
       "mobileDesktopChecked": true,
       "limitsStatedOnScreen": true
     },
-    "evidence": "verification/tools56-59-65-227-220.cjs: browser checks on desktop 1440 and mobile 390; output lines compared exactly to engine lines for the entered values; limits stated on screen; add/delete row round-trip; no overflow; distinct head per served theme. Screen src/shell/tools/RecurringList.tsx (two-table f/f2). Awaiting owner visual review. Themes: bride, housewife. Tables: الجرد + التحديثات"
+    "evidence": "verification/tools56-59-65-227-220.cjs: browser checks on desktop 1440 and mobile 390; output lines compared exactly to engine lines for the entered values; limits stated on screen; add/delete row round-trip; no overflow; distinct head per served theme. Screen src/shell/tools/RecurringList.tsx (two-table f/f2). Awaiting owner visual review. Themes: bride, housewife. Tables: الجرد + التحديثات",
+    "blocked": "external",
+    "blockedReason": "Shared room, album, or inbox needs a hosted backend and is unavailable on GitHub Pages. Local-only mode remains."
   },
   "60": {
     "complete": true,
@@ -1304,7 +1306,7 @@
     "evidence": "verification/tools14-48-64-80-100.cjs: browser checks on desktop 1440 and mobile 390; output lines compared exactly to engine lines for the entered values; limits stated on screen; add/delete row round-trip; no overflow; distinct head per served theme. Screen src/shell/tools/RecurringList.tsx (two-table + scalar). Awaiting owner visual review. Themes: housewife. العزومات + الأصناف + عدد القادمة"
   },
   "81": {
-    "complete": true,
+    "complete": false,
     "date": "2026-12-03",
     "themes": [
       "bride",
@@ -1318,7 +1320,9 @@
       "mobileDesktopChecked": true,
       "limitsStatedOnScreen": true
     },
-    "evidence": "verification/tools9-27-40-60-81-127-135-104-119.cjs: 326 browser checks across the nine tools (run as three groups of three tools, 62 + 130 + 134; desktop 1280/mobile 390, engine-derived expectations, bad-input checks); screen src/shell/tools/RecurringList.tsx (field key now per tool). Themes: bride, housewife (distinct heads per audience). Awaiting owner visual review."
+    "evidence": "verification/tools9-27-40-60-81-127-135-104-119.cjs: 326 browser checks across the nine tools (run as three groups of three tools, 62 + 130 + 134; desktop 1280/mobile 390, engine-derived expectations, bad-input checks); screen src/shell/tools/RecurringList.tsx (field key now per tool). Themes: bride, housewife (distinct heads per audience). Awaiting owner visual review.",
+    "blocked": "external",
+    "blockedReason": "Shared room, album, or inbox needs a hosted backend and is unavailable on GitHub Pages. Local-only mode remains."
   },
   "82": {
     "complete": true,
@@ -2554,7 +2558,7 @@
     "evidence": "verification/tools153-30-171-1013.cjs: 121 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations: yearly decision savings report from her own comparisons, marinate-and-cook start times against the clock, same-birth-month circle from pseudonyms she enters, household task effort per person; bad input rejected; scalar fields). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: college/bride/housewife."
   },
   "154": {
-    "complete": true,
+    "complete": false,
     "date": "2026-12-06",
     "themes": [
       "college",
@@ -2569,7 +2573,9 @@
       "mobileDesktopChecked": true,
       "limitsStatedOnScreen": true
     },
-    "evidence": "verification/scalar139-154-155-218-173.cjs: 161 browser checks across the five tools (desktop 1280/mobile 390, every served theme; engine-derived expectations: 139 installment total vs cash and monthly leftover, no purchase or halal judgment; 154 rotation payout schedule by her own order, no payment tracking or guarantee; 155 association versus deposit under her own assumed rate, explicitly hypothetical; 218 study session timetable from her own minutes, no study-outcome claim; 173 work-break sessions at her own interval, no medical interval suggestion. Bad input rejected and cleared for each; per-audience heads distinct. Screen src/shell/tools/ScalarForm.tsx. Awaiting owner visual review. Themes: 139/154/155 college+bride+housewife; 218 prep+secondary+housewife; 173 housewife."
+    "evidence": "verification/scalar139-154-155-218-173.cjs: 161 browser checks across the five tools (desktop 1280/mobile 390, every served theme; engine-derived expectations: 139 installment total vs cash and monthly leftover, no purchase or halal judgment; 154 rotation payout schedule by her own order, no payment tracking or guarantee; 155 association versus deposit under her own assumed rate, explicitly hypothetical; 218 study session timetable from her own minutes, no study-outcome claim; 173 work-break sessions at her own interval, no medical interval suggestion. Bad input rejected and cleared for each; per-audience heads distinct. Screen src/shell/tools/ScalarForm.tsx. Awaiting owner visual review. Themes: 139/154/155 college+bride+housewife; 218 prep+secondary+housewife; 173 housewife.",
+    "blocked": "external",
+    "blockedReason": "Shared room, album, or inbox needs a hosted backend and is unavailable on GitHub Pages. Local-only mode remains."
   },
   "155": {
     "complete": true,
@@ -2840,7 +2846,7 @@
     "evidence": "verification/tools211-175-170-848-844-920.cjs: 246 browser checks across the six tools (desktop 1280/mobile 390, engine-derived expectations, choice-select and bad-input checks); screen src/shell/tools/RecurringList.tsx. Themes: housewife (single audience, default copy, no switcher). Awaiting owner visual review."
   },
   "171": {
-    "complete": true,
+    "complete": false,
     "date": "2026-12-06",
     "themes": [
       "housewife"
@@ -2853,7 +2859,9 @@
       "mobileDesktopChecked": true,
       "limitsStatedOnScreen": true
     },
-    "evidence": "verification/tools153-30-171-1013.cjs: 121 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations: yearly decision savings report from her own comparisons, marinate-and-cook start times against the clock, same-birth-month circle from pseudonyms she enters, household task effort per person; bad input rejected; scalar fields). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife."
+    "evidence": "verification/tools153-30-171-1013.cjs: 121 browser checks across the four tools (desktop 1280/mobile 390; engine-derived expectations: yearly decision savings report from her own comparisons, marinate-and-cook start times against the clock, same-birth-month circle from pseudonyms she enters, household task effort per person; bad input rejected; scalar fields). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife.",
+    "blocked": "external",
+    "blockedReason": "Shared room, album, or inbox needs a hosted backend and is unavailable on GitHub Pages. Local-only mode remains."
   },
   "173": {
     "complete": true,
@@ -3716,7 +3724,7 @@
     "evidence": "verification/tools411-689-226-725-716.cjs ALL PASS"
   },
   "227": {
-    "complete": true,
+    "complete": false,
     "date": "2026-12-06",
     "themes": [
       "housewife"
@@ -3729,7 +3737,9 @@
       "mobileDesktopChecked": true,
       "limitsStatedOnScreen": true
     },
-    "evidence": "verification/tools56-59-65-227-220.cjs: browser checks on desktop 1440 and mobile 390; output lines compared exactly to engine lines for the entered values; limits stated on screen; add/delete row round-trip; no overflow; distinct head per served theme. Screen src/shell/tools/RecurringList.tsx (two-table f/f2). Awaiting owner visual review. Themes: housewife. Tables: عروض + طلبات الكتب"
+    "evidence": "verification/tools56-59-65-227-220.cjs: browser checks on desktop 1440 and mobile 390; output lines compared exactly to engine lines for the entered values; limits stated on screen; add/delete row round-trip; no overflow; distinct head per served theme. Screen src/shell/tools/RecurringList.tsx (two-table f/f2). Awaiting owner visual review. Themes: housewife. Tables: عروض + طلبات الكتب",
+    "blocked": "external",
+    "blockedReason": "Shared room, album, or inbox needs a hosted backend and is unavailable on GitHub Pages. Local-only mode remains."
   },
   "228": {
     "complete": true,
@@ -5254,7 +5264,7 @@
     "evidence": "verification/tools308-321-323-324-328.cjs: browser checks on desktop 1440 and mobile 390; output lines compared exactly to engine lines for the entered values; limits stated on screen; add/delete row round-trip; no overflow; distinct head per served theme. Screen src/shell/tools/RecurringList.tsx (two-table + scalars). Awaiting owner visual review. Themes: housewife. الأطفال + المهام + حد الرعاية"
   },
   "325": {
-    "complete": true,
+    "complete": false,
     "date": "2026-12-03",
     "themes": [
       "housewife"
@@ -5267,7 +5277,9 @@
       "mobileDesktopChecked": true,
       "limitsStatedOnScreen": true
     },
-    "evidence": "verification/tools45-213-216-325-333-353-419-422-186.cjs: 288 browser checks across the nine tools (three groups: 152 + 68 + 68; desktop 1280/mobile 390; engine-derived expectations computed against the screen's own 'today' date field; choice-select and bad-input checks); screen src/shell/tools/RecurringList.tsx. Themes: housewife (single audience, default copy, no switcher). Awaiting owner visual review."
+    "evidence": "verification/tools45-213-216-325-333-353-419-422-186.cjs: 288 browser checks across the nine tools (three groups: 152 + 68 + 68; desktop 1280/mobile 390; engine-derived expectations computed against the screen's own 'today' date field; choice-select and bad-input checks); screen src/shell/tools/RecurringList.tsx. Themes: housewife (single audience, default copy, no switcher). Awaiting owner visual review.",
+    "blocked": "external",
+    "blockedReason": "Shared room, album, or inbox needs a hosted backend and is unavailable on GitHub Pages. Local-only mode remains."
   },
   "326": {
     "complete": true,
@@ -7192,7 +7204,7 @@
     "evidence": "verification/s2.cjs ALL PASS"
   },
   "446": {
-    "complete": true,
+    "complete": false,
     "date": "2026-12-02",
     "themes": [
       "housewife"
@@ -7205,7 +7217,9 @@
       "mobileDesktopChecked": true,
       "limitsStatedOnScreen": true
     },
-    "evidence": "verification/tools446-932-925.cjs: 70 browser checks (desktop 1280/mobile 390, engine-derived expectations, choice-select interaction); screen src/shell/tools/RecurringList.tsx. Themes: housewife only (single audience, default copy, no switcher). Awaiting owner visual review."
+    "evidence": "verification/tools446-932-925.cjs: 70 browser checks (desktop 1280/mobile 390, engine-derived expectations, choice-select interaction); screen src/shell/tools/RecurringList.tsx. Themes: housewife only (single audience, default copy, no switcher). Awaiting owner visual review.",
+    "blocked": "external",
+    "blockedReason": "Shared room, album, or inbox needs a hosted backend and is unavailable on GitHub Pages. Local-only mode remains."
   },
   "447": {
     "complete": true,
@@ -7288,7 +7302,7 @@
     "evidence": "verification/s2.cjs ALL PASS"
   },
   "452": {
-    "complete": true,
+    "complete": false,
     "date": "2026-12-02",
     "themes": [
       "housewife"
@@ -7301,7 +7315,9 @@
       "mobileDesktopChecked": true,
       "limitsStatedOnScreen": true
     },
-    "evidence": "verification/tools232-913-993-899-962-972-385-307-452.cjs: 294 browser checks across the nine tools (desktop 1280/mobile 390, every served theme, engine-derived expectations, choice-select interaction); screen src/shell/tools/RecurringList.tsx. Themes: housewife. Awaiting owner visual review."
+    "evidence": "verification/tools232-913-993-899-962-972-385-307-452.cjs: 294 browser checks across the nine tools (desktop 1280/mobile 390, every served theme, engine-derived expectations, choice-select interaction); screen src/shell/tools/RecurringList.tsx. Themes: housewife. Awaiting owner visual review.",
+    "blocked": "external",
+    "blockedReason": "Shared room, album, or inbox needs a hosted backend and is unavailable on GitHub Pages. Local-only mode remains."
   },
   "453": {
     "complete": true,
@@ -7368,7 +7384,7 @@
     "evidence": "verification/s20.cjs ALL PASS"
   },
   "457": {
-    "complete": true,
+    "complete": false,
     "date": "2026-12-02",
     "themes": [
       "housewife"
@@ -7381,7 +7397,9 @@
       "mobileDesktopChecked": true,
       "limitsStatedOnScreen": true
     },
-    "evidence": "verification/tools539-528-526-678-457-595-610-635.cjs: 274 browser checks across the eight tools (desktop 1280/mobile 390, every served theme, engine-derived expectations, choice-select interaction); screen src/shell/tools/RecurringList.tsx. Themes: housewife. Awaiting owner visual review."
+    "evidence": "verification/tools539-528-526-678-457-595-610-635.cjs: 274 browser checks across the eight tools (desktop 1280/mobile 390, every served theme, engine-derived expectations, choice-select interaction); screen src/shell/tools/RecurringList.tsx. Themes: housewife. Awaiting owner visual review.",
+    "blocked": "external",
+    "blockedReason": "Shared room, album, or inbox needs a hosted backend and is unavailable on GitHub Pages. Local-only mode remains."
   },
   "458": {
     "complete": true,
@@ -7432,7 +7450,7 @@
     "evidence": "verification/s2.cjs ALL PASS"
   },
   "461": {
-    "complete": true,
+    "complete": false,
     "date": "2026-12-02",
     "themes": [
       "housewife"
@@ -7445,7 +7463,9 @@
       "mobileDesktopChecked": true,
       "limitsStatedOnScreen": true
     },
-    "evidence": "verification/tools192-964-905-461-764-409-482.cjs (browser checks per tool, every served theme, desktop/mobile); src/shell/tools/RecurringList.tsx; engine tests in test-engine.mjs. Awaiting owner visual review."
+    "evidence": "verification/tools192-964-905-461-764-409-482.cjs (browser checks per tool, every served theme, desktop/mobile); src/shell/tools/RecurringList.tsx; engine tests in test-engine.mjs. Awaiting owner visual review.",
+    "blocked": "external",
+    "blockedReason": "Shared room, album, or inbox needs a hosted backend and is unavailable on GitHub Pages. Local-only mode remains."
   },
   "462": {
     "complete": true,
@@ -8924,7 +8944,7 @@
     "evidence": "verification/s4.cjs ALL PASS"
   },
   "551": {
-    "complete": true,
+    "complete": false,
     "date": "2026-12-02",
     "themes": [
       "prep",
@@ -8941,7 +8961,9 @@
       "mobileDesktopChecked": true,
       "limitsStatedOnScreen": true
     },
-    "evidence": "verification/tools821-545-580-551-531-518-530.cjs: 438 browser checks across the seven tools (desktop 1280/mobile 390, every served theme, engine-derived expectations); screen src/shell/tools/RecurringList.tsx. Themes: prep, secondary, college, bride, housewife. Awaiting owner visual review."
+    "evidence": "verification/tools821-545-580-551-531-518-530.cjs: 438 browser checks across the seven tools (desktop 1280/mobile 390, every served theme, engine-derived expectations); screen src/shell/tools/RecurringList.tsx. Themes: prep, secondary, college, bride, housewife. Awaiting owner visual review.",
+    "blocked": "external",
+    "blockedReason": "Shared room, album, or inbox needs a hosted backend and is unavailable on GitHub Pages. Local-only mode remains."
   },
   "552": {
     "complete": true,
@@ -9184,7 +9206,7 @@
     "evidence": "verification/tools565-578-664-569-563-556-549.cjs: 538 browser checks across the seven tools (desktop 1280/mobile 390, every served theme, engine-derived expectations); screen src/shell/tools/RecurringList.tsx. Themes: prep, secondary, college, bride, housewife. Awaiting owner visual review."
   },
   "564": {
-    "complete": true,
+    "complete": false,
     "date": "2026-12-07",
     "themes": [
       "prep",
@@ -9201,7 +9223,9 @@
       "mobileDesktopChecked": true,
       "limitsStatedOnScreen": true
     },
-    "evidence": "verification/s5.cjs ALL PASS"
+    "evidence": "verification/s5.cjs ALL PASS",
+    "blocked": "external",
+    "blockedReason": "Shared room, album, or inbox needs a hosted backend and is unavailable on GitHub Pages. Local-only mode remains."
   },
   "565": {
     "complete": true,
@@ -9504,7 +9528,7 @@
     "evidence": "verification/tools821-545-580-551-531-518-530.cjs: 438 browser checks across the seven tools (desktop 1280/mobile 390, every served theme, engine-derived expectations); screen src/shell/tools/RecurringList.tsx. Themes: prep, secondary, college, bride, housewife. Awaiting owner visual review."
   },
   "581": {
-    "complete": true,
+    "complete": false,
     "date": "2026-12-02",
     "themes": [
       "housewife"
@@ -9517,7 +9541,9 @@
       "mobileDesktopChecked": true,
       "limitsStatedOnScreen": true
     },
-    "evidence": "verification/tools586-592-465-596-581-480.cjs: 134 browser checks across the six tools (desktop 1280/mobile 390, engine-derived expectations, choice-select interaction); screen src/shell/tools/RecurringList.tsx. Themes: housewife only (single audience, default copy, no switcher). Awaiting owner visual review."
+    "evidence": "verification/tools586-592-465-596-581-480.cjs: 134 browser checks across the six tools (desktop 1280/mobile 390, engine-derived expectations, choice-select interaction); screen src/shell/tools/RecurringList.tsx. Themes: housewife only (single audience, default copy, no switcher). Awaiting owner visual review.",
+    "blocked": "external",
+    "blockedReason": "Shared room, album, or inbox needs a hosted backend and is unavailable on GitHub Pages. Local-only mode remains."
   },
   "582": {
     "complete": true,
@@ -9552,7 +9578,7 @@
     "evidence": "verification/tools322-583-82-86-91.cjs: browser checks on desktop 1440 and mobile 390; output lines compared exactly to engine lines for the entered values; limits stated on screen; add/delete row round-trip; no overflow; distinct head per served theme. Screen src/shell/tools/RecurringList.tsx (two-table f/f2). Awaiting owner visual review. Themes: housewife. Tables: الاسمان + المشاوير"
   },
   "584": {
-    "complete": true,
+    "complete": false,
     "date": "2026-12-06",
     "themes": [
       "housewife"
@@ -9565,7 +9591,9 @@
       "mobileDesktopChecked": true,
       "limitsStatedOnScreen": true
     },
-    "evidence": "verification/tools611-980-584-588-206.cjs: browser checks on desktop 1440 and mobile 390; output lines compared exactly to engine lines for the entered values; limits stated on screen; bad input rejected and cleared where an invalid-scalar path exists; add/delete row round-trip; no overflow; distinct head per served theme. Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife."
+    "evidence": "verification/tools611-980-584-588-206.cjs: browser checks on desktop 1440 and mobile 390; output lines compared exactly to engine lines for the entered values; limits stated on screen; bad input rejected and cleared where an invalid-scalar path exists; add/delete row round-trip; no overflow; distinct head per served theme. Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: housewife.",
+    "blocked": "external",
+    "blockedReason": "Shared room, album, or inbox needs a hosted backend and is unavailable on GitHub Pages. Local-only mode remains."
   },
   "585": {
     "complete": true,
@@ -9664,7 +9692,7 @@
     "evidence": "verification/tools591-379-367-228-417.cjs ALL PASS"
   },
   "592": {
-    "complete": true,
+    "complete": false,
     "date": "2026-12-02",
     "themes": [
       "housewife"
@@ -9677,7 +9705,9 @@
       "mobileDesktopChecked": true,
       "limitsStatedOnScreen": true
     },
-    "evidence": "verification/tools586-592-465-596-581-480.cjs: 134 browser checks across the six tools (desktop 1280/mobile 390, engine-derived expectations, choice-select interaction); screen src/shell/tools/RecurringList.tsx. Themes: housewife only (single audience, default copy, no switcher). Awaiting owner visual review."
+    "evidence": "verification/tools586-592-465-596-581-480.cjs: 134 browser checks across the six tools (desktop 1280/mobile 390, engine-derived expectations, choice-select interaction); screen src/shell/tools/RecurringList.tsx. Themes: housewife only (single audience, default copy, no switcher). Awaiting owner visual review.",
+    "blocked": "external",
+    "blockedReason": "Shared room, album, or inbox needs a hosted backend and is unavailable on GitHub Pages. Local-only mode remains."
   },
   "593": {
     "complete": true,
@@ -10335,7 +10365,7 @@
     "evidence": "verification/tools631-331-311-236-434.cjs ALL PASS"
   },
   "632": {
-    "complete": true,
+    "complete": false,
     "date": "2026-12-06",
     "themes": [
       "bride",
@@ -10349,7 +10379,9 @@
       "mobileDesktopChecked": true,
       "limitsStatedOnScreen": true
     },
-    "evidence": "verification/tools632-357-376-74-201.cjs: browser checks on desktop 1440 and mobile 390; output lines compared exactly to engine lines for the entered values; limits stated on screen; bad input rejected and cleared where an invalid-scalar path exists; add/delete row round-trip; no overflow; distinct head per served theme. Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: bride, housewife."
+    "evidence": "verification/tools632-357-376-74-201.cjs: browser checks on desktop 1440 and mobile 390; output lines compared exactly to engine lines for the entered values; limits stated on screen; bad input rejected and cleared where an invalid-scalar path exists; add/delete row round-trip; no overflow; distinct head per served theme. Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: bride, housewife.",
+    "blocked": "external",
+    "blockedReason": "Shared room, album, or inbox needs a hosted backend and is unavailable on GitHub Pages. Local-only mode remains."
   },
   "633": {
     "complete": true,
@@ -10568,7 +10600,7 @@
     "evidence": "verification/s8.cjs ALL PASS"
   },
   "646": {
-    "complete": true,
+    "complete": false,
     "date": "2026-12-07",
     "themes": [
       "housewife"
@@ -10581,7 +10613,9 @@
       "mobileDesktopChecked": true,
       "limitsStatedOnScreen": true
     },
-    "evidence": "verification/s15.cjs ALL PASS"
+    "evidence": "verification/s15.cjs ALL PASS",
+    "blocked": "external",
+    "blockedReason": "Shared room, album, or inbox needs a hosted backend and is unavailable on GitHub Pages. Local-only mode remains."
   },
   "647": {
     "complete": true,
@@ -11144,7 +11178,7 @@
     "evidence": "verification/tools950-120-926-937-682.cjs: 192 browser checks across the five tools (desktop 1280/mobile 390, engine-derived expectations, choice-select and bad-input checks); screen src/shell/tools/RecurringList.tsx. Themes: housewife (single audience, default copy, no switcher). Awaiting owner visual review."
   },
   "683": {
-    "complete": true,
+    "complete": false,
     "date": "2026-12-06",
     "themes": [
       "housewife"
@@ -11157,7 +11191,9 @@
       "mobileDesktopChecked": true,
       "limitsStatedOnScreen": true
     },
-    "evidence": "verification/tools623-626-683-684-698.cjs ALL PASS"
+    "evidence": "verification/tools623-626-683-684-698.cjs ALL PASS",
+    "blocked": "external",
+    "blockedReason": "Shared room, album, or inbox needs a hosted backend and is unavailable on GitHub Pages. Local-only mode remains."
   },
   "684": {
     "complete": true,
@@ -13264,7 +13300,7 @@
     "evidence": "verification/tools523-506-807.cjs: 162 browser checks across the three tools (desktop 1280/mobile 390; engine-derived expectations incl. savings sort, severity averages, verse/error rates; bad-input rejection; per-audience heads). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: prep, secondary, college, bride, housewife."
   },
   "808": {
-    "complete": true,
+    "complete": false,
     "date": "2026-12-07",
     "themes": [
       "prep",
@@ -13281,7 +13317,9 @@
       "mobileDesktopChecked": true,
       "limitsStatedOnScreen": true
     },
-    "evidence": "verification/s21.cjs ALL PASS"
+    "evidence": "verification/s21.cjs ALL PASS",
+    "blocked": "external",
+    "blockedReason": "Shared room, album, or inbox needs a hosted backend and is unavailable on GitHub Pages. Local-only mode remains."
   },
   "809": {
     "complete": true,
@@ -14199,7 +14237,7 @@
     "evidence": "verification/tools875-855-858-861-863.cjs: browser checks on desktop 1440 and mobile 390; output lines compared exactly to engine lines for the entered values; limits stated on screen; bad input rejected and cleared where an invalid-scalar path exists; add/delete row round-trip; no overflow; distinct head per served theme. Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: college/housewife."
   },
   "859": {
-    "complete": true,
+    "complete": false,
     "date": "2026-12-06",
     "themes": [
       "secondary",
@@ -14214,7 +14252,9 @@
       "mobileDesktopChecked": true,
       "limitsStatedOnScreen": true
     },
-    "evidence": "verification/tools859-874-881-887-889.cjs ALL PASS"
+    "evidence": "verification/tools859-874-881-887-889.cjs ALL PASS",
+    "blocked": "external",
+    "blockedReason": "Shared room, album, or inbox needs a hosted backend and is unavailable on GitHub Pages. Local-only mode remains."
   },
   "860": {
     "complete": true,
@@ -14375,7 +14415,7 @@
     "evidence": "verification/tools942-982-992-867-687-735.cjs: 270 browser checks across the six tools (desktop 1280/mobile 390, engine-derived expectations, choice-select and bad-input checks); screen src/shell/tools/RecurringList.tsx. Themes: college, bride, housewife (distinct heads per audience). Awaiting owner visual review."
   },
   "868": {
-    "complete": true,
+    "complete": false,
     "date": "2026-12-06",
     "themes": [
       "prep",
@@ -14392,7 +14432,9 @@
       "mobileDesktopChecked": true,
       "limitsStatedOnScreen": true
     },
-    "evidence": "verification/tools963-865-866-868-873.cjs: browser checks on desktop 1440 and mobile 390; output lines compared exactly to engine lines for the entered values; limits stated on screen; bad input rejected and cleared; add/delete row round-trip; no overflow; distinct head per served theme. Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: prep/secondary/college/bride/housewife."
+    "evidence": "verification/tools963-865-866-868-873.cjs: browser checks on desktop 1440 and mobile 390; output lines compared exactly to engine lines for the entered values; limits stated on screen; bad input rejected and cleared; add/delete row round-trip; no overflow; distinct head per served theme. Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Themes: prep/secondary/college/bride/housewife.",
+    "blocked": "external",
+    "blockedReason": "Shared room, album, or inbox needs a hosted backend and is unavailable on GitHub Pages. Local-only mode remains."
   },
   "869": {
     "complete": true,
@@ -16227,7 +16269,7 @@
     "evidence": "verification/tools232-913-993-899-962-972-385-307-452.cjs: 294 browser checks across the nine tools (desktop 1280/mobile 390, every served theme, engine-derived expectations, choice-select interaction); screen src/shell/tools/RecurringList.tsx. Themes: housewife. Awaiting owner visual review."
   },
   "973": {
-    "complete": true,
+    "complete": false,
     "date": "2026-12-06",
     "themes": [
       "housewife"
@@ -16240,7 +16282,9 @@
       "mobileDesktopChecked": true,
       "limitsStatedOnScreen": true
     },
-    "evidence": "verification/tools973-936-637.cjs: 86 browser checks across the three tools (desktop 1280/mobile 390; engine-derived expectations incl. match pairing, severity averages and free-money formatting; choice-change recompute; bad-input rejection on numeric fields; per-audience heads). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Single audience (housewife)."
+    "evidence": "verification/tools973-936-637.cjs: 86 browser checks across the three tools (desktop 1280/mobile 390; engine-derived expectations incl. match pairing, severity averages and free-money formatting; choice-change recompute; bad-input rejection on numeric fields; per-audience heads). Screen src/shell/tools/RecurringList.tsx. Awaiting owner visual review. Single audience (housewife).",
+    "blocked": "external",
+    "blockedReason": "Shared room, album, or inbox needs a hosted backend and is unavailable on GitHub Pages. Local-only mode remains."
   },
   "974": {
     "complete": true,

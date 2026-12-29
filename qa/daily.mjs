@@ -28,9 +28,8 @@ await inApp(async({page,go,calc,fits,btn,width})=>{
   assert.match(await p.innerText(),/3.5 من 5/);await fits();
   await btn('حفظ على هذا الجهاز').click();await go(3);await go(569);await btn('استعادة المحفوظ').click();await calc.click();
   assert.match(await p.locator('[data-quality]').innerText(),/3.5/);
-  await manual(773);await put('تاريخ المسودة','2026-12-12');await put('اسم مستعار للجهة المعنية','جهة أ');
-  await put('النص كما كتبته','مسودة للاختبار');assert.match(await p.locator('[data-detail]').innerText(),/مسودة للاختبار/);
-  assert.doesNotMatch(await out.innerText(),/مسودة للاختبار/);await fits();
+  await page.evaluate(()=>{location.hash='#/tool/773'});
+  await page.getByText('هذه الأداة غير معروضة في الإطلاق الحالي').waitFor();
   await manual(994);await p.locator('input').nth(0).check();await p.locator('input').nth(2).check();
   assert.match(await p.innerText(),/تم إنجاز 2 من 6/);assert.equal(await p.locator('a[href^="https://www.nusuk.sa/"]').count(),2);
   await btn('حفظ على هذا الجهاز').click();await go(3);await go(994);await btn('استعادة المحفوظ').click();

@@ -37,8 +37,8 @@ await inApp(async({page,go,btn,width,fits})=>{
  const guest=await page.context().browser().newPage({viewport:{width,height:844},locale:'ar-EG',reducedMotion:'reduce'});
  guest.setDefaultTimeout(9000);
  try{
- await guest.goto(page.url().split('#')[0]+'#/pricing');await guest.locator('.seb-plan-card.is-featured').getByText('تفعيل معاينة الباقة',{exact:true}).click();
- await guest.getByText('مفعّلة الآن',{exact:true}).waitFor();
+ await guest.goto(page.url().split('#')[0]+'#/pricing');await guest.locator('.seb-plan-card.is-featured').getByTestId('preview-full').click();
+ await guest.getByText('معاينة مؤقتة مفتوحة',{exact:true}).waitFor();
  const click=(p,name)=>p.getByRole('button',{name,exact:true}).click();
  for(const id of (width===390?[81,584,564,581]:[81])){
   console.log(width,id);await go(id);await guest.evaluate(n=>location.hash='#/tool/'+n,id);
@@ -57,9 +57,12 @@ await inApp(async({page,go,btn,width,fits})=>{
  }
  if(width===390){
   for(const k of Object.keys(layouts)){
+   if(+k===825) continue;
    await go(+k);
    const panel=page.locator('[data-room="'+k+'"]');
-   await panel.locator('summary').click();await fits();
+   await panel.locator('summary').click();
+   await panel.locator('input').first().waitFor();
+   await fits();
    assert.equal(await panel.locator('input').count(),2);
   }
  }

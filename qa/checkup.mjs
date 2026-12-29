@@ -13,7 +13,13 @@ for(const id of [503,510])for(const y of [2027,2028]){
 }
 await inApp(async({page,go,btn,calc,fits,width})=>{
  for(const id of [165,485,189,871,503,510,772]){
-  console.log(width,id);await go(id);const p=page.locator('[data-checkup="'+id+'"]'),inputs=p.locator('input');
+  console.log(width,id);
+  if(id===189||id===772){
+   await page.evaluate(n=>{location.hash='#/tool/'+n},id);
+   await page.getByText('هذه الأداة غير معروضة في الإطلاق الحالي').waitFor();
+   continue;
+  }
+  await go(id);const p=page.locator('[data-checkup="'+id+'"]'),inputs=p.locator('input');
   await p.waitFor();await fits();
   if([165,485].includes(id)){
     await enter(page,id);await inputs.first().fill(id===165?'2026-11-23':'2026-09-01');

@@ -51,10 +51,8 @@ await inApp(async ({page,go,btn,fits,calc,width})=>{
   };
   await manual(5);assert.match(await output.innerText(),/قائمة شراء الأسبوع/);
   await manual(15);assert.match(await output.innerText(),/اقتراح المنيو القادم/);
-  await go(25);await enter(page,25,{title:'',link:url,mins:'15',ings:'',steps:''});
-  await page.locator('[data-recipe] textarea').fill(desc);
-  await btn('استخراج المقادير والخطوات').click();await btn('استخدام الوصفة في الحقول').click();
-  await calc.click();await output.waitFor();assert.match(await output.innerText(),/كيك البرتقال/);await fits();
+  await page.evaluate(()=>{location.hash='#/tool/25'});
+  await page.getByText('هذه الأداة غير معروضة في الإطلاق الحالي').waitFor();
   await manual(44);await panel.locator('textarea').fill('أرز | ١٠٠\nدقيق | ٢٠٠');
   await btn('توزيع المشتريات بعد الحساب').click();assert.match(await panel.innerText(),/الموزعة 300/);
   await manual(61);await panel.locator('select').nth(1).selectOption('9');

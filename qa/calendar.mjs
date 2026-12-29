@@ -70,5 +70,6 @@ await inApp(async({page,go,btn,fits,width})=>{
   await page.clock.setFixedTime(new Date('2026-12-28T01:00:00Z'));await go(781);
   assert.equal(await btn('عرض جدول اليوم من الهيئة').count(),0);
   await p.locator('summary').click();await p.locator('textarea').fill(example);await btn('قراءة الجدول').click();assert.match(await p.innerText(),/لم أجد المدينة/);
-  await p.locator('textarea').fill(example.replace(stamp,'2026-12-28'));await btn('قراءة الجدول').click();await btn('اعتماد الجدول بعد مراجعته').click();await output.waitFor();
+  await p.locator('textarea').fill(example.replace(stamp,'2026-12-28'));await btn('قراءة الجدول').click();await btn('اعتماد الجدول بعد مراجعته').click();
+  await page.getByText(/مواقيت اليوم كما أدخلتِها/).waitFor();
 },process.env.W?[+process.env.W]:undefined);

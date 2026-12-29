@@ -9,7 +9,13 @@ assert.equal(visitDate('2026-12-31',2),'2027-02-28');
 assert.equal(visitDate('2025-02-29',2),'');
 await inApp(async({page,go,btn,fits,width})=>{
  for(const id of [163,181,481]){
-  console.log(width,id);await go(id);
+  console.log(width,id);
+  if(id===181||id===481){
+   await page.evaluate(n=>{location.hash='#/tool/'+n},id);
+   await page.getByText('هذه الأداة غير معروضة في الإطلاق الحالي').waitFor();
+   continue;
+  }
+  await go(id);
   const p=page.locator('[data-early="'+id+'"]');await p.waitFor();
   if(id===481){
    for(let w=4;w<=41;w++){

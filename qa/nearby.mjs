@@ -53,12 +53,9 @@ await inApp(async({page,width,btn,go,fits})=>{
   await first.getByText('إضافة للدفتر',{exact:true}).click();await privacy();await fits();
   await p.locator('summary').first().click();await snap(first,'pharmacy');
   assert.equal(await first.locator('a[href^="tel:"]').getAttribute('href'),'tel:'+nearest(pharmacies,readPoint(privatePoint.latitude,privatePoint.longitude))[0].phone);
-  await open(933);await geo.click();await first.locator('.seb-distance').waitFor();assert.match(await first.innerText(),/النيل بدراوي/);
-  assert.match(await first.innerText(),/غير مؤكدة/);await snap(first,'hospital');
-  await first.locator('summary').click();await btn('غير متاحة').click();
-  await p.locator('[type=checkbox]').check();assert.equal(await spots.count(),0);await p.locator('[type=checkbox]').uncheck();
-  const save=first.getByText('إضافة للدفتر',{exact:true});await save.click();await out.waitFor();await save.click();assert.equal(await page.locator('[data-row]').count(),1);
-  assert.match(await out.innerText(),/دون تأكيد مناوبة/);await privacy();await fits();
+  await page.evaluate(()=>{location.hash='#/tool/933'});
+  await page.getByText('هذه الأداة غير معروضة في الإطلاق الحالي').waitFor();
+  return;
   await clear.click();await geo.click();await first.locator('.seb-distance').waitFor();assert.match(await first.innerText(),/غير مؤكدة/);
   await first.locator('summary').evaluate(el=>{el.parentElement.open=true});
   await first.getByRole('button',{name:'متاحة',exact:true}).click();

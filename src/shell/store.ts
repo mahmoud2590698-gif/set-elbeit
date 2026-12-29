@@ -61,16 +61,23 @@ export function getDraft(id: number): DraftEnvelope | null {
 
 export function saveDraft(id: number, inputs: Record<string, string>): boolean {
   const envelope: DraftEnvelope = { schema: 'seb.autosave.v1', toolId: id, savedAt: new Date().toISOString(), inputs };
-  return write(DRAFT_PREFIX + id, envelope);
+  const ok = write(DRAFT_PREFIX + id, envelope);
+  if (ok) notifyDraft(id);
+  return ok;
 }
 
 export function clearDraft(id: number): boolean {
   try {
     localStorage.removeItem(DRAFT_PREFIX + id);
-    return true;
+    notifyDraft(id);
+    return localStorage.getItem(DRAFT_PREFIX + id) === null;
   } catch {
     return false;
   }
+}
+
+export function notifyDraft(id: number): void {
+  try { window.dispatchEvent(new CustomEvent('seb-draft', { detail: id })); } catch { /* non-browser tests */ }
 }
 
 // Total size of our keys, for the privacy note. Best-effort.
