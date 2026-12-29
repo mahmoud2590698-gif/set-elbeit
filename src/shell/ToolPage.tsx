@@ -89,6 +89,7 @@ import { ArticleArchive } from '../ArticleArchive';
 import { WeeklyShopping } from '../WeeklyShopping';
 import { HomeworkBoard } from '../HomeworkBoard';
 import { HabitTracker } from '../HabitTracker';
+import { DailyStart } from './DailyStart';
 import { MealPlanner } from '../MealPlanner';
 import { SavingsVisuals } from '../SavingsVisuals';
 import { Shell } from './chrome';
@@ -1325,6 +1326,16 @@ function ToolRunner({ id, def, meta, initial={}, diary }: {
     }
   }
   const paperMode=(id===316&&['letters','color'].includes(values.paper))||(id===708&&['skirt','curtain'].includes(values.paper));
+  const dailyPanel = React.useRef<HTMLElement>(null);
+  function useDailyResult(v:Record<string,string>) {
+    updateForm(v);
+    setOutput(run(id,v));
+    requestAnimationFrame(()=>{
+      const field = dailyPanel.current?.querySelector<HTMLElement>('textarea, input:not([type="hidden"]), select');
+      field?.focus({preventScroll:true});
+      field?.scrollIntoView({block:'center'});
+    });
+  }
   function applyValues(v:Record<string,string>){
     setValues(v);
     try{setOutput(run(id,v));setError('')}
@@ -1393,7 +1404,7 @@ function ToolRunner({ id, def, meta, initial={}, diary }: {
         {meta.extra && <p className="seb-note">إضافة بحثية خارج الألف الأصلية.</p>}
       </section>
 
-      <section className="seb-panel">
+      <section className="seb-panel" ref={dailyPanel}>
         {(!unlocked || !SPECIAL_HEADS[id]) && (
           <details className="seb-disclaimer">
             <summary>تنبيه مختصر: راجعي الحدود قبل الاعتماد على النتيجة.</summary>
@@ -1421,6 +1432,8 @@ function ToolRunner({ id, def, meta, initial={}, diary }: {
           </div>
         ) : (
           <>
+        {[1,82,123,321,341].includes(id) && !Object.values(values).some(Boolean) &&
+          <DailyStart key={id} id={id} apply={useDailyResult} />}
         {(extendedLimits[id]||LIMITS[id]) && (
           <details className="seb-disclaimer">
             <summary>حدود هذه الوظيفة</summary>

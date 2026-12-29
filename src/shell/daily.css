@@ -40,3 +40,26 @@
   .seb-hero .daily-links {gap:6px}
   .seb-hero .daily-links a {font-size:14px}
 }
+.seb-panel .daily-start {
+  padding:12px;
+  background:#fff8f1;
+  border:1px solid #dfb6b6;
+  border-radius:16px;
+  margin-bottom:14px;
+  color:#432439;
+  overflow-wrap:anywhere;
+}
+.daily-start summary {
+  cursor:pointer;
+  color:#8a1944;
+  font-weight:800;
+  line-height:1.6;
+  padding:10px 0;
+}
+.daily-start[open] summary {margin-bottom:8px}
+.daily-start .seb-btn[aria-pressed=true] {color:#124939;background:#d6f3e7;border:2px solid #14604d}
+.daily-start .seb-btn[aria-pressed=true]::before {content:'✓' / ''}
+.daily-start .seb-btn {min-height:44px;white-space:normal}
+.daily-start summary {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.daily-start summary span {font-size:22px;line-height:1}
+.daily-start summary::-webkit-details-marker {display:none}
