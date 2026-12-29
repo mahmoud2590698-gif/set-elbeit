@@ -68,10 +68,10 @@ export function Guest(){
 export default function Exchange({id,values:v,apply}:ActionProps){
   const [msg,say]=useState(''),[code,write]=useState(''),[result,inspect]=useState<{stamp:string;lines:string[]}>(),[current,choose]=useState('');
   const [,refresh]=useState(0);
-  const [direct,enable]=useState(false);
+  const [direct,enable]=useState<boolean|null>(id===683?null:false);
   React.useEffect(()=>{
     if(id!==683)return;
-    sharingFetch('/api/menu',{method:'HEAD',cache:'no-store',credentials:'omit',redirect:'error'}).then(r=>enable(r.status===204&&r.headers.get('X-Menu')==='1')).catch(()=>{});
+    sharingFetch('/api/menu',{method:'HEAD',cache:'no-store',credentials:'omit',redirect:'error'}).then(r=>enable(r.status===204&&r.headers.get('X-Menu')==='1')).catch(()=>enable(false));
   },[id]);
   const state=JSON.stringify([v,code]);
   const names=namesFor(id,v),who=[582,635].includes(id)?v.receiver:v.sendTo;
@@ -111,7 +111,8 @@ export default function Exchange({id,values:v,apply}:ActionProps){
       input('sendTo','اسم مستعار للمستلمة')}
     {[687,731].includes(id)&&input('orderRef','مرجع الطلب')}
     {id===683&&<p>أدخلي المنيو ووقت القفل أولًا. يراجع التطبيق المهلة عند إنشاء الرد وعند إدخاله. يحدّد وقت الاستلام على جهازك ترتيب التخصيص. السعة والتأكيد عند صاحبة الطلب.</p>}
-    {id===683&&!direct&&<p role="status" data-menu-local>استقبال طلب العميلة المباشر يحتاج خادمًا مستضافًا، وهو غير متاح على هذه النسخة. رابط المراجعة المحلي يعمل على جهازك.</p>}
+    {id===683&&direct===null&&<p role="status" data-menu-wait>جارٍ التحقق من خدمة الطلبات…</p>}
+    {id===683&&direct===false&&<p role="status" data-menu-local>استقبال طلب العميلة المباشر يحتاج خادمًا مستضافًا، وهو غير متاح على هذه النسخة. رابط المراجعة المحلي يعمل على جهازك.</p>}
     <p>إصدار رابط جديد لنفس المستلم والطلب يلغي قبول الرد بالرابط السابق. استخدمي زر الحفظ المحلي أسفل الأداة قبل المغادرة لتستطيعي استعادة السجل عند وصول الرد.</p>
     <button type="button" className="seb-btn" onClick={make}>إنشاء رابط للمراجعة</button>
     {t&&<>
