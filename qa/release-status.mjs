@@ -14,4 +14,17 @@ const proto=new Set(ledger.filter(t=>t.status==='prototype').map(t=>t.n));
 const protoNoEngine=[...proto].filter(i=>!eng.has(i)).sort((a,b)=>a-b);
 const engNotProto=[...eng].filter(i=>!proto.has(i)&&i<=1000).sort((a,b)=>a-b);
 const additions=[...eng].filter(i=>i>1000).sort((a,b)=>a-b);
-console.log(JSON.stringify({branch,head,counts,appTools:{unique:eng.size,withinOriginal1000:[...eng].filter(i=>i<=1000).length,additions:dups.length?additions:additions},duplicateIds:dups,ledgerPrototypeWithoutEngine:protoNoEngine,engineWithoutLedgerPrototype:engNotProto},null,2));
+const catalog={branch,head,counts,appTools:{unique:eng.size,withinOriginal1000:[...eng].filter(i=>i<=1000).length,additions},duplicateIds:dups,ledgerPrototypeWithoutEngine:protoNoEngine,engineWithoutLedgerPrototype:engNotProto};
+// Coverage of the 302 tracked gaps is separate from catalog size and go-live.
+const gaps=Object.values(JSON.parse(fs.readFileSync(root+'qa/completion/scope.json','utf8')));
+const tested=gaps.filter(g=>g.state==='tested');
+const needsRoomHost=tested.filter(g=>g.proof==='qa/family-room.mjs').length;
+const percent=n=>Math.round(1000*n/gaps.length)/10;
+const commercial=fs.readFileSync(root+'src/shell/commercial.ts','utf8');
+console.log(JSON.stringify({...catalog,trackedGaps:gaps.length,tested:tested.length,
+  partial:gaps.filter(g=>g.state==='partial').length,open:gaps.filter(g=>g.state==='open').length,
+  testedPercent:percent(tested.length),needsRoomHost,
+  testedPercentExcludingRooms:percent(tested.length-needsRoomHost),
+  checkoutDisabledInSource:/checkoutConfigured:\s*false/.test(commercial),
+  deploymentVerifiedByThisScript:false
+},null,2));
