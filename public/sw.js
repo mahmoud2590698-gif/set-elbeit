@@ -2,11 +2,13 @@
 // Strategy: navigations are network-first (fresh app when online, cached
 // shell when offline); static assets are cache-first (Vite fingerprints
 // them, so a cached copy can never go stale under the same URL).
-// Bump VERSION whenever this file's precache list changes.
-const VERSION = 'seb-v4';
+// Cache names belong to this registration, including subpath deployments.
+const PREFIX = 'seb:' + self.registration.scope + ':';
+const VERSION = PREFIX + '/* REVISION */';
 const SHELL_CACHE = VERSION + '-shell';
 const RUNTIME_CACHE = VERSION + '-runtime';
 const PRECACHE = [
+  ...[/* BUILT_ASSETS */].flat(),
   './',
   './index.html',
   './manifest.webmanifest',
@@ -28,7 +30,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => !k.startsWith(VERSION)).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k.startsWith(PREFIX) && k!==SHELL_CACHE && k!==RUNTIME_CACHE).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -37,26 +39,27 @@ self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;
+  if (!url.href.startsWith(self.registration.scope) || url.pathname.includes('/api/')) return;
 
   if (req.mode === 'navigate') {
     event.respondWith(
       fetch(req)
         .then(res => {
-          const copy = res.clone();
-          caches.open(SHELL_CACHE).then(cache => cache.put('./index.html', copy));
+          if (!res.ok) return caches.open(SHELL_CACHE).then(c => c.match('./index.html')).then(cached => cached || res);
           return res;
         })
-        .catch(() => caches.match('./index.html', { ignoreSearch: true }))
+        .catch(() => caches.open(SHELL_CACHE).then(c => c.match('./index.html')))
     );
     return;
   }
 
+  // Only build-owned public files may ignore Vary. Vite's Origin header
+  // differs between installation and browser module requests.
   event.respondWith(
-    caches.match(req, { ignoreSearch: true }).then(hit => {
+    caches.open(SHELL_CACHE).then(c=>c.match(req,{ignoreVary:true})).then(hit=>hit||caches.open(RUNTIME_CACHE).then(c=>c.match(req))).then(hit => {
       if (hit) return hit;
       return fetch(req).then(res => {
-        if (res.ok) {
+        if (res.status === 200 && ['image','font','style','script'].includes(req.destination) && !/no-store|private/i.test(res.headers.get('Cache-Control')||'')) {
           const copy = res.clone();
           caches.open(RUNTIME_CACHE).then(cache => cache.put(req, copy));
         }
@@ -64,4 +67,20 @@ self.addEventListener('fetch', event => {
       });
     })
   );
+});
+
+
+self.addEventListener('notificationclick', event => {
+  const id=Number(event.notification.data?.tool);
+  event.notification.close();
+  if (!Number.isInteger(id)||id<1||id>1021) return;
+  const target=new URL('./#/tool/'+id,self.registration.scope);
+  event.waitUntil((async()=>{
+    const clients=await self.clients.matchAll({type:'window'});
+    const existing=clients.find(c=>c.url.startsWith(self.registration.scope));
+    if(existing) {
+      await existing.focus();
+      existing.postMessage({type:'seb-open-reminder',id});
+    } else await self.clients.openWindow(target.href);
+  })());
 });

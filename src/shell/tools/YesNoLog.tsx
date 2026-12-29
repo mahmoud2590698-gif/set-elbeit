@@ -1,3 +1,4 @@
+import { editRows, writeRows } from '../../editRows.mjs';
 // YesNoLog.tsx: purpose-built screen for tools 558 (حركة اليوم), 818 (قراءة اليوم), 799 (أذكار النوم).
 // A dated yes/no log with a 7-day strip. Streaks and messages come from the tested engine.
 import React from 'react';
@@ -49,8 +50,8 @@ export function YesNoLog({ id, values, onChange, theme }: { id: 558 | 818 | 799 
   const c = C[id][theme && AUD.includes(theme) ? theme : 'housewife'];
   const cols = id === 956 ? 3 : 2, yi = cols - 1;
   const asof = values.asof ?? iso(new Date());
-  const rows = String(values.rows ?? '').split('\n').filter(l => l.trim()).map(l => { const a = l.split('|').map(x => x.trim()); while (a.length < cols) a.push(''); return a; });
-  const write = (r: string[][], extra: any = {}) => onChange({ ...values, asof, ...extra, rows: r.map(x => x.join(' | ')).join('\n') });
+  const rows: string[][] = editRows(values.rows, cols);
+  const write = (r: string[][], extra: any = {}) => onChange({ ...values, asof, ...extra, rows: writeRows(r) });
   const set = (i: number, j: number, v: string) => write(rows.map((r, k) => k === i ? r.map((x, m) => m === j ? v : x) : r));
   let out: string[] = [], err = '';
   const ready = rows.filter(r => r.every(x => x));

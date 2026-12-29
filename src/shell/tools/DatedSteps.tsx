@@ -1,3 +1,4 @@
+import { editRows, writeRows } from '../../editRows.mjs';
 // DatedSteps.tsx: purpose-built screen for tools 714 (خطة إطلاق), 533 (تجهيز المناسبة), 677 (ترتيبات الخروجة).
 // Steps with a date and a done checkbox, plus an optional target date. All numbers and messages come from the tested engine.
 import React from 'react';
@@ -19,8 +20,8 @@ const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart
 export function DatedSteps({ id, values, onChange, theme }: { id: 714 | 533 | 677 | 777 | 612 | 607 | 215; values: any; onChange: (v: any) => void; theme?: string }) {
   const cf = CFG[id]; const nc = cf.mid ? 4 : 3, di = nc - 2, yi = nc - 1; const head = cf.heads[theme && AUD.includes(theme) ? theme : 'housewife'];
   const asof = values.asof ?? iso(new Date());
-  const rows = String(values.rows ?? '').split('\n').filter(l => l.trim()).map(l => { const a = l.split('|').map(x => x.trim()); while (a.length < nc) a.push(''); return a; });
-  const write = (r: string[][], extra: any = {}) => onChange({ ...values, asof, ...extra, rows: r.map(x => x.join(' | ')).join('\n') });
+  const rows: string[][] = editRows(values.rows, nc);
+  const write = (r: string[][], extra: any = {}) => onChange({ ...values, asof, ...extra, rows: writeRows(r) });
   const set = (i: number, j: number, v: string) => write(rows.map((r, k) => k === i ? r.map((x, m) => m === j ? v : x) : r));
   const complete = rows.length > 0 && rows.every(r => r.every(x => x)) && (!cf.key || (values[cf.key] ?? '') !== '');
   let out: string[] = [], err = '';

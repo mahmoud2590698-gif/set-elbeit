@@ -6,7 +6,56 @@
 // Adds what the workshop lacks: a per-tool URL, autosaved on-device drafts,
 // favorites, and a back path into the library.
 import React from 'react';
-import { definitions, run, renewalCalendar } from '../tool-engine.mjs';
+import { DiaryGate, DiaryLock } from './plus/Diary';
+import { mediaConfigs } from './plus/mediaConfigs';
+import { reminderIds } from './plus/schedules.mjs';
+import { extendedLimits } from './plus/notices';
+const CalendarTools=React.lazy(()=>import('./plus/CalendarTools'));
+const Family=React.lazy(()=>import('./plus/Family'));
+const PlayBox=React.lazy(()=>import('./plus/PlayBox'));
+const KidGuides=React.lazy(()=>import('./plus/KidGuides'));
+const Storybook=React.lazy(()=>import('./plus/Storybook'));
+const Practical=React.lazy(()=>import('./plus/Practical'));
+const Kitchen=React.lazy(()=>import('./plus/Kitchen'));
+const Learning=React.lazy(()=>import('./plus/Learning'));
+const Catalogs=React.lazy(()=>import('./plus/Catalogs'));
+const FamilyShelf=React.lazy(()=>import('./plus/FamilyShelf'));
+const HomeCare=React.lazy(()=>import('./plus/HomeCare'));
+const UtilityDesk=React.lazy(()=>import('./plus/UtilityDesk'));
+const FoodGuide=React.lazy(()=>import('./plus/FoodGuide'));
+const Movement=React.lazy(()=>import('./plus/Movement'));
+const FamilyReading=React.lazy(()=>import('./plus/FamilyReading'));
+const Paperwork=React.lazy(()=>import('./plus/Paperwork'));
+const HomeTrips=React.lazy(()=>import('./plus/HomeTrips'));
+const MarketYear=React.lazy(()=>import('./plus/MarketYear'));
+const FamilyBudget=React.lazy(()=>import('./plus/FamilyBudget'));
+const Wholesale=React.lazy(()=>import('./plus/Wholesale'));
+const Specialists=React.lazy(()=>import('./plus/Specialists'));
+const PriceDesk=React.lazy(()=>import('./plus/PriceDesk'));
+const Readings=React.lazy(()=>import('./plus/Readings'));
+const OfficialGuides=React.lazy(()=>import('./plus/OfficialGuides'));
+const Samples=React.lazy(()=>import('./plus/Samples'));
+const HealthShelf=React.lazy(()=>import('./plus/HealthShelf'));
+const Checkup=React.lazy(()=>import('./plus/Checkup'));
+const EarlyYears=React.lazy(()=>import('./plus/EarlyYears'));
+const CareReview=React.lazy(()=>import('./plus/CareReview'));
+const WeddingAlbum=React.lazy(()=>import('./plus/WeddingAlbum'));
+const TripShare=React.lazy(()=>import('./plus/TripShare'));
+const FamilyRoom=React.lazy(()=>import('./plus/FamilyRoom'));
+const Nearby=React.lazy(()=>import('./plus/Nearby'));
+const Illustrations=React.lazy(()=>import('./plus/Illustrations'));
+const Garden=React.lazy(()=>import('./plus/Garden'));
+const Exchange=React.lazy(()=>import('./plus/Exchange'));
+const Expenses=React.lazy(()=>import('./plus/Expenses'));
+const Daily=React.lazy(()=>import('./plus/Daily'));
+const Paper=React.lazy(()=>import('./plus/Paper'));
+const Plans=React.lazy(()=>import('./plus/Plans'));
+const Household=React.lazy(()=>import('./plus/Household'));
+const RecipeImport=React.lazy(()=>import('./plus/RecipeImport'));
+const Activities=React.lazy(()=>import('./plus/Activities'));
+const Reminders=React.lazy(()=>import('./plus/Reminders'));
+const MediaPanel = React.lazy(()=>import('./plus/MediaPanel'));
+import { definitions, run, renewalCalendar, drawSavingsOrder } from '../tool-engine.mjs';
 import { FileButton, TextField, CopyButton, Paragraph, Callout } from '../ui';
 import { SensitiveNotice, IntegrationPanel } from '../IntegrationPanel';
 import { noticeFor } from '../sensitive.mjs';
@@ -63,7 +112,7 @@ import { activatePreview, canPreviewDemo, hasToolAccess, isGuidanceOpenTool, pla
 const CAT_INDEX = buildCategoryIndex(cats);
 
 // SYNC-WITH-WORKSHOP: special components replacing the generic fields.
-const MAIN_SPECIALS: Record<number, React.ComponentType<{ values: any; onChange: (v: any) => void; theme?: string }>> = {
+const MAIN_SPECIALS: Record<number, React.ComponentType<{ values: any; drawOutput?: string[]; onChange: (v: any) => void; theme?: string }>> = {
   122: DailyAllowance,
   541: (p) => <ActivityLog id={541} {...p} />,
   542: (p) => <ActivityLog id={542} {...p} />,
@@ -1151,14 +1200,20 @@ export function ToolPage({ params }: { params?: { id: string } }) {
       </Shell>
     );
   }
+  if(id===514)return <DiaryGate>{(initial,control,version)=>
+    <ToolRunner key={'diary-'+version} id={id} def={def} meta={meta} initial={initial} diary={control}/>
+  }</DiaryGate>;
   return <ToolRunner key={id} id={id} def={def} meta={meta} />;
 }
 
-function ToolRunner({ id, def, meta }: { id: number; def: any; meta: any }) {
+function ToolRunner({ id, def, meta, initial={}, diary }: {
+  id:number; def:any; meta:any; initial?:Record<string,string>;
+  diary?: React.ComponentProps<typeof DiaryLock>['control'];
+}) {
   const ent = useEntitlement();
   const unlocked = hasToolAccess(meta, ent.plan);
   const pack = requiredPackFor(meta);
-  const [values, setValues] = React.useState<Record<string, string>>({});
+  const [values, setValues] = React.useState<Record<string, string>>(initial);
   const [output, setOutput] = React.useState<string[]>([]);
   const [error, setError] = React.useState('');
   const [fav, setFav] = React.useState(() => isFavorite(id));
@@ -1172,19 +1227,65 @@ function ToolRunner({ id, def, meta }: { id: number; def: any; meta: any }) {
     setOutput([]);
     setError('');
   }
+  const [mediaVersion,resetMedia] = React.useReducer((v:number)=>v+1,0);
   function fillExample() {
+    resetMedia();
     setValues(Object.fromEntries(def.fields.map(([key, , example]: string[]) => [key, example])));
     setOutput([]);
     setError('');
   }
   function reset() {
+    resetMedia();
     setValues({});
     setOutput([]);
     setError('');
   }
-  function compute() {
+  function updateForm(v: Record<string,string>) {
+    if (id===702 && v.photos && v.photos!=='لا صور') {
+      const keys = new Set((v.items||'').split('\n').map(row=>row.split('|')[0].trim()));
+      const photos = v.photos.split('\n').filter(row=>keys.has(row.split('|')[0].trim())).join('\n');
+      v={...v,photos:photos||'لا صور'};
+    }
+    if (id === 145) {
+      const {drawTime, drawOrder, agreement, ...inputs} = v;
+      v = inputs;
+    }
+    setValues(v);
+    setOutput([]);
+    setError('');
+  }
+  function restoreForm(v: Record<string,string>) {
+    if(id===381 && v.records) {
+      try {
+        const rows=JSON.parse(v.records);
+        if(Array.isArray(rows))v={...v,records:JSON.stringify(rows.map(r=>({...r,photo:false})))};
+      } catch { /* The original validator displays the invalid record error. */ }
+    }
+    if(id===405) v={...v,beforePhoto:'لا',afterPhoto:'لا',receiptPhoto:'لا'};
+    if (id === 702) v = {...v, photos: 'لا صور'};
+    setValues(v);
+    setError('');
+    setOutput([]);
+    if (id === 145 && v.drawOrder) {
+      try { setOutput(run(145, v)); }
+      catch (e: any) { setError(e.message); }
+    }
+  }
+  const paperMode=(id===316&&['letters','color'].includes(values.paper))||(id===708&&['skirt','curtain'].includes(values.paper));
+  function applyValues(v:Record<string,string>){
+    setValues(v);
+    try{setOutput(run(id,v));setError('')}
+    catch{setOutput([]);setError('')}
+  }
+  function compute(redraw = false) {
     try {
-      setOutput(run(id, values));
+      let current = values;
+      if (id === 145 && (redraw || !values.drawOrder)) {
+        const order = drawSavingsOrder(values).map(row => row.ref);
+        current = { ...values, drawOrder: JSON.stringify(order), drawTime: new Date().toISOString(), agreement: '' };
+        setValues(current);
+      }
+      setOutput(run(id, current));
       setError('');
     } catch (e: any) {
       setError(e.message);
@@ -1262,7 +1363,7 @@ function ToolRunner({ id, def, meta }: { id: number; def: any; meta: any }) {
           </div>
         ) : (
           <>
-        {LIMITS[id] && <Callout title="حدود هذه الوظيفة">{LIMITS[id]}</Callout>}
+        {(extendedLimits[id]||LIMITS[id]) && <Callout title="حدود هذه الوظيفة">{extendedLimits[id]||LIMITS[id]}</Callout>}
         {ltr && (
           <Paragraph>كل سجل في سطر مستقل بأعمدته. التاريخ بصيغة 2026-12-01 والوقت 09:00.</Paragraph>
         )}
@@ -1272,9 +1373,12 @@ function ToolRunner({ id, def, meta }: { id: number; def: any; meta: any }) {
             <h2>{h[0]}</h2><p className="seb-env-hint">{h[1]}</p>
             {specialNotice(id, specialIdx(specialCats)).map((n: any) => <aside key={n.domain} data-notice={n.domain} className="seb-allow-card"><p className="seb-env-key">{n.title}</p>{n.lines.map((l: string, i: number) => <p key={i}>{l}</p>)}</aside>)}
           </div>); })()}
-        {MainSpecial ? (
+        {[316,708].includes(id)&&<React.Suspense fallback={<p className="seb-loading">تجهيز الورقة…</p>}>
+          <Paper id={id} values={values} change={change}/>
+        </React.Suspense>}
+        {paperMode?null:MainSpecial ? (
           <React.Suspense fallback={<p role="status" className="seb-loading">جارٍ تجهيز الأداة...</p>}>
-            <MainSpecial theme={theme} values={values} onChange={(v: any) => { setValues(v); setOutput([]); setError(''); }} />
+            <MainSpecial key={mediaVersion} theme={theme} values={values} drawOutput={output} onChange={updateForm} />
           </React.Suspense>
         ) : (
           <div className="set-fields">
@@ -1299,15 +1403,155 @@ function ToolRunner({ id, def, meta }: { id: number; def: any; meta: any }) {
           </div>
         )}
 
-        {ExtraBlock && <ExtraBlock values={values} onChange={(v: any) => { setValues(v); setOutput([]); setError(''); }} />}
+        {ExtraBlock && <ExtraBlock key={mediaVersion} values={values} onChange={(v: any) => { setValues(v); setOutput([]); setError(''); }} />}
 
         <div className="seb-actions">
-          <button className="seb-btn" onClick={fillExample}>تجربة بمثال جاهز</button>
-          <button className="seb-btn primary" onClick={compute}>احسبي أو جهزي النص</button>
+          <button hidden={paperMode} className="seb-btn" onClick={fillExample}>تجربة بمثال جاهز</button>
+          <button hidden={paperMode} className="seb-btn primary" onClick={() => compute()}>احسبي أو جهزي النص</button>
+          {id === 145 && values.drawOrder && <button type="button" className="seb-btn" onClick={() => {
+            if (window.confirm('إجراء سحب جديد يلغي الترتيب ومحضر الاتفاق على الشاشة. هل تريدين المتابعة؟')) compute(true);
+          }}>إجراء قرعة جديدة</button>}
           <button className="seb-btn" onClick={reset}>مسح المدخلات من الشاشة</button>
         </div>
 
-        <LocalSave key={'ls' + id} id={id} values={values} sensitive={noticeFor(id, CAT_INDEX).length > 0} onRestore={(v: any) => { setValues(v); setOutput([]); setError(''); }} />
+        {id === 145 && output.length > 0 && <label className="set-field">محضر اتفاق الأعضاء على الترتيب (اختياري)
+          <textarea maxLength={1000} value={values.agreement || ''} rows={3}
+            placeholder="دوّني تاريخ الاجتماع ومن وافق أو اعترض بأسماء مستعارة"
+            onChange={event => restoreForm({...values, agreement: event.target.value})} />
+          <small>يحفظ زر الحفظ أدناه آخر ترتيب ومحضر مع الأعضاء على هذا الجهاز. يمكنكِ تنزيل نسخة لكل سحب.</small>
+        </label>}
+        {id===25&&<React.Suspense fallback={<p className="seb-loading">تحميل الاستيراد…</p>}>
+          <RecipeImport key={mediaVersion} values={values} onChange={updateForm}/>
+        </React.Suspense>}
+        {[966,968,969,971,976,979,980].includes(id)&&<React.Suspense fallback={<p className="seb-loading">إعداد الحديقة…</p>}>
+          <Garden key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>
+        </React.Suspense>}
+        {[582,635,683,687,731].includes(id)&&<React.Suspense fallback={<p className="seb-loading">تجهيز الرابط…</p>}>
+          <Exchange key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>
+        </React.Suspense>}
+        {[210,215,263,270,286,297].includes(id)&&<React.Suspense fallback={<p className="seb-loading">تحميل الاختيارات…</p>}>
+          <Family key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>
+        </React.Suspense>}
+        {[301].includes(id)&&<React.Suspense fallback={<p className="seb-loading">فتح صندوق الأنشطة…</p>}>
+          <PlayBox key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>
+        </React.Suspense>}
+        {[298,303,304,305,319,324].includes(id)&&<React.Suspense fallback={<p className="seb-loading">تحميل الدليل…</p>}>
+          <KidGuides key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>
+        </React.Suspense>}
+        {[307].includes(id)&&<React.Suspense fallback={<p className="seb-loading">فتح الحكايات…</p>}>
+          <Storybook key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>
+        </React.Suspense>}
+        {[385,396,589,610,619,636,670,722].includes(id)&&<React.Suspense fallback={<p className="seb-loading">تجهيز الاقتراحات…</p>}>
+          <Practical key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>
+        </React.Suspense>}
+        {[10,22,30,31,35,38,51,75,76,93].includes(id)&&<React.Suspense fallback={<p className="seb-loading">فتح دليل المطبخ…</p>}>
+          <Kitchen key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>
+        </React.Suspense>}
+        {[821,843,856,865,875].includes(id)&&<React.Suspense fallback={<p className="seb-loading">فتح مكتبة التعلّم…</p>}>
+          <Learning key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>
+        </React.Suspense>}
+        {[822,835,837,838,862,878].includes(id)&&<React.Suspense fallback={<p className="seb-loading">فتح الدليل…</p>}>
+          <Catalogs key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>
+        </React.Suspense>}
+        {[247,282,299,313,314].includes(id)&&<React.Suspense fallback={<p className="seb-loading">تجهيز دليل الأسرة…</p>}>
+          <FamilyShelf key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>
+        </React.Suspense>}
+        {[349,353,402,414,420].includes(id)&&<React.Suspense fallback={<p className="seb-loading">تجهيز دليل البيت…</p>}>
+          <HomeCare key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>
+        </React.Suspense>}
+        {[430,437,440].includes(id)&&<React.Suspense fallback={<p className="seb-loading">تجهيز دليل المرافق…</p>}>
+          <UtilityDesk key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>
+        </React.Suspense>}
+        {[522,523,531,540].includes(id)&&<React.Suspense fallback={<p className="seb-loading">تجهيز دليل الأكل…</p>}>
+          <FoodGuide key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>
+        </React.Suspense>}
+        {[541,545,554,557,559].includes(id)&&<React.Suspense fallback={<p className="seb-loading">تجهيز الحركة…</p>}>
+          <Movement key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>
+        </React.Suspense>}
+        {[607,629,805,863,864,873].includes(id)&&<React.Suspense fallback={<p className="seb-loading">تجهيز رف الأسرة…</p>}>
+          <FamilyReading key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>
+        </React.Suspense>}
+        {[901,903,904,910,913,914,916,919,920].includes(id)&&<React.Suspense fallback={<p className="seb-loading">تحميل دليل الإجراءات…</p>}>
+          <Paperwork key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>
+        </React.Suspense>}
+        {[950,990,991,997].includes(id)&&<React.Suspense fallback={<p className="seb-loading">تحميل دليل العناية والرحلة…</p>}>
+          <HomeTrips key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>
+        </React.Suspense>}
+        {[105,114].includes(id)&&<React.Suspense fallback={<p className="seb-loading">تحميل تقويم الموسم…</p>}>
+          <MarketYear key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>
+        </React.Suspense>}
+        {[151,167,239].includes(id)&&<React.Suspense fallback={<p className="seb-loading">تحميل دليل الأسرة…</p>}>
+          <FamilyBudget key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>
+        </React.Suspense>}
+        {[112].includes(id)&&<React.Suspense fallback={<p className="seb-loading">تحميل أسواق الجملة…</p>}>
+          <Wholesale key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>
+        </React.Suspense>}
+        {[572].includes(id)&&<React.Suspense fallback={<p className="seb-loading">جارٍ التحميل…</p>}>
+          <Specialists key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>
+        </React.Suspense>}
+        {[927,92,120].includes(id)&&<React.Suspense fallback={<p className="seb-loading">جارٍ التحميل…</p>}>
+          <PriceDesk key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>
+        </React.Suspense>}
+        {[774,775,783,786,794,797,799,809,858].includes(id)&&<React.Suspense fallback={<p className="seb-loading">جارٍ التحميل…</p>}>
+          <Readings key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>
+        </React.Suspense>}
+        {[641,654,693,752,918,936].includes(id)&&<React.Suspense fallback={<p className="seb-loading">جارٍ التحميل…</p>}>
+          <OfficialGuides key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>
+        </React.Suspense>}
+        {[116,915].includes(id)&&<React.Suspense fallback={<p className="seb-loading">جارٍ التحميل…</p>}>
+          <Samples key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>
+        </React.Suspense>}
+        {[37,164,174,175,177,188,190,191,459,491,492,497,506,507,508,512,515,519,535,851,855,866].includes(id)&&<React.Suspense fallback={<p className="seb-loading">جارٍ التحميل…</p>}>
+          <HealthShelf key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>
+        </React.Suspense>}
+        {[165,189,485,503,510,772,871].includes(id)&&<React.Suspense fallback={<p className="seb-loading">جارٍ التحميل…</p>}>
+          <Checkup key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>
+        </React.Suspense>}
+        {[163,181,481].includes(id)&&<React.Suspense fallback={<p className="seb-loading">جارٍ التحميل…</p>}>
+          <EarlyYears key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>
+        </React.Suspense>}
+        {[29,110,468,543,544].includes(id)&&<React.Suspense fallback={<p className="seb-loading">جارٍ التحميل…</p>}>
+          <CareReview key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>
+        </React.Suspense>}
+        {id===632&&<React.Suspense fallback={null}><WeddingAlbum/></React.Suspense>}
+        {id===598&&<React.Suspense fallback={<p className="seb-loading">تجهيز مشاركة المشوار…</p>}>
+          <TripShare key={mediaVersion}/>
+        </React.Suspense>}
+        {[59,81,154,171,227,452,457,461,551,564,581,584,592,646,808,825,859,868,973].includes(id)&&<React.Suspense fallback={<p className="seb-loading">جارٍ التحميل…</p>}>
+          <FamilyRoom key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>
+        </React.Suspense>}
+        {[896,933].includes(id)&&<React.Suspense fallback={<p className="seb-loading">تحميل الدليل المحلي…</p>}>
+          <Nearby key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>
+        </React.Suspense>}
+        {[36,707].includes(id)&&<React.Suspense fallback={<p className="seb-loading">تجهيز الخطوات…</p>}>
+          <Illustrations key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>
+        </React.Suspense>}
+        {id===140&&<React.Suspense fallback={<p className="seb-loading">تجهيز اليومية…</p>}>
+          <Expenses key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>
+        </React.Suspense>}
+        {[74,762,781,787,790].includes(id)&&<React.Suspense fallback={<p className="seb-loading">إعداد التقويم…</p>}>
+          <CalendarTools key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>
+        </React.Suspense>}
+        {[34,518,530,569,773,994].includes(id)&&<React.Suspense fallback={<p className="seb-loading">تجهيز التفاصيل…</p>}>
+          <Daily key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>
+        </React.Suspense>}
+        {[465,649,653,660,714,844,847,890,900,982,986].includes(id)&&<React.Suspense fallback={<p className="seb-loading">تجهيز الخطة…</p>}>
+          <Plans key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>
+        </React.Suspense>}
+        {[44,61,159,201,219,232,244,266,424].includes(id)&&<React.Suspense fallback={<p className="seb-loading">تحميل التفاصيل…</p>}>
+          <Household key={mediaVersion} id={id} values={values} output={output} apply={applyValues}/>
+        </React.Suspense>}
+        {mediaConfigs[id] && <React.Suspense fallback={<p className="seb-loading">تجهيز الألبوم…</p>}>
+          <MediaPanel key={mediaVersion} id={id} values={values} onRestore={restoreForm} apply={applyValues}/>
+        </React.Suspense>}
+        {[166,218,444,509,563,580,842].includes(id)&&<React.Suspense fallback={<p className="seb-loading">تجهيز النشاط…</p>}>
+          <Activities key={mediaVersion} id={id} values={values} output={output}/>
+        </React.Suspense>}
+        {reminderIds.includes(id) && <React.Suspense fallback={<p className="seb-loading">تجهيز المواعيد…</p>}>
+          <Reminders id={id} values={values} output={output} change={change}/>
+        </React.Suspense>}
+        {diary&&<DiaryLock key={mediaVersion} control={diary} values={values}/>}
+        <LocalSave protectedMode={diary?.enabled} key={'ls' + id} id={id} values={values} sensitive={noticeFor(id, CAT_INDEX).length > 0} onRestore={v=>{resetMedia();restoreForm(v)}} />
 
         {id === 902 && output.length > 0 && (
           <FileButton onClick={() => {
@@ -1327,7 +1571,7 @@ function ToolRunner({ id, def, meta }: { id: number; def: any; meta: any }) {
 
         {error && <div role="alert"><Callout title="راجعي المدخلات" tone="danger">{error}</Callout></div>}
 
-        {output.length > 0 && (
+        {!paperMode && output.length > 0 && (
           <section aria-live="polite" className="seb-output">
             {id === 142 && (
               <div className="set-progress">

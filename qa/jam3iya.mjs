@@ -1,0 +1,46 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {inApp} from './tool-browser.mjs';
+import {enter} from './from-empty.mjs';
+import {proposals} from '../src/shell/plus/schedules.mjs';
+import {run} from '../src/tool-engine.mjs';
+import {jam3iyaTurn} from '../src/shell/plus/room-model.mjs';
+
+const now=new Date(2026,10,23,10,10);
+const values={members:'أنا, منى, سارة, هدى',amount:'500',start:'2026-12'};
+const alarms=proposals(154,values,run(154,values),now);
+assert.equal(alarms.length,4);
+assert.equal(alarms[0].at,'2026-12-01T09:00');
+assert.match(alarms[0].label,/أنا/);
+assert.equal(jam3iyaTurn(values.members,values.start,new Date(2026,11,15)).name,'أنا');
+if(process.env.UNIT_ONLY)process.exit(0);
+
+await inApp(async({page,go,btn,calc,fits,width})=>{
+ await page.clock.setFixedTime('2026-12-15T10:00:00');
+ await go(154);
+ await enter(page,154,values);
+ await calc.click();
+ await page.locator('.seb-output').waitFor();
+ await page.locator('[data-suggestions]').waitFor();
+ assert.match(await page.locator('[data-suggestions]').innerText(),/تذكير جمعية/);
+ await page.locator('[data-alarm-time]').fill('2027-03-02T11:00');
+ await btn('تفعيل التذكير').click();
+ await page.locator('[data-active-alarm]').first().waitFor();
+ const file=page.waitForEvent('download');
+ await btn('تنزيل موعد بمنبّه').click();
+ const ics=fs.readFileSync(await (await file).path(),'utf8');
+ assert.ok(ics.includes('BEGIN:VALARM')&&ics.includes('DTSTART:20270302T110000'));
+ const room=page.locator('[data-room="154"]');
+ await room.locator('summary').click();
+ await room.locator('[data-turn]').waitFor();
+ assert.match(await room.locator('[data-turn]').innerText(),/أنا/);
+ await room.locator('input').first().fill('منى');
+ await room.getByText('إنشاء غرفة',{exact:true}).click();
+ await room.getByText('إرسال تذكير الدور',{exact:true}).click();
+ await room.locator('[data-spot]').waitFor();
+ assert.match(await room.locator('[data-spot]').innerText(),/دور أنا/);
+ assert.doesNotMatch(await room.innerText(),/500/);
+ await fits();
+ await room.getByText('إنهاء الغرفة للجميع',{exact:true}).click();
+ console.log(width,154);
+});

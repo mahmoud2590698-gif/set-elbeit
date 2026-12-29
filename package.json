@@ -8,11 +8,18 @@
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1",
     "test": "node test-engine.mjs && node test-drafts.mjs && node test-integration.mjs && node test-segments.mjs && node test-planner.mjs && node qa/test-integrity.mjs && node qa/test-commercial.mjs",
-    "audit": "node verification/audit-ledger.mjs && node verification/audit-sensitive-wording.mjs"
+    "audit": "node verification/audit-ledger.mjs && node verification/audit-sensitive-wording.mjs",
+    "start": "node deploy/server.mjs",
+    "check:build": "node qa/completion/progress.mjs && node qa/allowance.mjs && node qa/server.mjs && node qa/launch-check.mjs"
   },
   "dependencies": {
+    "@tesseract.js-data/ara": "1.0.0",
+    "@tesseract.js-data/eng": "1.0.0",
+    "fflate": "0.8.2",
+    "jpeg-js": "0.4.4",
     "react": "18.3.1",
-    "react-dom": "18.3.1"
+    "react-dom": "18.3.1",
+    "tesseract.js": "7.0.0"
   },
   "devDependencies": {
     "@types/react": "18.3.18",

@@ -1,0 +1,100 @@
+export const visits=[
+ [0,'كبدي ب خلال أول ٢٤ ساعة، وشلل الأطفال والدرن عند الميلاد',''],
+ [2,'شلل الأطفال الفموي والحقن والخماسي','يبتسم عندما تتحدثين إليه.'],
+ [4,'شلل الأطفال الفموي والحقن والخماسي','يثبت رأسه عند حمله دون إسناده.'],
+ [6,'شلل الأطفال الفموي والحقن والخماسي','يتدحرج من البطن إلى الظهر.'],
+ [9,'شلل الأطفال الفموي','يجلس دون مساعدة.'],
+ [12,'شلل الأطفال الفموي والثلاثي الفيروسي','يلوّح عند الوداع.'],
+ [18,'شلل الأطفال الفموي والثلاثي الفيروسي والثلاثي البكتيري','يمشي دون الإمساك بيد أو أثاث.'],
+ [24,'','يجمع كلمتين على الأقل.']
+];
+export const milestones=["https://www.cdc.gov/act-early/milestones/2-months.html","https://www.cdc.gov/act-early/milestones/4-months.html","https://www.cdc.gov/act-early/milestones/6-months.html","https://www.cdc.gov/act-early/milestones/9-months.html","https://www.cdc.gov/act-early/milestones/1-year.html","https://cdc.gov/act-early/milestones/18-months.html","https://www.cdc.gov/act-early/milestones/2-years.html"];
+export function visitDate(birth,months){
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(birth)||!Number.isInteger(months)||months<0||months>24)return '';
+ const date=new Date(birth+'T00:00:00Z');
+ if(!Number.isFinite(+date)||date.toISOString().slice(0,10)!==birth)return '';
+ const d=date.getUTCDate();
+ date.setUTCDate(1);date.setUTCMonth(date.getUTCMonth()+months+1);date.setUTCDate(0);
+ date.setUTCDate(Math.min(d,date.getUTCDate()));
+ return date.toISOString().slice(0,10);
+}
+export const weekNotes=[
+ 'تبدأ تغيرات داخلية حتى إن لم يظهر الحمل في شكل الجسم.',
+ 'تكتشف كثير من النساء الحمل في هذه الفترة. رتّبي زيارة متابعة مبكرة.',
+ 'يتغير حجم الجنين بسرعة في هذه المرحلة المبكرة.',
+ 'اختيار توقيت مشاركة خبر الحمل مع الأسرة يرجع إليك.',
+ 'قد تشعرين بانتفاخ أو تغير في الثديين قبل أن يظهر البطن.',
+ 'قد تلاحظين تغيرًا في محيط الخصر مع تغير الهرمونات.',
+ 'تقتربين من نهاية الثلث الأول. دوّني أسئلتك للزيارة المقبلة.',
+ 'يقترب الثلث الثاني، وتختلف وتيرة تحسّن الأعراض من امرأة لأخرى.',
+ 'يقترب حجم الجنين في هذا الأسبوع من حجم ثمرة برقوق.',
+ 'بداية الثلث الثاني. ناقشي الأعراض التي ما زالت تزعجك.',
+ 'قد يتحسن الغثيان ويعود بعض النشاط تدريجيًا.',
+ 'قد يتغير توازنك مع نمو البطن. انتبهي في أثناء الحركة.',
+ 'يتسارع النمو. راجعي مع فريق المتابعة الخطوات التالية.',
+ 'قد تشعرين بالحركات الأولى الآن، ويختلف توقيتها بين الحوامل.',
+ 'قد تبدو الحركة الأولى كرفرفة خفيفة.',
+ 'قد تشبه حركة الجنين المبكرة فقاعات صغيرة في البطن.',
+ 'تُراجع تفاصيل نمو الجنين بالسونار في هذه المرحلة وفق برنامج متابعتك.',
+ 'مع بدء النصف الثاني يدخل الجنين فترة نمو سريع.',
+ 'يمكنك تخصيص وقت هادئ للتحدث إلى طفلك.',
+ 'يستمر تطور الجنين أسبوعًا بعد أسبوع. اطلعي على تفاصيل النمو في المصدر.',
+ 'الولادة في هذه المرحلة مبكرة جدًا وتتطلب رعاية متخصصة.',
+ 'راجعي استعدادات العمل والإجازة وفق النظام المحلي.',
+ 'قد يزداد الإرهاق مع اقتراب الثلث الأخير.',
+ 'هذا آخر أسبوع في الثلث الثاني وفق تقسيم الدليل.',
+ 'يبدأ الثلث الثالث وقد يزداد الشعور بالتعب.',
+ 'قد يختلط الحماس بالقلق. تحدثي عن مخاوفك مع فريق المتابعة.',
+ 'مرّت ثلاثة أرباع مدة الحمل التقريبية. راجعي ترتيبات المتابعة.',
+ 'اقتربت الأسابيع الأخيرة. جهزي أسئلتك عن الاستعداد للولادة.',
+ 'قد يؤثر حجم البطن في طريقة المشي.',
+ 'قد يزداد التعب في الأسابيع الأخيرة. ناقشي ما يؤثر في نشاطك.',
+ 'راجعي موعد المتابعة في برنامجك المحلي وأسئلتك عن الولادة.',
+ 'خططي للراحة والمساندة في الأسابيع المقبلة.',
+ 'اسألي في زيارة المتابعة عن وضع الجنين وخطة الولادة.',
+ 'قد تبدأ الولادة في هذا الأسبوع. راجعي وسيلة التواصل مع قسم الولادة.',
+ 'احتفظي ببيانات قسم الولادة في متناولك.',
+ 'موعد الولادة تقديري وقد تبدأ الولادة قبله أو بعده.',
+ 'بلوغ الأسبوع الأربعين لا يحدد يوم الولادة بالضبط.',
+ 'راجعي فريق الولادة لمناقشة التقييم والخطوات المقبلة إذا استمر الحمل.'
+];
+export const weekLinks=[
+ "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/1st-trimester/week-4/",
+ "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/1st-trimester/week-5/",
+ "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/1st-trimester/week-6/",
+ "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/1st-trimester/week-7/",
+ "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/1st-trimester/week-8/",
+ "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/1st-trimester/week-9/",
+ "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/1st-trimester/week-10/",
+ "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/1st-trimester/week-11/",
+ "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/1st-trimester/week-12/",
+ "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-13/",
+ "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-14/",
+ "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-15/",
+ "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-16/",
+ "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-17/",
+ "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-18/",
+ "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-19/",
+ "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-20/",
+ "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-21/",
+ "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-22/",
+ "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-23/",
+ "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-24/",
+ "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-25/",
+ "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-26/",
+ "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-27/",
+ "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-28/",
+ "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-29/",
+ "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-30/",
+ "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-31/",
+ "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-32/",
+ "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-33/",
+ "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-34/",
+ "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-35/",
+ "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-36/",
+ "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-37/",
+ "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-38/",
+ "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-39/",
+ "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-40/",
+ "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/3rd-trimester/week-41/"
+];

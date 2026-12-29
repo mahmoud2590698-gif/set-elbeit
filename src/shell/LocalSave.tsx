@@ -6,7 +6,8 @@ import { clearDraft, getDraft, saveDraft, parseDraftText, draftToText } from './
 import { hasProBackup, useEntitlement } from './commercial';
 import { decryptBackupText, encryptBackupText } from './crypto-backup';
 
-export function LocalSave({ id, values, sensitive, onRestore }: {
+export function LocalSave({ id, values, sensitive, onRestore, protectedMode }: {
+  protectedMode?: boolean;
   id: number; values: Record<string, string>; sensitive: boolean; onRestore: (v: Record<string, string>) => void;
 }) {
   const ent = useEntitlement();
@@ -84,13 +85,17 @@ export function LocalSave({ id, values, sensitive, onRestore }: {
     if (encFile.current) encFile.current.value = '';
   }
 
+  if(protectedMode) return saved?<section className="seb-save">
+    <p>توجد مسودة نصية قديمة منفصلة عن الدفتر المقفل.</p>
+    <button type="button" className="seb-btn" onClick={()=>{if(confirm('حذف المسودة النصية القديمة فقط؟'))remove()}}>حذف المحفوظ</button>
+  </section>:null;
   return (
     <section className="seb-save" aria-label="حفظ اختياري على جهازك">
       <h2>حفظ اختياري على جهازك</h2>
       <p className="seb-note">
         {saved
           ? `فيه مدخلات محفوظة على هذا الجهاز (${new Date(saved.savedAt).toLocaleDateString('ar')}).`
-          : 'ما تكتبينه لا يحفظ ولا يغادر هذه الصفحة إلا لو ضغطتِ «حفظ على هذا الجهاز».'}
+          : 'لحفظ مسودة المدخلات اختاري «حفظ على هذا الجهاز». المشاركة عبر الإنترنت منفصلة عن حفظ المسودة.'}
         {' '}ليست خزنة مشفرة ولا مزامنة، وقد يمسحها المتصفح.
         {sensitive && ' الأداة حساسة (صحة أو مال أو أمان): الأفضل أرقام تجريبية أو تنزيل نسخة بدل الحفظ، خصوصًا على جهاز مشترك.'}
       </p>

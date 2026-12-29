@@ -1,3 +1,4 @@
+import { editRows, writeRows } from '../../editRows.mjs';
 // EnvelopeBoard.tsx: purpose-built screen for tools 121 (توزيع الدخل على الظروف) and 132 (إقفال الشهر).
 // All numbers and messages come from the tested engine; rows are serialized to the same "name | amount" text it reads.
 import React from 'react';
@@ -18,7 +19,7 @@ const COPY: Record<number, Record<string, Copy & { head: string; hint: string }>
 };
 
 function parseRows(t: string): [string, string][] {
-  return String(t || '').split('\n').filter(l => l.trim()).map(l => { const [a, ...b] = l.split('|'); return [a.trim(), b.join('|').trim()] as [string, string]; });
+  return editRows(t, 2) as [string, string][];
 }
 const toNum = (s: string) => Number(String(s).replace(/[٠-٩]/g, c => String(c.charCodeAt(0) - 1632)).replace('٫', '.'));
 
@@ -27,10 +28,10 @@ export function EnvelopeBoard({ id, values, onChange, theme }: { id: 121 | 132; 
   const rows = parseRows(values.items);
   const [draft, setDraft] = React.useState<[string, string][]>([]);
   const all = [...rows, ...draft];
-  const write = (r: [string, string][]) => { setDraft([]); onChange({ ...values, items: r.map(x => x.join(' | ')).join('\n') }); };
+  const write = (r: [string, string][]) => { setDraft([]); onChange({ ...values, items: writeRows(r) }); };
   const edit = (i: number, j: 0 | 1, v: string) => { const r = rows.map(x => [...x] as [string, string]); if (i < r.length) { r[i][j] = v; write(r); } };
   const del = (i: number) => write(rows.filter((_, k) => k !== i));
-  const add = (name = '') => { const r = [...rows, [name, ''] as [string, string]]; setDraft([]); onChange({ ...values, items: r.map(x => x.join(' | ')).join('\n') }); };
+  const add = (name = '') => { const r = [...rows, [name, ''] as [string, string]]; setDraft([]); onChange({ ...values, items: writeRows(r) }); };
   let out: string[] = [], err = '';
   if (rows.some(r => r[1] !== '')) { try { out = run(id, { income: values.income ?? '', items: rows.filter(r => r[1] !== '').map(r => r.join(' | ')).join('\n') }); } catch (e: any) { err = e.message; } }
   const income = toNum(values.income ?? ''), sum = rows.reduce((s, r) => s + (toNum(r[1]) || 0), 0);
