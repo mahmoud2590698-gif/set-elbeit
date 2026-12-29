@@ -17,7 +17,16 @@ const directory:Record<string,[string,string[][]]>={
     ['سجل دبي الطبي','ابحثي عن تخصص Psychiatry','https://www.dha.gov.ae/sheryan/wps/portal/home/medical-directory']]],
   قطر:['ريال قطري',[
     ['محمد عمر سالم','المستشفى الأهلي • الطب النفسي','https://ahlihospital.com/en/our-physicians/dr-mohamed-omar-salem/'],
-    ['نديم المشمش','المستشفى الأهلي • الطب النفسي','https://www.ahlihospital.com/en/our-physicians/dr-nadim-almoshmosh/']]]
+    ['نديم المشمش','المستشفى الأهلي • الطب النفسي','https://www.ahlihospital.com/en/our-physicians/dr-nadim-almoshmosh/']]],
+  البحرين:['دينار بحريني',[
+    ['د. علاء الصددي','مركز الطب النفسي • الطب النفسي العام','https://www.moh.gov.bh/HealthInstitution/DoctorsDirectory'],
+    ['د. جهاد العكري','مركز الطب النفسي • اضطرابات القلق','https://www.moh.gov.bh/HealthInstitution/DoctorsDirectory']]],
+  الكويت:['دينار كويتي',[
+    ['بحث عيادة وزارة الصحة','الكويت • خدمة البحث عن عيادة','https://e.gov.kw/sites/kgoarabic/Pages/eServices/MOH/FindClinicService.aspx'],
+    ['خدمات وزارة الصحة','الكويت • دليل الخدمات الصحية','https://www.moh.gov.kw/ar/Pages/default.aspx']]],
+  عمان:['ريال عماني',[
+    ['مستشفى المسرة','مسقط • المستشفى الحكومي للطب النفسي','https://moh.gov.om/ar/%d8%a7%d9%84%d9%85%d8%b3%d8%aa%d8%b4%d9%81%d9%8a%d8%a7%d8%aa-%d9%88%d8%a7%d9%84%d9%85%d8%af%d9%8a%d8%b1%d9%8a%d8%a7%d8%aa/%d8%a7%d9%84%d9%85%d8%b3%d8%aa%d8%b4%d9%81%d9%8a%d8%a7%d8%aa-%d8%a7%d9%84%d8%a5%d9%82%d9%84%d9%8a%d9%85%d9%8a%d8%a9/%d9%85%d8%b3%d8%aa%d8%b4%d9%81%d9%89-%d8%a7%d9%84%d9%85%d8%b3%d8%b1%d8%a9/'],
+    ['بحث المتخصصين','عمان • خدمة وزارة الصحة','https://moh.gov.om/en/services/individuals/user-services/search-for-healthcare-professionals-in-hospitals-and-health-centers-run-by-moh/']]]
 };
 export default function Specialists(_:ActionProps){
  const [country,choose]=useState('مصر'),[query,search]=useState(''),[count,setCount]=useState('1');
@@ -27,7 +36,7 @@ export default function Specialists(_:ActionProps){
  const matches=list.filter(([name,specialty])=>norm(name+' '+specialty).includes(norm(query)));
  return <section className="seb-plus" data-specialists>
   <h2>ابدئي من بلدك</h2>
-  <p>اختيارات محدودة من خمسة بلدان. افتحي المصدر وراجعي الترخيص والتخصص ونوع الجلسة وتكلفتها قبل الحجز. لا يشمل الدليل كل المختصين.</p>
+  <p>اختيارات محدودة من ثمانية بلدان. افتحي المصدر وراجعي الترخيص والتخصص ونوع الجلسة وتكلفتها قبل الحجز. لا يشمل الدليل كل المختصين.</p>
   <div className="seb-plus-grid">
    <label className="set-field">البلد<select value={country} onChange={e=>{choose(e.target.value);search('');setFees({})}}>{Object.keys(directory).map(c=><option key={c}>{c}</option>)}</select></label>
    <label className="set-field">الاسم أو التخصص<input type="search" value={query} onChange={e=>search(e.target.value)}/></label>
@@ -38,7 +47,7 @@ export default function Specialists(_:ActionProps){
   <div className="seb-plus-grid">{matches.map(([name,specialty,url,price])=>{
     const fee=western(fees[name]),valid=/^\d{1,6}(\.\d{1,2})?$/.test(fee);
     return <article key={name} data-spot><h3>{name}</h3><p>{specialty}</p>
-     <a href={url} target="_blank" rel="noopener noreferrer">{new URL(url).hostname.includes('vezeeta')?'صفحة الحجز على فيزيتا':country==='قطر'?'ملف المستشفى':'سجل هيئة الصحة بدبي'}</a>
+     <a href={url} target="_blank" rel="noopener noreferrer">{new URL(url).hostname.includes('vezeeta')?'صفحة الحجز على فيزيتا':country==='قطر'?'ملف المستشفى':country==='البحرين'?'دليل أطباء وزارة الصحة':country==='الكويت'||country==='عمان'?'خدمة وزارة الصحة':'سجل هيئة الصحة بدبي'}</a>
      <p>{price?'كشف منشور بقيمة '+price+' '+currency:'استعلمي عن السعر من الجهة'}</p>
      <label className="set-field">سعر الزيارة المؤكد ({currency})<input autoComplete="off" inputMode="decimal" value={fees[name]||''} onChange={e=>setFees({...fees,[name]:e.target.value})}/></label>
      <p role="status">{!fee?'':valid?'التقدير الشهري '+Math.round(Number(fee)*100)*Number(count)/100+' '+currency:'اكتبي مبلغًا موجبًا أو صفرًا بمنزلتين عشريتين كحد أقصى.'}</p>

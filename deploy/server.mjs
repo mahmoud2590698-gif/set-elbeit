@@ -27,7 +27,14 @@ export function appServer(){
   menu(req,res,()=>room(req,res,()=>album(req,res,()=>{
    let path=req.url.split('?')[0];
    if(path==='/')path='/index.html';
-   if(!files.has(path)){res.writeHead(404).end();return}
+   if(!files.has(path)){
+    if(files.has('/404.html')&&['GET','HEAD'].includes(req.method)){
+     res.writeHead(404,{'Content-Type':files.get('/404.html'),'Cache-Control':'no-cache'});
+     if(req.method==='HEAD')return res.end();
+     return createReadStream(join(root,'404.html')).on('error',()=>res.destroy()).pipe(res);
+    }
+    res.writeHead(404).end();return
+   }
    if(!['GET','HEAD'].includes(req.method)){res.writeHead(405).end();return}
    res.setHeader('Content-Type',files.get(path));
    res.setHeader('Cache-Control',path.startsWith('/assets/')?'public,max-age=31536000,immutable':'no-cache');
