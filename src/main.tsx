@@ -2,6 +2,7 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { FileRouter, Routes, Route } from './ui';
 import { ReminderBanner } from './shell/plus/ReminderBanner';
+import { isHiddenForLaunch } from './shell/registry';
 import './shell/plus/plus.css';
 import { App } from './App';
 import { Validation } from './Validation';
@@ -23,7 +24,7 @@ createRoot(document.getElementById('root')!).render(albumInvite?<React.Suspense 
 if ((import.meta as any).env?.PROD && 'serviceWorker' in navigator) {
   navigator.serviceWorker.addEventListener('message',event=>{
     const data=event.data;
-    if(data?.type==='seb-open-reminder'&&Number.isInteger(data.id))location.hash='/tool/'+data.id;
+    if(data?.type==='seb-open-reminder'&&Number.isInteger(data.id))location.hash=isHiddenForLaunch(data.id)?'/tools':'/tool/'+data.id;
   });
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js').catch(() => { /* offline mode unavailable; app unaffected */ });

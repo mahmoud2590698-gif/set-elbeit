@@ -14,6 +14,8 @@ import {
   planLabel,
   setEntitlement,
   useEntitlement,
+  visibleFreeCount,
+  visibleToolCount,
 } from './commercial';
 import {
   collectFullBackupPayload,
@@ -123,15 +125,15 @@ export function PricingPage() {
         <p>
           {focusedPlan
             ? focusedPlan.tagline
-            : 'ابدئي بـ 45 أداة مجانية ومخطط بيتي ولا تكرريها، ثم افتحي الباقة التي تناسب مرحلتك أو كل الـ 999 أداة بدفعة واحدة أو اشتراك سنوي رمزي.'}
+            : `ابدئي بـ ${visibleFreeCount()} أداة مجانية ومخطط بيتي ولا تكرريها، ثم افتحي الباقة التي تناسب مرحلتك أو كل الـ ${visibleToolCount()} أداة بدفعة واحدة أو اشتراك سنوي رمزي.`}
         </p>
         <div className="seb-stats" style={{ marginTop: 14 }}>
           <span className="seb-stat">
             <b>{planLabel(ent.plan)}</b>
             {ent.isPreview ? 'وضع معاينة محلية' : ent.plan === 'free' ? 'الباقة الحالية' : 'مفعّلة على هذا الجهاز'}
           </span>
-          <span className="seb-stat"><b>999</b>أداة مكتملة تعمل محلياً</span>
-          <span className="seb-stat"><b>45</b>أداة مجانية للتجربة الفورية</span>
+          <span className="seb-stat"><b>{visibleToolCount()}</b>أداة مكتملة تعمل محلياً</span>
+          <span className="seb-stat"><b>{visibleFreeCount()}</b>أداة مجانية للتجربة الفورية</span>
         </div>
       </section>
 
@@ -184,7 +186,7 @@ export function PricingPage() {
                 </ul>
                 <div className="seb-actions" style={{ marginTop: 'auto', paddingTop: 12 }}>
                   {p.id === 'free' ? (
-                    <a className="seb-btn" href="#/tools">تصفحي الـ 45 أداة المجانية</a>
+                    <a className="seb-btn" href="#/tools">تصفحي الـ {visibleFreeCount()} أداة المجانية</a>
                   ) : (
                     <>
                       {p.checkoutUrl ? (

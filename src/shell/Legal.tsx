@@ -2,7 +2,7 @@
 // Refund Policy, and Customer Support page required for commercial stores & gateways.
 import React from 'react';
 import { Shell, SectionHead } from './chrome';
-import { COMMERCIAL_CONFIG } from './commercial';
+import { COMMERCIAL_CONFIG, visibleFreeCount } from './commercial';
 import { HeroFloralOrnament } from './Icons';
 
 export function LegalPage() {
@@ -57,7 +57,7 @@ export function LegalPage() {
         <SectionHead title="٣. سياسة الاسترجاع وضمان التجربة" />
         <div className="seb-panel">
           <p>
-            نوفّر 45 أداة مجانية دائمة مع «مخطط بيتي» و«لا تكرريها» لتجربة التطبيق بالكامل قبل الشراء. بعد الترقية لأي باقة مدفوعة، يسري ضمان استرجاع خلال 14 يوماً في حال وجود خلل تقني يتعذر حله أو عدم عمل الميزات المعلنة على جهازكِ.
+            نوفّر {visibleFreeCount()} أداة مجانية دائمة مع «مخطط بيتي» و«لا تكرريها» لتجربة التطبيق بالكامل قبل الشراء. بعد الترقية لأي باقة مدفوعة، يسري ضمان استرجاع خلال 14 يوماً في حال وجود خلل تقني يتعذر حله أو عدم عمل الميزات المعلنة على جهازكِ.
           </p>
         </div>
       </section>

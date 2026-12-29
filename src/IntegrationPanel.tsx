@@ -4,6 +4,7 @@ import {definitions} from './tool-engine.mjs';
 import {cats} from './data';
 import {buildCategoryIndex,decodeProfile,emptyProfile,encodeProfile,normalizeProfile,profileFill,relatedTools,transferCandidates,transferStructured,transferTargets} from './integration.mjs';
 import {noticeFor} from './sensitive.mjs';
+import {toolById} from './shell/registry';
 const KEY='setelbeit.household.v1';
 const index=buildCategoryIndex(cats);
 // Safe-wording notice for sensitive categories. Show it next to every tool; it never depends on the user's input.
@@ -17,9 +18,9 @@ export function IntegrationPanel({id,values,output,onValues,onOpen}:{id:number;v
  const [profile,setProfile]=useState<any>(emptyProfile()),[members,setMembers]=useState(''),[msg,setMsg]=useState(''),[target,setTarget]=useState(''),[preview,setPreview]=useState(''),[note,setNote]=useState('');
  const file=useRef<HTMLInputElement>(null);
  const def:any=definitions.find((d:any)=>d.id===id);
- const related=useMemo(()=>relatedTools(id,definitions,cats,6),[id]);
+ const related=useMemo(()=>relatedTools(id,definitions,cats,24).filter((r:any)=>toolById(r.id)).slice(0,6),[id]);
  let fill:any={filled:[],skipped:[],values:{}};try{if(def)fill=profileFill(def,{...profile,members:members.split('\n').map((x:string)=>x.trim()).filter(Boolean)},values);}catch{/* typing in progress: the profile is validated on save and fill */}
- const cand=useMemo(()=>transferCandidates(id,definitions,cats),[id]);
+ const cand=useMemo(()=>{const raw=transferCandidates(id,definitions,cats);return {related:raw.related.filter((n:number)=>toolById(n)),others:raw.others.filter((n:number)=>toolById(n))};},[id]);
  const targetDef:any=target?definitions.find((d:any)=>d.id===Number(target)):null;
  const targets=targetDef?transferTargets(targetDef):[];
  function commit(next:any,text:string){try{setProfile(normalizeProfile(next));setMsg(text);}catch(e:any){setMsg('لم يحفظ: '+e.message);}}
