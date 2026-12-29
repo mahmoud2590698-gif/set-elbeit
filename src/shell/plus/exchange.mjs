@@ -1,4 +1,4 @@
-// Only explicitly selected fields travel in the URL fragment. There is no inbox server.
+// Only explicitly selected fields travel in the URL fragment. A separate optional channel accepts quantities only.
 // Treat every answer as untrusted until the owner has reviewed it.
 import {rows,western,num,day} from './household.mjs';
 import {run} from '../../tool-engine.mjs';

@@ -1,3 +1,4 @@
+import {Delivery,SendOrder,boxFor} from './MenuInbox';
 import React,{useState} from 'react';
 import {CopyButton,useHashQuery} from '../../ui';
 import {num,round} from './household.mjs';
@@ -48,11 +49,12 @@ function ReplyForm({t}:{t:any}){
     </>}
     {t.tool===687&&picker('score','التقييم من خمسة',['1','2','3','4','5'])}
     {t.order&&<label className="set-field">رأيك عن الطلب في سطر واحد<input maxLength={500} value={a.words||''} onChange={e=>put('words',e.target.value)}/></label>}
-    <p>استخدمي اسمًا مستعارًا وتجنبي أي بيانات حساسة. بعد تجهيز الرد انسخي الرمز وأعيديه لمن أرسل لك الرابط في محادثة خاصة. لا يُرسَل تلقائيًا.</p>
+    <p>استخدمي اسمًا مستعارًا وتجنبي أي بيانات حساسة. في حالة الرد اليدوي انسخي الرمز وأعيديه لمن أرسل لك الرابط في محادثة خاصة.</p>
+    {t.tool===683&&<SendOrder ticket={t} fields={a}/>}
     <button className="seb-btn primary" onClick={prepare}>تجهيز الرد</button>
     {code&&<article><label className="set-field">رمز الرد<textarea readOnly data-answer dir="ltr" value={code} onFocus={e=>e.target.select()}/></label>
       <CopyButton text={code} label="نسخ رمز الرد"/>
-      <p>الرمز يحمل تفاصيل الرد. لن يصل إلى المرسل حتى ترسليه بنفسك.</p></article>}
+      <p>الرمز يحمل تفاصيل الرد. أرسليه بنفسك فقط لو لم ترسلي الطلب مباشرة.</p></article>}
     <p role="status">{msg}</p>
   </div></main>;
 }
@@ -64,13 +66,20 @@ export function Guest(){
 }
 export default function Exchange({id,values:v,apply}:ActionProps){
   const [msg,say]=useState(''),[code,write]=useState(''),[result,inspect]=useState<{stamp:string;lines:string[]}>(),[current,choose]=useState('');
+  const [,refresh]=useState(0);
+  const [direct,enable]=useState(false);
+  React.useEffect(()=>{
+    if(id!==683||location.hostname.endsWith('.github.io'))return;
+    fetch('/api/menu',{method:'HEAD',cache:'no-store',credentials:'omit',redirect:'error'}).then(r=>enable(r.status===204&&r.headers.get('X-Menu')==='1')).catch(()=>{});
+  },[id]);
   const state=JSON.stringify([v,code]);
   const names=namesFor(id,v),who=[582,635].includes(id)?v.receiver:v.sendTo;
   let received;
   try{received=inbox(v)}catch(e:any){return <p role="alert">{e.message}</p>}
   const cards=received.filter(q=>q.ticket.tool===id);
   const t=cards.find(c=>c.ticket.ticket===current&&!c.done)?.ticket;
-  const link=t?location.origin+location.pathname+'#/guest?card='+encode(t):'';
+  const box=t&&id===683?boxFor(t.ticket):null;
+  const link=t?location.origin+location.pathname+'#/guest?card='+encode(t)+(box?'&box='+box.invite:''):'';
   function set(k:string,x:string){say('');choose('');apply({...v,[k]:x})}
   const input=(k:string,title:string,type='text')=><label className="set-field">{title}
     <input type={type} value={v[k]||''} maxLength={100} onChange={e=>set(k,e.target.value)}/>
@@ -107,6 +116,7 @@ export default function Exchange({id,values:v,apply}:ActionProps){
       <Card t={t}/>
       {t.choices&&<p>{t.choices.map(r=>r.join(' · ')).join('، ')}</p>}
       {t.menu&&<p>{t.menu.map(r=>r.join(' · ')).join('، ')}</p>}
+      {id===683&&direct&&<Delivery key={t.ticket} ticket={t} box={box} update={()=>refresh(n=>n+1)} receive={s=>{inspect(undefined);write(s)}}/>}
       <label className="set-field">رابط المستلم<textarea readOnly value={link} data-share-url dir="ltr" rows={3} onFocus={e=>e.target.select()}/></label>
       <div className="seb-actions">
         <CopyButton text={link} label="نسخ رابط المستلم"/>

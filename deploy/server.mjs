@@ -1,3 +1,4 @@
+import {menuService} from './rooms/menu.mjs';
 import {createServer} from 'node:http';
 import {readdirSync,createReadStream} from 'node:fs';
 import {extname,join} from 'node:path';
@@ -18,12 +19,12 @@ export function appServer(){
  }
  scan('');
  if(!files.has('/index.html'))throw Error('Run npm run build first');
- const room=roomService(),album=albumService();
+ const menu=menuService(),room=roomService(),album=albumService();
  return createServer({requestTimeout:30000},(req,res)=>{
   res.setHeader('Referrer-Policy','no-referrer');
   res.setHeader('X-Content-Type-Options','nosniff');
   res.setHeader('X-Frame-Options','DENY');
-  room(req,res,()=>album(req,res,()=>{
+  menu(req,res,()=>room(req,res,()=>album(req,res,()=>{
    let path=req.url.split('?')[0];
    if(path==='/')path='/index.html';
    if(!files.has(path)){res.writeHead(404).end();return}
@@ -32,7 +33,7 @@ export function appServer(){
    res.setHeader('Cache-Control',path.startsWith('/assets/')?'public,max-age=31536000,immutable':'no-cache');
    if(req.method==='HEAD')return res.end();
    createReadStream(join(root,path)).on('error',()=>res.destroy()).pipe(res);
-  }));
+  })));
  });
 }
 if(process.argv[1]===fileURLToPath(import.meta.url)){

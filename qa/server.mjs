@@ -11,7 +11,7 @@ try{
   const r=await fetch(base+path);
   assert.equal(r.status,200);assert.equal(r.headers.get('cache-control'),'no-cache');
  }
- for(const path of ['/api/album','/api/family-room']){
+ for(const path of ['/api/album','/api/family-room','/api/menu']){
   assert.equal((await fetch(base+path,{method:'HEAD'})).status,204);
   assert.equal((await fetch(base+path,{method:'POST',headers:{origin:'https://example.org'}})).status,403);
  }
