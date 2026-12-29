@@ -1,0 +1,36 @@
+name = "set-elbeit-sharing"
+main = "src/index.js"
+compatibility_date = "2026-12-29"
+
+[vars]
+SEB_FRONTEND_ORIGIN = "https://mahmoud2590698-gif.github.io"
+
+[observability]
+enabled = true
+
+[observability.traces]
+enabled = true
+
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "RoomDO"
+
+[[durable_objects.bindings]]
+name = "ALBUMS"
+class_name = "AlbumDO"
+
+[[durable_objects.bindings]]
+name = "MENUS"
+class_name = "MenuDO"
+
+[[durable_objects.bindings]]
+name = "REGISTRY"
+class_name = "RegistryDO"
+
+[[durable_objects.bindings]]
+name = "LIMITS"
+class_name = "LimitDO"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RoomDO", "AlbumDO", "MenuDO", "RegistryDO", "LimitDO"]

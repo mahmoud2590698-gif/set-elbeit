@@ -1,0 +1,16 @@
+{
+  "name": "set-elbeit-sharing",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node test.mjs",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "fflate": "0.8.2",
+    "jpeg-js": "0.4.4"
+  },
+  "devDependencies": {
+    "wrangler": "4.177.0"
+  }
+}
