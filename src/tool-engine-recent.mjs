@@ -250,7 +250,34 @@ export function runRecent(id,x,h){const {number,positive,integer,money,lines,amo
 
  case 20:{const en=table(x.entries,4).map(([d,n,l,c])=>{if(!['نعم','لا'].includes(l)||!['نعم','لا'].includes(c))throw new Error('نعم أو لا.');return {t:isoDay(d),n,l:l==='نعم',c:c==='نعم'};});if(en.length<1||en.length>400)throw new Error('حتى400سطر.');const m=new Map();for(const v of en){const o=m.get(v.n)||{k:0,l:0,c:0};o.k++;if(v.l)o.l++;if(v.c)o.c++;m.set(v.n,o);}out=['أرشيف منيوهات العيلة من ملاحظاتك؛ لا نقترح أكلًا جديدًا.'];const arr=[...m].sort((a,b)=>b[1].k-a[1].k||a[0].localeCompare(b[0],'ar'));for(const [n,o] of arr)out.push(`${n}: قُدمت ${o.k} مرات، عجبتهم ${o.l}، مكلفة ${o.c}.`);const back=arr.filter(([,o])=>o.l===o.k&&o.c===0).map(a=>a[0]),dear=arr.filter(([,o])=>o.c>0).map(a=>a[0]);out.push(back.length?`ترجعي لها (عجبتهم كل مرة وغير مكلفة): ${back.join('، ')}.`:'لا أكلة عجبتهم كل مرة وغير مكلفة.');if(dear.length)out.push(`وُسمت مكلفة: ${dear.join('، ')}.`);break;}
  case 159:{const wk=number(x.weekly,'الإيداع'),ks=table(x.kids,4).map(([n,g,p,s])=>({n,g,p:number(p,'السعر'),s:number(s,'المدخر')}));if(wk<=0||ks.length<1||ks.length>10||ks.some(v=>v.p<=0||v.s<0||v.s>v.p))throw new Error('إيداع موجب وحتى10أطفال والمدخر لا يزيد عن السعر.');const r=n=>Math.round(n*100)/100;out=[`حصالات الأولاد بإيداع ${wk} أسبوعيًا من أرقامك.`];for(const v of ks){const l=v.p-v.s;out.push(l===0?`${v.n}: وصل لهدفه (${v.g}).`:`${v.n}: ${v.g}، المدخر ${v.s} من ${v.p} (${r(v.s/v.p*100)}%)، يتبقى ${r(l)}، حوالي ${Math.ceil(l/wk)} أسابيع.`);}break;}
- case 231:{const m=number(x.monthly,'المصروف'),a=isoDay(x.asof),s=isoDay(x.start),n=integer(x.months,'الشهور'),sn=table(x.sent,2).map(([d,v])=>({t:isoDay(d),d,v:number(v,'المبلغ')}));if(m<=0||n>60||sn.length>200||sn.some(v=>v.v<0))throw new Error('مصروف موجب وحتى60شهرًا.');let due=0,next=null;for(let i=0;i<n;i++){const d=new Date(s);d.setUTCMonth(d.getUTCMonth()+i);if(d.getTime()<=a)due++;else if(!next)next=d.toISOString().slice(0,10);}const r=q=>Math.round(q*100)/100,tot=sum(sn.map(v=>v.v)),exp=due*m;out=[`المصروف الشهري ${m}، المستحق حتى اليوم ${due} شهور = ${r(exp)}.`,`المحوَّل فعلًا في سجلك ${r(tot)} (${sn.length} تحويلات).`,tot>=exp?(tot===exp?'السجل مطابق للمستحق.':`المحوَّل أكثر بـ${r(tot-exp)}.`):`ينقص ${r(exp-tot)} عن المستحق.`,next?`الشهر القادم: ${next}.`:'انتهت شهور الخطة.','لا تحويل أموال ولا ربط بنك؛ سجل فقط.'];break;}
+ case 231:{
+  const cents=v=>{
+   const value=positive(v,'المبلغ');
+   if(/[.٫]\d{3,}/u.test(String(v).replace(/[٠-٩۰-۹]/g,'0')))throw new Error('اكتبي المبلغ حتى منزلتين عشريتين.');
+   return Math.round(value*100);
+  };
+  const m=cents(x.monthly),a=isoDay(x.asof),s=new Date(isoDay(x.start)),n=integer(x.months,'الشهور');
+  const sent=String(x.sent??'').trim()?table(x.sent,2).map(([d,v])=>({t:isoDay(d),v:cents(v)})):[];
+  if(n>60||sent.length>200)throw new Error('حتى 60 شهرًا و200 تحويل.');
+  let due=0,next='';
+  for(let i=0;i<n;i++){
+   const d=new Date(s);
+   d.setUTCMonth(s.getUTCMonth()+i+1,0);
+   d.setUTCDate(Math.min(s.getUTCDate(),d.getUTCDate()));
+   if(d.getTime()<=a)due++;
+   else if(!next)next=d.toISOString().slice(0,10);
+  }
+  const paid=sent.filter(r=>r.t<=a),total=sum(paid.map(r=>r.v)),expected=due*m;
+  if(!Number.isSafeInteger(total))throw new Error('إجمالي التحويلات أكبر من حد الحساب الدقيق.');
+  out=[`المصروف الشهري ${m/100}، المستحق حتى اليوم ${due} شهور = ${expected/100}.`,
+    `المحوَّل فعلًا في سجلك ${total/100} (${paid.length} تحويلات).`,
+    total===expected?'السجل مطابق للمستحق.':total>expected?`المحوَّل أكثر بـ${(total-expected)/100}.`:`ينقص ${(expected-total)/100} عن المستحق.`,
+    next?`الشهر القادم: ${next}.`:'انتهت شهور الخطة.'];
+  if(sent.length>paid.length)out.push(`استبعدنا ${sent.length-paid.length} تحويلات بعد تاريخ الحساب.`);
+  if(new Set(paid.map(r=>r.t+'|'+r.v)).size<paid.length)out.push('راجعي التحويلات بنفس اليوم والمبلغ. حسبنا كل سطر مرة لحين تأكيدك.');
+  out.push('لا تحويل أموال ولا ربط بنك؛ سجل فقط.');
+  break;
+ }
  case 353:{const a=isoDay(x.asof),it=table(x.items,3).map(([n,e,l])=>({n,e:integer(e,'الأيام'),l,t:isoDay(l)}));if(it.length<1||it.length>40||it.some(v=>v.e>730||v.t>a))throw new Error('حتى40جهازًا وتاريخ لا يلي اليوم.');const rows=it.map(v=>({...v,left:v.e-Math.round((a-v.t)/864e5)})).sort((p,q)=>p.left-q.left);out=[x.referenceSource==='353'?'مواعيد التنظيف حسب آخر تنفيذ والفترة المختارة. راجعي خطوات الموديل في دليل الجهاز.':'مواعيد تنظيف الأجهزة بفتراتك أنتِ؛ لا نحدد خطوات أو فترات من عندنا.'];for(const v of rows)out.push(v.left<=0?`${v.n}: حان الموعد${v.left<0?` (متأخر ${-v.left} يومًا)`:' اليوم'}.`:`${v.n}: بعد ${v.left} يومًا.`);break;}
  case 200:{const a=isoDay(x.asof),md=table(x.meds,4).map(([n,u,d,l])=>({n,u:number(u,'الوحدات'),d:number(d,'الجرعة اليومية'),l:integer(l,'التنبيه')}));if(md.length<1||md.length>30||md.some(v=>v.u<0||v.d<=0||v.l>90))throw new Error('حتى30دواءً وأرقام صحيحة.');out=['حساب أيام المتبقي من أرقامك فقط؛ الجرعة كما كتبها طبيبك ولا نغيرها ولا ننصح بها.'];for(const v of md){const days=Math.floor(v.u/v.d),e=new Date(a+days*864e5).toISOString().slice(0,10);out.push(`${v.n}: يكفي ${days} يومًا، حتى ${e}${days<=v.l?`، حان وقت الشراء (تنبيهك ${v.l} أيام)`:''}.`);}break;}
  case 206:{const f=String(x.filter??'').trim();if(!f)throw new Error('اكتبي -.');const en=table(x.entries,4).map(([d,t,s,r])=>({t:isoDay(d),d,k:t,s,r,p:r==='-'}));if(en.length<1||en.length>300)throw new Error('حتى300ملاحظة.');const sh=en.filter(v=>f==='-'||(f==='بلا رد'?v.p:v.k===f)).sort((a,b)=>a.t-b.t);out=['أرشيف ملاحظات المدرسة بتواريخها وردودك.'];out.push(...(sh.length?sh.map(v=>`${v.d} (${v.k}): ${v.s}. ${v.p?'بلا رد.':`ردك: ${v.r}.`}`):['لا ملاحظات بهذا العرض.']));out.push(`${en.filter(v=>v.p).length} ملاحظات بلا رد من ${en.length}.`);break;}
