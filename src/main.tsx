@@ -12,6 +12,7 @@ import './shell/navigation-overrides.css';
 import './shell/refinements.css';
 import './shell/themes.css';
 import './shell/feminine-ui100.css';
+import './shell/soft-ui.css';
 
 if (!location.hash && location.pathname !== '/' && !location.pathname.endsWith('/') && !location.pathname.endsWith('/index.html') && !/\.[a-z0-9]+$/i.test(location.pathname)) {
   const marker = '/set-elbeit';
