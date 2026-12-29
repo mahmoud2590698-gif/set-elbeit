@@ -6,6 +6,8 @@ import { run } from '../../tool-engine.mjs';
 import { cats } from '../../data';
 import { buildCategoryIndex } from '../../integration.mjs';
 import { noticeFor } from '../../sensitive.mjs';
+import { LaundrySymbol } from '../laundry-symbols';
+import { plainArabic } from '../plain-arabic';
 const CAT_IDX = buildCategoryIndex(cats);
 
 const AUD = ['prep', 'secondary', 'college', 'bride', 'housewife'];
@@ -978,11 +980,14 @@ export function RecurringList({ id, values, onChange, theme, drawOutput }: { id:
         {rows.map((r, i) => (
           <li key={i} data-row className="seb-rec-row">
             {cf.cols.map(([lab, kind, opts], j) => kind === 'choice' ? (
-              <select key={j} aria-label={lab} value={r[j]} onChange={e => set(i, j, e.target.value)}>
-                {opts!.map(o => <option key={o} value={o}>{o}</option>)}
-              </select>
+              <span key={j} className="seb-choice-with-symbol">
+                {id === 363 && r[j] ? <LaundrySymbol code={r[j]} /> : null}
+                <select aria-label={plainArabic(lab)} value={r[j]} onChange={e => set(i, j, e.target.value)}>
+                  {opts!.map(o => <option key={o} value={o}>{o}</option>)}
+                </select>
+              </span>
             ) : (
-              <input key={j} aria-label={lab} placeholder={lab} dir={kind === 'text' || kind === 'opttext' ? undefined : 'ltr'} inputMode={kind === 'days' ? 'numeric' : undefined} value={r[j]} onChange={e => set(i, j, e.target.value)} />
+              <input key={j} aria-label={plainArabic(lab)} placeholder={plainArabic(lab)} dir={kind === 'text' || kind === 'opttext' ? undefined : 'ltr'} inputMode={kind === 'days' ? 'numeric' : undefined} value={r[j]} onChange={e => set(i, j, e.target.value)} />
             ))}
             {cf.today && <button type="button" data-today aria-label={cf.today} className="seb-rec-today" onClick={() => set(i, di, asof)}>{cf.today}</button>}
             <button type="button" aria-label="حذف" data-del onClick={() => write(rows.filter((_, k) => k !== i))}>✕</button>
@@ -1050,7 +1055,7 @@ export function RecurringList({ id, values, onChange, theme, drawOutput }: { id:
         </div>
       </>}
       <div className="seb-actions">
-        <button type="button" className="seb-btn" hidden={cf.noTable} data-add onClick={() => write([...rows, cf.cols.map(c => c[1] === 'choice' ? c[2]![0] : '')])}>{cf.add}</button>
+        <button type="button" className="seb-btn" hidden={cf.noTable} data-add onClick={() => write([...rows, cf.cols.map(c => c[1] === 'choice' ? ((id === 181 || id === 446) && c[2]!.includes('لا') ? 'لا' : c[2]![0]) : '')])}>{cf.add}</button>
         <button type="button" className="seb-btn" data-ex onClick={() => onChange({ ...values, ...(cf.extra ?? {}), asof: cf.ex.asof, ...(cf.sc ? { [cf.sc.k]: cf.sc.ex } : {}), ...(cf.sc2 ? { [cf.sc2.k]: cf.sc2.ex } : {}), ...(cf.sc3 ? { [cf.sc3.k]: cf.sc3.ex } : {}), ...(cf.sc4 ? { [cf.sc4.k]: cf.sc4.ex } : {}), ...(cf.sc5 ? { [cf.sc5.k]: cf.sc5.ex } : {}), ...(cf.sc6 ? { [cf.sc6.k]: cf.sc6.ex } : {}), ...(cf.sc7 ? { [cf.sc7.k]: cf.sc7.ex } : {}), ...(cf.sc8 ? { [cf.sc8.k]: cf.sc8.ex } : {}), ...Object.fromEntries((cf.scx ?? []).map(x => [x.k, x.ex])), [fk]: cf.ex.rows.join('\n'), ...(fk2 ? { [fk2]: (cf.ex.rows2 ?? []).join('\n') } : {}), ...(fk3 ? { [fk3]: (cf.ex.rows3 ?? []).join('\n') } : {}), ...(fk4 ? { [fk4]: (cf.ex.rows4 ?? []).join('\n') } : {}) })}>جرّبي بمثال</button>
       </div>
       {guard && <p role="alert" className="seb-allow-err" data-err>{guard}</p>}

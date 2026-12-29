@@ -425,7 +425,7 @@ html { font-size: 14px; }
   gap: 2px;
   text-decoration: none;
   color: var(--seb-muted);
-  font-size: .72rem;
+  font-size: .82rem;
   padding: 6px 4px;
   border-radius: 12px;
   min-height: 48px;
@@ -586,3 +586,7 @@ html { font-size: 14px; }
   padding: 64px 16px;
   font-size: 1rem;
 }
+.seb-disclaimer { margin: 0 0 12px; }
+.seb-disclaimer summary { cursor: pointer; color: var(--seb-muted); }
+.seb-choice-with-symbol { display: inline-flex; align-items: center; gap: 6px; }
+.seb-laundry-symbol { flex: none; background: #fff; border: 1px solid var(--seb-line); border-radius: 8px; }

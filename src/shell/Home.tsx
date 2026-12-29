@@ -2,9 +2,9 @@
 // segment packs, favorites, recents, and the 50-category map.
 import React from 'react';
 import { Shell, SearchBox, ToolCard, SectionHead } from './chrome';
-import { builtCount, catViews, extraBuiltCount, toolById } from './registry';
 import { getFavorites, getRecents } from './store';
-import { SEGMENTS, segmentCounts } from './segments';
+import { SEGMENTS, segmentsOf } from './segments';
+import type { ToolMeta } from './tool-types';
 import { dueCount } from './notebook-store';
 import { SebIcon, SegmentEmblem, HeroFloralOrnament, categoryIconName } from './Icons';
 import { PLANS, hasToolAccess, planLabel, useEntitlement, visibleFreeCount } from './commercial';
@@ -14,12 +14,30 @@ const SPOTLIGHT_IDS = [1, 122, 953];
 
 export function Home() {
   const ent = useEntitlement();
-  const built = builtCount();
-  const extras = extraBuiltCount();
-  const favs = getFavorites().map(toolById).filter(Boolean) as any[];
-  const recents = getRecents().map(toolById).filter((t: any) => t && t.built) as any[];
-  const spotlight = SPOTLIGHT_IDS.map(toolById).filter((t: any) => t && t.built) as any[];
-  const cats = catViews();
+  const [catalog, setCatalog] = React.useState<null | {
+    built: number; extras: number; tools: ToolMeta[]; cats: { n: number; title: string; total: number; built: number }[];
+    toolById: (id: number) => ToolMeta | undefined;
+  }>(null);
+  React.useEffect(() => {
+    let live = true;
+    import('./registry').then(reg => {
+      if (!live) return;
+      setCatalog({
+        built: reg.builtCount(),
+        extras: reg.extraBuiltCount(),
+        tools: reg.tools,
+        cats: reg.catViews(),
+        toolById: reg.toolById,
+      });
+    });
+    return () => { live = false; };
+  }, []);
+  const built = catalog?.built ?? 0;
+  const extras = catalog?.extras ?? 0;
+  const favs = catalog ? getFavorites().map(catalog.toolById).filter(Boolean) as ToolMeta[] : [];
+  const recents = catalog ? getRecents().map(catalog.toolById).filter((t): t is ToolMeta => !!t && t.built) : [];
+  const spotlight = catalog ? SPOTLIGHT_IDS.map(catalog.toolById).filter((t): t is ToolMeta => !!t && t.built) : [];
+  const cats = catalog?.cats ?? [];
   const due = dueCount();
 
   return (
@@ -51,14 +69,14 @@ export function Home() {
           <a className="seb-cat seb-feature-card is-planner" href="#/planner">
             <span className="seb-cat-icon" aria-hidden="true"><SebIcon name="planner" size={24} /></span>
             <span className="seb-feature-body">
-              <h3>مخطط بيتي · مهام البيت في مكان واحد</h3>
+              <h2>مخطط بيتي · مهام البيت في مكان واحد</h2>
               <span className="seb-cat-count">مهام كل غرفة تتكرر وتتصفّر وحدها، مع خطة الأسبوع والمطبخ والمصاريف.</span>
             </span>
           </a>
           <a className="seb-cat seb-feature-card" href="#/notebook">
             <span className="seb-cat-icon" aria-hidden="true"><SebIcon name="notebook" size={24} /></span>
             <span className="seb-feature-body">
-              <h3>لا تكرريها · استفيدي من أخطائك</h3>
+              <h2>لا تكرريها · استفيدي من أخطائك</h2>
               <span className="seb-cat-count">{due > 0 ? `${due} ملاحظة حان موعد مراجعتها` : 'سجلي درسك بصوتك أو بالكتابة، واختاري يوم المراجعة.'}</span>
             </span>
           </a>
@@ -96,7 +114,8 @@ export function Home() {
         <SectionHead title="مين أنتِ؟ اختاري طريقك" hint="أدوات تناسب مرحلتك" />
         <div className="seb-catgrid">
           {SEGMENTS.map(x => {
-            const c = segmentCounts(x.key);
+            const mine = (catalog?.tools ?? []).filter(t => segmentsOf(t).includes(x.key));
+            const c = { total: mine.length, built: mine.filter(t => t.built).length };
             return (
               <a key={x.key} className="seb-cat" data-seg={x.key} href={`#/tools?aud=${x.key}`}>
                 <span className="seb-seg-emblem" aria-hidden="true"><SegmentEmblem seg={x.key} size={62} /></span>
@@ -126,7 +145,7 @@ export function Home() {
       </section>
 
       <section className="seb-section" aria-label="الأقسام">
-        <SectionHead title="الأقسام" hint={`${cats.length} قسمًا`} />
+        <SectionHead title="الأقسام" hint={`${cats.length || 50} قسمًا`} />
         <div className="seb-catgrid">
           {cats.map((c, idx) => (
             <a key={c.n} className="seb-cat" data-tone={CAT_TONES[idx % CAT_TONES.length]} href={`#/tools?cat=${c.n}`}>

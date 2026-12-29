@@ -6,9 +6,10 @@ import { clearDraft, getDraft, saveDraft, parseDraftText, draftToText } from './
 import { hasProBackup, useEntitlement } from './commercial';
 import { decryptBackupText, encryptBackupText } from './crypto-backup';
 
-export function LocalSave({ id, values, sensitive, onRestore, protectedMode }: {
+export function LocalSave({ id, values, sensitive, onRestore, protectedMode, saveOn = true, onSaveOn }: {
   protectedMode?: boolean;
   id: number; values: Record<string, string>; sensitive: boolean; onRestore: (v: Record<string, string>) => void;
+  saveOn?: boolean; onSaveOn?: (on: boolean) => void;
 }) {
   const ent = useEntitlement();
   const proBackup = hasProBackup(ent.plan);
@@ -45,7 +46,7 @@ export function LocalSave({ id, values, sensitive, onRestore, protectedMode }: {
       a.href = url; a.download = `set-elbeit-${id}-inputs.json`;
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 5000);
-      setMsg('نزلت نسخة JSON بالمدخلات. احفظيها في مكان خاص.');
+      setMsg('نزلت نسخة احتياطية بالمدخلات. احفظيها في مكان خاص.');
     } catch { setMsg('تعذر تجهيز النسخة على هذا المتصفح.'); }
   }
   async function importJson(f: File | undefined) {
@@ -91,20 +92,21 @@ export function LocalSave({ id, values, sensitive, onRestore, protectedMode }: {
   </section>:null;
   return (
     <section className="seb-save" aria-label="حفظ اختياري على جهازك">
-      <h2>حفظ اختياري على جهازك</h2>
+      <h2>الحفظ على جهازك</h2>
       <p className="seb-note">
-        {saved
-          ? `فيه مدخلات محفوظة على هذا الجهاز (${new Date(saved.savedAt).toLocaleDateString('ar')}).`
-          : 'لحفظ مسودة المدخلات اختاري «حفظ على هذا الجهاز». المشاركة عبر الإنترنت منفصلة عن حفظ المسودة.'}
+        {saveOn
+          ? 'الحفظ على هذا الجهاز مفعّل تلقائيًا. المدخلات تبقى في هذا المتصفح لأي شخص يستخدم الجهاز.'
+          : 'الحفظ مطفأ. المدخلات تضيع عند إغلاق الصفحة.'}
         {' '}ليست خزنة مشفرة ولا مزامنة، وقد يمسحها المتصفح.
-        {sensitive && ' الأداة حساسة (صحة أو مال أو أمان): الأفضل أرقام تجريبية أو تنزيل نسخة بدل الحفظ، خصوصًا على جهاز مشترك.'}
+        {sensitive && ' الأداة حساسة (صحة أو مال أو أمان): على جهاز مشترك أوقفي الحفظ أو نزّلي نسخة خاصة.'}
       </p>
       <div className="seb-actions">
-        <button type="button" className="seb-btn" onClick={save}>حفظ على هذا الجهاز</button>
+        <button type="button" className="seb-btn" onClick={() => onSaveOn?.(!saveOn)}>{saveOn ? 'إيقاف الحفظ على هذا الجهاز' : 'تشغيل الحفظ على هذا الجهاز'}</button>
+        <button type="button" className="seb-btn" onClick={save}>حفظ الآن</button>
         <button type="button" className="seb-btn" onClick={restore} disabled={!saved}>استعادة المحفوظ</button>
         <button type="button" className="seb-btn" onClick={remove} disabled={!saved}>حذف المحفوظ</button>
-        <button type="button" className="seb-btn" onClick={exportJson}>تنزيل نسخة JSON</button>
-        <button type="button" className="seb-btn" onClick={() => file.current?.click()}>استيراد نسخة JSON</button>
+        <button type="button" className="seb-btn" onClick={exportJson}>تنزيل نسخة احتياطية</button>
+        <button type="button" className="seb-btn" onClick={() => file.current?.click()}>استيراد نسخة احتياطية</button>
         <button type="button" className="seb-btn" onClick={() => setShowEnc(v => !v)}>
           {proBackup ? '🔐 نسخة مشفّرة' : '🔒 نسخة مشفّرة (باقة مدفوعة)'}
         </button>

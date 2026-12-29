@@ -257,7 +257,7 @@ function SaveTab({ c }: { c: Ctx }) {
   }
   return <div className="seb-panel"><h2>الحفظ والخصوصية</h2>
     <p>كل ما تكتبينه هنا يبقى على جهازك وفي هذا المتصفح فقط. لا حسابات ولا إرسال لأي جهة.</p>
-    <p><b>الحفظ مطفأ حتى تفعّليه.</b> بدونه يضيع المخطط عند إغلاق الصفحة. إن فعّلتِه سيبقى مفتوحًا في هذا المتصفح لأي شخص يستعمل هذا الجهاز، فلا تفعّليه على جهاز مشترك.</p>
+    <p><b>الحفظ على هذا الجهاز مفعّل تلقائيًا.</b> يبقى المخطط في هذا المتصفح لأي شخص يستعمل الجهاز. على جهاز مشترك أوقفي الحفظ واحذفي النسخة.</p>
     <p role="status" className={'seb-note' + (saveOn ? ' saved' : '')}>{saveOn ? 'الحفظ على هذا الجهاز: مفعّل.' : 'الحفظ على هذا الجهاز: مطفأ.'}</p>
     <div className="seb-actions">
       {!saveOn && <button className="seb-btn primary" onClick={turnOn}>فعّلي الحفظ على هذا الجهاز</button>}
@@ -331,14 +331,16 @@ export function PlannerPage() {
           <p>اختاري البداية الأسهل: خطة جاهزة بست غرف ومهام معتادة تعدّلينها كما تريدين، أو ابدئي فارغة وأضيفي غرفك ومهامك.</p>
           <div className="seb-actions"><button className="seb-btn primary" onClick={() => update(S.starterPlanner(now))}>ابدئي بخطة جاهزة</button>
             <button className="seb-btn" onClick={() => { setTab('rooms'); update({ ...S.emptyPlanner(), rooms: [{ id: S.uid('r'), name: 'المطبخ', icon: '🍳' }] }); }}>ابدئي فارغة</button></div>
-          <p className="seb-hint">لن يُحفظ شيء على جهازك حتى تفعّلي الحفظ من تبويب «الحفظ».</p></div>
+          <p className="seb-hint">الحفظ على هذا الجهاز مفعّل تلقائيًا. تقدري تطفّيه من تبويب «الحفظ».</p></div>
         <div className="seb-panel"><h2>سبق أن حفظتِ نسخة احتياطية؟</h2><div className="seb-actions"><button className="seb-btn" onClick={() => setTab('save')}>استرجعيها من تبويب الحفظ</button></div></div>
         {tab === 'save' && <SaveTab c={c} />}
       </section> : <>
         <div role="tablist" aria-label="أقسام المخطط" className="seb-planner-tabs">
           {TABS.map(([k, label]) => <button key={k} role="tab" aria-selected={tab === k} className={'seb-btn' + (tab === k ? ' primary' : '')} onClick={() => setTab(k)}>{label}</button>)}
         </div>
-        {!saveOn && <p className="seb-note" role="note">الحفظ مطفأ: سيضيع المخطط عند إغلاق الصفحة. <button className="seb-btn" onClick={() => setTab('save')}>فعّلي الحفظ</button></p>}
+        {saveOn
+          ? <p className="seb-note" role="note">الحفظ على هذا الجهاز مفعّل. يبقى المخطط في هذا المتصفح لأي شخص يستخدم الجهاز. <button className="seb-btn" onClick={() => setTab('save')}>إيقاف الحفظ</button></p>
+          : <p className="seb-note" role="note">الحفظ مطفأ: سيضيع المخطط عند إغلاق الصفحة. <button className="seb-btn" onClick={() => setTab('save')}>فعّلي الحفظ</button></p>}
         {saveMsg && <p className="seb-note danger" role="alert">{saveMsg}</p>}
         <section className="seb-section" role="tabpanel">
           {tab === 'today' && <TodayTab c={c} />}{tab === 'week' && <WeekTab c={c} />}{tab === 'rooms' && <RoomsTab c={c} />}

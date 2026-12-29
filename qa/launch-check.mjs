@@ -16,7 +16,7 @@ await new Promise(resolve=>app.listen(0,'127.0.0.1',resolve));
 const base='http://127.0.0.1:'+app.address().port;
 try{
  const worker=await readFile(new URL('sw.js',dist),'utf8');
- assert.doesNotMatch(worker,/\/\* (REVISION|BUILT_ASSETS) \*\//);
+ assert.doesNotMatch(worker,/\/\* (REVISION|BUILT_ASSETS|RUNTIME_ASSETS) \*\//);
  const html=await readFile(new URL('index.html',dist),'utf8');
  assert.doesNotMatch(html,/(?:src|href)=["']\//);
  assert.match(html,/og:locale" content="ar_EG"/);
@@ -30,7 +30,8 @@ try{
   const r=await fetch(base+'/'+url);
   assert.equal(r.status,200,url);
   assert.ok(Buffer.from(await r.arrayBuffer()).equals(await readFile(path)),url);
-  if(url.startsWith('assets/')&&/\.(mp3|js|css)$/.test(url))assert.ok(worker.includes('"./'+url+'"'),url);
+  if(url.startsWith('assets/')&&/\.(js|css)$/.test(url))assert.ok(worker.includes('"./'+url+'"'),url);
+  if(url.endsWith('.mp3')||url.startsWith('ocr-v7.0.0-1/'))assert.ok(worker.includes('"./'+url+'"'),url+' runtime');
   if(url.endsWith('.mp3')){audio++;assert.equal(r.headers.get('content-type'),'audio/mpeg')}
  }
  assert.ok(audio>=2);
