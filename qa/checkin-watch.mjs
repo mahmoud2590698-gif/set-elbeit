@@ -59,7 +59,7 @@ await inApp(async({page,go,btn,fits,width})=>{
   const now=new Date(),clock=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
   await host.locator('[data-watch-person]').fill('أمي');
   await host.locator('[data-watch-deadline]').fill(clock);
-  await host.getByText('حفظ موعد الاطمئنان',{exact:true}).click();
+  await host.getByText('حفظ موعد المتابعة',{exact:true}).click();
   await peer.locator('[data-absence]').waitFor();
   assert.match(await peer.locator('[data-absence]').innerText(),/أمي/);
   assert.equal(await guest.evaluate(()=>window.__alerts.length),1);
@@ -67,7 +67,7 @@ await inApp(async({page,go,btn,fits,width})=>{
   await peer.locator('[data-detail]').selectOption('بخير');
   await peer.getByText('إرسال للغرفة',{exact:true}).click();
   await peer.locator('[data-absence]').waitFor({state:'hidden'});
-  await host.getByText(/وصل اطمئنان اليوم/).waitFor();
+  await host.getByText(/وصل التأكيد اليوم/).waitFor();
   const file=page.waitForEvent('download');
   await host.getByText('تنزيل موعد بمنبّه',{exact:true}).click();
   const ics=await (await file).path();
