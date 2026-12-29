@@ -1,6 +1,7 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {stamp} from './schedules.mjs';
 import {applyScanned,codes,ideas,ingredients,lessons,readPhoto} from './photoText.mjs';
+import {marksFromBlob} from './careMarks.mjs';
 import type {Fields} from './mediaStore';
 
 export default function PhotoReader({file,id,values:v,apply}:{file:Blob;id:number;values:Fields;apply:(v:Fields)=>void}){
@@ -8,8 +9,9 @@ export default function PhotoReader({file,id,values:v,apply}:{file:Blob;id:numbe
   const [start,at]=useState('08:00'),[duration,span]=useState('45'),[schedule,revise]=useState('');
   const [date,pick]=useState(v.asof||stamp(new Date()).slice(0,10));
   const [lang,language]=useState(id===363?'eng':'ara');
+  const [marks,remember]=useState<string[]>([]);
   const pending=useRef<AbortController>();
-  useEffect(()=>{edit('');revise('');select([]);say('');wait(false);return()=>pending.current?.abort()},[file]);
+  useEffect(()=>{edit('');revise('');select([]);remember([]);say('');wait(false);return()=>pending.current?.abort()},[file]);
   const options=id===8?ideas.map(i=>String(i[0])):['W30','W40','W60','W95','WH','WX','B','BX','D','DL','DX','I110','I150','I200','IX','P','PX'];
   function analyze(s:string){
     say('');revise('');
@@ -18,21 +20,31 @@ export default function PhotoReader({file,id,values:v,apply}:{file:Blob;id:numbe
         const draft=lessons(s,start,duration);revise(draft.schedule);
         say('راجعي كل يوم ومادة. نعتمد وقت البداية والمدة عند غياب الساعة. '+(draft.unmatched?'أسطر غير مقروءة بالكامل '+draft.unmatched:''));
       }else{
-        const selected=id===8?ingredients(s):codes(s);
+        const selected=[...new Set([...(id===8?ingredients(s):codes(s)),...(id===363?marks:[])])];
         const skipped=s.split('\n').filter(line=>line.trim()&&!(id===8?ingredients(line):codes(line)).length);
-        select(selected);say(!selected.length?'لم أجد نصًا مطابقًا. حددي الاختيارات من الصورة يدويًا.':
+        select(selected);say(!selected.length?'لم أجد نصًا أو رسمًا مطابقًا. حددي الاختيارات من الصورة يدويًا.':
           skipped.length?'لم أتعرف على بعض السطور. راجعي الصورة وأكملي الاختيارات الناقصة قبل الإدراج.':'راجعي الاختيارات مع الصورة.');
       }
     }catch(e:any){say(e.message)}
   }
   async function scan(){
     if(busy)return;
-    wait(true);say('تجهيز قارئ النص المحلي…');edit('');revise('');select([]);
+    wait(true);say('تجهيز قارئ النص المحلي…');edit('');revise('');select([]);remember([]);
     const task=new AbortController();pending.current=task;
     try{
       const s=await readPhoto(file,lang,n=>say('قراءة النص · '+n+'٪'),task.signal);
       if(task.signal.aborted)return;
-      edit(s);analyze(s);
+      const found=id===363?await marksFromBlob(file):[];
+      if(task.signal.aborted)return;
+      remember(found);edit(s);
+      if(id===203||id===8)analyze(s);
+      else{
+        const selected=[...new Set([...codes(s),...found])];
+        const skipped=s.split('\n').filter(line=>line.trim()&&!codes(line).length);
+        select(selected);say(!selected.length?'لم أجد نصًا أو رسمًا مطابقًا. حددي الاختيارات من الصورة يدويًا.':
+          found.length&&!codes(s).length?'تعرّفت على رسوم واضحة. راجعي كل رمز مع الصورة قبل الإدراج.':
+          skipped.length?'لم أتعرف على بعض السطور. راجعي الصورة وأكملي الاختيارات الناقصة قبل الإدراج.':'راجعي الاختيارات مع الصورة.');
+      }
     }catch{if(!task.signal.aborted)say('تعذّرت القراءة. تحققي من وضوح الصورة، أو اكتبي النص في الحقل.')}
     finally{if(!task.signal.aborted)wait(false)}
   }
@@ -47,7 +59,7 @@ export default function PhotoReader({file,id,values:v,apply}:{file:Blob;id:numbe
     <p>تتم القراءة على جهازك. تُحمّل ملفات القارئ من الموقع عند أول استخدام. استخدمي صورة مستقيمة بخط مطبوع واضح، وراجعي النتيجة مع الأصل.</p>
     {id===203?<p>أفضل تنسيق يوم واحد في كل سطر مع أسماء المواد، مثل «الأحد رياضيات علوم». لا نعتمد ترتيب أعمدة مجهولة. راجعي وقت الحصص والأدوات المقترحة.</p>:
       id===8?<p>يتعرف على أسماء مطبوعة على ملصقات العلب. اختاري محتوى العلبة غير المكتوب بالاستعانة بالصورة. تأكدي من سلامة البواقي قبل استخدامها.</p>:
-      <p>يقرأ رموزًا مكتوبة مثل W30 وبعض العبارات الإنجليزية. إذا كانت البطاقة رسومات فقط راجعي كل رمز يدويًا، ولا تعتمدي على التخمين.</p>}
+      <p>يقرأ رموزًا مكتوبة مثل W30 وبعض العبارات الإنجليزية، ويحاول تمييز الرسوم القياسية الواضحة بلا كتابة. راجعي كل اختيار مع الصورة قبل الإدراج.</p>}
     <label className="set-field">لغة النص<select value={lang} disabled={busy} onChange={e=>language(e.target.value)}><option value="ara">العربية</option><option value="eng">الإنجليزية</option><option value="ara+eng">الاثنتان</option></select></label>
     {busy?<button type="button" className="seb-btn" onClick={()=>{pending.current?.abort();wait(false);say('أُلغيت القراءة.')}}>إلغاء قراءة الصورة</button>:
       <button data-read-photo type="button" className="seb-btn" onClick={scan}>قراءة الصورة محليًا</button>}
