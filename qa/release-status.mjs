@@ -22,7 +22,7 @@ const needsRoomHost=tested.filter(g=>['qa/family-room.mjs','qa/wedding-album.mjs
 const percent=n=>Math.round(1000*n/gaps.length)/10;
 const commercial=fs.readFileSync(root+'src/shell/commercial.ts','utf8');
 console.log(JSON.stringify({...catalog,trackedGaps:gaps.length,tested:tested.length,
-  partial:gaps.filter(g=>g.state==='partial').length,open:gaps.filter(g=>g.state==='open').length,
+  external:gaps.filter(g=>g.state==='external').length,partial:gaps.filter(g=>g.state==='partial').length,open:gaps.filter(g=>g.state==='open').length,
   testedPercent:percent(tested.length),needsRoomHost,
   testedPercentExcludingRooms:percent(tested.length-needsRoomHost),
   checkoutDisabledInSource:/checkoutConfigured:\s*false/.test(commercial),
