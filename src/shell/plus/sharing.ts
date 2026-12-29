@@ -8,10 +8,12 @@ async function loadOrigin(){
  });
  if(!res.ok)throw Error('Sharing configuration missing');
  const {apiOrigin}=await res.json();
- if(apiOrigin===''){
-  if(location.hostname.endsWith('.github.io'))throw Error('Sharing not configured');
-  return location.origin;
- }
+  if(apiOrigin===''){
+    if(location.hostname.endsWith('.github.io'))throw Error('Sharing not configured');
+    return location.origin;
+  }
+ // GitHub Pages talks to the sharing Worker. Local and Docker keep the Node server on the same origin.
+ if(!location.hostname.endsWith('.github.io'))return location.origin;
  const url=new URL(apiOrigin);
  if(apiOrigin!==url.origin||!(url.protocol==='https:'||
    (local&&url.protocol==='http:'&&['localhost','127.0.0.1'].includes(url.hostname)))){

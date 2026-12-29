@@ -19,7 +19,7 @@ jobs:
   test-and-deploy:
     name: Build, test, and deploy
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - name: Check out repository
         uses: actions/checkout@v6
@@ -41,6 +41,10 @@ jobs:
           node --input-type=module -e 'import {readFileSync} from "node:fs"; const html=readFileSync("dist/index.html","utf8"); if (html.includes("src=\"/") || html.includes("href=\"/") || html.includes("src=\\x27/") || html.includes("href=\\x27/")) { console.error("Found a root-absolute asset path in dist/index.html"); process.exit(1); }'
       - name: Run the test suite
         run: npm test
+      - name: Install sharing Worker dependencies
+        run: npm ci --prefix workers/sharing
+      - name: Test the sharing Worker
+        run: npm run test:sharing
       - name: Audit catalog and sensitive wording
         run: npm run audit
       - name: Install Chrome for browser tests

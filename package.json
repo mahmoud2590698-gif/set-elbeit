@@ -12,6 +12,7 @@
     "start": "node deploy/server.mjs",
     "check:build": "node qa/completion/progress.mjs && node qa/allowance.mjs && node qa/server.mjs && node qa/launch-check.mjs",
     "test:browser": "node qa/run-browser.mjs",
+    "test:sharing": "npm --prefix workers/sharing test",
     "ready": "node qa/release-status.mjs",
     "package:server": "npm run build && npm run check:build && node scripts/package-server.mjs"
   },
