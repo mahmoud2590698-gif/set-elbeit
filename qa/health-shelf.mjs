@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {cards} from '../src/shell/plus/health-shelf.mjs';
 import {inApp} from './tool-browser.mjs';
+import {downloadFromButton} from './download.mjs';
 import {proposals,calendar} from '../src/shell/plus/schedules.mjs';
 import {enter} from './from-empty.mjs';
 import fs from 'node:fs/promises';
@@ -30,8 +31,8 @@ await inApp(async({page,width,go,btn,calc,fits})=>{
   await p.locator('input').check();await p.locator('select').selectOption('0');
   assert.equal(await p.locator('input').isChecked(),false);
   if(width===390){
-    const down=page.waitForEvent('download');await btn('تنزيل المختار (1)').click();
-    const d=await down,content=await fs.readFile(await d.path(),'utf8');await d.delete();
+    const d=await downloadFromButton(page, btn('تنزيل المختار (1)'));
+    const content=await fs.readFile(await d.path(),'utf8');await d.delete();
     assert.ok(content.includes(rows[1][1])&&content.includes(rows[1][2])&&!content.includes(rows[0][1]));
   }
   if(id==='519'){
