@@ -40,7 +40,7 @@ for (const raw of Object.values(EXTRAS) as any[]) {
     id: raw.n,
     name: plainArabic(displayName(raw.n, String(raw.name).replace(/^إضافة بحثية:\s*/, ''))),
     marker: '',
-    detail: plainArabic(displayDetail(raw.n, String(raw.detail))),
+    detail: plainArabic(displayDetail(raw.n, String(raw.detail).replace(/\s*مصدر الفكرة:.*$/, '').replace(/\s*خارج الألف\.?$/, ''))),
     catN: 0,
     catTitle: 'إضافات بحثية خارج الألف',
     built: builtIds.has(raw.n),
