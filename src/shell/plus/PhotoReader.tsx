@@ -2,6 +2,7 @@ import React,{useEffect,useRef,useState} from 'react';
 import {stamp} from './schedules.mjs';
 import {applyScanned,codes,ideas,ingredients,lessons,readPhoto} from './photoText.mjs';
 import {marksFromBlob} from './careMarks.mjs';
+import {looksFromBlob} from './foodLooks.mjs';
 import type {Fields} from './mediaStore';
 
 export default function PhotoReader({file,id,values:v,apply}:{file:Blob;id:number;values:Fields;apply:(v:Fields)=>void}){
@@ -32,12 +33,22 @@ export default function PhotoReader({file,id,values:v,apply}:{file:Blob;id:numbe
     wait(true);say('تجهيز قارئ النص المحلي…');edit('');revise('');select([]);remember([]);
     const task=new AbortController();pending.current=task;
     try{
-      const s=await readPhoto(file,lang,n=>say('قراءة النص · '+n+'٪'),task.signal);
+      let s='';
+      try{s=await readPhoto(file,lang,n=>say('قراءة النص · '+n+'٪'),task.signal)}
+      catch(e){if(id!==8||task.signal.aborted)throw e}
       if(task.signal.aborted)return;
       const found=id===363?await marksFromBlob(file):[];
+      const looks=id===8?await looksFromBlob(file):null;
       if(task.signal.aborted)return;
       remember(found);edit(s);
-      if(id===203||id===8)analyze(s);
+      if(id===203)analyze(s);
+      else if(id===8){
+        const selected=[...new Set([...ingredients(s),...(looks?.names||[])])];
+        select(selected);
+        say(!selected.length?'لم أجد اسمًا مكتوبًا أو طبقًا واضحًا. حددي البواقي من الصورة يدويًا.':
+          looks?.names.length?'ظهر طبق بلا اعتماد على الكتابة: '+looks.top.label.replace(/_/g,' ')+'. راجعي الاختيار مع الصورة قبل الإدراج.':
+          'راجعي الأسماء المكتوبة وأكملي ما لم يظهر.');
+      }
       else{
         const selected=[...new Set([...codes(s),...found])];
         const skipped=s.split('\n').filter(line=>line.trim()&&!codes(line).length);
@@ -58,7 +69,7 @@ export default function PhotoReader({file,id,values:v,apply}:{file:Blob;id:numbe
     <h3>قراءة نص الصورة</h3>
     <p>تتم القراءة على جهازك. تُحمّل ملفات القارئ من الموقع عند أول استخدام. استخدمي صورة مستقيمة بخط مطبوع واضح، وراجعي النتيجة مع الأصل.</p>
     {id===203?<p>أفضل تنسيق يوم واحد في كل سطر مع أسماء المواد، مثل «الأحد رياضيات علوم». لا نعتمد ترتيب أعمدة مجهولة. راجعي وقت الحصص والأدوات المقترحة.</p>:
-      id===8?<p>يتعرف على أسماء مطبوعة على ملصقات العلب. اختاري محتوى العلبة غير المكتوب بالاستعانة بالصورة. تأكدي من سلامة البواقي قبل استخدامها.</p>:
+      id===8?<p>يقرأ أسماء البواقي المكتوبة، ويحاول تمييز أطباق واضحة بلا تسمية مثل الأرز والدجاج والمكرونة والبطاطس والسلطة. عدس وأطباق غير واضحة تُختار يدويًا. تأكدي من سلامة البواقي قبل استخدامها.</p>:
       <p>يقرأ رموزًا مكتوبة مثل W30 وبعض العبارات الإنجليزية، ويحاول تمييز الرسوم القياسية الواضحة بلا كتابة. راجعي كل اختيار مع الصورة قبل الإدراج.</p>}
     <label className="set-field">لغة النص<select value={lang} disabled={busy} onChange={e=>language(e.target.value)}><option value="ara">العربية</option><option value="eng">الإنجليزية</option><option value="ara+eng">الاثنتان</option></select></label>
     {busy?<button type="button" className="seb-btn" onClick={()=>{pending.current?.abort();wait(false);say('أُلغيت القراءة.')}}>إلغاء قراءة الصورة</button>:

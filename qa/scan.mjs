@@ -39,7 +39,7 @@ await inApp(async({page,width,go,btn,fits})=>{
       assert.equal(await p.locator('input[value="جبنة"]').isChecked(),false);
       const bread=p.locator('input[value="خبز"]');
       if(!await bread.isChecked()){
-        if(text.split('\n').length>1)assert.match(await p.innerText(),/لم أتعرف/);
+        if(text.split('\n').length>1)assert.match(await p.innerText(),/لم أتعرف|راجعي الأسماء المكتوبة/);
         await bread.check();
       }
     }
