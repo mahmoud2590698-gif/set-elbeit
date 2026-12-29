@@ -1,9 +1,9 @@
 // chrome.tsx — shared frame for the product shell: app bar, bottom
 // navigation, footer, search box and tool cards.
 import React from 'react';
-import { ToolMeta, searchTools, tools } from './registry';
+import type { ToolMeta } from './tool-types';
 import { SebIcon } from './Icons';
-import { isFreeTool, isGuidanceOpenTool, planLabel, requiredPackFor, useEntitlement } from './commercial';
+import { isFreeTool, isGuidanceOpenTool, planLabel, requiredPackFor, useEntitlement, visibleToolCount } from './commercial';
 
 const INSTALL_DISMISS_KEY = 'seb.install.dismissed.v1';
 
@@ -83,7 +83,7 @@ export function Shell({ children, active }: { children: React.ReactNode; active:
       <main className="seb-main">{children}</main>
       <InstallBanner />
       <footer className="seb-footer">
-        ست البيت · {tools.length} أداة بيتية تعمل محليًا على جهازك بخصوصية تامة ·{' '}
+        ست البيت · {visibleToolCount()} أداة بيتية تعمل محليًا على جهازك بخصوصية تامة ·{' '}
         <a href="#/pricing">الباقات والتفعيل</a> · <a href="#/legal">الخصوصية والشروط</a>
       </footer>
       <nav className="seb-bottomnav" aria-label="تنقل سريع">
@@ -117,7 +117,13 @@ export function SearchBox({ initial = '', autoFocus = false, big = false }: { in
   const trimmed = q.trim();
   // Instant results: computed on every keystroke from the local registry —
   // no network, no debounce needed at this catalog size.
-  const matches = React.useMemo(() => (trimmed ? searchTools(trimmed) : []), [trimmed]);
+  const [matches, setMatches] = React.useState<ToolMeta[]>([]);
+  React.useEffect(() => {
+    let live = true;
+    if (!trimmed) { setMatches([]); return; }
+    import('./registry').then(mod => { if (live) setMatches(mod.searchTools(trimmed)); });
+    return () => { live = false; };
+  }, [trimmed]);
   const ready = matches.filter(t => t.built);
   const suggestions = ready.slice(0, 6);
   const showList = open && trimmed.length > 0;
@@ -154,7 +160,9 @@ export function SearchBox({ initial = '', autoFocus = false, big = false }: { in
           onKeyDown={onKeyDown}
           placeholder="ابحثي باسم الأداة أو رقمها…"
           aria-label="ابحثي في الأدوات"
+          role="combobox"
           aria-expanded={showList}
+          aria-autocomplete="list"
           aria-controls="seb-suggest-list"
           autoFocus={autoFocus}
           style={big ? { fontSize: '1.05rem' } : undefined}

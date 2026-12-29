@@ -106,7 +106,8 @@ import { DailyAllowance } from './tools/DailyAllowance';
 const RecurringList = React.lazy(() => import('./tools/RecurringList').then(m => ({ default: m.RecurringList })));
 const ScalarForm = React.lazy(() => import('./tools/ScalarForm').then(m => ({ default: m.ScalarForm })));
 import { themesFor, useTheme } from './themes';
-import { isFavorite, pushRecent, toggleFavorite } from './store';
+import { getDraft, isFavorite, pushRecent, saveDraft, toggleFavorite } from './store';
+import { plainArabic } from './plain-arabic';
 import { activatePreview, canPreviewDemo, hasToolAccess, isGuidanceOpenTool, planLabel, requiredPackFor, useEntitlement, visibleFreeCount, visibleToolCount } from './commercial';
 
 const CAT_INDEX = buildCategoryIndex(cats);
@@ -1229,7 +1230,13 @@ function ToolRunner({ id, def, meta, initial={}, diary }: {
   const ent = useEntitlement();
   const unlocked = hasToolAccess(meta, ent.plan);
   const pack = requiredPackFor(meta);
-  const [values, setValues] = React.useState<Record<string, string>>(initial);
+  const savePrefKey = 'seb.toolsave.v1';
+  const [saveOn, setSaveOn] = React.useState(() => { try { return localStorage.getItem(savePrefKey) !== '0'; } catch { return true; } });
+  const [values, setValues] = React.useState<Record<string, string>>(() => {
+    if (Object.keys(initial).length) return initial;
+    try { if (localStorage.getItem(savePrefKey) === '0') return initial; } catch { /* storage blocked */ }
+    return getDraft(id)?.inputs || initial;
+  });
   const [output, setOutput] = React.useState<string[]>([]);
   const [error, setError] = React.useState('');
   const [fav, setFav] = React.useState(() => isFavorite(id));
@@ -1237,6 +1244,11 @@ function ToolRunner({ id, def, meta, initial={}, diary }: {
   const themeOptions = themesFor(meta);
   const [theme, chooseTheme] = useTheme(themeOptions);
   React.useEffect(() => { pushRecent(id); }, [id]);
+  React.useEffect(() => {
+    if (!saveOn || diary?.enabled) return;
+    if (!Object.values(values).some(v => String(v || '').trim())) return;
+    saveDraft(id, values);
+  }, [id, values, saveOn, diary?.enabled]);
 
   function change(key: string, value: string) {
     setValues({ ...values, [key]: value });
@@ -1335,7 +1347,7 @@ function ToolRunner({ id, def, meta, initial={}, diary }: {
               {meta.name}
               {isGuidanceOpenTool(meta) && <span className="seb-badge guidance">إرشادية مفتوحة</span>}
             </h1>
-            <p>{meta.detail}</p>
+            <p>{plainArabic(meta.detail)}</p>
           </div>
           <button className={'seb-fav' + (fav ? ' on' : '')} onClick={toggleFav} aria-pressed={fav} aria-label={fav ? 'إزالة من المفضلة' : 'إضافة إلى المفضلة'}>
             <SebIcon name={fav ? 'heart' : 'heartOutline'} size={18} filled={fav} />
@@ -1357,7 +1369,12 @@ function ToolRunner({ id, def, meta, initial={}, diary }: {
       </section>
 
       <section className="seb-panel">
-        {(!unlocked || !SPECIAL_HEADS[id]) && <SensitiveNotice id={id} />}
+        {(!unlocked || !SPECIAL_HEADS[id]) && (
+          <details className="seb-disclaimer">
+            <summary>تنبيه مختصر: راجعي الحدود قبل الاعتماد على النتيجة.</summary>
+            <SensitiveNotice id={id} />
+          </details>
+        )}
         {!unlocked ? (
           <div className="seb-lock-card" role="region" aria-label="أداة ضمن الباقات المدفوعة">
             <span className="seb-badge lock">
@@ -1379,7 +1396,12 @@ function ToolRunner({ id, def, meta, initial={}, diary }: {
           </div>
         ) : (
           <>
-        {(extendedLimits[id]||LIMITS[id]) && <Callout title="حدود هذه الوظيفة">{extendedLimits[id]||LIMITS[id]}</Callout>}
+        {(extendedLimits[id]||LIMITS[id]) && (
+          <details className="seb-disclaimer">
+            <summary>حدود هذه الوظيفة</summary>
+            <Callout title="حدود هذه الوظيفة">{plainArabic(extendedLimits[id]||LIMITS[id])}</Callout>
+          </details>
+        )}
         {ltr && (
           <Paragraph>كل سجل في سطر مستقل بأعمدته. التاريخ بصيغة 2026-12-01 والوقت 09:00.</Paragraph>
         )}
@@ -1400,9 +1422,9 @@ function ToolRunner({ id, def, meta, initial={}, diary }: {
           <div className="set-fields">
             {def.fields.filter(([key]: string[]) => !hidden.includes(key)).map(([key, label, example, type]: string[]) =>
               type === 'multiline' && isRowsField(label) ? (
-                <RowsField key={key} fieldKey={key} label={label} example={example} value={values[key] ?? ''} onChange={(v: string) => change(key, v)} />
+                <RowsField key={key} fieldKey={key} label={plainArabic(label)} example={example} value={values[key] ?? ''} onChange={(v: string) => change(key, v)} />
               ) : type === 'multiline' ? (
-                <label className="set-field" key={key}>{label}
+                <label className="set-field" key={key}>{plainArabic(label)}
                   <textarea
                     dir={ltr ? 'ltr' : undefined}
                     aria-label={label}
@@ -1413,7 +1435,7 @@ function ToolRunner({ id, def, meta, initial={}, diary }: {
                   />
                 </label>
               ) : (
-                <TextField key={key} label={label} value={values[key] ?? ''} onChange={(v: string) => change(key, v)} placeholder={example} />
+                <TextField key={key} label={plainArabic(label)} value={values[key] ?? ''} onChange={(v: string) => change(key, v)} placeholder={example} />
               )
             )}
           </div>
@@ -1567,8 +1589,6 @@ function ToolRunner({ id, def, meta, initial={}, diary }: {
           <Reminders id={id} values={values} output={output} change={change}/>
         </React.Suspense>}
         {diary&&<DiaryLock key={mediaVersion} control={diary} values={values}/>}
-        <LocalSave protectedMode={diary?.enabled} key={'ls' + id} id={id} values={values} sensitive={noticeFor(id, CAT_INDEX).length > 0} onRestore={v=>{resetMedia();restoreForm(v)}} />
-
         {id === 902 && output.length > 0 && (
           <FileButton onClick={() => {
             try {
@@ -1582,8 +1602,6 @@ function ToolRunner({ id, def, meta, initial={}, diary }: {
             } catch (e: any) { setError(e.message); }
           }}>تنزيل تقويم ICS للاستيراد اليدوي</FileButton>
         )}
-
-        <MiniSaasPanel key={'ms' + id} id={id} values={values} output={output} onRestore={(v: any, o: any) => { setValues(v); setOutput(o || []); setError(''); }} />
 
         {error && <div role="alert"><Callout title="راجعي المدخلات" tone="danger">{error}</Callout></div>}
 
@@ -1612,6 +1630,10 @@ function ToolRunner({ id, def, meta, initial={}, diary }: {
             </div>
           </section>
         )}
+
+        <MiniSaasPanel key={'ms' + id} id={id} values={values} output={output} onRestore={(v: any, o: any) => { setValues(v); setOutput(o || []); setError(''); }} />
+
+        <LocalSave protectedMode={diary?.enabled} key={'ls' + id} id={id} values={values} sensitive={noticeFor(id, CAT_INDEX).length > 0} saveOn={saveOn} onSaveOn={(on: boolean) => { setSaveOn(on); try { localStorage.setItem(savePrefKey, on ? '1' : '0'); } catch { /* storage blocked */ } }} onRestore={v=>{resetMedia();restoreForm(v)}} />
 
         <IntegrationPanel id={id} values={values} output={output} onValues={(v: any) => { setValues(v); setOutput([]); setError(''); }} onOpen={(n: number) => { window.location.hash = '#/tool/' + n; }} />
           </>

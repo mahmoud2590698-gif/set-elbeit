@@ -800,6 +800,7 @@ header.seb-appbar {
 /* UI-121..UI-123: segmented pill tablist */
 .seb-planner-tabs {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
   overflow-x: auto;
   padding: 6px;

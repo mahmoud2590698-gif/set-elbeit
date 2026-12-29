@@ -20,7 +20,19 @@ export function Library() {
   const favOnly = query.get('fav') === '1';
   const aud = query.get('aud') || '';
   const activeSeg = SEGMENTS.find(x => x.key === aud);
-  const [filter, setFilter] = React.useState<Filter>(favOnly ? 'fav' : 'all');
+  const filterFromUrl = (query.get('filter') || '') as Filter;
+  const [filter, setFilterState] = React.useState<Filter>(favOnly ? 'fav' : (['free', 'unlocked', 'fav'].includes(filterFromUrl) ? filterFromUrl : 'all'));
+  function setFilter(next: Filter) {
+    setFilterState(next);
+    const params = new URLSearchParams(query);
+    if (next === 'all') params.delete('filter'); else params.set('filter', next);
+    const qs = params.toString();
+    navigate('/tools' + (qs ? '?' + qs : ''));
+  }
+  React.useEffect(() => {
+    const next = favOnly ? 'fav' : (['free', 'unlocked', 'fav'].includes(filterFromUrl) ? filterFromUrl : 'all');
+    setFilterState(next);
+  }, [favOnly, filterFromUrl]);
   const [limit, setLimit] = React.useState(PAGE_SIZE);
   const cats = catViews();
   const activeCat = cats.find(c => c.n === cat);
@@ -47,6 +59,7 @@ export function Library() {
     if (n) params.set('cat', String(n));
     if (aud) params.set('aud', aud);
     if (filter === 'fav') params.set('fav', '1');
+    else if (filter !== 'all') params.set('filter', filter);
     navigate('/tools' + (params.toString() ? '?' + params : ''));
   }
 
@@ -56,6 +69,7 @@ export function Library() {
     if (cat) params.set('cat', String(cat));
     if (k && k !== aud) params.set('aud', k);
     if (filter === 'fav') params.set('fav', '1');
+    else if (filter !== 'all') params.set('filter', filter);
     navigate('/tools' + (params.toString() ? '?' + params : ''));
   }
 

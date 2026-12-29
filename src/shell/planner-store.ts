@@ -206,7 +206,7 @@ export function normalize(raw: any): Planner | null {
 }
 
 // ---------- guarded storage (opt-in) ----------
-export function optedIn(): boolean { try { return localStorage.getItem(OPTIN_KEY) === '1'; } catch { return false; } }
+export function optedIn(): boolean { try { return localStorage.getItem(OPTIN_KEY) !== '0'; } catch { return true; } }
 export function loadSaved(): Planner | null {
   if (!optedIn()) return null;
   try { const s = localStorage.getItem(KEY); return s ? normalize(JSON.parse(s)) : null; } catch { return null; }
@@ -215,7 +215,7 @@ export function saveNow(p: Planner): boolean {
   try { localStorage.setItem(OPTIN_KEY, '1'); localStorage.setItem(KEY, JSON.stringify(p)); return true; } catch { return false; }
 }
 export function wipeSaved(): boolean {
-  try { localStorage.removeItem(KEY); localStorage.removeItem(OPTIN_KEY); return localStorage.getItem(KEY) === null; } catch { return false; }
+  try { localStorage.removeItem(KEY); localStorage.setItem(OPTIN_KEY, '0'); return localStorage.getItem(KEY) === null; } catch { return false; }
 }
 
 // ---------- shareable text of the week ----------

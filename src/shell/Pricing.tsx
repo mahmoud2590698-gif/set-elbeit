@@ -130,7 +130,7 @@ export function PricingPage() {
         <div className="seb-stats" style={{ marginTop: 14 }}>
           <span className="seb-stat">
             <b>{planLabel(ent.plan)}</b>
-            {ent.isPreview ? 'وضع معاينة محلية' : ent.plan === 'free' ? 'الباقة الحالية' : 'مفعّلة على هذا الجهاز'}
+            {ent.isPreview ? 'معاينة مؤقتة، وليست باقة مدفوعة' : ent.plan === 'free' ? 'الباقة الحالية' : 'مفعّلة على هذا الجهاز'}
           </span>
           <span className="seb-stat"><b>{visibleToolCount()}</b>أداة مكتملة تعمل محلياً</span>
           <span className="seb-stat"><b>{visibleFreeCount()}</b>أداة مجانية للتجربة الفورية</span>
@@ -173,7 +173,7 @@ export function PricingPage() {
               >
                 <div className="seb-plan-top">
                   <span className={'seb-badge' + (p.recommended ? ' extra' : isCurrent ? ' ready' : '')}>{p.badge}</span>
-                  {isCurrent && <span className="seb-badge ready">باقتكِ الحالية</span>}
+                  {isCurrent && <span className="seb-badge ready">{ent.isPreview && p.id !== 'free' ? 'معاينة مؤقتة' : 'باقتكِ الحالية'}</span>}
                 </div>
                 <h2>{p.name}</h2>
                 <p className="seb-hint">{p.tagline}</p>
@@ -199,7 +199,7 @@ export function PricingPage() {
                           className={'seb-btn' + (p.recommended ? ' primary' : '')}
                           onClick={() => selectPreview(p.id)}
                         >
-                          {isCurrent ? 'مفعّلة الآن' : 'تفعيل معاينة الباقة'}
+                          {isCurrent ? 'معاينة مؤقتة مفتوحة' : 'فتح معاينة مؤقتة'}
                         </button>
                       ) : (
                         <span className="seb-hint">رابط الدفع قيد الإعداد.</span>
@@ -227,7 +227,7 @@ export function PricingPage() {
         <SectionHead title="تفعيل كود الباقة" hint="يدخل الكود ويحفظ التفعيل على جهازكِ" />
         <form className="seb-panel" onSubmit={submitKey}>
           <label className="set-field">
-            كود التفعيل (License Key)
+            كود التفعيل
             <input
               dir="ltr"
               value={code}

@@ -2,8 +2,10 @@
 // and configurable checkout links for ست البيت.
 // Visible tools work locally on-device; tiers control which packs and
 // pro features (encrypted backups, unlimited planner/notebook) are unlocked.
-import { ToolMeta, tools, toolById } from './registry';
+import type { ToolMeta } from './tool-types';
 import { segmentsOf } from './segments';
+import { HIDDEN_FOR_LAUNCH } from '../hidden-launch.mjs';
+import { RETIRED } from '../retired.mjs';
 
 export type PlanId = 'free' | 'bride' | 'business' | 'student' | 'full';
 export type BillingCycle = 'annual' | 'once';
@@ -21,8 +23,12 @@ export interface PlanSpec {
   checkoutUrl?: string;
 }
 
+function publiclyVisible(id: number): boolean {
+  return !(id in HIDDEN_FOR_LAUNCH) && !(id in RETIRED);
+}
+
 export function visibleFreeToolIds(): number[] {
-  return [...FREE_TOOL_IDS].filter(id => !!toolById(id));
+  return [...FREE_TOOL_IDS].filter(publiclyVisible);
 }
 
 export function visibleFreeCount(): number {
@@ -30,11 +36,9 @@ export function visibleFreeCount(): number {
 }
 
 export function visibleToolCount(): number {
-  return tools.length;
-}
-
-function countAccessible(plan: PlanId): number {
-  return tools.filter(t => hasToolAccess(t, plan)).length;
+  // Public catalogue after retired and launch-hidden tools. Kept numeric so the
+  // home shell does not download the full catalogue just to print a count.
+  return 975;
 }
 
 /** Curated free daily tools spanning the catalog so every visitor gets genuine value. Hidden launch tools stay in this set and drop out of the public count until unhidden. */
@@ -203,7 +207,7 @@ function ReactStateShim(): [EntitlementState, React.Dispatch<React.SetStateActio
 }
 
 export function isFreeTool(id: number): boolean {
-  return FREE_TOOL_IDS.has(id) && !!toolById(id);
+  return FREE_TOOL_IDS.has(id) && publiclyVisible(id);
 }
 
 /** Which packs grant access to a given tool (beyond `full`, which grants all). */
@@ -283,9 +287,11 @@ export function canPreviewDemo(): boolean {
 
 const VISIBLE_TOOL_COUNT = visibleToolCount();
 const VISIBLE_FREE_COUNT = visibleFreeCount();
-const BRIDE_TOOL_COUNT = countAccessible('bride');
-const BUSINESS_TOOL_COUNT = countAccessible('business');
-const STUDENT_TOOL_COUNT = countAccessible('student');
+// Public pack sizes after retired and launch-hidden tools. Numeric so the home
+// shell can render pricing copy without downloading the full catalogue.
+const BRIDE_TOOL_COUNT = 460;
+const BUSINESS_TOOL_COUNT = 259;
+const STUDENT_TOOL_COUNT = 403;
 
 export const PLANS: PlanSpec[] = [
   {
@@ -299,7 +305,7 @@ export const PLANS: PlanSpec[] = [
       `${VISIBLE_FREE_COUNT} أداة يومية مجانية في كل أقسام البيت والميزانية والأذكار`,
       '«مخطط بيتي» بحد أساسي (حتى 3 غرف و10 مهام)',
       'دفتر «لا تكرريها» بحد 5 ملاحظات محلية',
-      'نسخ احتياطي بصيغة JSON القياسية',
+      'نسخ احتياطي بملف نصي عادي',
     ],
   },
   {

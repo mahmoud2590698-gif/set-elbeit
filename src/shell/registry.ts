@@ -6,17 +6,11 @@ import { definitions } from '../tool-definitions.mjs';
 import { EXTRAS } from './tool-meta';
 import { RETIRED } from '../retired.mjs';
 import { HIDDEN_FOR_LAUNCH } from '../hidden-launch.mjs';
+import { displayDetail, displayName } from './display-copy';
+import { plainArabic } from './plain-arabic';
+import type { ToolMeta } from './tool-types';
 
-export interface ToolMeta {
-  id: number;
-  name: string;          // cleaned display name (evidence marker stripped)
-  marker: string;        // ● ◐ ○ or '' for research extras
-  detail: string;
-  catN: number;          // 0 for research extras outside the 1000
-  catTitle: string;
-  built: boolean;
-  extra: boolean;        // research addition outside the original 1000
-}
+export type { ToolMeta };
 
 const MARKER = /^[●◐○]\s*/;
 
@@ -30,9 +24,9 @@ for (const c of cats as any[]) {
     const m = name.match(MARKER);
     byId.set(i.n, {
       id: i.n,
-      name: name.replace(MARKER, ''),
+      name: plainArabic(displayName(i.n, name.replace(MARKER, ''))),
       marker: m ? m[0].trim() : '',
-      detail: String(i.detail),
+      detail: plainArabic(displayDetail(i.n, String(i.detail))),
       catN: c.n,
       catTitle: String(c.title),
       built: builtIds.has(i.n),
@@ -44,9 +38,9 @@ for (const c of cats as any[]) {
 for (const raw of Object.values(EXTRAS) as any[]) {
   byId.set(raw.n, {
     id: raw.n,
-    name: String(raw.name).replace(/^إضافة بحثية:\s*/, ''),
+    name: plainArabic(displayName(raw.n, String(raw.name).replace(/^إضافة بحثية:\s*/, ''))),
     marker: '',
-    detail: String(raw.detail),
+    detail: plainArabic(displayDetail(raw.n, String(raw.detail).replace(/\s*مصدر الفكرة:.*$/, '').replace(/\s*خارج الألف\.?$/, ''))),
     catN: 0,
     catTitle: 'إضافات بحثية خارج الألف',
     built: builtIds.has(raw.n),

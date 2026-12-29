@@ -2,10 +2,9 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { FileRouter, Routes, Route } from './ui';
 import { ReminderBanner } from './shell/plus/ReminderBanner';
-import { isHiddenForLaunch } from './shell/registry';
+import { HIDDEN_FOR_LAUNCH } from './hidden-launch.mjs';
 import './shell/plus/plus.css';
 import { App } from './App';
-import { Validation } from './Validation';
 import './style.css';
 import './shell/fonts.css';
 import './shell/design.css';
@@ -14,6 +13,12 @@ import './shell/refinements.css';
 import './shell/themes.css';
 import './shell/feminine-ui100.css';
 
+if (!location.hash && location.pathname !== '/' && !location.pathname.endsWith('/') && !location.pathname.endsWith('/index.html') && !/\.[a-z0-9]+$/i.test(location.pathname)) {
+  const marker = '/set-elbeit';
+  const at = location.pathname.indexOf(marker);
+  const base = at >= 0 ? location.pathname.slice(0, at + marker.length) + '/' : '/';
+  location.replace(base + '#/not-found');
+}
 const albumInvite=location.hash.match(/^#\/album\/([a-f0-9]{48})$/)?.[1];
 const Guest=React.lazy(()=>import('./shell/plus/WeddingAlbum').then(m=>({default:m.GuestUpload})));
 createRoot(document.getElementById('root')!).render(albumInvite?<React.Suspense fallback={<p>تحميل الألبوم…</p>}><Guest invite={albumInvite}/></React.Suspense>:<><FileRouter><App /></FileRouter><ReminderBanner /></>);
@@ -24,7 +29,7 @@ createRoot(document.getElementById('root')!).render(albumInvite?<React.Suspense 
 if ((import.meta as any).env?.PROD && 'serviceWorker' in navigator) {
   navigator.serviceWorker.addEventListener('message',event=>{
     const data=event.data;
-    if(data?.type==='seb-open-reminder'&&Number.isInteger(data.id))location.hash=isHiddenForLaunch(data.id)?'/tools':'/tool/'+data.id;
+    if(data?.type==='seb-open-reminder'&&Number.isInteger(data.id))location.hash=(data.id in HIDDEN_FOR_LAUNCH)?'/tools':'/tool/'+data.id;
   });
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js').catch(() => { /* offline mode unavailable; app unaffected */ });
