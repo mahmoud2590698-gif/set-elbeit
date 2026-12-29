@@ -45,18 +45,32 @@ export function Recorder({receive,busy,fail}:{receive:(file:Blob)=>void;busy:boo
   return <button type="button" className="seb-btn" disabled={state==='asking'||(busy&&state==='idle')} onClick={record}>{state==='recording'?'إيقاف التسجيل':state==='asking'?'انتظار إذن الميكروفون':'بدء التسجيل'}</button>;
 }
 
+const tunes=[new URL('./hum.mp3',import.meta.url).href,new URL('./moon.mp3',import.meta.url).href];
 function AudioQueue({items,minutes}:{items:Attachment[];minutes:string}) {
+  const [track,choose]=useState('own');
+  const sequence=useRef(0);
   const [left,setLeft]=useState(0),[msg,setMsg]=useState('');
   const audio=useRef<HTMLAudioElement>(null),timer=useRef<number>(),url=useRef(''),idx=useRef(0),end=useRef(0);
-  const stop=()=>{clearInterval(timer.current);audio.current?.pause();if(url.current)URL.revokeObjectURL(url.current);url.current='';setLeft(0)};
-  useEffect(()=>stop,[items,minutes]);
-  function play(index:number) {
-    if(index>=items.length||Date.now()>=end.current){stop();return}
+  const stop=()=>{sequence.current++;end.current=0;clearInterval(timer.current);audio.current?.pause();if(url.current)URL.revokeObjectURL(url.current);url.current='';setLeft(0)};
+  useEffect(()=>{const player=audio.current;return ()=>{player?.pause();stop()}},[items,minutes,track]);
+  async function play(index:number) {
+    if((track==="own"&&index>=items.length)||Date.now()>=end.current){stop();return}
     const a=audio.current;if(!a)return;
     if(url.current)URL.revokeObjectURL(url.current);
     idx.current=index;
-    a.src=url.current=URL.createObjectURL(items[index].file);
-    a.play().catch(()=>{stop();setMsg('تعذر تشغيل هذا الملف.')});
+    const version=++sequence.current;
+    url.current='';
+    try{
+      const file=track==='own'?items[index].file:await fetch(tunes[track==='both'?index%2:Number(track)]).then(r=>{
+        if(!r.ok)throw Error();
+        return r.blob();
+      });
+      if(version!==sequence.current)return;
+      if(Date.now()>=end.current){stop();return}
+      a.dataset.playing=track==='own'?'own':String(track==='both'?index%2:Number(track));
+      a.src=url.current=URL.createObjectURL(file);
+      await a.play();
+    }catch{if(version===sequence.current){stop();setMsg('تعذر التشغيل. حمّلي الصفحة مع اتصال بالإنترنت أول مرة.')}}
   }
   function start() {
     const n=Number(String(minutes||'').replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632)));
@@ -66,8 +80,14 @@ function AudioQueue({items,minutes}:{items:Attachment[];minutes:string}) {
     timer.current=window.setInterval(()=>{const remaining=Math.ceil((end.current-Date.now())/1000);if(remaining<=0)stop();else setLeft(remaining)},300);
   }
   return <div><audio ref={audio} onEnded={()=>play(idx.current+1)}/>
-    <p>التشغيل بترتيب إضافة الملفات ومدة كل تسجيل الفعلية. أبقي الصفحة مفتوحة.</p>
-    <button type="button" className="seb-btn" disabled={!items.length} onClick={left?stop:start}>{left?'إيقاف القائمة':'تشغيل بالمؤقت'}</button>
+    <label className="set-field">اختاري ما تسمعينه<select data-tune value={track} onChange={e=>{stop();choose(e.target.value);setMsg('')}}>
+      <option value="own">تسجيلاتي بترتيب الإضافة</option>
+      <option value="0">نسمة ليل · ٢٤ ثانية</option>
+      <option value="1">سكون · ٢٢ ثانية</option>
+      <option value="both">التهليلتان بالتبادل</option>
+    </select></label>
+    <p>التهليلتان همهمة مولّدة بالذكاء الاصطناعي تتكرر لحد انتهاء المؤقت. اختاري الدقائق في أول الصفحة وأبقيها مفتوحة. تسجيلاتك تعمل مرة واحدة بالترتيب.</p>
+    <button type="button" className="seb-btn" disabled={track==='own'&&!items.length} onClick={left?stop:start}>{left?'إيقاف القائمة':'تشغيل بالمؤقت'}</button>
     <span role="status">{left?' المتبقي '+left+' ثانية':msg}</span>
   </div>
 }

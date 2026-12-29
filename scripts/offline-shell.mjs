@@ -6,7 +6,7 @@ import {resolve} from 'node:path';
 export function offlineShell(){
  return {name:'seb-offline-shell',apply:'build',async writeBundle(options,bundle){
    const dir=resolve(options.dir||'dist');
-   const files=Object.keys(bundle).filter(p=>/\.(js|css)$/.test(p));
+   const files=Object.keys(bundle).filter(p=>/\.(js|css|mp3)$/.test(p));
    for(const font of await readdir(resolve(dir,'fonts')))if(font.endsWith('.woff2'))files.push('fonts/'+font);
    const assets=files.sort().map(p=>'./'+p);
    const source=await readFile('public/sw.js','utf8');

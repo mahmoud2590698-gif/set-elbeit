@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {roomService} from './rooms/service.mjs';
 import {albumService} from './rooms/album.mjs';
 
-const types={html:'text/html; charset=utf-8',css:'text/css',js:'text/javascript',svg:'image/svg+xml',png:'image/png',webp:'image/webp',woff2:'font/woff2',webmanifest:'application/manifest+json',gz:'application/gzip',txt:'text/plain',md:'text/plain',wasm:'application/wasm'};
+const types={mp3:'audio/mpeg',html:'text/html; charset=utf-8',css:'text/css',js:'text/javascript',svg:'image/svg+xml',png:'image/png',webp:'image/webp',woff2:'font/woff2',webmanifest:'application/manifest+json',gz:'application/gzip',txt:'text/plain',md:'text/plain',wasm:'application/wasm'};
 export function appServer(){
  const root=fileURLToPath(new URL('../dist/',import.meta.url));
  const files=new Map();
