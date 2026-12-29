@@ -6,11 +6,24 @@
   <title>الصفحة غير موجودة | ست البيت</title>
   <meta name="robots" content="noindex">
   <script>
-    // GitHub Pages serves this file for unknown paths. Hash routes live on the app shell.
-    location.replace('./' + (location.hash || '#/'));
+    // GitHub Pages serves this file for unknown paths, including nested ones
+    // such as /set-elbeit/no-such-page. Send the visitor to the app base with
+    // a hash route so the address bar no longer keeps the missing path.
+    (function () {
+      var path = location.pathname || '/';
+      var marker = '/set-elbeit';
+      var base = '/';
+      var at = path.indexOf(marker);
+      if (at >= 0) base = path.slice(0, at + marker.length) + '/';
+      else if (path !== '/' && !/\.[a-z0-9]+$/i.test(path)) {
+        // Local preview or a custom domain: unknown nested paths return to the site root.
+        base = '/';
+      }
+      location.replace(base + '#/not-found');
+    })();
   </script>
 </head>
 <body>
-  <p>الصفحة غير موجودة. <a href="./">العودة إلى ست البيت</a></p>
+  <p>الصفحة غير موجودة. <a href="./#/not-found">العودة إلى ست البيت</a></p>
 </body>
 </html>
