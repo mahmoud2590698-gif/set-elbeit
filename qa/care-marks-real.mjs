@@ -40,3 +40,17 @@ try {
 }
 const accuracy = total ? Math.round(1000 * hit / total) / 10 : 0;
 console.log(JSON.stringify({ labels: cases.length, expectedSymbols: total, matched: hit, accuracyPercent: accuracy, rows }));
+
+// Keep the historical denominator intact. Independently check false suggestions
+// against additional visible symbols, including two missed by the old labels.
+const visible=[
+ ['WX','BX'],
+ ['W30','I110','P','BX','DX'],
+ ['WH','BX','I150','P'],
+ ['W30','DL','I150','P'],
+ ['WH','BX','DX','I110','P']
+];
+const extra=rows.flatMap((r,i)=>r.found.filter(c=>!visible[i].includes(c)).map(c=>[r.file,c]));
+const supported=visible.flat().length;
+console.log({supported,recognized:rows.reduce((n,r)=>n+r.found.length,0)-extra.length,extra});
+if(hit<13||extra.length||rows.some(r=>r.matched.length<2))throw Error('Real label recognition regression');

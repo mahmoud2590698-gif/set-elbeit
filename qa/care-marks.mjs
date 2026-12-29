@@ -46,3 +46,14 @@ await inApp(async({page,go,btn,fits,width})=>{
  await fits();
  console.log(width,363);
 },process.env.W?[+process.env.W]:undefined);
+
+await inApp(async({page,go,fits})=>{
+ await go(363);
+ await page.locator('[data-media-file]').setInputFiles('qa/fixtures/care-labels/pflegesymbole-etikett.jpg');
+ const p=page.locator('[data-photo-reader]');
+ await p.locator('[data-read-symbols]').click();
+ await p.locator('[data-read-symbols]').waitFor({timeout:60000});
+ const actual=await p.locator('input:checked').evaluateAll(xs=>xs.map(x=>x.value).sort());
+ assert.deepEqual(actual,['BX','DX','I110','P','WH']);
+ await fits();
+},[390]);

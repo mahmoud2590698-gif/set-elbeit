@@ -19,3 +19,7 @@ Expected codes below are the symbols visibly present and supported by the app's 
 | `label-with-care-symbols.jpg` | WH, BX, DX |
 | `care-label-on-shirt.jpg` | W30, P |
 | `pflegesymbole-etikett.jpg` | WH, BX, DX, I110, P |
+
+### Visual review of the baseline
+
+The original 16 entries remain a regression measure. In the knit label, the third symbol looks like an iron with two dots, not crossed tumble drying. A P is visible below it. The shirt has a low-heat tumble dryer and a two-dot iron. The cryptic label has a crossed triangle. The additional check scores the supported visible marks separately and flags unexpected suggestions. These five photos informed development. They are not a blind estimate of accuracy on new garments.
