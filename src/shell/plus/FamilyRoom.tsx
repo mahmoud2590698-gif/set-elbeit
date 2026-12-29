@@ -1,7 +1,7 @@
 import RoomLedger from './RoomLedger';
 import React,{useEffect,useState,useRef} from 'react';
 import type {ActionProps} from './Household';
-import {layouts,moderated,entry,jam3iyaTurn} from './room-model.mjs';
+import {layouts,moderated,entry,jam3iyaTurn,watchOk} from './room-model.mjs';
 import {calendar,stamp} from './schedules.mjs';
 import {addAlarms} from './reminderStore';
 import {download} from './mediaStore';
@@ -66,7 +66,7 @@ export default function FamilyRoom({id,values,apply}:ActionProps){
  useEffect(()=>()=>{sequence.current++},[]);
  useEffect(()=>{
   const watch=view?.watch;
-  if(id!==452||!watch?.missed)return;
+  if(!watchOk[id]||!watch?.missed)return;
   const key=watch.person+'@'+watch.deadline;
   if(alerted.current===key)return;
   alerted.current=key;
@@ -85,14 +85,14 @@ export default function FamilyRoom({id,values,apply}:ActionProps){
   const watch=view?.watch;if(!watch)return say('احفظي موعد الاطمئنان أولًا.');
   const at=stamp(new Date(watch.due>Date.now()?watch.due:watch.due+86400000));
   try{
-   addAlarms([{uid:crypto.randomUUID(),id:452,label:'تذكير الأداة 452',at,repeat:'once'}]);
+   addAlarms([{uid:crypto.randomUUID(),id,label:'تذكير الأداة '+id,at,repeat:'once'}]);
    say('تم حفظ تذكير المراجعة على هذا الجهاز. عند إغلاق الصفحة نزّلي ملف التقويم.');
   }catch(e){say((e as Error).message)}
  }
  function exportWatch(){
   const watch=view?.watch;if(!watch)return say('احفظي موعد الاطمئنان أولًا.');
   const at=stamp(new Date(watch.due>Date.now()?watch.due:watch.due+86400000));
-  download(new Blob([calendar([{at,repeat:'daily',uid:crypto.randomUUID(),label:'تذكير الأداة 452'}])],{type:'text/calendar;charset=utf-8'}),'reminders-452.ics');
+  download(new Blob([calendar([{at,repeat:'daily',uid:crypto.randomUUID(),label:'تذكير الأداة '+id}])],{type:'text/calendar;charset=utf-8'}),'reminders-'+id+'.ics');
   say('استوردي الملف في التقويم وتحققي من تشغيل التنبيهات فيه.');
  }
  if(!supported)return null;
@@ -115,14 +115,14 @@ export default function FamilyRoom({id,values,apply}:ActionProps){
  {view?.host&&<label className="set-field">رمز خاص • أرسليه لمن تختارين داخل نفس الأداة<input data-code readOnly dir="ltr" onFocus={e=>e.target.select()} value={auth.code}/></label>}
  {view&&<p data-people>{view.people} عضويات • تنتهي {new Date(view.until).toLocaleTimeString('ar-EG')}</p>}
  {offline&&<p role="alert">الاتصال منقطع، آخر عرض قديم.</p>}
- {id===452&&<section data-watch>
-  <h3>متابعة موعد الاطمئنان</h3>
-  <p>حددي الاسم المستعار لمن يطمئن وموعد اليوم. إذا فات الموعد دون رسالة بخير يظهر إشعار الغياب لكل من تفتح الغرفة. لا يغني هذا عن الاتصال عند الحاجة.</p>
-  {view?.host&&<><label className="set-field">اسم من يطمئن<input data-watch-person maxLength={24} value={person} onChange={e=>setPerson(e.target.value)}/></label>
-  <label className="set-field">موعد الاطمئنان<input data-watch-deadline type="time" value={deadline} onChange={e=>setDeadline(e.target.value)}/></label>
-  {button('حفظ موعد الاطمئنان',()=>request('watch',{person,deadline}),!person.trim()||!deadline)}</>}
-  {view?.watch&&<p data-watch-status>{view.watch.checked?'وصل اطمئنان اليوم من '+view.watch.person+'.':view.watch.missed?'فات الموعد دون اطمئنان.':'بانتظار الاطمئنان قبل '+view.watch.deadline+'.'}</p>}
-  {view?.watch?.missed&&<p role="alert" data-absence>إشعار غياب: لم يصل اطمئنان من {view.watch.person} بعد {view.watch.deadline}.</p>}
+ {watchOk[id]&&<section data-watch>
+  <h3>{id===452?'متابعة موعد الاطمئنان':id===446?'متابعة تأكيد الجرعة':'متابعة تأكيد المهمة'}</h3>
+  <p>حددي الاسم المستعار للمستلم وموعد اليوم. إذا فات الموعد دون رسالة «{watchOk[id]}» يظهر إشعار الغياب لكل من تفتح الغرفة. لا تُرسل أسماء الأدوية أو تفاصيل المهمة. لا يغني هذا عن التواصل المباشر.</p>
+  {view?.host&&<><label className="set-field">اسم المستلم<input data-watch-person maxLength={24} value={person} onChange={e=>setPerson(e.target.value)}/></label>
+  <label className="set-field">موعد التأكيد<input data-watch-deadline type="time" value={deadline} onChange={e=>setDeadline(e.target.value)}/></label>
+  {button('حفظ موعد المتابعة',()=>request('watch',{person,deadline}),!person.trim()||!deadline)}</>}
+  {view?.watch&&<p data-watch-status>{view.watch.checked?'وصل التأكيد اليوم من '+view.watch.person+'.':view.watch.missed?'فات الموعد دون تأكيد.':'بانتظار التأكيد قبل '+view.watch.deadline+'.'}</p>}
+  {view?.watch?.missed&&<p role="alert" data-absence>إشعار غياب: لم يصل تأكيد من {view.watch.person} بعد {view.watch.deadline}.</p>}
   {view?.watch&&<div className="seb-actions">{button('تذكير المراجعة على هذا الجهاز',scheduleWatch)}{button('تنزيل موعد بمنبّه',exportWatch)}</div>}
  </section>}
  {id===154&&button('إرسال تذكير الدور',remindTurn,!turn||turn.state!=='الدور الحالي'||offline)}
