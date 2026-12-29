@@ -1,3 +1,4 @@
+import RoomLedger from './RoomLedger';
 import React,{useEffect,useState,useRef} from 'react';
 import type {ActionProps} from './Household';
 import {layouts,moderated,entry} from './room-model.mjs';
@@ -5,7 +6,7 @@ type Row={subject:string;detail:string;author:string;pending:boolean;mine:boolea
 type State={host:boolean;people:number;until:number;rows:Row[]};
 type Auth={key:string;code:string};
 const messages:Record<number,string>={400:'راجعي المدخلات ورمز الغرفة.',403:'لا تملكين صلاحية هذا الإجراء.',404:'الغرفة غير موجودة أو انتهت. راجعي رقم الأداة والرمز.',409:'اسم مستخدم أو تعديل متزامن. ألغِي التعديل وراجعي أحدث نسخة.',429:'بلغت الغرفة أو الطلبات حد السعة.'};
-export default function FamilyRoom({id}:ActionProps){
+export default function FamilyRoom({id,values,apply}:ActionProps){
  const [title,one,two]=layouts[id],options=two.split('|'),supervised=moderated.includes(id);
  const [alias,name]=useState(''),[invite,code]=useState(''),[auth,session]=useState<Auth|null>(null),[view,set]=useState<State|null>(null);
  const [subject,first]=useState(''),[detail,second]=useState(''),[draft,edit]=useState<Row|null>(null);
@@ -77,6 +78,7 @@ export default function FamilyRoom({id}:ActionProps){
  <div className="seb-actions">{button(draft?'حفظ التعديل':'إرسال للغرفة',()=>request('put',{subject,detail,no:draft?.no,rev:draft?.rev}),!view||offline)}
  {draft&&button('إلغاء التعديل',clear)}
  {button(view?.host?'إنهاء الغرفة للجميع':'مغادرة الغرفة',()=>request('leave'))}</div>
+ {(id===59||id===461)&&<RoomLedger id={id} values={values} apply={apply} rows={rows} offline={offline}/>}
  {id===81&&<p data-sums>{Array.from(new Set(rows.map(r=>r.subject))).map(k=>k+' × '+Math.round(rows.filter(r=>r.subject===k).reduce((v,x)=>v+Number(x.detail),0)*1000)/1000).join(' • ')}</p>}
  {rows.map(r=><article data-spot key={r.no} style={id===581?{borderInlineStart:'5px solid hsl('+r.author.split('').reduce((s,c)=>s+c.charCodeAt(0),0)%360+' 55% 43%)',paddingInlineStart:10}:undefined}>
   <h3>{r.subject}</h3><p>{r.detail}</p><small>{r.author}{r.pending?' • بانتظار المراجعة':''}</small>
