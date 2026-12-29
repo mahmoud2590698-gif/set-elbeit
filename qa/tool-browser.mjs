@@ -2,7 +2,13 @@ import { preview } from 'vite';
 import { chromium } from 'playwright-core';
 import { strict as assert } from 'node:assert';
 export async function inApp(suite, widths=[320,390,1280]) {
-  const server = await preview({preview:{host:'127.0.0.1',port:0,open:false}});
+  async function standalone(){
+    const {appServer}=await import('../deploy/server.mjs');
+    const httpServer=appServer();
+    await new Promise(resolve=>httpServer.listen(0,'127.0.0.1',resolve));
+    return {httpServer,close:()=>httpServer.close()};
+  }
+  const server = process.env.STANDALONE==='1'?await standalone():await preview({preview:{host:'127.0.0.1',port:0,open:false}});
   let browser;
   try {
     browser = await chromium.launch({executablePath:process.env.CHROME || '/usr/bin/google-chrome',headless:true,args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']});
