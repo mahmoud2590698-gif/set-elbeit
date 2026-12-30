@@ -1,3 +1,4 @@
+import {DayButtons, WeekRepeat} from './WeekButtons';
 import {NameList,ComparePairs,descriptionColumn} from './NamedLists';
 import {links} from './linkedRows';
 import { DateEntry, entryMode } from './DateEntry';
@@ -988,6 +989,8 @@ export function RecurringList({ id, values, onChange, theme, drawOutput }: { id:
             inputMode={kind==='days' ? 'numeric' : undefined}/>
         )}
         </label>
+        {label==='اليوم' && kind==='text' && !row[j]?.trim() &&
+          <DayButtons pick={day=>edit(index,j,day)}/>}
         {title && <small className="reference-note">{title}</small>}
         {suggestions && !row[j]?.trim() && kind!=='choice' &&
           <div className="rec-options" role="group" aria-label={'اختاري من '+name}>
@@ -1035,6 +1038,8 @@ export function RecurringList({ id, values, onChange, theme, drawOutput }: { id:
       {!cf.noAsof && <label className="set-field">{id === 683 ? 'تاريخ المراجعة، يكفي التاريخ وحده' : 'تاريخ اليوم'}
         <input dir="ltr" aria-label={id === 683 ? 'تاريخ المراجعة' : 'تاريخ اليوم'} value={asof} onChange={e => onChange({ ...values, asof: e.target.value })} />
       </label>}
+      {id===204 && !scv && <DayButtons pick={day=>onChange({...values,day})}
+        days={rows.some(r=>r[0]?.trim())?[...new Set(rows.map(r=>r[0]?.trim()).filter(Boolean))]:undefined}/>}
       {id===41 && !scv && <div className="row-shortcuts" role="group" aria-label="اختاري مدة مراجعة الصلاحية">
         {[3,7,14].map(n=><button type="button" className="seb-btn" key={n}
           onClick={()=>onChange({...values,window:String(n)})}>{n===7?'أسبوع':n===14?'أسبوعين':'٣ أيام'}</button>)}
@@ -1081,6 +1086,7 @@ export function RecurringList({ id, values, onChange, theme, drawOutput }: { id:
             {[9,41,124,143,222,241,301,581,847].includes(id) && <RowShortcuts id={id} row={r} previous={rows.slice(0,i)}
               today={()=>iso(new Date())} change={next=>write(rows.map((item,k)=>k===i?next:item))}/>}
             {cells(cf.cols, r, i, set)}
+            {[14,203,204,358,378,457].includes(id) && <WeekRepeat key={JSON.stringify(r)} id={id} row={r} rows={rows} save={write}/>}
             {cf.today && <button type="button" data-today aria-label={cf.today} className="seb-rec-today" onClick={() => set(i, di, asof)}>{cf.today}</button>}
             <button type="button" aria-label="حذف" data-del onClick={() => write(rows.filter((_, k) => k !== i))}>✕</button>
           </li>
@@ -1098,6 +1104,7 @@ export function RecurringList({ id, values, onChange, theme, drawOutput }: { id:
               {(id===421 || id===281) && <RowShortcuts id={id} row={r} previous={[]} meters={rows}
                 today={()=>iso(new Date())} change={next=>write2(rows2.map((item,k)=>k===i?next:item))}/>}
               {cells(cf.cols2!, r, i, set2)}
+            {[341,583].includes(id) && <WeekRepeat key={JSON.stringify(r)} id={id} row={r} rows={rows2} save={write2}/>}
               <button type="button" aria-label="حذف" data-del onClick={() => write2(rows2.filter((_, k) => k !== i))}>✕</button>
             </li>
           ))}
