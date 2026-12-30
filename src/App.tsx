@@ -9,6 +9,8 @@ const Validation = React.lazy(() => import('./Validation').then(m => ({ default:
 const Vision = React.lazy(() => import('./Vision').then(m => ({ default: m.Vision })));
 const Plan = React.lazy(() => import('./Plan').then(m => ({ default: m.Plan })));
 const Brief = React.lazy(() => import('./Brief').then(m => ({ default: m.Brief })));
+const Ramadan=React.lazy(()=>import('./shell/Ramadan').then(m=>({default:m.Ramadan})));
+import { Invitation } from './shell/Pilot';
 import { Home } from './shell/Home';
 const CataloguePage = React.lazy(async () => {
   const [{ cats }, { definitions }, { tools }] = await Promise.all([
@@ -89,4 +91,4 @@ function NotFound() {
     </Shell>
   );
 }
-export function App(){return <React.Suspense fallback={<p role="status" className="seb-loading">جار تحميل الأداة المحلية...</p>}><Routes><Route path="/guest" element={<Guest/>}/><Route path="/" element={<Home/>}/><Route path="/tools" element={<Library/>}/><Route path="/tool/:id" element={<ToolPage/>}/><Route path="/notebook" element={<Notebook/>}/><Route path="/planner" element={<PlannerPage/>}/><Route path="/pricing" element={<PricingPage/>}/><Route path="/legal" element={<LegalPage/>}/><Route path="/plan" element={<Plan/>}/><Route path="/catalogue" element={<CataloguePage/>}/><Route path="/not-found" element={<NotFound/>}/><Route path="/workshop" element={<Workshop/>}/><Route path="/validation" element={<Validation/>}/><Route path="/vision" element={<Vision/>}/><Route path="/brief" element={<Brief/>}/></Routes></React.Suspense>}
+export function App(){return <React.Suspense fallback={<p role="status" className="seb-loading">جار تحميل الأداة المحلية...</p>}><Routes><Route path="/guest" element={<Guest/>}/><Route path="/" element={<Home/>}/><Route path="/pilot" element={<Invitation/>}/><Route path="/ramadan" element={<Ramadan/>}/><Route path="/tools" element={<Library/>}/><Route path="/tool/:id" element={<ToolPage/>}/><Route path="/notebook" element={<Notebook/>}/><Route path="/planner" element={<PlannerPage/>}/><Route path="/pricing" element={<PricingPage/>}/><Route path="/legal" element={<LegalPage/>}/><Route path="/plan" element={<Plan/>}/><Route path="/catalogue" element={<CataloguePage/>}/><Route path="/not-found" element={<NotFound/>}/><Route path="/workshop" element={<Workshop/>}/><Route path="/validation" element={<Validation/>}/><Route path="/vision" element={<Vision/>}/><Route path="/brief" element={<Brief/>}/></Routes></React.Suspense>}

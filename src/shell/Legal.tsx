@@ -2,7 +2,7 @@
 // Refund Policy, and Customer Support page required for commercial stores & gateways.
 import React from 'react';
 import { Shell, SectionHead } from './chrome';
-import { COMMERCIAL_CONFIG, visibleFreeCount } from './commercial';
+import { visibleFreeCount } from './commercial';
 import { HeroFloralOrnament } from './Icons';
 
 export function LegalPage() {
@@ -66,8 +66,8 @@ export function LegalPage() {
         <SectionHead title="٤. الدعم الفني والتواصل" />
         <div className="seb-panel">
           <p>
-            للمساعدة في تفعيل الأكواد أو استعادة النسخ الاحتياطية أو اقتراح تحسينات: تواصلي عبر البريد الإلكتروني{' '}
-            <span dir="ltr"><code>{COMMERCIAL_CONFIG.supportEmail}</code></span>.
+            في التجربة اختاري «رأيك أو مشكلة» وشاركي الرسالة مع صاحب الدعوة. ما تبعتيش أكواد أو بيانات شخصية.
+            القياس المحلي اختياري للمهام الست ورمضان فقط. تقدري تراجعي الأعداد أو توقفي القياس وتمسحي الملخص من <a href="#/pilot">صفحة التجربة</a>.
           </p>
           <div className="seb-actions">
             <a className="seb-btn primary" href="#/pricing">عرض الباقات والتفعيل</a>

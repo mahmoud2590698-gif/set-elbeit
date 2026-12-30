@@ -1,0 +1,27 @@
+.seb-shell .season-link {
+ display:flex;align-items:center;gap:12px;text-align:right;text-decoration:none;color:#fff;
+ background:linear-gradient(115deg,#174b49,#205952);padding:13px 16px;border:1px solid #154743;
+ border-radius:20px;box-shadow:0 5px 10px #174b4926,inset 0 2px #ffffff29;margin-block:14px;
+}
+.season-link svg {flex:none}
+.season-link strong,.season-link small {display:block;line-height:1.65;color:#fff}
+.season-link strong {font-size:1.15rem;color:#fff0c6}
+.season-link small {font-size:.9rem}
+.season-link b {margin-inline-start:auto;font-size:1.45rem;color:#ffe3a2}
+.season-link:active {transform:scale(.98)}
+.seb-hero .daily-links {margin-block:14px}
+.seb-shell .pilot-card {background:#fffbf7;border:1px solid #ecd6d9;border-radius:22px;padding:clamp(14px,3vw,26px);box-shadow:0 4px 12px #78244510;overflow-wrap:anywhere}
+.pilot-card fieldset {min-width:0;border:0;padding:0;margin:0 0 18px}
+.pilot-card legend,.pilot-card label {font-weight:700;display:block}
+.pilot-card :is(input:not([type=checkbox]),textarea,select) {display:block;width:100%;box-sizing:border-box;border:1px solid #c6a7ac;border-radius:12px;background:white;color:#422536;font:inherit;font-size:16px;padding:12px;margin-block:8px 16px}
+.pilot-card .seb-btn {min-height:44px;white-space:normal;overflow-wrap:anywhere;max-width:100%}
+.seb-shell .pilot-card button[aria-pressed=true] {background:#185b50;color:white;box-shadow:inset 0 2px 5px #09252055}
+.pilot-card button[aria-pressed=true]::before {content:'✓';margin-inline-end:5px}
+@media(max-width:400px){.seb-shell .season-link{gap:7px;padding:10px}.season-link svg{width:32px}.season-link small{font-size:.8rem}}
+.pilot-bar {display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;align-items:center;margin-block:0 6px}
+.pilot-bar :is(a,button){font:inherit;font-size:14px;font-weight:700;display:inline-flex;align-items:center;min-height:44px;color:#832241;text-decoration:underline;text-underline-offset:4px;cursor:pointer;background:none;border:none}
+.pilot-bar button:disabled {color:#16574b;text-decoration:none}
+.seb-shell .pilot-dialog {width:min(460px,92vw);box-sizing:border-box;max-height:85dvh;overflow:auto;color:#422536;text-align:right}
+.pilot-dialog::backdrop {background:#28182399}
+.pilot-dialog input[type=checkbox] {width:20px;height:20px;vertical-align:middle}
+@media print {.pilot-bar {display:none}}
