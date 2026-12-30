@@ -63,3 +63,43 @@
 .daily-start summary {display:flex;align-items:center;justify-content:space-between;gap:8px}
 .daily-start summary span {font-size:22px;line-height:1}
 .daily-start summary::-webkit-details-marker {display:none}
+.seb-rec-row .rec-field {
+  display:grid;
+  flex:1 1 142px;
+  min-width:0;
+  gap:5px;
+  align-self:end;
+  font-size:.95rem;
+  font-weight:600;
+  line-height:1.6;
+  color:#502637;
+  overflow-wrap:anywhere;
+}
+.seb-rec-row .rec-field :is(input,select) {
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  min-height:44px;
+  font-size:16px;
+}
+.seb-rec-row .rec-field .seb-choice-with-symbol {min-width:0}
+.seb-rec-row .rec-field .seb-choice-with-symbol svg {flex-shrink:0}
+.seb-rec-row [data-del] {align-self:end}
+.row-shortcuts {
+  flex:1 0 100%;
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-block:6px;
+  min-width:0;
+}
+.row-shortcuts .seb-btn {
+  background:#e7f6ef;
+  color:#164e41;
+  padding:6px 12px;
+  min-height:44px;
+  font-size:.94rem;
+  overflow-wrap:anywhere;
+  white-space:normal;
+  max-width:100%;
+}

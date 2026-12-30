@@ -1,3 +1,4 @@
+import { RowShortcuts } from './RowShortcuts';
 import { editRows, writeRows } from '../../editRows.mjs';
 // RecurringList.tsx: purpose-built screen for repeat-interval tools 414, 470, 477, 966, 961.
 // Rows keep the engine's pipe order; a "done today" button stamps the last-date column. Numbers come from the engine.
@@ -454,7 +455,7 @@ const CFG: Record<number, { f?: string; scx?: { k: string; label: string; kind: 
   357: { f: 'sources', sc: { k: 'room', label: 'الغرفة', kind: 'text', ex: 'مطبخ' }, cols: [['المصدر', 'text'], ['آخر تنظيف', 'date'], ['دورة التنظيف بالأيام', 'days']], add: '+ مصدر جديد', hint: 'اكتبي مصادر الروائح في الغرفة وآخر تنظيف ودورتها، وشوفي المستحق. جدولة من دورات كتبتِها، لا تشخيص سبب رائحة.', heads: H(['جدولة مصادر الروائح', 'جدولة مصادر الروائح', 'جدولة مصادر الروائح', 'جدولة مصادر الروائح', 'جدولة مصادر الروائح']), ex: { asof: '2026-11-27', rows: ['سلة المهملات | 2026-11-20 | 2', 'مصرف الحوض | 2026-11-25 | 7', 'سجادة المطبخ | 2026-11-10 | 14'] } },
   376: { f: 'items', cols: [['الحذاء', 'text'], ['النوع', 'choice', ['جلد طبيعي', 'شمواه', 'رياضي قماش', 'جلد صناعي', 'قماش']], ['آخر تنظيف', 'date'], ['بيتلبس كل كام يوم', 'days']], add: '+ حذاء جديد', hint: 'اكتبي أحذيتك بأنواعها وآخر تنظيف ومعدل لبسها، وشوفي المستحق تنظيفه. جدولة من تسجيلك، لا إرشاد عناية بالخامات.', heads: H(['جدولة تنظيف الأحذية', 'جدولة تنظيف الأحذية', 'جدولة تنظيف الأحذية', 'جدولة تنظيف الأحذية', 'جدولة تنظيف الأحذية']), ex: { asof: '2026-11-27', rows: ['حذاء شغل | جلد طبيعي | 2026-11-01 | 1', 'سنيكرز | رياضي قماش | 2026-11-20 | 2', 'جزمة | شمواه | 2026-10-15 | 7'] } },
   74: { noAsof: true, f: 'rows', sc: { k: 'lead', label: 'دقائق التحضير قبل الإفطار', kind: 'days', ex: '60' }, cols: [['التاريخ', 'date'], ['موعد الإفطار HH:MM من إمساكيتك', 'text'], ['موعد الإمساك HH:MM من إمساكيتك', 'text']], add: '+ يوم جديد', hint: 'اكتبي مواعيد الإفطار والإمساك من إمساكيتك ودقائق تحضيرك، وشوفي متى تبدأي كل يوم. حساب وقت من مواعيد كتبتِها، لا إمساكية من عندنا ولا حكم شرعي.', heads: H(['توقيت تحضير الإفطار', 'توقيت تحضير الإفطار', 'توقيت تحضير الإفطار', 'توقيت تحضير الإفطار', 'توقيت تحضير إفطار البيت']), ex: { asof: '', rows: ['2027-02-10 | 17:52 | 05:10', '2027-02-11 | 17:53 | 05:09', '2027-02-12 | 17:54 | 05:08'] } },
-  201: { noAsof: true, f: 'text', cols: [['سطر من رسالة المدرسة كما لصقتِه', 'text']], add: '+ سطر جديد', hint: 'الصقي رسالة المدرسة سطرًا سطرًا كما وصلتك، وشوفي المواعيد والمطلوب مستخرجًا. استخراج من نص لصقتِه أنتِ، لا ترجمة ولا تفسير خارج النص.', heads: H(['استخراج مواعيد رسالة المدرسة', 'مواعيد رسائل مدرسة الثانوية من نصها', 'استخراج مواعيد رسالة المدرسة', 'استخراج مواعيد رسالة المدرسة', 'مواعيد ومطلوب رسالة المدرسة من نصها']), ex: { asof: '', rows: ['الأسبوع القادم اجتماع أولياء الأمور يوم 2026-12-03', 'الرجاء إحضار المصاريف قبل 2026-12-10', 'رحلة مدرسية يوم الخميس 2026-12-11'] } },
+  201: { noAsof: true, f: 'text', cols: [['رسالة المدرسة أو سطر منها', 'text']], add: '+ سطر جديد', hint: 'الصقي رسالة المدرسة كلها مرة واحدة في سطر فاضي، وشوفي المواعيد والمطلوب مستخرجًا. استخراج من نص لصقتِه أنتِ، لا ترجمة ولا تفسير خارج النص.', heads: H(['استخراج مواعيد رسالة المدرسة', 'مواعيد رسائل مدرسة الثانوية من نصها', 'استخراج مواعيد رسالة المدرسة', 'استخراج مواعيد رسالة المدرسة', 'مواعيد ومطلوب رسالة المدرسة من نصها']), ex: { asof: '', rows: ['الأسبوع القادم اجتماع أولياء الأمور يوم 2026-12-03', 'الرجاء إحضار المصاريف قبل 2026-12-10', 'رحلة مدرسية يوم الخميس 2026-12-11'] } },
   611: { noAsof: true, f: 'names', sc: { k: 'template', label: 'نص التهنئة (اكتبي {الاسم} مكان الاسم)', kind: 'text', ex: 'كل سنة وأنتِ طيبة يا {الاسم}' }, cols: [['الاسم', 'text']], add: '+ اسم جديد', hint: 'اكتبي نص التهنئة و{الاسم} مكان الاسم والأسماء سطرًا سطرًا، وشوفي النسخ الجاهزة. نصوصك بأسمائك، لا تُرسل لأحد.', heads: H(['تهاني جاهزة بأسمائهم', 'تهاني جاهزة بأسمائهم', 'تهاني جاهزة بأسمائهم', 'تهاني جاهزة بأسماء صاحباتك', 'تهاني جاهزة بأسماء العيلة']), ex: { asof: '', rows: ['سارة', 'منى', 'هدى'] } },
   980: { noAsof: true, f: 'rows', sc: { k: 'start', label: 'أول يوم YYYY-MM-DD', kind: 'text', ex: '2026-11-24' }, sc2: { k: 'days', label: 'عدد الأيام من 1 إلى 31', kind: 'days', ex: '7' }, cols: [['النبتة', 'text'], ['كل كام يوم', 'days'], ['آخر ري', 'date']], add: '+ نبتة جديدة', hint: 'اكتبي أول يوم وعدد الأيام ونباتاتك بفواصل ريها وآخر ري، وشوفي جدول الري يومًا بيوم. جدولة من فواصلك أنتِ، لا نحدد كمية الماء ولا طريقة الري.', heads: H(['جدول ري النباتات', 'جدول ري النباتات', 'جدول ري النباتات', 'جدول ري النباتات', 'جدول ري النباتات']), ex: { asof: '', rows: ['فل | 3 | 2026-11-22', 'صبار | 5 | 2026-11-23', 'ريحان | 2 | 2026-11-23'] } },
   584: { noAsof: true, f: 'items', sc: { k: 'members', label: 'أفراد العيلة مفصولين بفاصلة', kind: 'text', ex: 'أنا, هو, ياسمين' }, cols: [['البند', 'text'], ['المسؤول أو - لتوزيعه تلقائيًا', 'text']], add: '+ بند جديد', hint: 'اكتبي أفراد العيلة والبنود ومسؤول كل بند أو - ليوزع بالعدد، وشوفي نصيب كل واحد. توزيع من أسماء أدخلتِها، لا قائمة مشتريات ولا ميزانية.', heads: H(['تقسيم قايمة العيلة', 'تقسيم قايمة العيلة', 'تقسيم قايمة العيلة', 'تقسيم قايمة العيلة', 'تقسيم قايمة العيلة']), ex: { asof: '', rows: ['لبن | -', 'خبز | هو', 'سكر | -', 'زيت | ياسمين'] } },
@@ -913,6 +914,14 @@ export function RecurringList({ id, values, onChange, theme, drawOutput }: { id:
   const asof = values.asof ?? iso(new Date());
   const rawRows = String(values[fk] ?? '');
   const rows: string[][] = editRows(rawRows, n);
+  function pasteLines(event:React.ClipboardEvent<HTMLInputElement>,index:number) {
+    if(id!==201 || rows[index][0].trim()) return;
+    const text=event.clipboardData.getData('text/plain');
+    if(!/[\r\n]/.test(text)) return;
+    event.preventDefault();
+    const lines=text.split(/\r\n?|\n/).filter(line=>line.trim()).map(line=>[line]);
+    if(lines.length) write([...rows.slice(0,index),...lines,...rows.slice(index+1)]);
+  }
   const write = (r: string[][]) => onChange({ ...values, asof, [fk]: writeRows(r) });
   const set = (i: number, j: number, v: string) => write(rows.map((r, k) => k === i ? r.map((x, m) => m === j ? v : x) : r));
   const fk2 = cf.f2 ?? ''; const n2 = cf.cols2?.length ?? 0;
@@ -938,6 +947,28 @@ export function RecurringList({ id, values, onChange, theme, drawOutput }: { id:
   const scv6 = cf.sc6 ? String(values[cf.sc6.k] ?? '') : '';
   const scv7 = cf.sc7 ? String(values[cf.sc7.k] ?? '') : '';
   const scv8 = cf.sc8 ? String(values[cf.sc8.k] ?? '') : '';
+  function cells(columns:typeof cf.cols, row:string[], index:number, edit:typeof set) {
+    return columns.map(([label, kind, options], j)=>{
+      const name=plainArabic(label);
+      const update=(event:React.ChangeEvent<HTMLInputElement | HTMLSelectElement>)=>edit(index,j,event.target.value);
+      return <label className="rec-field" key={j}>
+        <span>{name}</span>
+        {kind==='choice' ? (
+          <span className="seb-choice-with-symbol">
+            {id===363 && row[j] && columns===cf.cols ? <LaundrySymbol code={row[j]} /> : null}
+            <select aria-label={name} value={row[j]} onChange={update}>
+              {options!.map(o=><option key={o} value={o}>{o}</option>)}
+            </select>
+          </span>
+        ) : (
+          <input aria-label={name} value={row[j]} onChange={update}
+            onPaste={id===201?e=>pasteLines(e,index):undefined}
+            dir={kind==='text' || kind==='opttext' ? undefined : 'ltr'}
+            inputMode={kind==='days' ? 'numeric' : undefined}/>
+        )}
+      </label>;
+    });
+  }
   const complete = (cf.noTable || (id===440 && values.tariff) || (id===402 && values.repairCode && !rows.length) || (rows.length > 0 && rows.every(r => okRow(r, cf.cols)))) && (!fk2 || (cf.opt2 ? rows2.every(r => okRow(r, cf.cols2!)) : (rows2.length > 0 && rows2.every(r => okRow(r, cf.cols2!))))) && (!fk3 || (rows3.length > 0 && rows3.every(r => okRow(r, cf.cols3!)))) && (!fk4 || (rows4.length > 0 && rows4.every(r => okRow(r, cf.cols4!)))) && (!cf.sc || scv.trim() !== '') && (!cf.sc2 || scv2.trim() !== '') && (!cf.sc3 || scv3.trim() !== '') && (!cf.sc4 || scv4.trim() !== '') && (!cf.sc5 || scv5.trim() !== '') && (!cf.sc6 || scv6.trim() !== '') && (!cf.sc7 || scv7.trim() !== '') && (!cf.sc8 || scv8.trim() !== '') && (cf.scx ?? []).every(x => String(values[x.k] ?? '').trim() !== '');
   const guard = complete && cf.guard ? cf.guard(rows, asof) : '';
   let out: string[] = [], err = '';
@@ -949,6 +980,10 @@ export function RecurringList({ id, values, onChange, theme, drawOutput }: { id:
       {!cf.noAsof && <label className="set-field">{id === 683 ? 'تاريخ المراجعة، يكفي التاريخ وحده' : 'تاريخ اليوم'}
         <input dir="ltr" aria-label={id === 683 ? 'تاريخ المراجعة' : 'تاريخ اليوم'} value={asof} onChange={e => onChange({ ...values, asof: e.target.value })} />
       </label>}
+      {id===41 && !scv && <div className="row-shortcuts" role="group" aria-label="اختاري مدة مراجعة الصلاحية">
+        {[3,7,14].map(n=><button type="button" className="seb-btn" key={n}
+          onClick={()=>onChange({...values,window:String(n)})}>{n===7?'أسبوع':n===14?'أسبوعين':'٣ أيام'}</button>)}
+      </div>}
       {cf.sc && <label className="set-field">{cf.sc.label}
         <input aria-label={cf.sc.label} dir={cf.sc.kind === 'text' ? undefined : 'ltr'} inputMode={cf.sc.kind === 'days' ? 'numeric' : undefined} value={scv} onChange={e => onChange({ ...values, [cf.sc!.k]: e.target.value })} />
       </label>}
@@ -979,16 +1014,9 @@ export function RecurringList({ id, values, onChange, theme, drawOutput }: { id:
       <ul className="seb-env-rows seb-log" hidden={cf.noTable}>
         {rows.map((r, i) => (
           <li key={i} data-row className="seb-rec-row">
-            {cf.cols.map(([lab, kind, opts], j) => kind === 'choice' ? (
-              <span key={j} className="seb-choice-with-symbol">
-                {id === 363 && r[j] ? <LaundrySymbol code={r[j]} /> : null}
-                <select aria-label={plainArabic(lab)} value={r[j]} onChange={e => set(i, j, e.target.value)}>
-                  {opts!.map(o => <option key={o} value={o}>{o}</option>)}
-                </select>
-              </span>
-            ) : (
-              <input key={j} aria-label={plainArabic(lab)} placeholder={plainArabic(lab)} dir={kind === 'text' || kind === 'opttext' ? undefined : 'ltr'} inputMode={kind === 'days' ? 'numeric' : undefined} value={r[j]} onChange={e => set(i, j, e.target.value)} />
-            ))}
+            {[9,41,143,222,581,847].includes(id) && <RowShortcuts id={id} row={r} previous={rows.slice(0,i)}
+              today={()=>iso(new Date())} change={next=>write(rows.map((item,k)=>k===i?next:item))}/>}
+            {cells(cf.cols, r, i, set)}
             {cf.today && <button type="button" data-today aria-label={cf.today} className="seb-rec-today" onClick={() => set(i, di, asof)}>{cf.today}</button>}
             <button type="button" aria-label="حذف" data-del onClick={() => write(rows.filter((_, k) => k !== i))}>✕</button>
           </li>
@@ -999,13 +1027,9 @@ export function RecurringList({ id, values, onChange, theme, drawOutput }: { id:
         <ul className="seb-env-rows seb-log">
           {rows2.map((r, i) => (
             <li key={i} data-row2 className="seb-rec-row">
-              {cf.cols2!.map(([lab, kind, opts], j) => kind === 'choice' ? (
-                <select key={j} aria-label={lab} value={r[j]} onChange={e => set2(i, j, e.target.value)}>
-                  {opts!.map(o => <option key={o} value={o}>{o}</option>)}
-                </select>
-              ) : (
-                <input key={j} aria-label={lab} placeholder={lab} dir={kind === 'text' || kind === 'opttext' ? undefined : 'ltr'} inputMode={kind === 'days' ? 'numeric' : undefined} value={r[j]} onChange={e => set2(i, j, e.target.value)} />
-              ))}
+              {id===421 && <RowShortcuts id={id} row={r} previous={[]} meters={rows}
+                today={()=>iso(new Date())} change={next=>write2(rows2.map((item,k)=>k===i?next:item))}/>}
+              {cells(cf.cols2!, r, i, set2)}
               <button type="button" aria-label="حذف" data-del onClick={() => write2(rows2.filter((_, k) => k !== i))}>✕</button>
             </li>
           ))}
@@ -1019,13 +1043,7 @@ export function RecurringList({ id, values, onChange, theme, drawOutput }: { id:
         <ul className="seb-env-rows seb-log">
           {rows3.map((r, i) => (
             <li key={i} data-row3 className="seb-rec-row">
-              {cf.cols3!.map(([lab, kind, opts], j) => kind === 'choice' ? (
-                <select key={j} aria-label={lab} value={r[j]} onChange={e => set3(i, j, e.target.value)}>
-                  {opts!.map(o => <option key={o} value={o}>{o}</option>)}
-                </select>
-              ) : (
-                <input key={j} aria-label={lab} placeholder={lab} dir={kind === 'text' || kind === 'opttext' ? undefined : 'ltr'} inputMode={kind === 'days' ? 'numeric' : undefined} value={r[j]} onChange={e => set3(i, j, e.target.value)} />
-              ))}
+              {cells(cf.cols3!, r, i, set3)}
               <button type="button" aria-label="حذف" data-del onClick={() => write3(rows3.filter((_, k) => k !== i))}>✕</button>
             </li>
           ))}
@@ -1039,13 +1057,7 @@ export function RecurringList({ id, values, onChange, theme, drawOutput }: { id:
         <ul className="seb-env-rows seb-log">
           {rows4.map((r, i) => (
             <li key={i} data-row4 className="seb-rec-row">
-              {cf.cols4!.map(([lab, kind, opts], j) => kind === 'choice' ? (
-                <select key={j} aria-label={lab} value={r[j]} onChange={e => set4(i, j, e.target.value)}>
-                  {opts!.map(o => <option key={o} value={o}>{o}</option>)}
-                </select>
-              ) : (
-                <input key={j} aria-label={lab} placeholder={lab} dir={kind === 'text' || kind === 'opttext' ? undefined : 'ltr'} inputMode={kind === 'days' ? 'numeric' : undefined} value={r[j]} onChange={e => set4(i, j, e.target.value)} />
-              ))}
+              {cells(cf.cols4!, r, i, set4)}
               <button type="button" aria-label="حذف" data-del onClick={() => write4(rows4.filter((_, k) => k !== i))}>✕</button>
             </li>
           ))}
