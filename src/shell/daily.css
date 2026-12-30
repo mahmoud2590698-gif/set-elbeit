@@ -124,3 +124,5 @@
   background:#e5f5ee;
   color:#164e41;
 }
+[data-steps] .row-shortcuts .seb-btn[aria-pressed=true] {color:white;background:#18614d}
+[data-steps] input {scroll-margin-block:110px}

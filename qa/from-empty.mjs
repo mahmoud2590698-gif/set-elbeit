@@ -11,7 +11,7 @@ async function config(file,end,variable) {
   return (await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'))).default;
 }
 export const lists=await config('RecurringList','const iso =','CFG');
-const scalars=await config('ScalarForm','export function ScalarForm','SCFG');
+export const scalars=await config('ScalarForm','export function ScalarForm','SCFG');
 export const defaults=id=>Object.fromEntries(definitions.find(d=>d.id===id).fields.map(([key,,ex])=>[key,ex]));
 export async function enter(page,id,patch={}) {
   const cf=lists[id],sc=scalars[id],values={...defaults(id),...patch};
