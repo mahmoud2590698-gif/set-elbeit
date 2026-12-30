@@ -14,7 +14,10 @@
   border:1px solid var(--sui-border);
   border-radius:999px;
   background:linear-gradient(140deg,#fffdfa,#fff0ef);
-  box-shadow:var(--sui-puck-shadow);
+  box-shadow:
+    5px 5px 13px rgba(138, 86, 98, 0.34),
+    -4px -4px 10px rgba(255, 252, 252, 0.98),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.95);
 }
 .seb-track[data-sliding] > .seb-sliding-mark {display:block}
 .seb-track > :is(a,button) {
@@ -52,11 +55,16 @@
 .seb-track.seb-chips,.seb-track.seb-themes {
   background:var(--sui-track);
   box-shadow:var(--sui-track-inset);
-  padding:7px;
+  padding:6px;
   gap:4px;
   border-radius:22px;
   max-width:100%;
   box-sizing:border-box;
+}
+.seb-track.seb-chips > button,
+.seb-track.seb-themes > button {
+  min-height:46px;
+  padding:8px 16px;
 }
 .seb-shell .seb-track:is(.seb-chips,.seb-themes,.seb-planner-tabs) > button:not(:active) {
   background:transparent;
@@ -70,11 +78,19 @@
 .seb-shell .seb-track:is(.seb-chips,.seb-themes,.seb-planner-tabs) > button:hover {color:#932348}
 .seb-track.seb-planner-tabs {flex-wrap:nowrap}
 @media(min-width:1000px) {
-  .seb-track[aria-label="الأقسام"] .seb-sliding-mark {border-radius:12px}
-  .seb-appbar .seb-track a {padding-inline:10px}
+  .seb-main:has(> .seb-chips[aria-label="الأقسام"]) {
+    grid-template-columns: minmax(248px, 292px) minmax(0, 1fr);
+  }
+  .seb-track[aria-label="الأقسام"] .seb-sliding-mark {border-radius:14px}
+  .seb-main:has(> .seb-chips[aria-label="الأقسام"]) > .seb-chips[aria-label="الأقسام"] .seb-chip {
+    white-space: nowrap;
+  }
+  .seb-appbar .seb-track {padding:6px; gap:4px}
+  .seb-appbar .seb-track a {min-height:46px; padding:8px 16px}
 }
 @media(max-width:999px) {
-  .seb-bottomnav.seb-track a {min-width:0;padding-inline:1px;line-height:1.45}
+  .seb-bottomnav.seb-track {padding:6px}
+  .seb-bottomnav.seb-track a {min-width:0;min-height:52px;padding:6px 4px;line-height:1.45}
   .seb-bottomnav.seb-track a:active {box-shadow:var(--sui-inset)}
 }
 @media(prefers-reduced-motion:reduce) {
@@ -90,5 +106,5 @@
 @media(max-width:365px) {
   .seb-bottomnav.seb-track {inset-inline:4px}
   .seb-bottomnav.seb-track a {font-size:11px}
-  .seb-bottomnav.seb-track a[href="#/notebook"] {flex-grow:1.15}
+  .seb-bottomnav.seb-track a[href="#/notebook"] {flex-grow:1.2; white-space:nowrap}
 }

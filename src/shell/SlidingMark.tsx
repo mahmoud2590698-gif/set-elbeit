@@ -4,10 +4,21 @@ import React from 'react';
 // its pixels, so that returning to a different screen size stays accurate.
 const lastTab = new Map<string,number>();
 const selected=':scope > a.active, :scope > button.on, :scope > button[aria-selected=true], :scope > button[aria-pressed=true]';
-const rect=(el:HTMLElement)=>({
-  transform:`translate3d(${el.offsetLeft}px,${el.offsetTop}px,0)`,
-  width:el.offsetWidth+'px',height:el.offsetHeight+'px',
-});
+// offsetLeft is wrong in a vertical RTL scroller: a left-side scrollbar shifts
+// the absolute containing block, so the puck lands about one gutter too far right.
+// offsetTop/offsetLeft stay correct while the list itself scrolls.
+function place(bar:HTMLElement,el:HTMLElement){
+  const cs=getComputedStyle(bar);
+  const borderLeft=parseFloat(cs.borderLeftWidth)||0;
+  const borderRight=parseFloat(cs.borderRightWidth)||0;
+  const gutter=Math.max(0,bar.offsetWidth-bar.clientWidth-borderLeft-borderRight);
+  const x=el.offsetLeft-(cs.direction==='rtl'?gutter:0);
+  return {
+    transform:`translate3d(${x}px,${el.offsetTop}px,0)`,
+    width:el.offsetWidth+'px',
+    height:el.offsetHeight+'px',
+  };
+}
 
 export function SlidingMark({group,value}:{group:string;value:string|number}){
   const ref=React.useRef<HTMLSpanElement>(null);
@@ -22,15 +33,15 @@ export function SlidingMark({group,value}:{group:string;value:string|number}){
     let last='', animation:Animation|undefined;
     function align(move=false){
       if(!target?.offsetWidth || !target.offsetHeight)return;
-      const to=rect(target);
+      bar.dataset.sliding='ready';
+      const to=place(bar,target);
       const next=JSON.stringify(to);
       if(last===next)return;
       last=next;
       animation?.cancel();
       Object.assign(mark.style,to);
-      bar.dataset.sliding='ready';
       if(move && previous?.offsetWidth && previous!==target && !reduced.matches && mark.animate){
-        animation=mark.animate([rect(previous),to],{duration:260,easing:'cubic-bezier(.22,1,.36,1)'});
+        animation=mark.animate([place(bar,previous),to],{duration:260,easing:'cubic-bezier(.22,1,.36,1)'});
       }
       // Scroll only the strip, never the page or a text field being edited.
       const x=target.offsetLeft-bar.scrollLeft, y=target.offsetTop-bar.scrollTop;
