@@ -1,3 +1,4 @@
+import { DateEntry, entryMode } from './DateEntry';
 import { linkedChoices } from './linkedRows';
 import { RowShortcuts } from './RowShortcuts';
 import { editRows, writeRows } from '../../editRows.mjs';
@@ -954,6 +955,10 @@ export function RecurringList({ id, values, onChange, theme, drawOutput }: { id:
     return columns.map(([label, kind, options], j)=>{
       const suggestions=choices.get(table+'-'+j);
       const name=plainArabic(label);
+      const mode=entryMode(kind,label);
+      if(mode && !suggestions) return <div className="rec-field" key={j}>
+        <DateEntry mode={mode} name={name} value={row[j]} onValue={v=>edit(index,j,v)}/>
+      </div>;
       const update=(event:React.ChangeEvent<HTMLInputElement | HTMLSelectElement>)=>edit(index,j,event.target.value);
       return <div className="rec-field" key={j}>
         <label>

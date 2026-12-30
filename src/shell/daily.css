@@ -126,3 +126,26 @@
 }
 [data-steps] .row-shortcuts .seb-btn[aria-pressed=true] {color:white;background:#18614d}
 [data-steps] input {scroll-margin-block:110px}
+.seb-rec-row .rec-field:has(.entry-mode) {
+  grid-template-columns:minmax(0,1fr) auto;
+  flex-basis:235px;
+  align-items:end;
+}
+.seb-rec-row .entry-mode {
+  min-height:44px;
+  color:#164e41;
+  background:#e5f5ee;
+  border:1px solid #91bdb1;
+  border-radius:12px;
+  font:inherit;
+  padding:4px 9px;
+  cursor:pointer;
+}
+.seb-rec-row input:is([type=date],[type=month],[type=time]) {
+  padding-inline:5px;
+  max-width:100%;
+}
+@media(max-width:380px){
+  .seb-rec-row .rec-field:has(.entry-mode){grid-template-columns:minmax(0,1fr)}
+  .seb-rec-row .entry-mode{justify-self:start}
+}
