@@ -1,0 +1,94 @@
+/* Keep the bottom bar fixed and the catalogue sidebar sticky. */
+.seb-track {isolation:isolate}
+.seb-appbar .seb-track,.seb-track.seb-chips,.seb-track.seb-themes,.seb-track.seb-planner-tabs {
+  position:relative;
+}
+.seb-track .seb-sliding-mark {
+  display:none;
+  position:absolute;
+  z-index:1;
+  top:0;
+  left:0;
+  pointer-events:none;
+  box-sizing:border-box;
+  border:1px solid var(--sui-border);
+  border-radius:999px;
+  background:linear-gradient(140deg,#fffdfa,#fff0ef);
+  box-shadow:var(--sui-puck-shadow);
+}
+.seb-track[data-sliding] > .seb-sliding-mark {display:block}
+.seb-track > :is(a,button) {
+  position:relative;
+  z-index:2;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+  min-height:44px;
+}
+.seb-shell .seb-track[data-sliding] > :is(a,button):is(.active,.on,[aria-selected=true],[aria-pressed=true]) {
+  background:transparent;
+  border-color:transparent;
+  color:#932348;
+  box-shadow:none;
+  text-shadow:none;
+  filter:none;
+}
+.seb-shell .seb-track[data-sliding] > :is(a,button):active {
+  box-shadow:var(--sui-inset);
+  transform:scale(.95);
+  transition-duration:65ms;
+}
+.seb-shell .seb-track > :is(a,button):focus-visible {outline:2px solid #852042;outline-offset:-3px}
+.seb-appbar .seb-track a {gap:6px}
+.seb-appbar .seb-track a svg {flex:none}
+.seb-bottomnav .seb-sliding-mark,.seb-planner-tabs .seb-sliding-mark {border-radius:16px}
+.seb-bottomnav.seb-track a.active::after {display:none}
+.seb-bottomnav.seb-track a.active .seb-nav-icon {color:#99224a}
+.seb-bottomnav.seb-track a.active .seb-nav-icon svg {animation:seb-lift 310ms cubic-bezier(.22,1,.36,1)}
+@keyframes seb-lift {
+  0% {transform:translateY(1px) scale(.94)}
+  55% {transform:translateY(-2px) scale(1.12)}
+  100% {transform:none}
+}
+.seb-track.seb-chips,.seb-track.seb-themes {
+  background:var(--sui-track);
+  box-shadow:var(--sui-track-inset);
+  padding:7px;
+  gap:4px;
+  border-radius:22px;
+  max-width:100%;
+  box-sizing:border-box;
+}
+.seb-shell .seb-track:is(.seb-chips,.seb-themes,.seb-planner-tabs) > button:not(:active) {
+  background:transparent;
+  border-color:transparent;
+  box-shadow:none;
+  color:var(--sui-ink);
+}
+.seb-shell .seb-track:is(.seb-chips,.seb-themes,.seb-planner-tabs) > button:is(.on,[aria-selected=true],[aria-pressed=true]) {
+  color:#932348;
+}
+.seb-shell .seb-track:is(.seb-chips,.seb-themes,.seb-planner-tabs) > button:hover {color:#932348}
+.seb-track.seb-planner-tabs {flex-wrap:nowrap}
+@media(min-width:1000px) {
+  .seb-track[aria-label="الأقسام"] .seb-sliding-mark {border-radius:12px}
+  .seb-appbar .seb-track a {padding-inline:10px}
+}
+@media(max-width:999px) {
+  .seb-bottomnav.seb-track a {min-width:0;padding-inline:1px;line-height:1.45}
+  .seb-bottomnav.seb-track a:active {box-shadow:var(--sui-inset)}
+}
+@media(prefers-reduced-motion:reduce) {
+  .seb-shell .seb-track a,.seb-shell .seb-track button,.seb-shell .seb-track a.active .seb-nav-icon svg {
+    animation:none;
+    transition:none;
+  }
+  .seb-shell .seb-track[data-sliding] > :is(a,button):active {transform:none}
+}
+@media(forced-colors:active) {
+  .seb-track .seb-sliding-mark {border:2px solid Highlight}
+}
+@media(max-width:365px) {
+  .seb-bottomnav.seb-track {inset-inline:4px}
+  .seb-bottomnav.seb-track a {font-size:11px}
+  .seb-bottomnav.seb-track a[href="#/notebook"] {flex-grow:1.15}
+}
