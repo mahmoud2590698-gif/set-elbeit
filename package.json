@@ -7,7 +7,7 @@
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1",
-    "test": "node test-engine.mjs && node test-drafts.mjs && node test-integration.mjs && node test-segments.mjs && node test-planner.mjs && node qa/test-integrity.mjs && node qa/test-commercial.mjs && node qa/test-hidden-launch.mjs",
+    "test": "node test-engine.mjs && node test-drafts.mjs && node test-integration.mjs && node test-segments.mjs && node test-planner.mjs && node qa/test-integrity.mjs && node qa/test-commercial.mjs && node qa/test-packages.mjs && node qa/test-hidden-launch.mjs",
     "audit": "node verification/audit-ledger.mjs && node verification/audit-sensitive-wording.mjs",
     "start": "node deploy/server.mjs",
     "check:build": "node qa/completion/progress.mjs && node qa/allowance.mjs && node qa/server.mjs && node qa/launch-check.mjs",
