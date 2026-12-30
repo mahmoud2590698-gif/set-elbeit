@@ -171,3 +171,8 @@
 .daily-start[data-names] textarea {min-width:0;width:100%;font-size:16px}
 .daily-start[data-names] summary {font-size:1rem}
 .daily-start[data-names][open] summary span {transform:rotate(45deg)}
+
+.seb-rec-row .rec-field:has([data-week]), .seb-rec-row .week-repeat {flex-basis:100%;min-width:0}
+.week-repeat summary {cursor:pointer;padding-block:11px;color:#852042;font-weight:700}
+.week-repeat .row-shortcuts .seb-btn[aria-pressed=true] {background:#18614d;color:white}
+.week-repeat .seb-btn[aria-pressed=true]::before {content:"✓ ";margin-inline-end:4px}
