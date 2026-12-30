@@ -33,7 +33,7 @@ export function Ramadan(){
       {items.length>0&&<><h2>إيه الموجود عندك؟</h2>
         <p>علّمي عليه عشان نشيله من القايمة.</p>
         <div className="seb-actions">{items.map(x=><button key={x} className="seb-btn" aria-pressed={have.includes(x)} onClick={()=>stock(toggle(have,x))}>{x}</button>)}</div>
-        <h2 aria-live="polite">ناقصك {needed.length.toLocaleString('ar-EG')} صنف</h2>
+        <h2 data-pilot-result aria-live="polite">ناقصك {needed.length.toLocaleString('ar-EG')} صنف</h2>
         {needed.length?<><textarea readOnly aria-label="قايمة رمضان" rows={6} value={list} onFocus={e=>e.target.select()}/>
           <button className="seb-btn primary" onClick={async()=>{try{await navigator.clipboard.writeText(list);setStatus('اتنسخت القايمة')}catch{setStatus('اضغطي على القايمة وانسخيها يدويًا')}}}>انسخي القايمة</button>
           <p role="status">{status}</p></>:<p>كل المطلوب موجود عندك.</p>}

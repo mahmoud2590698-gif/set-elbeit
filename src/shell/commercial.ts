@@ -277,7 +277,7 @@ export function planLabel(plan: PlanId): string {
 
 /** Payment configuration — replace URLs when connecting Paymob, InstaPay, Moyasar, or Lemon Squeezy. */
 export const COMMERCIAL_CONFIG = {
-  supportEmail: 'support@setelbeit.com',
+  supportEmail: '',
   whatsappNote: 'يمكن ربط بوابات Paymob أو InstaPay أو Lemon Squeezy قبل الإطلاق التجاري.',
   checkoutConfigured: false,
 };

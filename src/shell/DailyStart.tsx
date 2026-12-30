@@ -61,7 +61,7 @@ export function DailyStart({id,apply}:{id:number;apply:(fields:Fields)=>void}) {
         <label className="set-field">معاكي كام للشهر؟<input inputMode="decimal" value={income} onChange={e=>setIncome(e.target.value)}/></label>
         <label className="set-field">هتصرفي كام في الشهر كله؟<input inputMode="decimal" value={total} onChange={e=>setTotal(e.target.value)}/></label>
       </>}
-      <div aria-live="polite">{error || lines.map((line,i)=><p key={i}>{line}</p>)}</div>
+      <div data-pilot-result={lines.length?true:undefined} aria-live="polite">{error || lines.map((line,i)=><p key={i}>{line}</p>)}</div>
       {lines.length>0 && <button type="button" className="seb-btn primary" onClick={()=>apply(data)}>استخدمي النتيجة وعدّلي التفاصيل</button>}
     </>}
   </details>;

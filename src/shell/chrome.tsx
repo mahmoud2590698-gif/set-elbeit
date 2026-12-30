@@ -1,6 +1,7 @@
 import { SlidingMark } from './SlidingMark';
 // chrome.tsx — shared frame for the product shell: app bar, bottom
 // navigation, footer, search box and tool cards.
+import { PilotBar } from './Pilot';
 import React from 'react';
 import type { ToolMeta } from './tool-types';
 import { SebIcon } from './Icons';
@@ -82,7 +83,7 @@ export function Shell({ children, active }: { children: React.ReactNode; active:
           </nav>
         </div>
       </header>
-      <main className="seb-main">{children}</main>
+      <PilotBar/><main className="seb-main">{children}</main>
       <InstallBanner />
       <footer className="seb-footer">
         ست البيت · {visibleToolCount()} أداة بيتية تعمل محليًا على جهازك بخصوصية تامة ·{' '}

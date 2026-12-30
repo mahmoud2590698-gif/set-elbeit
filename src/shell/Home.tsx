@@ -150,7 +150,7 @@ export function Home() {
       </section>
 
       <section className="seb-section" aria-label="الباقات والحزم">
-        <SectionHead title="باقات ست البيت" hint="ابدئي مجاناً ثم اختاري ما يناسب احتياجكِ" />
+        <SectionHead title="باقات ست البيت" hint="للمعاينة فقط أثناء التجربة، الدفع غير متاح" />
         <div className="seb-pack-grid">
           {PLANS.filter(p => p.id !== 'free').map(p => (
             <a key={p.id} className={'seb-cat seb-pack-mini' + (p.recommended ? ' is-featured' : '')} href={`#/pricing?pack=${p.id}`}>

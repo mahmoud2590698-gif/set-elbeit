@@ -122,7 +122,7 @@ export function PricingPage() {
         <HeroFloralOrnament />
         <span className="seb-eyebrow">
           <SebIcon name="sparkle" size={14} />
-          تجربة مجانية دائمة · باقات مرنة للسوق المصري والعربي
+          نسخة تجريبية · الدفع غير متاح والأسعار للمعاينة فقط
         </span>
         <h1>{focusedPlan ? focusedPlan.name : 'باقات ست البيت والتفعيل'}</h1>
         <p>
