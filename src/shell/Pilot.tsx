@@ -1,3 +1,4 @@
+import {OfferBanner} from './OfferBanner';
 import React from 'react';
 import {Shell} from './chrome';
 
@@ -51,7 +52,8 @@ export function Invitation(){
   const change=()=>setError(save(r?null:{start:today(),opened:[],results:[],finished:[],later:false})?'':'المتصفح منع الحفظ. تقدري تجرّبي من غير قياس.');
   return <Shell active="home">
     <section className="seb-hero"><h1>جرّبي ست البيت</h1><p>اختاري مهمة محتاجاها النهارده. جرّبي تخلصيها لوحدك، ولو وقفتي قولي لنا فين.</p></section>
-    <section className="seb-section pilot-card">
+    <OfferBanner/>
+            <section className="seb-section pilot-card">
       <h2>تحبي تقيّمي التجربة؟</h2>
       <p>اختياري. بنحفظ على الجهاز يوم البداية وأي مهام فتحتيها من الستة الرئيسية ورمضان، وظهور النتائج وتأكيدك للإنجاز، وهل رجعتي في يوم تاني. من غير مدخلاتك. مفيش إرسال تلقائي.</p>
       <button className="seb-btn" data-consent onClick={change}>{r?'وقّفي القياس وامسحي ملخصي':'وافقي على القياس المحلي'}</button>

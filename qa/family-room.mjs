@@ -1,3 +1,4 @@
+import {openPlan} from './plan-fixture.mjs';
 import {inApp} from './tool-browser.mjs';
 import {layouts,moderated,entry} from '../src/shell/plus/room-model.mjs';
 import {roomService} from '../deploy/rooms/service.mjs';
@@ -37,8 +38,7 @@ await inApp(async({page,go,btn,width,fits})=>{
  const guest=await page.context().browser().newPage({viewport:{width,height:844},locale:'ar-EG',reducedMotion:'reduce'});
  guest.setDefaultTimeout(9000);
  try{
- await guest.goto(page.url().split('#')[0]+'#/pricing');await guest.locator('.seb-plan-card.is-featured').getByTestId('preview-full').click();
- await guest.getByText('معاينة مؤقتة مفتوحة',{exact:true}).waitFor();
+ await guest.goto(page.url().split('#')[0]+'#/pricing');await openPlan(guest);
  const click=(p,name)=>p.getByRole('button',{name,exact:true}).click();
  for(const id of (width===390?[81,584,564,581]:[81])){
   console.log(width,id);await go(id);await guest.evaluate(n=>location.hash='#/tool/'+n,id);

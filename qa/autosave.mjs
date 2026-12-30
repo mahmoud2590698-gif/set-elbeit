@@ -1,3 +1,4 @@
+import {openPlan} from './plan-fixture.mjs';
 // Autosave must survive reload, ignore examples, clear with the form, and delete.
 import { preview } from 'vite';
 import { chromium } from 'playwright-core';
@@ -13,8 +14,7 @@ const check = (name, ok) => { assert.ok(ok, name); passed++; console.log('ok', n
 
 try {
   await page.goto(base + '#/pricing');
-  await page.locator('.seb-plan-card.is-featured').getByTestId('preview-full').click();
-  await page.getByText('معاينة مؤقتة مفتوحة', { exact: true }).waitFor();
+  await openPlan(page);
 
   await page.goto(base + '#/tool/166');
   await page.locator('[data-tool="166"]').waitFor();

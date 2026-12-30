@@ -1,3 +1,4 @@
+import {openPlan} from './plan-fixture.mjs';
 import { preview } from 'vite';
 import { chromium } from 'playwright-core';
 import { strict as assert } from 'node:assert';
@@ -18,8 +19,7 @@ export async function inApp(suite, widths=[320,390,1280]) {
       page.on('pageerror',e=>errors.push(e.message));
       page.setDefaultTimeout(7500);
       await page.goto('http://127.0.0.1:'+server.httpServer.address().port+'/#/pricing');
-      await page.locator('.seb-plan-card.is-featured').getByTestId('preview-full').click();
-      await page.getByText('معاينة مؤقتة مفتوحة',{exact:true}).waitFor();
+      await openPlan(page);
       const btn=(name)=>page.getByRole('button',{name,exact:true});
       const go=async id=>{
         await page.evaluate(n=>{location.hash='#/tool/'+n},id);

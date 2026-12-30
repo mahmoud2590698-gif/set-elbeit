@@ -1,3 +1,4 @@
+import {OfferBanner} from './OfferBanner';
 // Home.tsx — the product front door: search first, featured tools,
 // segment packs, favorites, recents, and the 50-category map.
 import React from 'react';
@@ -61,6 +62,7 @@ export function Home() {
             </span>
             <h1>ست البيت</h1>
             <p>نبدأ بإيه النهارده؟ اختاري مهمة من تحت، من غير حساب أو تحميل.</p>
+            <OfferBanner/>
             <a className="season-link" href="#/ramadan">
               <svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><path fill="#ffe3a2" d="M26 4a20 20 0 1 0 17 28A18 18 0 0 1 26 4Z"/><path fill="#fff5dc" d="m34 6 2 7 7 2-7 2-2 7-2-7-7-2 7-2Z"/></svg>
               <span><strong>تجهيزات رمضان</strong><small>من الفطار والسحور لقايمة السوق</small></span><b aria-hidden="true">←</b>

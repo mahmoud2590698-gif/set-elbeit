@@ -1,3 +1,4 @@
+import {openPlan} from './plan-fixture.mjs';
 // A Pages-like static frontend and an independent API, using separate ports.
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright-core';
@@ -19,8 +20,7 @@ async function session(){
  page.setDefaultTimeout(10000);
  await page.route('**/sharing.json',route=>route.fulfill({json:{apiOrigin:api}}));
  await page.goto(site+'/#/pricing');
- await page.getByTestId('preview-full').click();
- await page.getByText('معاينة مؤقتة مفتوحة',{exact:true}).waitFor();
+ await openPlan(page);
  return page;
 }
 async function call(page,path,data,headers={},raw=false){
