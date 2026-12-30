@@ -1,3 +1,4 @@
+import { SlidingMark } from './SlidingMark';
 // ToolPage.tsx — one clean, linkable page per tool: #/tool/:id.
 // The rendering logic mirrors src/Workshop.tsx (fields, special components,
 // output blocks) so behavior matches the tested workshop; blocks marked
@@ -1391,7 +1392,8 @@ function ToolRunner({ id, def, meta, initial={}, diary }: {
           </button>
         </div>
         {themeOptions.length > 1 && (
-          <div className="seb-themes" role="group" aria-label="اختاري مظهر الأداة">
+          <div className="seb-themes seb-track" role="group" aria-label="اختاري مظهر الأداة">
+            <SlidingMark group="themes" value={theme}/>
             <span>المظهر:</span>
             {themeOptions.map(o => (
               <button key={o.key} type="button" data-theme-btn={o.key} aria-pressed={theme === o.key} onClick={() => chooseTheme(o.key)}>

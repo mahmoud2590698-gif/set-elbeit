@@ -1,3 +1,4 @@
+import { SlidingMark } from './SlidingMark';
 // chrome.tsx — shared frame for the product shell: app bar, bottom
 // navigation, footer, search box and tool cards.
 import React from 'react';
@@ -70,13 +71,14 @@ export function Shell({ children, active }: { children: React.ReactNode; active:
             <SebIcon name="sparkle" size={14} />
             {ent.plan === 'free' ? 'الباقات والتفعيل' : planLabel(ent.plan)}
           </a>
-          <nav aria-label="التنقل الرئيسي">
-            <a href="#/" className={active === 'home' ? 'active' : ''}>الرئيسية</a>
-            <a href="#/tools" className={active === 'tools' ? 'active' : ''}>الأدوات</a>
-            <a href="#/tools?fav=1" className={active === 'favs' ? 'active' : ''}>المفضلة</a>
-            <a href="#/planner" className={'seb-nav-wide' + (active === 'planner' ? ' active' : '')}>مخطط بيتي</a>
-            <a href="#/notebook" className={'seb-nav-wide' + (active === 'notebook' ? ' active' : '')}>لا تكرريها</a>
-            <a href="#/pricing" className={'seb-nav-wide' + (active === 'pricing' ? ' active' : '')}>الباقات</a>
+          <nav className="seb-track" aria-label="التنقل الرئيسي">
+            <SlidingMark group="main" value={active}/>
+            <a aria-current={active === 'home' ? 'page' : undefined} href="#/" className={active === 'home' ? 'active' : ''}><SebIcon name="home" size={18} />الرئيسية</a>
+            <a aria-current={active === 'tools' ? 'page' : undefined} href="#/tools" className={active === 'tools' ? 'active' : ''}><SebIcon name="tools" size={18} />الأدوات</a>
+            <a aria-current={active === 'favs' ? 'page' : undefined} href="#/tools?fav=1" className={active === 'favs' ? 'active' : ''}><SebIcon name="heart" size={18} />المفضلة</a>
+            <a aria-current={active === 'planner' ? 'page' : undefined} href="#/planner" className={'seb-nav-wide' + (active === 'planner' ? ' active' : '')}><SebIcon name="planner" size={18} />مخطط بيتي</a>
+            <a aria-current={active === 'notebook' ? 'page' : undefined} href="#/notebook" className={'seb-nav-wide' + (active === 'notebook' ? ' active' : '')}><SebIcon name="notebook" size={18} />لا تكرريها</a>
+            <a aria-current={active === 'pricing' ? 'page' : undefined} href="#/pricing" className={'seb-nav-wide' + (active === 'pricing' ? ' active' : '')}><SebIcon name="sparkle" size={18} />الباقات</a>
           </nav>
         </div>
       </header>
@@ -86,7 +88,8 @@ export function Shell({ children, active }: { children: React.ReactNode; active:
         ست البيت · {visibleToolCount()} أداة بيتية تعمل محليًا على جهازك بخصوصية تامة ·{' '}
         <a href="#/pricing">الباقات والتفعيل</a> · <a href="#/legal">الخصوصية والشروط</a>
       </footer>
-      <nav className="seb-bottomnav" aria-label="تنقل سريع">
+      <nav className="seb-bottomnav seb-track" aria-label="تنقل سريع">
+        <SlidingMark group="bottom" value={active}/>
         <a href="#/" className={active === 'home' ? 'active' : ''} aria-current={active === 'home' ? 'page' : undefined}>
           <span className="seb-nav-icon" aria-hidden="true"><SebIcon name="home" size={20} /></span>الرئيسية
         </a>

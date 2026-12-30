@@ -1,3 +1,4 @@
+import { SlidingMark } from './SlidingMark';
 // Pricing.tsx — commercial storefront, segment-pack landing views,
 // license key activation, preview mode, and encrypted full-app backup.
 import React from 'react';
@@ -139,19 +140,21 @@ export function PricingPage() {
 
       <section className="seb-section" aria-label="اختيارات العرض">
         <div className="seb-lib-bar">
-          <div className="seb-chips" role="group" aria-label="دورة الدفع">
-            <button type="button" className={'seb-chip' + (cycle === 'once' ? ' on' : '')} onClick={() => setCycle('once')}>
+          <div className="seb-chips seb-track" role="group" aria-label="دورة الدفع">
+          <SlidingMark group="cycle" value={cycle}/>
+            <button type="button" aria-pressed={cycle === 'once'} className={'seb-chip' + (cycle === 'once' ? ' on' : '')} onClick={() => setCycle('once')}>
               دفعة واحدة (مدى الحياة)
             </button>
-            <button type="button" className={'seb-chip' + (cycle === 'annual' ? ' on' : '')} onClick={() => setCycle('annual')}>
+            <button type="button" aria-pressed={cycle === 'annual'} className={'seb-chip' + (cycle === 'annual' ? ' on' : '')} onClick={() => setCycle('annual')}>
               اشتراك سنوي رمزي
             </button>
           </div>
-          <div className="seb-chips" role="group" aria-label="العملة">
-            <button type="button" className={'seb-chip' + (currency === 'egp' ? ' on' : '')} onClick={() => setCurrency('egp')}>
+          <div className="seb-chips seb-track" role="group" aria-label="العملة">
+          <SlidingMark group="currency" value={currency}/>
+            <button type="button" aria-pressed={currency === 'egp'} className={'seb-chip' + (currency === 'egp' ? ' on' : '')} onClick={() => setCurrency('egp')}>
               جنيه مصري (ج.م)
             </button>
-            <button type="button" className={'seb-chip' + (currency === 'usd' ? ' on' : '')} onClick={() => setCurrency('usd')}>
+            <button type="button" aria-pressed={currency === 'usd'} className={'seb-chip' + (currency === 'usd' ? ' on' : '')} onClick={() => setCurrency('usd')}>
               دولار ($)
             </button>
           </div>

@@ -1,3 +1,4 @@
+import { SlidingMark } from './SlidingMark';
 // Planner.tsx — "مخطط بيتي": one connected home planner. Rooms with recurring
 // tasks that reset by themselves, today + week plan, kitchen, expenses.
 // Local to this device; saving is opt-in; nothing is sent anywhere.
@@ -335,7 +336,8 @@ export function PlannerPage() {
         <div className="seb-panel"><h2>سبق أن حفظتِ نسخة احتياطية؟</h2><div className="seb-actions"><button className="seb-btn" onClick={() => setTab('save')}>استرجعيها من تبويب الحفظ</button></div></div>
         {tab === 'save' && <SaveTab c={c} />}
       </section> : <>
-        <div role="tablist" aria-label="أقسام المخطط" className="seb-planner-tabs">
+        <div role="tablist" aria-label="أقسام المخطط" className="seb-planner-tabs seb-track">
+          <SlidingMark group="planner" value={tab}/>
           {TABS.map(([k, label]) => <button key={k} role="tab" aria-selected={tab === k} className={'seb-btn' + (tab === k ? ' primary' : '')} onClick={() => setTab(k)}>{label}</button>)}
         </div>
         {saveOn

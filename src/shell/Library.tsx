@@ -1,3 +1,4 @@
+import { SlidingMark } from './SlidingMark';
 // Library.tsx — the tool directory: live search, category filter,
 // free vs pack filter, favorites, entitlement status, and fast DOM pagination.
 import React from 'react';
@@ -84,32 +85,35 @@ export function Library() {
         <SearchBox initial={q} autoFocus={!!q} />
       </section>
 
-      <div className="seb-chips" role="group" aria-label="تصفية">
-        <button className={'seb-chip' + (filter === 'all' ? ' on' : '')} onClick={() => setFilter('all')}>الكل ({tools.length})</button>
-        <button className={'seb-chip' + (filter === 'free' ? ' on' : '')} onClick={() => setFilter('free')}>مجانية ({visibleFreeCount()})</button>
+      <div className="seb-chips seb-track" role="group" aria-label="تصفية">
+          <SlidingMark group="filter" value={filter}/>
+        <button aria-pressed={filter === 'all'} className={'seb-chip' + (filter === 'all' ? ' on' : '')} onClick={() => setFilter('all')}>الكل ({tools.length})</button>
+        <button aria-pressed={filter === 'free'} className={'seb-chip' + (filter === 'free' ? ' on' : '')} onClick={() => setFilter('free')}>مجانية ({visibleFreeCount()})</button>
         {ent.plan !== 'free' && (
-          <button className={'seb-chip' + (filter === 'unlocked' ? ' on' : '')} onClick={() => setFilter('unlocked')}>المفتوحة في باقتي</button>
+          <button aria-pressed={filter === 'unlocked'} className={'seb-chip' + (filter === 'unlocked' ? ' on' : '')} onClick={() => setFilter('unlocked')}>المفتوحة في باقتي</button>
         )}
-        <button className={'seb-chip' + (filter === 'fav' ? ' on' : '')} onClick={() => setFilter('fav')}>
+        <button aria-pressed={filter === 'fav'} className={'seb-chip' + (filter === 'fav' ? ' on' : '')} onClick={() => setFilter('fav')}>
           <span className="seb-chip-ico"><SebIcon name="heart" size={16} filled={filter === 'fav'} /></span>
           المفضلة
         </button>
       </div>
 
-      <div className="seb-chips" role="group" aria-label="لمن الأداة">
-        <button className={'seb-chip' + (!aud ? ' on' : '')} onClick={() => setAud('')}>للجميع</button>
+      <div className="seb-chips seb-track" role="group" aria-label="لمن الأداة">
+          <SlidingMark group="aud" value={aud}/>
+        <button aria-pressed={!aud} className={'seb-chip' + (!aud ? ' on' : '')} onClick={() => setAud('')}>للجميع</button>
         {SEGMENTS.map(x => (
-          <button key={x.key} data-aud={x.key} className={'seb-chip' + (aud === x.key ? ' on' : '')} onClick={() => setAud(x.key)}>
+          <button key={x.key} data-aud={x.key} aria-pressed={aud === x.key} className={'seb-chip' + (aud === x.key ? ' on' : '')} onClick={() => setAud(x.key)}>
             <span className="seb-chip-ico"><SegmentEmblem seg={x.key} size={22} /></span>
             {x.title}
           </button>
         ))}
       </div>
 
-      <div className="seb-chips" role="group" aria-label="الأقسام">
-        <button className={'seb-chip' + (!cat ? ' on' : '')} onClick={() => setCat(0)}>كل الأقسام</button>
+      <div className="seb-chips seb-track" role="group" aria-label="الأقسام">
+          <SlidingMark group="cat" value={cat}/>
+        <button aria-pressed={!cat} className={'seb-chip' + (!cat ? ' on' : '')} onClick={() => setCat(0)}>كل الأقسام</button>
         {cats.map(c => (
-          <button key={c.n} className={'seb-chip' + (cat === c.n ? ' on' : '')} onClick={() => setCat(c.n === cat ? 0 : c.n)}>
+          <button key={c.n} aria-pressed={cat === c.n} className={'seb-chip' + (cat === c.n ? ' on' : '')} onClick={() => setCat(c.n === cat ? 0 : c.n)}>
             <span className="seb-chip-ico"><SebIcon name={categoryIconName(c.n, c.title)} size={16} /></span>
             {c.title}
           </button>
