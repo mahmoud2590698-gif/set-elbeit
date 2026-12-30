@@ -42,8 +42,9 @@ export function ActivityLog({ id, values, onChange, theme }: { id: 541 | 542 | 5
   const set = (i: number, j: number, v: string) => write(rows.map((r, k) => k === i ? r.map((x, m) => m === j ? v : x) : r));
   const blank = (d: string) => id === 542 ? [d, '', ''] : [d, ''];
   let out: string[] = [], err = '';
+  const logged=rows.some(r=>r[0]===asof);
   const ready = rows.filter(r => r[0] && r[1]);
-  if (ready.length && (id !== 542 || (values.target ?? '') !== '')) {
+  if (ready.length===rows.length && ready.length && (id !== 542 || (values.target ?? '') !== '')) {
     try { out = run(id, { asof, rows: ready.map(r => (id === 542 ? [r[0], r[1], r[2] || '-'] : r.slice(0, 2)).join(' | ')).join('\n'), ...(id === 542 ? { target: values.target } : {}) }); } catch (e: any) { err = e.message; }
   }
   const end = new Date(asof + 'T12:00:00');
@@ -63,6 +64,12 @@ export function ActivityLog({ id, values, onChange, theme }: { id: 541 | 542 | 5
       <div className="seb-week" role="img" aria-label="آخر 7 أيام">
         {strip.map(s => <div key={s.k} data-day={s.k}><i style={{ height: Math.round(s.m / top * 56) + 4 + 'px' }} className={s.m ? 'on' : ''} /><span>{s.name}</span><b>{s.m || ''}</b></div>)}
       </div>
+      {!logged && asof && <div className="row-shortcuts" data-fast-log>
+        <span style={{width:"100%"}}>سجّلي مدة يوم <bdi>{asof}</bdi></span>
+        {[5,10,15,30].map(n=><button type="button" className="seb-btn" key={n}
+          onClick={()=>write([...rows,id===542?[asof,String(n),'-']:[asof,String(n)]])}>{n} دقيقة</button>)}
+      </div>}
+      {ready.length!==rows.length && <p>كمّلي التاريخ والدقائق لكل يوم عشان يظهر الإجمالي.</p>}
       <ul className="seb-env-rows seb-log">
         {rows.map((r, i) => (
           <li key={i} data-row style={{ gridTemplateColumns: id === 542 ? '130px 1fr 1fr 36px' : '130px 1fr 36px' }}>

@@ -30,13 +30,18 @@ export function CompareMonths({ values, onChange, theme }: { values: any; onChan
     _rows: JSON.stringify(r),
   });
   const state: string[][] = values._rows ? JSON.parse(values._rows) : rows;
+  const totalsOnly = state.length===1 && state[0][0]==='إجمالي المصروف';
   const set = (i: number, j: number, v: string) => { const r = state.map(x => [...x]); r[i][j] = v; write(r); };
   let out: string[] = [], err = '';
-  if (values.previous || values.current) { try { out = run(128, { previous: values.previous ?? '', current: values.current ?? '' }); } catch (e: any) { err = e.message; } }
+  if ((!totalsOnly || (values.previous && values.current)) && (values.previous || values.current)) { try { out = run(128, { previous: values.previous ?? '', current: values.current ?? '' }); } catch (e: any) { err = e.message; } }
   return (
     <div className="seb-env" data-tool="128">
       <h2>{c.head}</h2><p className="seb-env-hint">{c.hint}</p>
-      <div className="seb-env-chips" role="group" aria-label="بنود مقترحة">{c.chips.map(ch => <button key={ch} type="button" data-chip onClick={() => write([...state, [ch, '', '']])}>+ {ch}</button>)}</div>
+      {!state.length && <button type="button" className="seb-btn" data-totals onClick={()=>write([['إجمالي المصروف','','']])}>
+        قارني الإجماليين بس
+      </button>}
+      {!totalsOnly && <div className="seb-env-chips" role="group" aria-label="بنود مقترحة">{c.chips.map(ch => <button key={ch} type="button" data-chip onClick={() => write([...state, [ch, '', '']])}>+ {ch}</button>)}</div>}
+      {totalsOnly && <p>اكتبي إجمالي كل شهر مرة واحدة. للتفصيل، غيّري اسم البند واكتبي مبلغه بدل الإجمالي.</p>}
       <ul className="seb-env-rows seb-cmp">
         <li className="seb-cmp-head" aria-hidden="true"><span>البند</span><span>الشهر السابق</span><span>الشهر الحالي</span><span /></li>
         {state.map((r, i) => {
@@ -47,13 +52,15 @@ export function CompareMonths({ values, onChange, theme }: { values: any; onChan
               <input aria-label="الشهر السابق" inputMode="decimal" value={r[1]} onChange={e => set(i, 1, e.target.value)} />
               <input aria-label="الشهر الحالي" inputMode="decimal" value={r[2]} onChange={e => set(i, 2, e.target.value)} />
               <button type="button" aria-label="حذف البند" data-del onClick={() => write(state.filter((_, k) => k !== i))}>✕</button>
+              {r[1].trim() && !r[2].trim() && <button type="button" className="seb-btn" data-same
+                style={{gridColumn:'1/-1'}} onClick={()=>set(i,2,r[1])}>نفس مبلغ الشهر السابق</button>}
               {d !== null && !Number.isNaN(d) && <em className={'seb-cmp-d ' + (d > 0 ? 'up' : d < 0 ? 'down' : '')} data-delta>{d > 0 ? '▲ ' : d < 0 ? '▼ ' : ''}{Math.abs(d)}</em>}
             </li>
           );
         })}
       </ul>
       <div className="seb-actions">
-        <button type="button" className="seb-btn" data-add onClick={() => write([...state, ['', '', '']])}>+ بند جديد</button>
+        <button type="button" className="seb-btn" hidden={totalsOnly} data-add onClick={() => write([...state, ['', '', '']])}>+ بند جديد</button>
         <button type="button" className="seb-btn" data-ex onClick={() => write(c.ex.map(x => [...x]))}>جرّبي بمثال</button>
       </div>
       {err && <p role="alert" className="seb-allow-err" data-err>{err}</p>}
@@ -74,6 +81,8 @@ export function BaselineBudget({ values, onChange, theme }: { values: any; onCha
   return (
     <div className="seb-env" data-tool="130">
       <h2>{c.head}</h2><p className="seb-env-hint">{c.hint}</p>
+      {filled.length>0 && !values.current && <button type="button" className="seb-btn" data-repeat-income
+        onClick={()=>onChange({...values,current:filled[filled.length-1]})}>دخلي زي آخر مبلغ كتبته ({filled[filled.length-1]})</button>}
       <ul className="seb-env-rows seb-base">
         {past.map((v, i) => (
           <li key={i} data-row>

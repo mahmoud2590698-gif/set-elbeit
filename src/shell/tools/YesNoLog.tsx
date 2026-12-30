@@ -70,10 +70,18 @@ export function YesNoLog({ id, values, onChange, theme }: { id: 558 | 818 | 799 
       <div className="seb-week seb-yn" role="img" aria-label="آخر 7 أيام">
         {strip.map(s => <div key={s.k} data-day={s.k} data-state={s.yes ? 'yes' : s.no ? 'no' : ''}><i className={s.yes ? 'on' : ''} style={{ height: s.yes ? '40px' : '14px' }} /><span>{s.name}</span><b>{s.yes ? '✓' : s.no ? '–' : ''}</b></div>)}
       </div>
+      {asof && id!==956 && !rows.some(r=>r[0]===asof) && <div className="row-shortcuts" data-fast-log>
+        {['نعم','لا'].map(answer=><button type="button" className="seb-btn" key={answer}
+          onClick={()=>write([...rows,[asof,answer]])}>{answer} · {asof}</button>)}
+      </div>}
       <ul className="seb-env-rows seb-log">
         {rows.map((r, i) => (
           <li key={i} data-row className={id === 956 ? 'seb-habit-row' : undefined} style={{ gridTemplateColumns: id === 956 ? '130px 1fr 1fr 36px' : '130px 1fr 36px' }}>
             <input dir="ltr" aria-label="التاريخ" value={r[0]} onChange={e => set(i, 0, e.target.value)} />
+            {id===956 && !r[1] && <div className="row-shortcuts" style={{gridColumn:'1/-1'}}>
+              {[...new Set(rows.map(x=>x[1]).filter(Boolean))].slice(-5).map(habit=>
+                <button type="button" className="seb-btn" key={habit} onClick={()=>set(i,1,habit)}>{habit}</button>)}
+            </div>}
             {id === 956 && <input aria-label="العادة" placeholder="العادة" value={r[1]} onChange={e => set(i, 1, e.target.value)} />}
             <div className="seb-yn-btns" role="group" aria-label="نعم أو لا">
               {['نعم', 'لا'].map(v => <button type="button" key={v} data-yn={v} aria-pressed={r[yi] === v} className={r[yi] === v ? 'sel' : ''} onClick={() => set(i, yi, v)}>{v}</button>)}
