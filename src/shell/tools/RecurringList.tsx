@@ -1,3 +1,5 @@
+import {NameList,ComparePairs,descriptionColumn} from './NamedLists';
+import {links} from './linkedRows';
 import { DateEntry, entryMode } from './DateEntry';
 import { linkedChoices } from './linkedRows';
 import { RowShortcuts } from './RowShortcuts';
@@ -949,11 +951,19 @@ export function RecurringList({ id, values, onChange, theme, drawOutput }: { id:
   const scv6 = cf.sc6 ? String(values[cf.sc6.k] ?? '') : '';
   const scv7 = cf.sc7 ? String(values[cf.sc7.k] ?? '') : '';
   const scv8 = cf.sc8 ? String(values[cf.sc8.k] ?? '') : '';
-  const choices=linkedChoices(id,[rows,rows2,rows3]);
+  const tables=[rows,rows2,rows3,rows4];
+  const choices=linkedChoices(id,tables);
+  const descriptions=new Map<string,Map<string,string>>();
+  for(const [table,column,source] of links[id]??[]){
+    const name=descriptionColumn(id,source);
+    if(name!==undefined)descriptions.set(table+'-'+column,new Map(tables[source-1].map(r=>[r[0]?.trim(),r[name]?.trim()])));
+  }
   function cells(columns:typeof cf.cols, row:string[], index:number, edit:typeof set) {
     const table=[cf.cols,cf.cols2,cf.cols3,cf.cols4].indexOf(columns)+1;
     return columns.map(([label, kind, options], j)=>{
       const suggestions=choices.get(table+'-'+j);
+      const titles=descriptions.get(table+'-'+j);
+      const title=titles?.get(row[j]?.trim());
       const name=plainArabic(label);
       const mode=entryMode(kind,label);
       if(mode && !suggestions) return <div className="rec-field" data-col={j} key={j}>
@@ -967,6 +977,7 @@ export function RecurringList({ id, values, onChange, theme, drawOutput }: { id:
           <span className="seb-choice-with-symbol">
             {id===363 && row[j] && columns===cf.cols ? <LaundrySymbol code={row[j]} /> : null}
             <select aria-label={name} value={row[j]} onChange={update}>
+              {!row[j] && <option value="">اختاري</option>}
               {options!.map(o=><option key={o} value={o}>{o}</option>)}
             </select>
           </span>
@@ -977,10 +988,11 @@ export function RecurringList({ id, values, onChange, theme, drawOutput }: { id:
             inputMode={kind==='days' ? 'numeric' : undefined}/>
         )}
         </label>
+        {title && <small className="reference-note">{title}</small>}
         {suggestions && !row[j]?.trim() && kind!=='choice' &&
           <div className="rec-options" role="group" aria-label={'اختاري من '+name}>
             {suggestions.map(value=><button type="button" key={value} className="seb-btn"
-              onClick={()=>edit(index,j,value)}>{value}</button>)}
+              onClick={()=>edit(index,j,value)}>{titles?.get(value) ? titles.get(value)+' · '+value : value}</button>)}
           </div>}
       </div>;
     });
@@ -1062,6 +1074,7 @@ export function RecurringList({ id, values, onChange, theme, drawOutput }: { id:
       {(cf.scx ?? []).map(x => <label key={x.k} className="set-field">{x.label}
         <input data-scalar={x.k} aria-label={x.label} dir={x.kind === 'text' ? undefined : 'ltr'} inputMode={x.kind === 'days' ? 'numeric' : undefined} value={String(values[x.k] ?? '')} onChange={e => onChange({ ...values, [x.k]: e.target.value })} />
       </label>)}
+      <NameList id={id} table={1} columns={cf.cols} all={tables} save={write}/>
       <ul className="seb-env-rows seb-log" hidden={cf.noTable}>
         {rows.map((r, i) => (
           <li key={i} data-row className="seb-rec-row">
@@ -1078,6 +1091,7 @@ export function RecurringList({ id, values, onChange, theme, drawOutput }: { id:
       </div>}
       {fk2 && cf.cols2 && <>
         <h3 className="seb-env-sub">{cf.label2}</h3>
+        <NameList id={id} table={2} columns={cf.cols2} all={tables} save={write2}/>
         <ul className="seb-env-rows seb-log">
           {rows2.map((r, i) => (
             <li key={i} data-row2 className="seb-rec-row">
@@ -1094,6 +1108,7 @@ export function RecurringList({ id, values, onChange, theme, drawOutput }: { id:
       </>}
       {fk3 && cf.cols3 && <>
         <h3 className="seb-env-sub">{cf.label3}</h3>
+        <ComparePairs id={id} all={tables} save={write3}/>
         <ul className="seb-env-rows seb-log">
           {rows3.map((r, i) => (
             <li key={i} data-row3 className="seb-rec-row">

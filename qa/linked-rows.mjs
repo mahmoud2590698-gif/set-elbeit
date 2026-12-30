@@ -16,7 +16,8 @@ await inApp(async({page,go,fits})=>{
     assert.equal(await options.count(),id===394?2:1);
     await fits();
     const button=options.first().locator('button').first();
-    const text=await button.innerText();
+    const text=await page.locator(id===228?'[data-row2]':'[data-row]').first().locator('input').first().inputValue();
+    assert.ok((await button.innerText()).endsWith(text));
     const field=options.first().locator('..').locator('input');
     const column=await field.getAttribute('aria-label');
     await button.click();

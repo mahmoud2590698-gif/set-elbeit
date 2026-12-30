@@ -158,3 +158,12 @@
   color:#663711;
   overflow-wrap:anywhere;
 }
+.seb-rec-row .reference-note {
+  font-size:.94rem;
+  font-weight:700;
+  color:#145544;
+  line-height:1.5;
+}
+.daily-start[data-names] textarea {min-width:0;width:100%;font-size:16px}
+.daily-start[data-names] summary {font-size:1rem}
+.daily-start[data-names][open] summary span {transform:rotate(45deg)}
