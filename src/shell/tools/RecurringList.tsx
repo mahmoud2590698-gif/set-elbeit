@@ -1,3 +1,4 @@
+import { linkedChoices } from './linkedRows';
 import { RowShortcuts } from './RowShortcuts';
 import { editRows, writeRows } from '../../editRows.mjs';
 // RecurringList.tsx: purpose-built screen for repeat-interval tools 414, 470, 477, 966, 961.
@@ -947,11 +948,15 @@ export function RecurringList({ id, values, onChange, theme, drawOutput }: { id:
   const scv6 = cf.sc6 ? String(values[cf.sc6.k] ?? '') : '';
   const scv7 = cf.sc7 ? String(values[cf.sc7.k] ?? '') : '';
   const scv8 = cf.sc8 ? String(values[cf.sc8.k] ?? '') : '';
+  const choices=linkedChoices(id,[rows,rows2,rows3]);
   function cells(columns:typeof cf.cols, row:string[], index:number, edit:typeof set) {
+    const table=[cf.cols,cf.cols2,cf.cols3,cf.cols4].indexOf(columns)+1;
     return columns.map(([label, kind, options], j)=>{
+      const suggestions=choices.get(table+'-'+j);
       const name=plainArabic(label);
       const update=(event:React.ChangeEvent<HTMLInputElement | HTMLSelectElement>)=>edit(index,j,event.target.value);
-      return <label className="rec-field" key={j}>
+      return <div className="rec-field" key={j}>
+        <label>
         <span>{name}</span>
         {kind==='choice' ? (
           <span className="seb-choice-with-symbol">
@@ -966,7 +971,13 @@ export function RecurringList({ id, values, onChange, theme, drawOutput }: { id:
             dir={kind==='text' || kind==='opttext' ? undefined : 'ltr'}
             inputMode={kind==='days' ? 'numeric' : undefined}/>
         )}
-      </label>;
+        </label>
+        {suggestions && !row[j]?.trim() && kind!=='choice' &&
+          <div className="rec-options" role="group" aria-label={'اختاري من '+name}>
+            {suggestions.map(value=><button type="button" key={value} className="seb-btn"
+              onClick={()=>edit(index,j,value)}>{value}</button>)}
+          </div>}
+      </div>;
     });
   }
   const complete = (cf.noTable || (id===440 && values.tariff) || (id===402 && values.repairCode && !rows.length) || (rows.length > 0 && rows.every(r => okRow(r, cf.cols)))) && (!fk2 || (cf.opt2 ? rows2.every(r => okRow(r, cf.cols2!)) : (rows2.length > 0 && rows2.every(r => okRow(r, cf.cols2!))))) && (!fk3 || (rows3.length > 0 && rows3.every(r => okRow(r, cf.cols3!)))) && (!fk4 || (rows4.length > 0 && rows4.every(r => okRow(r, cf.cols4!)))) && (!cf.sc || scv.trim() !== '') && (!cf.sc2 || scv2.trim() !== '') && (!cf.sc3 || scv3.trim() !== '') && (!cf.sc4 || scv4.trim() !== '') && (!cf.sc5 || scv5.trim() !== '') && (!cf.sc6 || scv6.trim() !== '') && (!cf.sc7 || scv7.trim() !== '') && (!cf.sc8 || scv8.trim() !== '') && (cf.scx ?? []).every(x => String(values[x.k] ?? '').trim() !== '');
@@ -1022,6 +1033,9 @@ export function RecurringList({ id, values, onChange, theme, drawOutput }: { id:
           </li>
         ))}
       </ul>
+      {!cf.noTable && <div className="seb-actions">
+        <button type="button" className="seb-btn" hidden={cf.noTable} data-add onClick={() => write([...rows, cf.cols.map(c => c[1] === 'choice' ? ((id === 181 || id === 446) && c[2]!.includes('لا') ? 'لا' : c[2]![0]) : '')])}>{cf.add}</button>
+      </div>}
       {fk2 && cf.cols2 && <>
         <h3 className="seb-env-sub">{cf.label2}</h3>
         <ul className="seb-env-rows seb-log">
@@ -1067,7 +1081,6 @@ export function RecurringList({ id, values, onChange, theme, drawOutput }: { id:
         </div>
       </>}
       <div className="seb-actions">
-        <button type="button" className="seb-btn" hidden={cf.noTable} data-add onClick={() => write([...rows, cf.cols.map(c => c[1] === 'choice' ? ((id === 181 || id === 446) && c[2]!.includes('لا') ? 'لا' : c[2]![0]) : '')])}>{cf.add}</button>
         <button type="button" className="seb-btn" data-ex onClick={() => onChange({ ...values, ...(cf.extra ?? {}), asof: cf.ex.asof, ...(cf.sc ? { [cf.sc.k]: cf.sc.ex } : {}), ...(cf.sc2 ? { [cf.sc2.k]: cf.sc2.ex } : {}), ...(cf.sc3 ? { [cf.sc3.k]: cf.sc3.ex } : {}), ...(cf.sc4 ? { [cf.sc4.k]: cf.sc4.ex } : {}), ...(cf.sc5 ? { [cf.sc5.k]: cf.sc5.ex } : {}), ...(cf.sc6 ? { [cf.sc6.k]: cf.sc6.ex } : {}), ...(cf.sc7 ? { [cf.sc7.k]: cf.sc7.ex } : {}), ...(cf.sc8 ? { [cf.sc8.k]: cf.sc8.ex } : {}), ...Object.fromEntries((cf.scx ?? []).map(x => [x.k, x.ex])), [fk]: cf.ex.rows.join('\n'), ...(fk2 ? { [fk2]: (cf.ex.rows2 ?? []).join('\n') } : {}), ...(fk3 ? { [fk3]: (cf.ex.rows3 ?? []).join('\n') } : {}), ...(fk4 ? { [fk4]: (cf.ex.rows4 ?? []).join('\n') } : {}) })}>جرّبي بمثال</button>
       </div>
       {guard && <p role="alert" className="seb-allow-err" data-err>{guard}</p>}

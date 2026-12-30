@@ -103,3 +103,24 @@
   white-space:normal;
   max-width:100%;
 }
+.seb-rec-row .rec-field > label {display:grid;min-width:0;gap:5px}
+.seb-rec-row .rec-field:has(.rec-options) {flex-basis:100%}
+.rec-options {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  max-height:155px;
+  overflow:auto;
+  padding:5px;
+  min-width:0;
+}
+.rec-options .seb-btn {
+  font-size:1rem;
+  min-height:44px;
+  min-width:44px;
+  max-width:100%;
+  overflow-wrap:anywhere;
+  white-space:normal;
+  background:#e5f5ee;
+  color:#164e41;
+}

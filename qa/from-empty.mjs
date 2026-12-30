@@ -10,7 +10,7 @@ async function config(file,end,variable) {
   const {code}=await transformWithEsbuild(src,file+'.tsx',{loader:'tsx',format:'esm'});
   return (await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'))).default;
 }
-const lists=await config('RecurringList','const iso =','CFG');
+export const lists=await config('RecurringList','const iso =','CFG');
 const scalars=await config('ScalarForm','export function ScalarForm','SCFG');
 export const defaults=id=>Object.fromEntries(definitions.find(d=>d.id===id).fields.map(([key,,ex])=>[key,ex]));
 export async function enter(page,id,patch={}) {

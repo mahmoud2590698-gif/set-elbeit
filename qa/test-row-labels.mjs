@@ -16,7 +16,7 @@ try{
   for(const [li] of html.matchAll(/<li [^>]*data-row[^>]*>.*?<\/li>/gs)){
     rows++;
     const fields=li.match(/<(input|select) /g)?.length??0;
-    const names=li.match(/class="rec-field"><span>[^<]+<\/span>/g)?.length??0;
+    const names=li.match(/class="rec-field"><label><span>[^<]+<\/span>/g)?.length??0;
     if(names!==fields)throw Error('label missing '+id);
     labels+=names;
   }
