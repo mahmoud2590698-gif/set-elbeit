@@ -16,6 +16,22 @@ export function RowShortcuts({id, row, previous, meters, today, change}:{
     const names=[...new Set(source.map(r=>r[index]?.trim()).filter(Boolean).reverse())];
     names.slice(0,4).forEach(name=>suggest(prefix+name,{[index]:name}));
   }
+  if(id===124){
+    [6,12,24].forEach(n=>suggest(n+' قسط',{1:String(n)}));
+    suggest('لسه مادفعتش',{2:'0'});
+  }
+  if(id===241){
+    repeated(0,'دروس ');
+    [4,8,12].forEach(n=>suggest(n+' حصص في الشهر',{3:String(n)}));
+    [6,9,12].forEach(n=>suggest(n+' شهور',{4:String(n)}));
+  }
+  if(id===281){
+    ['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'].forEach(day=>suggest(day,{1:day}));
+  }
+  if(id===301){
+    [['حكاية','10'],['لعبة كلمات','15'],['تلوين','20']].forEach(([name,time])=>
+      suggest(name+' · '+time+' دقيقة',{0:name,1:time}));
+  }
   if(id===9) {
     repeated(0,'وجبة ');
     ['خضار','بقالة','لحوم'].forEach(section=>suggest(section,{1:section}));

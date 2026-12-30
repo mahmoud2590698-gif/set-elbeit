@@ -149,3 +149,12 @@
   .seb-rec-row .rec-field:has(.entry-mode){grid-template-columns:minmax(0,1fr)}
   .seb-rec-row .entry-mode{justify-self:start}
 }
+.seb-env .missing-field {
+  margin-top:12px;
+  max-width:100%;
+  white-space:normal;
+  min-height:44px;
+  background:#fff1d6;
+  color:#663711;
+  overflow-wrap:anywhere;
+}
