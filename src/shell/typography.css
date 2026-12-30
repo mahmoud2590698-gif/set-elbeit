@@ -1,0 +1,100 @@
+/* typography.css — El Messiri for titles and controls, Aref Ruqaa for the
+   wordmark and the home hero line only, Cairo for reading and inputs. */
+
+:root {
+  --seb-font-body: 'Cairo', 'Cairo Fallback', Tahoma, sans-serif;
+  --seb-font-heading: 'El Messiri', 'El Messiri Fallback', Tahoma, sans-serif;
+  --seb-font-wordmark: 'Aref Ruqaa', 'Aref Ruqaa Fallback', Tahoma, serif;
+}
+
+.seb-shell,
+.seb-shell input,
+.seb-shell textarea,
+.seb-shell select,
+.seb-shell table,
+.seb-output,
+.seb-output p {
+  font-family: var(--seb-font-body);
+}
+
+.seb-shell {
+  line-height: 1.75;
+  letter-spacing: 0;
+}
+
+.seb-shell h1,
+.seb-shell h2,
+.seb-shell h3,
+.seb-section-head h2,
+.seb-cat h3,
+.seb-tool h3,
+.seb-toolhead h1,
+.seb-brand,
+.seb-appbar nav a,
+.seb-bottomnav a,
+.seb-btn,
+.seb-chip,
+.seb-shell button,
+.seb-search .seb-go,
+.seb-fav {
+  font-family: var(--seb-font-heading);
+  letter-spacing: 0;
+}
+
+.seb-shell h1,
+.seb-shell h2,
+.seb-shell h3,
+.seb-cat h3,
+.seb-tool h3,
+.seb-toolhead h1 {
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.seb-appbar nav a,
+.seb-bottomnav a,
+.seb-btn,
+.seb-chip,
+.seb-shell button,
+.seb-search .seb-go {
+  font-weight: 600;
+}
+
+.seb-brand,
+.seb-hero h1,
+.seb-boot h1 {
+  font-family: var(--seb-font-wordmark);
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.55;
+}
+
+.seb-hero h1 {
+  font-size: clamp(2rem, 4vw, 2.7rem);
+}
+
+.seb-brand {
+  font-size: 1.35rem;
+}
+
+/* Body copy stays on the readable sans, including hero supporting lines. */
+.seb-hero p,
+.seb-hero .seb-eyebrow,
+.seb-toolhead p,
+.seb-cat-count,
+.seb-hint {
+  font-family: var(--seb-font-body);
+  font-weight: 400;
+  line-height: 1.8;
+}
+
+@media (max-width: 365px) {
+  .seb-bottomnav.seb-track a {
+    font-family: var(--seb-font-heading);
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .seb-bottomnav.seb-track a[href="#/notebook"] {
+    white-space: nowrap;
+  }
+}
