@@ -57,11 +57,14 @@ export function Home() {
           <div className="seb-hero-copy">
             <span className="seb-eyebrow">
               <SebIcon name="sparkle" size={14} />
-              مساحتكِ الهادئة لتنظيم البيت والحياة · {planLabel(ent.plan)}
+              نسخة تجريبية · {planLabel(ent.plan)}
             </span>
             <h1>ست البيت</h1>
-            <p>اختاري مهمة أو ابحثي باسمها. أدواتك بتشتغل على جهازك من غير حساب، والمشاركة اختيارية.</p>
-            <SearchBox big />
+            <p>نبدأ بإيه النهارده؟ اختاري مهمة من تحت، من غير حساب أو تحميل.</p>
+            <a className="season-link" href="#/ramadan">
+              <svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><path fill="#ffe3a2" d="M26 4a20 20 0 1 0 17 28A18 18 0 0 1 26 4Z"/><path fill="#fff5dc" d="m34 6 2 7 7 2-7 2-2 7-2-7-7-2 7-2Z"/></svg>
+              <span><strong>تجهيزات رمضان</strong><small>من الفطار والسحور لقايمة السوق</small></span><b aria-hidden="true">←</b>
+            </a>
             <nav className="daily-links" aria-label="مهام يومية مجانية">
               {daily.map(([id, icon, text]) => (
                 <a key={id} href={`#/tool/${id}`}>
@@ -70,10 +73,11 @@ export function Home() {
                 </a>
               ))}
             </nav>
+            <SearchBox big />
           </div>
           <div className="seb-hero-aside">
             <div className="seb-stats">
-              <span className="seb-stat"><b>{built + extras}</b>أداة مكتملة تعمل محلياً</span>
+              <span className="seb-stat"><b>{built + extras}</b>أداة في الدليل</span>
               <span className="seb-stat"><b>{visibleFreeCount()}</b>أداة مجانية للتجربة</span>
               <span className="seb-stat"><b>50</b>قسماً لكل احتياجات البيت</span>
             </div>

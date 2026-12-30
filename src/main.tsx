@@ -56,3 +56,4 @@ if ((import.meta as any).env?.PROD && 'serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').catch(() => { /* offline mode unavailable; app unaffected */ });
   });
 }
+import './shell/pilot.css';
