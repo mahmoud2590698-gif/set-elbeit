@@ -1,0 +1,3 @@
+The icons in src/shell/Icons.tsx are original drawings made for ست البيت.
+They are not copied from Lucide, Feather, or another icon set.
+No third-party icon licence applies.

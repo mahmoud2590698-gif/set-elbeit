@@ -94,7 +94,8 @@
     font-size: 11px;
     font-weight: 600;
   }
-  .seb-bottomnav.seb-track a[href="#/notebook"] {
+  .seb-bottomnav.seb-track a[href="#/notebook"],
+  .seb-bottomnav.seb-track a[href="#/planner"] {
     white-space: nowrap;
   }
 }

@@ -236,7 +236,7 @@ function SaveTab({ c }: { c: Ctx }) {
   function turnOn() { if (S.saveNow(p)) { setSaveOn(true); setMsg('فعّلتُ الحفظ. مخططك محفوظ على هذا المتصفح فقط، ويتحدّث مع كل تغيير.'); } else setMsg('تعذر الحفظ على هذا الجهاز (التخزين ممنوع أو ممتلئ).'); }
   function turnOffAndDelete() { const ok = S.wipeSaved(); setSaveOn(false); setConfirm(false); setMsg(ok ? 'حذفتُ النسخة المحفوظة من هذا الجهاز وأوقفت الحفظ. ما تراه الآن مؤقت حتى تغلقي الصفحة.' : 'تعذر تأكيد الحذف. راجعي إعدادات المتصفح.'); }
   function exportFile() { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(p)], { type: 'application/json' })); a.download = 'mokhatat-beity.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); setMsg('نزل ملف غير مشفّر فيه مهامك ومصاريفك. احفظيه في مكان تثقين به.'); }
-  function doImport() { try { const n = S.normalize(JSON.parse(importText)); if (!n) throw new Error(); update(n); setMsg('استرجعتُ المخطط من النص.'); setImportText(''); } catch { setMsg('هذا النص ليس مخططًا صالحًا من «مخطط بيتي».'); } }
+  function doImport() { try { const n = S.normalize(JSON.parse(importText)); if (!n) throw new Error(); update(n); setMsg('استرجعتُ المخطط من النص.'); setImportText(''); } catch { setMsg('هذا النص ليس مخططًا صالحًا من «ست البيت».'); } }
   async function exportEnc() {
     try {
       const enc = await encryptBackupText(JSON.stringify(p), pw);
@@ -324,7 +324,7 @@ export function PlannerPage() {
     <Shell active="planner">
       <section className="seb-hero">
         <HeroFloralOrnament />
-        <h1>مخطط بيتي</h1>
+        <h1>ست البيت</h1>
         <p>مهام البيت لكل غرفة، تتكرر وتتصفّر وحدها، مع خطة الأسبوع والمطبخ والمصاريف في مكان واحد. على جهازك فقط، بلا حساب ولا إرسال.</p>
       </section>
       {empty ? <section className="seb-section" aria-label="ابدئي">
