@@ -27,6 +27,11 @@ export function DailyAllowance({ values, onChange, theme }: { values: any; onCha
       <label className="set-field">{c.days}
         <input inputMode="numeric" aria-label={c.days} value={days} onChange={e => onChange({ ...values, days: e.target.value })} />
       </label>
+      <button type="button" className="seb-btn" onClick={()=>{
+        const now = new Date();
+        const end = new Date(now.getFullYear(),now.getMonth()+1,0);
+        onChange({...values,days:String(end.getDate()-now.getDate()+1)});
+      }}>احسبي الأيام لآخر الشهر شامل النهارده</button>
       <button type="button" className="seb-btn" data-ex onClick={() => onChange({ remaining: c.ex[0], days: c.ex[1] })}>جرّبي بمثال</button>
       {daily && !err && (
         <div className="seb-allow-card" role="status" aria-live="polite">

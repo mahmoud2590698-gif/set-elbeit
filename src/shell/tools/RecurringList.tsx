@@ -1,3 +1,6 @@
+import { DateEntry, entryMode } from './DateEntry';
+import { linkedChoices } from './linkedRows';
+import { RowShortcuts } from './RowShortcuts';
 import { editRows, writeRows } from '../../editRows.mjs';
 // RecurringList.tsx: purpose-built screen for repeat-interval tools 414, 470, 477, 966, 961.
 // Rows keep the engine's pipe order; a "done today" button stamps the last-date column. Numbers come from the engine.
@@ -422,7 +425,7 @@ const CFG: Record<number, { f?: string; scx?: { k: string; label: string; kind: 
   823: { noAsof: true, f: 'goals', sc: { k: 'skill', label: 'المهارة', kind: 'text', ex: 'كتابة المحتوى' }, sc2: { k: 'start', label: 'يوم البداية YYYY-MM-DD', kind: 'text', ex: '2026-12-01' }, sc3: { k: 'minutes', label: 'دقائق التدريب اليومية', kind: 'days', ex: '60' }, cols: [['هدف أو مشروع تطبيقي من كتابتك', 'text'], ['يومه المستهدف من 1 إلى 90', 'days']], add: '+ هدف جديد', hint: 'اكتبي مهارتك ويوم البداية ودقائقك اليومية وأهدافك التطبيقية بأيامها، وشوفي خطة 90 يوم. جدولة لأهداف كتبتِها، لا وعد نتيجة ولا تقييم مستوى.', heads: H(['خطة مهارتي في 90 يوم', 'خطة مهارة للمذاكرة', 'خطة مهارتي في الجامعة', 'خطة مهارة لمشروعي', 'خطة مهارة من البيت']), ex: { asof: '', rows: ['أول 5 مقالات تدريبية | 20', 'ملف أعمال بعشرة نماذج منشورة | 55', 'تقديم على أول عميل | 80'] } },
   825: { noAsof: true, f: 'members', sc: { k: 'gname', label: 'اسم النادي', kind: 'text', ex: 'نادي المتعلمات' }, sc2: { k: 'goal', label: 'هدفكن المشترك', kind: 'text', ex: 'إنهاء كورس الإكسل الأساسي سوا' }, sc3: { k: 'day', label: 'يوم اللقاء الأسبوعي', kind: 'text', ex: 'الجمعة' }, sc4: { k: 'week', label: 'رقم الأسبوع الحالي', kind: 'days', ex: '3' }, cols: [['اسم مستعار', 'text'], ['هدفها هذا الأسبوع', 'text'], ['أنجزت؟', 'choice', ['نعم', 'لا']]], add: '+ عضوة جديدة', hint: 'اكتبي النادي وهدفكن ويوم لقائكن وتقدم العضوات بأسماء مستعارة، وشوفي ملخص الأسبوع. أسماء مستعارة، لا مشاركة خارج جهازك.', heads: H(['نادي تعلمنا الأسبوعي', 'نادي تعلم المدرسة', 'نادي تعلم الجامعة', 'نادي تعلمي قبل المشروع', 'نادي تعلم صحباتي']), ex: { asof: '', rows: ['أم نور | إنهاء دروس الجداول | نعم', 'أم سارة | إنهاء دروس الدوال | لا', 'أم ليلى | مراجعة التنسيقات | نعم'] } },
   402: { noAsof: true, f: 'jobs', sc: { k: 'device', label: 'الجهاز الحالي', kind: 'text', ex: 'ثلاجة' }, sc2: { k: 'fault', label: 'العطل الحالي', kind: 'text', ex: 'مش بتبرد' }, sc3: { k: 'quote', label: 'عرض السعر اللي وصلك', kind: 'days', ex: '2500' }, cols: [['الجهاز', 'text'], ['العطل', 'text'], ['القطعة اللي اتغيرت', 'text'], ['السعر', 'days'], ['التاريخ', 'date']], add: '+ إصلاح جديد', hint: 'اكتبي إصلاحاتك السابقة بأسعارها وتواريخها وجهازك الحالي وعطله وعرض السعر، وشوفي المقارنة من سجلك. مقارنة من سجل إصلاحاتك أنتِ، لا تسعير سوق ولا حكم على الفني.', heads: H(['سجل إصلاحاتي ومقارنة السعر', 'سجل إصلاحاتي ومقارنة السعر', 'سجل إصلاحاتي ومقارنة السعر', 'سجل إصلاحات بيتي الجديد', 'سجل إصلاحات البيت']), ex: { asof: '', rows: ['ثلاجة | مش بتبرد | موتور | 1800 | 2025-05-10', 'ثلاجة | بتعمل تلج زيادة | ثرموستات | 600 | 2024-11-02', 'غسالة | مش بتعصر | طرمبة | 900 | 2025-08-20'] } },
-  587: { noAsof: true, f: 'hosts', sc: { k: 'start', label: 'بداية أول أسبوع YYYY-MM-DD', kind: 'text', ex: '2026-12-18' }, sc2: { k: 'weeks', label: 'عدد الأسابيع', kind: 'days', ex: '4' }, cols: [['المضيف', 'text'], ['أسابيع لا يستطيع فيها مفصولة بفاصلة أو -', 'text']], add: '+ مضيف جديد', hint: 'اكتبي بداية أول أسبوع وعدد الأسابيع والمضيفين وظروفهم، وشوفي جدول الاستضافة. توزيع من ظروف كتبتِها، لا اختيار بين أهلك.', heads: H(['جدول استضافة العزومات', 'جدول استضافة العزومات', 'جدول استضافة العزومات', 'جدول استضافة العزومات', 'جدول عزومات العيلة']), ex: { asof: '', rows: ['جدتي | -', 'عمتي | 2', 'خالتي | 1, 3'] } },
+  587: { noAsof: true, f: 'hosts', sc: { k: 'start', label: 'بداية أول أسبوع YYYY-MM-DD', kind: 'text', ex: '2026-12-18' }, sc2: { k: 'weeks', label: 'عدد الأسابيع', kind: 'days', ex: '4' }, cols: [['المضيف', 'text'], ['أسابيع مش متاح فيها، بفاصلة (اختياري)', 'opttext']], add: '+ مضيف جديد', hint: 'اكتبي بداية أول أسبوع وعدد الأسابيع والمضيفين وظروفهم، وشوفي جدول الاستضافة. توزيع من ظروف كتبتِها، لا اختيار بين أهلك.', heads: H(['جدول استضافة العزومات', 'جدول استضافة العزومات', 'جدول استضافة العزومات', 'جدول استضافة العزومات', 'جدول عزومات العيلة']), ex: { asof: '', rows: ['جدتي | -', 'عمتي | 2', 'خالتي | 1, 3'] } },
   317: { noAsof: true, f: 'visits', sc: { k: 'start', label: 'بداية أول أسبوع YYYY-MM-DD', kind: 'text', ex: '2026-12-04' }, sc2: { k: 'weeks', label: 'عدد الأسابيع', kind: 'days', ex: '4' }, cols: [['القريب', 'text'], ['النشاط المتفق عليه معه', 'text']], add: '+ قريب جديد', hint: 'اكتبي بداية أول أسبوع وعدد الأسابيع والأقارب وأنشطتهم، وشوفي جدول الزيارات. جدولة من اتفاقات كتبتِها، لا حكم على قرب أو بعد.', heads: H(['جدول زيارات الأقارب', 'جدول زيارات الأقارب', 'جدول زيارات الأقارب', 'جدول زيارات الأقارب', 'جدول زيارات العيلة']), ex: { asof: '', rows: ['جدتي | غداء الجمعة', 'خالي | لعبة كورة', 'عمتي | جلسة شاي'] } },
   49: { f: 'items', sc: { k: 'limit', label: 'حد الأيام اللي تعتبرينه انتهاء (من مصدر تثقين فيه)', kind: 'days', ex: '90' }, cols: [['الصنف', 'text'], ['تاريخ التجميد YYYY-MM-DD', 'date'], ['عدد الأكياس', 'days'], ['المكان في الفريزر', 'text']], add: '+ صنف جديد', hint: 'اكتبي أصناف الفريزر وتواريخ تجميدها وحد الأيام من مصدرك، وشوفي اللي قرب يعديه. تواريخ من تسجيلك، لا حكم على سلامة الأكل.', heads: H(['جرد الفريزر بتواريخه', 'جرد الفريزر بتواريخه', 'جرد الفريزر بتواريخه', 'جرد فريزر بيتي الجديد', 'جرد فريزر البيت']), ex: { asof: '2026-11-24', rows: ['فراخ مسلوقة | 2026-08-01 | 2 | الدرج 1', 'ملوخية | 2026-10-15 | 3 | الدرج 2', 'كفتة | 2026-11-10 | 1 | الدرج 1'] } },
   231: { f: 'sent', sc: { k: 'monthly', label: 'المبلغ الشهري المتفق عليه', kind: 'days', ex: '2000' }, sc2: { k: 'start', label: 'أول شهر YYYY-MM-DD', kind: 'text', ex: '2026-09-01' }, sc3: { k: 'months', label: 'عدد الشهور المطلوبة', kind: 'days', ex: '10' }, cols: [['تاريخ التحويل', 'date'], ['المبلغ', 'days']], add: '+ تحويل جديد', hint: 'اكتبي المبلغ الشهري وأول شهر وعدد الشهور وتحويلاتك الفعلية، وشوفي المسدد والباقي. سجل تحويلات كتبتِها، لا مطالبة ولا حساب فوائد.', heads: H(['سجل تحويلاتي الشهرية', 'سجل تحويلاتي الشهرية', 'سجل تحويلاتي الشهرية', 'سجل تحويلاتي الشهرية', 'سجل تحويلاتي الشهرية']), ex: { asof: '2026-11-24', rows: ['2026-09-01 | 2000', '2026-10-02 | 2000'] } },
@@ -454,10 +457,10 @@ const CFG: Record<number, { f?: string; scx?: { k: string; label: string; kind: 
   357: { f: 'sources', sc: { k: 'room', label: 'الغرفة', kind: 'text', ex: 'مطبخ' }, cols: [['المصدر', 'text'], ['آخر تنظيف', 'date'], ['دورة التنظيف بالأيام', 'days']], add: '+ مصدر جديد', hint: 'اكتبي مصادر الروائح في الغرفة وآخر تنظيف ودورتها، وشوفي المستحق. جدولة من دورات كتبتِها، لا تشخيص سبب رائحة.', heads: H(['جدولة مصادر الروائح', 'جدولة مصادر الروائح', 'جدولة مصادر الروائح', 'جدولة مصادر الروائح', 'جدولة مصادر الروائح']), ex: { asof: '2026-11-27', rows: ['سلة المهملات | 2026-11-20 | 2', 'مصرف الحوض | 2026-11-25 | 7', 'سجادة المطبخ | 2026-11-10 | 14'] } },
   376: { f: 'items', cols: [['الحذاء', 'text'], ['النوع', 'choice', ['جلد طبيعي', 'شمواه', 'رياضي قماش', 'جلد صناعي', 'قماش']], ['آخر تنظيف', 'date'], ['بيتلبس كل كام يوم', 'days']], add: '+ حذاء جديد', hint: 'اكتبي أحذيتك بأنواعها وآخر تنظيف ومعدل لبسها، وشوفي المستحق تنظيفه. جدولة من تسجيلك، لا إرشاد عناية بالخامات.', heads: H(['جدولة تنظيف الأحذية', 'جدولة تنظيف الأحذية', 'جدولة تنظيف الأحذية', 'جدولة تنظيف الأحذية', 'جدولة تنظيف الأحذية']), ex: { asof: '2026-11-27', rows: ['حذاء شغل | جلد طبيعي | 2026-11-01 | 1', 'سنيكرز | رياضي قماش | 2026-11-20 | 2', 'جزمة | شمواه | 2026-10-15 | 7'] } },
   74: { noAsof: true, f: 'rows', sc: { k: 'lead', label: 'دقائق التحضير قبل الإفطار', kind: 'days', ex: '60' }, cols: [['التاريخ', 'date'], ['موعد الإفطار HH:MM من إمساكيتك', 'text'], ['موعد الإمساك HH:MM من إمساكيتك', 'text']], add: '+ يوم جديد', hint: 'اكتبي مواعيد الإفطار والإمساك من إمساكيتك ودقائق تحضيرك، وشوفي متى تبدأي كل يوم. حساب وقت من مواعيد كتبتِها، لا إمساكية من عندنا ولا حكم شرعي.', heads: H(['توقيت تحضير الإفطار', 'توقيت تحضير الإفطار', 'توقيت تحضير الإفطار', 'توقيت تحضير الإفطار', 'توقيت تحضير إفطار البيت']), ex: { asof: '', rows: ['2027-02-10 | 17:52 | 05:10', '2027-02-11 | 17:53 | 05:09', '2027-02-12 | 17:54 | 05:08'] } },
-  201: { noAsof: true, f: 'text', cols: [['سطر من رسالة المدرسة كما لصقتِه', 'text']], add: '+ سطر جديد', hint: 'الصقي رسالة المدرسة سطرًا سطرًا كما وصلتك، وشوفي المواعيد والمطلوب مستخرجًا. استخراج من نص لصقتِه أنتِ، لا ترجمة ولا تفسير خارج النص.', heads: H(['استخراج مواعيد رسالة المدرسة', 'مواعيد رسائل مدرسة الثانوية من نصها', 'استخراج مواعيد رسالة المدرسة', 'استخراج مواعيد رسالة المدرسة', 'مواعيد ومطلوب رسالة المدرسة من نصها']), ex: { asof: '', rows: ['الأسبوع القادم اجتماع أولياء الأمور يوم 2026-12-03', 'الرجاء إحضار المصاريف قبل 2026-12-10', 'رحلة مدرسية يوم الخميس 2026-12-11'] } },
+  201: { noAsof: true, f: 'text', cols: [['رسالة المدرسة أو سطر منها', 'text']], add: '+ سطر جديد', hint: 'الصقي رسالة المدرسة كلها مرة واحدة في سطر فاضي، وشوفي المواعيد والمطلوب مستخرجًا. استخراج من نص لصقتِه أنتِ، لا ترجمة ولا تفسير خارج النص.', heads: H(['استخراج مواعيد رسالة المدرسة', 'مواعيد رسائل مدرسة الثانوية من نصها', 'استخراج مواعيد رسالة المدرسة', 'استخراج مواعيد رسالة المدرسة', 'مواعيد ومطلوب رسالة المدرسة من نصها']), ex: { asof: '', rows: ['الأسبوع القادم اجتماع أولياء الأمور يوم 2026-12-03', 'الرجاء إحضار المصاريف قبل 2026-12-10', 'رحلة مدرسية يوم الخميس 2026-12-11'] } },
   611: { noAsof: true, f: 'names', sc: { k: 'template', label: 'نص التهنئة (اكتبي {الاسم} مكان الاسم)', kind: 'text', ex: 'كل سنة وأنتِ طيبة يا {الاسم}' }, cols: [['الاسم', 'text']], add: '+ اسم جديد', hint: 'اكتبي نص التهنئة و{الاسم} مكان الاسم والأسماء سطرًا سطرًا، وشوفي النسخ الجاهزة. نصوصك بأسمائك، لا تُرسل لأحد.', heads: H(['تهاني جاهزة بأسمائهم', 'تهاني جاهزة بأسمائهم', 'تهاني جاهزة بأسمائهم', 'تهاني جاهزة بأسماء صاحباتك', 'تهاني جاهزة بأسماء العيلة']), ex: { asof: '', rows: ['سارة', 'منى', 'هدى'] } },
   980: { noAsof: true, f: 'rows', sc: { k: 'start', label: 'أول يوم YYYY-MM-DD', kind: 'text', ex: '2026-11-24' }, sc2: { k: 'days', label: 'عدد الأيام من 1 إلى 31', kind: 'days', ex: '7' }, cols: [['النبتة', 'text'], ['كل كام يوم', 'days'], ['آخر ري', 'date']], add: '+ نبتة جديدة', hint: 'اكتبي أول يوم وعدد الأيام ونباتاتك بفواصل ريها وآخر ري، وشوفي جدول الري يومًا بيوم. جدولة من فواصلك أنتِ، لا نحدد كمية الماء ولا طريقة الري.', heads: H(['جدول ري النباتات', 'جدول ري النباتات', 'جدول ري النباتات', 'جدول ري النباتات', 'جدول ري النباتات']), ex: { asof: '', rows: ['فل | 3 | 2026-11-22', 'صبار | 5 | 2026-11-23', 'ريحان | 2 | 2026-11-23'] } },
-  584: { noAsof: true, f: 'items', sc: { k: 'members', label: 'أفراد العيلة مفصولين بفاصلة', kind: 'text', ex: 'أنا, هو, ياسمين' }, cols: [['البند', 'text'], ['المسؤول أو - لتوزيعه تلقائيًا', 'text']], add: '+ بند جديد', hint: 'اكتبي أفراد العيلة والبنود ومسؤول كل بند أو - ليوزع بالعدد، وشوفي نصيب كل واحد. توزيع من أسماء أدخلتِها، لا قائمة مشتريات ولا ميزانية.', heads: H(['تقسيم قايمة العيلة', 'تقسيم قايمة العيلة', 'تقسيم قايمة العيلة', 'تقسيم قايمة العيلة', 'تقسيم قايمة العيلة']), ex: { asof: '', rows: ['لبن | -', 'خبز | هو', 'سكر | -', 'زيت | ياسمين'] } },
+  584: { noAsof: true, f: 'items', sc: { k: 'members', label: 'أفراد العيلة مفصولين بفاصلة', kind: 'text', ex: 'أنا, هو, ياسمين' }, cols: [['البند', 'text'], ['المسؤول (سيبيه فاضي للتوزيع التلقائي)', 'opttext']], add: '+ بند جديد', hint: 'اكتبي أفراد العيلة والبنود وسيبي المسؤول فاضي لو عايزة توزيع بالعدد، وشوفي نصيب كل واحد. توزيع من أسماء أدخلتِها، لا قائمة مشتريات ولا ميزانية.', heads: H(['تقسيم قايمة العيلة', 'تقسيم قايمة العيلة', 'تقسيم قايمة العيلة', 'تقسيم قايمة العيلة', 'تقسيم قايمة العيلة']), ex: { asof: '', rows: ['لبن | -', 'خبز | هو', 'سكر | -', 'زيت | ياسمين'] } },
   588: { f: 'steps', sc: { k: 'occ', label: 'المناسبة | تاريخها YYYY-MM-DD', kind: 'text', ex: 'عيد ميلاد سارة | 2026-12-05' }, cols: [['الخطوة', 'text'], ['قبل المناسبة بكام يوم', 'days'], ['تمت؟', 'choice', ['نعم', 'لا']]], add: '+ خطوة جديدة', hint: 'اكتبي المناسبة وتاريخها وخطواتك قبلها بكام يوم وحالة كل خطوة، وشوفي مواعيدك وما تبقى. مواعيد من خطوات كتبتِها، لا اقتراح هدايا ولا شراء.', heads: H(['عداد تجهيز الهدية', 'عداد تجهيز الهدية', 'عداد تجهيز الهدية', 'عداد تجهيز الهدية', 'عداد تجهيز الهدية']), ex: { asof: '2026-11-24', rows: ['اختاري | 14 | نعم', 'اشتري | 7 | لا', 'غلفي | 2 | لا'] } },
   206: { noAsof: true, f: 'entries', sc: { k: 'filter', label: 'اعرضي: - للكل أو بلا رد أو نوع الملاحظة', kind: 'text', ex: '-' }, cols: [['التاريخ', 'date'], ['النوع', 'text'], ['الملخص', 'text'], ['ردك أو -', 'text']], add: '+ ملاحظة جديدة', hint: 'اكتبي ملاحظات المدرسة بتواريخها ونوعها وملخصها وردك، وشوفي الأرشيف وما بلا رد. أرشيف من تسجيلك، لا تواصل مع المدرسة ولا حكم على أداء ابنك.', heads: H(['أرشيف ملاحظات مدرسة ابنك', 'أرشيف ملاحظات مدرسة الثانوية', 'أرشيف ملاحظات المدرسة', 'أرشيف ملاحظات المدرسة', 'أرشيف ملاحظات المدرسة وردودك']), ex: { asof: '', rows: ['2026-11-01 | غياب | طلبوا ورقة | -', '2026-11-10 | شكوى | سلوك | كلمت المدرس', '2026-11-15 | تأخير | تأخر عن الطابور | -'] } },
   71: { noAsof: true, f: 'events', cols: [['التاريخ', 'date'], ['المناسبة', 'text'], ['عدد الضيوف', 'days'], ['الأصناف مفصولة بفاصلة', 'text'], ['تقييمك من 1 إلى 5', 'days']], add: '+ عزومة جديدة', hint: 'اكتبي كل عزومة بتاريخها وضيوفها وأصنافها وتقييمك، وشوفي أرشيفك وأعلى تقييم ومتوسطك. أرشيف من تسجيلك، لا صور ولا اقتراح أكلات.', heads: H(['أرشيف عزوماتي', 'أرشيف عزوماتي', 'أرشيف عزوماتي', 'أرشيف عزوماتي', 'أرشيف عزومات البيت']), ex: { asof: '', rows: ['2026-10-10 | عزومة أ | 8 | محشي, فراخ | 4', '2026-11-14 | عزومة ب | 12 | رز, لحمة | 5', '2026-11-28 | عشاء عيلة | 6 | كبسة, سلطة | 3'] } },
@@ -905,7 +908,7 @@ const CFG: Record<number, { f?: string; scx?: { k: string; label: string; kind: 
 };
 const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
-const okRow = (r: string[], cols: [string, K, string[]?][]) => r.every((x, j) => x || cols[j][1] === 'opttext');
+
 
 export function RecurringList({ id, values, onChange, theme, drawOutput }: { id: 414 | 470 | 477 | 966 | 961 | 762 | 780 | 979 | 968 | 991 | 496 | 675 | 585 | 898 | 921 | 694 | 192 | 964 | 905 | 461 | 764 | 409 | 482 | 1015 | 1019 | 503 | 939 | 446 | 932 | 925 | 478 | 990 | 934 | 977 | 997 | 676 | 449 | 896 | 890 | 933 | 986 | 885 | 586 | 592 | 465 | 596 | 581 | 480 | 539 | 528 | 526 | 678 | 457 | 595 | 610 | 635 | 565 | 578 | 664 | 569 | 563 | 556 | 549 | 821 | 545 | 580 | 551 | 531 | 518 | 530 | 589 | 474 | 479 | 239 | 222 | 176 | 731 | 161 | 232 | 913 | 993 | 899 | 962 | 972 | 385 | 307 | 452 | 472 | 619 | 636 | 729 | 430 | 674 | 424 | 527 | 165 | 166 | 168 | 183 | 163 | 188 | 177 | 184 | 978 | 378 | 886 | 888 | 893 | 211 | 175 | 170 | 848 | 844 | 920 | 942 | 982 | 992 | 867 | 687 | 735 | 950 | 120 | 926 | 937 | 682 | 871 | 435 | 454 | 453 | 182 | 471 | 940 | 190 | 197 | 444 | 441 | 464 | 476 | 665 | 373 | 350 | 42 | 68 | 346 | 639 | 136 | 628 | 396 | 112 | 370 | 365 | 16 | 256 | 273 | 9 | 27 | 40 | 60 | 81 | 127 | 135 | 104 | 119 | 125 | 140 | 148 | 152 | 235 | 277 | 279 | 217 | 20 | 4 | 26 | 243 | 252 | 255 | 330 | 337 | 15 | 744 | 45 | 213 | 216 | 325 | 333 | 353 | 419 | 422 | 186 | 124 | 133 | 205 | 352 | 459 | 200 | 35 | 75 | 38 | 187 | 115 | 315 | 57 | 207 | 404 | 754 | 105 | 134 | 98 | 89 | 313 | 397 | 348 | 294 | 301 | 345 | 418 | 282 | 295 | 275 | 440 | 638 | 981 | 988 | 673 | 958 | 349 | 169 | 266 | 244 | 554 | 412 | 847 | 842 | 853 | 827 | 857 | 536 | 794 | 969 | 973 | 936 | 637 | 523 | 506 | 807 | 535 | 576 | 540 | 785 | 521 | 498 | 481 | 363 | 368 | 96 | 58 | 28 | 334 | 43 | 649 | 123 | 495 | 158 | 159 | 994 | 93 | 458 | 642 | 151 | 10 | 37 | 70 | 856 | 242 | 814 | 304 | 1020 | 84 | 62 | 52 | 36 | 18 | 11 | 51 | 33 | 3 | 22 | 34 | 229 | 138 | 846 | 305 | 12 | 249 | 290 | 624 | 356 | 8 | 2 | 32 | 79 | 670 | 351 | 567 | 314 | 319 | 617 | 629 | 878 | 891 | 835 | 837 | 910 | 903 | 967 | 955 | 283 | 1006 | 1008 | 1016 | 1017 | 575 | 338 | 425 | 241 | 630 | 94 | 153 | 30 | 171 | 1013 | 259 | 1001 | 722 | 210 | 179 | 303 | 879 | 436 | 433 | 438 | 748 | 749 | 755 | 882 | 99 | 756 | 741 | 908 | 883 | 386 | 736 | 692 | 661 | 196 | 420 | 369 | 354 | 691 | 696 | 699 | 751 | 758 | 822 | 778 | 720 | 657 | 836 | 989 | 702 | 427 | 843 | 162 | 31 | 263 | 247 | 690 | 757 | 743 | 697 | 41 | 46 | 29 | 17 | 13 | 971 | 976 | 944 | 946 | 948 | 963 | 865 | 866 | 868 | 873 | 875 | 855 | 858 | 861 | 863 | 864 | 832 | 838 | 849 | 823 | 825 | 402 | 587 | 317 | 49 | 231 | 72 | 219 | 214 | 76 | 625 | 613 | 616 | 54 | 344 | 854 | 399 | 870 | 431 | 339 | 95 | 78 | 63 | 439 | 209 | 83 | 693 | 695 | 732 | 598 | 632 | 357 | 376 | 74 | 201 | 611 | 980 | 584 | 588 | 206 | 71 | 55 | 53 | 318 | 601 | 603 | 862 | 839 | 840 | 700 | 383 | 21 | 223 | 234 | 715 | 634 | 309 | 701 | 327 | 685 | 712 | 77 | 633 | 987 | 959 | 985 | 996 | 56 | 59 | 65 | 227 | 220 | 322 | 583 | 82 | 86 | 91 | 73 | 19 | 23 | 66 | 69 | 90 | 212 | 233 | 320 | 332 | 340 | 341 | 343 | 355 | 358 | 382 | 384 | 391 | 392 | 421 | 423 | 609 | 686 | 739 | 897 | 998 | 724 | 860 | 872 | 302 | 347 | 14 | 48 | 64 | 80 | 100 | 97 | 203 | 204 | 221 | 230 | 5 | 6 | 25 | 39 | 67 | 308 | 321 | 323 | 324 | 328 | 335 | 336 | 342 | 359 | 237 | 352 | 413 | 627 | 831 | 945 | 225 | 312 | 362 | 371 | 372 | 388 | 390 | 398 | 400 | 401 | 406 | 410 | 426 | 428 | 429 | 594 | 599 | 605 | 608 | 614 | 615 | 618 | 620 | 621 | 622 | 623 | 626 | 683 | 684 | 698 | 704 | 713 | 718 | 723 | 728 | 733 | 734 | 737 | 738 | 824 | 828 | 829 | 834 | 850 | 851 | 859 | 874 | 881 | 887 | 889 | 892 | 894 | 895 | 900 | 941 | 949 | 951 | 954 | 960 | 970 | 974 | 983 | 984 | 995 | 999 | 606 | 681 | 705 | 706 | 711 | 1000 | 403 | 7 | 61 | 92 | 631 | 331 | 311 | 236 | 434 | 411 | 689 | 226 | 725 | 716 | 730 | 709 | 719 | 387 | 965 | 393 | 389 | 395 | 640 | 582 | 591 | 379 | 367 | 228 | 417 | 329 | 703 | 602 | 593 | 240 | 394 | 326 | 600 | 310 | 366 | 408 | 164 | 167 | 174 | 181 | 189 | 198 | 178 | 442 | 443 | 445 | 450 | 451 | 460 | 463 | 467 | 469 | 473 | 486 | 488 | 490 | 492 | 494 | 501 | 502 | 508 | 510 | 512 | 514 | 516 | 520 | 522 | 524 | 532 | 534 | 538 | 544 | 546 | 548 | 550 | 552 | 560 | 922 | 923 | 927 | 928 | 929 | 931 | 935 | 561 | 562 | 564 | 568 | 570 | 572 | 574 | 662 | 666 | 668 | 672 | 680 | 262 | 265 | 267 | 271 | 278 | 281 | 286 | 296 | 298 | 300 | 761 | 766 | 770 | 772 | 774 | 776 | 781 | 782 | 784 | 786 | 788 | 790 | 792 | 796 | 798 | 802 | 806 | 812 | 816 | 820 | 645 | 647 | 651 | 653 | 659 | 660 | 901 | 902 | 904 | 906 | 912 | 914 | 916 | 918 | 101 | 102 | 103 | 110 | 111 | 113 | 116 | 126 | 141 | 143 | 144 | 146 | 150 | 160 | 245 | 251 | 253 | 257 | 260 | 747 | 759 | 108 | 109 | 114 | 129 | 131 | 147 | 185 | 191 | 194 | 199 | 246 | 250 | 254 | 270 | 274 | 289 | 297 | 299 | 447 | 455 | 466 | 468 | 485 | 487 | 489 | 491 | 497 | 499 | 505 | 507 | 509 | 513 | 515 | 517 | 519 | 525 | 529 | 537 | 543 | 555 | 559 | 571 | 573 | 577 | 579 | 641 | 644 | 646 | 650 | 652 | 654 | 658 | 663 | 667 | 669 | 671 | 679 | 750 | 752 | 763 | 765 | 767 | 769 | 771 | 773 | 775 | 779 | 783 | 787 | 789 | 791 | 793 | 795 | 797 | 803 | 805 | 809 | 811 | 815 | 819 | 909 | 911 | 915 | 917 | 919 | 924 | 930 | 938 | 1002 | 1003 | 1004 | 1005 | 1007 | 1010 | 1012 | 1014 | 1018 | 195 | 456 | 462 | 483 | 493 | 643 | 511 | 813 | 808 | 753 | 1009 | 145; drawOutput?: string[]; values: any; onChange: (v: any) => void; theme?: string }) {
   const cf = CFG[id]; const fk = cf.f ?? 'rows'; const n = cf.cols.length; const di = cf.cols.findIndex(c => c[1] === 'date');
@@ -913,6 +916,14 @@ export function RecurringList({ id, values, onChange, theme, drawOutput }: { id:
   const asof = values.asof ?? iso(new Date());
   const rawRows = String(values[fk] ?? '');
   const rows: string[][] = editRows(rawRows, n);
+  function pasteLines(event:React.ClipboardEvent<HTMLInputElement>,index:number) {
+    if(id!==201 || rows[index][0].trim()) return;
+    const text=event.clipboardData.getData('text/plain');
+    if(!/[\r\n]/.test(text)) return;
+    event.preventDefault();
+    const lines=text.split(/\r\n?|\n/).filter(line=>line.trim()).map(line=>[line]);
+    if(lines.length) write([...rows.slice(0,index),...lines,...rows.slice(index+1)]);
+  }
   const write = (r: string[][]) => onChange({ ...values, asof, [fk]: writeRows(r) });
   const set = (i: number, j: number, v: string) => write(rows.map((r, k) => k === i ? r.map((x, m) => m === j ? v : x) : r));
   const fk2 = cf.f2 ?? ''; const n2 = cf.cols2?.length ?? 0;
@@ -938,7 +949,70 @@ export function RecurringList({ id, values, onChange, theme, drawOutput }: { id:
   const scv6 = cf.sc6 ? String(values[cf.sc6.k] ?? '') : '';
   const scv7 = cf.sc7 ? String(values[cf.sc7.k] ?? '') : '';
   const scv8 = cf.sc8 ? String(values[cf.sc8.k] ?? '') : '';
-  const complete = (cf.noTable || (id===440 && values.tariff) || (id===402 && values.repairCode && !rows.length) || (rows.length > 0 && rows.every(r => okRow(r, cf.cols)))) && (!fk2 || (cf.opt2 ? rows2.every(r => okRow(r, cf.cols2!)) : (rows2.length > 0 && rows2.every(r => okRow(r, cf.cols2!))))) && (!fk3 || (rows3.length > 0 && rows3.every(r => okRow(r, cf.cols3!)))) && (!fk4 || (rows4.length > 0 && rows4.every(r => okRow(r, cf.cols4!)))) && (!cf.sc || scv.trim() !== '') && (!cf.sc2 || scv2.trim() !== '') && (!cf.sc3 || scv3.trim() !== '') && (!cf.sc4 || scv4.trim() !== '') && (!cf.sc5 || scv5.trim() !== '') && (!cf.sc6 || scv6.trim() !== '') && (!cf.sc7 || scv7.trim() !== '') && (!cf.sc8 || scv8.trim() !== '') && (cf.scx ?? []).every(x => String(values[x.k] ?? '').trim() !== '');
+  const choices=linkedChoices(id,[rows,rows2,rows3]);
+  function cells(columns:typeof cf.cols, row:string[], index:number, edit:typeof set) {
+    const table=[cf.cols,cf.cols2,cf.cols3,cf.cols4].indexOf(columns)+1;
+    return columns.map(([label, kind, options], j)=>{
+      const suggestions=choices.get(table+'-'+j);
+      const name=plainArabic(label);
+      const mode=entryMode(kind,label);
+      if(mode && !suggestions) return <div className="rec-field" data-col={j} key={j}>
+        <DateEntry mode={mode} name={name} value={row[j]} onValue={v=>edit(index,j,v)}/>
+      </div>;
+      const update=(event:React.ChangeEvent<HTMLInputElement | HTMLSelectElement>)=>edit(index,j,event.target.value);
+      return <div className="rec-field" data-col={j} key={j}>
+        <label>
+        <span>{name}</span>
+        {kind==='choice' ? (
+          <span className="seb-choice-with-symbol">
+            {id===363 && row[j] && columns===cf.cols ? <LaundrySymbol code={row[j]} /> : null}
+            <select aria-label={name} value={row[j]} onChange={update}>
+              {options!.map(o=><option key={o} value={o}>{o}</option>)}
+            </select>
+          </span>
+        ) : (
+          <input aria-label={name} value={row[j]} onChange={update}
+            onPaste={id===201?e=>pasteLines(e,index):undefined}
+            dir={kind==='text' || kind==='opttext' ? undefined : 'ltr'}
+            inputMode={kind==='days' ? 'numeric' : undefined}/>
+        )}
+        </label>
+        {suggestions && !row[j]?.trim() && kind!=='choice' &&
+          <div className="rec-options" role="group" aria-label={'اختاري من '+name}>
+            {suggestions.map(value=><button type="button" key={value} className="seb-btn"
+              onClick={()=>edit(index,j,value)}>{value}</button>)}
+          </div>}
+      </div>;
+    });
+  }
+  function firstMissing(){
+    const scalarFields=[cf.sc,cf.sc2,cf.sc3,cf.sc4,cf.sc5,cf.sc6,cf.sc7,cf.sc8,...(cf.scx??[])];
+    for(const field of scalarFields){
+      if(field && !String(values[field.k]??'').trim())
+        return {label:field.label,selector:'[data-scalar="'+field.k+'"]'};
+    }
+    const skipFirst=cf.noTable || (id===440 && values.tariff) || (id===402 && values.repairCode && !rows.length);
+    const tables=[
+      {data:rows,cols:cf.cols,add:cf.add,skip:skipFirst},
+      {data:rows2,cols:cf.cols2,add:cf.add2,skip:!fk2 || (cf.opt2 && !rows2.length)},
+      {data:rows3,cols:cf.cols3,add:cf.add3,skip:!fk3},
+      {data:rows4,cols:cf.cols4,add:cf.add4,skip:!fk4},
+    ];
+    for(const [i,{data,cols,add,skip}] of tables.entries()){
+      if(skip || !cols)continue;
+      const suffix=i===0?'':String(i+1);
+      if(!data.length)return {label:add,selector:'[data-add'+suffix+']'};
+      for(const [r,row] of data.entries()){
+        const col=cols.findIndex(([,kind],j)=>kind!=='opttext' && !row[j]?.trim());
+        if(col>=0)return {
+          label:plainArabic(cols[col][0])+'، سطر '+(r+1),
+          selector:`[data-row${suffix}]:nth-child(${r+1}) [data-col="${col}"] :is(input,select)`,
+        };
+      }
+    }
+  }
+  const missing=firstMissing();
+  const complete=!missing;
   const guard = complete && cf.guard ? cf.guard(rows, asof) : '';
   let out: string[] = [], err = '';
   if (id === 145) out = drawOutput ?? [];
@@ -949,63 +1023,67 @@ export function RecurringList({ id, values, onChange, theme, drawOutput }: { id:
       {!cf.noAsof && <label className="set-field">{id === 683 ? 'تاريخ المراجعة، يكفي التاريخ وحده' : 'تاريخ اليوم'}
         <input dir="ltr" aria-label={id === 683 ? 'تاريخ المراجعة' : 'تاريخ اليوم'} value={asof} onChange={e => onChange({ ...values, asof: e.target.value })} />
       </label>}
+      {id===41 && !scv && <div className="row-shortcuts" role="group" aria-label="اختاري مدة مراجعة الصلاحية">
+        {[3,7,14].map(n=><button type="button" className="seb-btn" key={n}
+          onClick={()=>onChange({...values,window:String(n)})}>{n===7?'أسبوع':n===14?'أسبوعين':'٣ أيام'}</button>)}
+      </div>}
+      {id===241 && !scv && <button type="button" className="seb-btn" onClick={()=>onChange({...values,income:'0'})}>احسبي من غير دخل الأسرة</button>}
+      {id===379 && !scv2 && <button type="button" className="seb-btn" onClick={()=>onChange({...values,hour:'0'})}>استبعدي تكلفة الوقت</button>}
+      {id===967 && !scv && <div className="row-shortcuts">{['ضعيفة','متوسطة','قوية'].map(light=>
+        <button type="button" className="seb-btn" key={light} onClick={()=>onChange({...values,light})}>إضاءة {light}</button>)}</div>}
+      {id===967 && !scv2 && <div className="row-shortcuts">{['ضيقة','واسعة'].map(space=>
+        <button type="button" className="seb-btn" key={space} onClick={()=>onChange({...values,space})}>مساحة {space}</button>)}</div>}
+      {id===301 && !scv && <div className="row-shortcuts">{[15,30,60].map(n=>
+        <button type="button" className="seb-btn" key={n} onClick={()=>onChange({...values,minutes:String(n)})}>عندي {n} دقيقة</button>)}</div>}
       {cf.sc && <label className="set-field">{cf.sc.label}
-        <input aria-label={cf.sc.label} dir={cf.sc.kind === 'text' ? undefined : 'ltr'} inputMode={cf.sc.kind === 'days' ? 'numeric' : undefined} value={scv} onChange={e => onChange({ ...values, [cf.sc!.k]: e.target.value })} />
+        <input data-scalar={cf.sc.k} aria-label={cf.sc.label} dir={cf.sc.kind === 'text' ? undefined : 'ltr'} inputMode={cf.sc.kind === 'days' ? 'numeric' : undefined} value={scv} onChange={e => onChange({ ...values, [cf.sc!.k]: e.target.value })} />
       </label>}
       {cf.sc2 && <label className="set-field">{cf.sc2.label}
-        <input aria-label={cf.sc2.label} dir={cf.sc2.kind === 'text' ? undefined : 'ltr'} inputMode={cf.sc2.kind === 'days' ? 'numeric' : undefined} value={scv2} onChange={e => onChange({ ...values, [cf.sc2!.k]: e.target.value })} />
+        <input data-scalar={cf.sc2.k} aria-label={cf.sc2.label} dir={cf.sc2.kind === 'text' ? undefined : 'ltr'} inputMode={cf.sc2.kind === 'days' ? 'numeric' : undefined} value={scv2} onChange={e => onChange({ ...values, [cf.sc2!.k]: e.target.value })} />
       </label>}
       {cf.sc3 && <label className="set-field">{cf.sc3.label}
-        <input aria-label={cf.sc3.label} dir={cf.sc3.kind === 'text' ? undefined : 'ltr'} inputMode={cf.sc3.kind === 'days' ? 'numeric' : undefined} value={scv3} onChange={e => onChange({ ...values, [cf.sc3!.k]: e.target.value })} />
+        <input data-scalar={cf.sc3.k} aria-label={cf.sc3.label} dir={cf.sc3.kind === 'text' ? undefined : 'ltr'} inputMode={cf.sc3.kind === 'days' ? 'numeric' : undefined} value={scv3} onChange={e => onChange({ ...values, [cf.sc3!.k]: e.target.value })} />
       </label>}
       {cf.sc4 && <label className="set-field">{cf.sc4.label}
-        <input aria-label={cf.sc4.label} dir={cf.sc4.kind === 'text' ? undefined : 'ltr'} inputMode={cf.sc4.kind === 'days' ? 'numeric' : undefined} value={scv4} onChange={e => onChange({ ...values, [cf.sc4!.k]: e.target.value })} />
+        <input data-scalar={cf.sc4.k} aria-label={cf.sc4.label} dir={cf.sc4.kind === 'text' ? undefined : 'ltr'} inputMode={cf.sc4.kind === 'days' ? 'numeric' : undefined} value={scv4} onChange={e => onChange({ ...values, [cf.sc4!.k]: e.target.value })} />
       </label>}
       {cf.sc5 && <label className="set-field">{cf.sc5.label}
-        <input aria-label={cf.sc5.label} dir={cf.sc5.kind === 'text' ? undefined : 'ltr'} inputMode={cf.sc5.kind === 'days' ? 'numeric' : undefined} value={scv5} onChange={e => onChange({ ...values, [cf.sc5!.k]: e.target.value })} />
+        <input data-scalar={cf.sc5.k} aria-label={cf.sc5.label} dir={cf.sc5.kind === 'text' ? undefined : 'ltr'} inputMode={cf.sc5.kind === 'days' ? 'numeric' : undefined} value={scv5} onChange={e => onChange({ ...values, [cf.sc5!.k]: e.target.value })} />
       </label>}
       {cf.sc6 && <label className="set-field">{cf.sc6.label}
-        <input aria-label={cf.sc6.label} dir={cf.sc6.kind === 'text' ? undefined : 'ltr'} inputMode={cf.sc6.kind === 'days' ? 'numeric' : undefined} value={scv6} onChange={e => onChange({ ...values, [cf.sc6!.k]: e.target.value })} />
+        <input data-scalar={cf.sc6.k} aria-label={cf.sc6.label} dir={cf.sc6.kind === 'text' ? undefined : 'ltr'} inputMode={cf.sc6.kind === 'days' ? 'numeric' : undefined} value={scv6} onChange={e => onChange({ ...values, [cf.sc6!.k]: e.target.value })} />
       </label>}
       {cf.sc7 && <label className="set-field">{cf.sc7.label}
-        <input aria-label={cf.sc7.label} dir={cf.sc7.kind === 'text' ? undefined : 'ltr'} inputMode={cf.sc7.kind === 'days' ? 'numeric' : undefined} value={scv7} onChange={e => onChange({ ...values, [cf.sc7!.k]: e.target.value })} />
+        <input data-scalar={cf.sc7.k} aria-label={cf.sc7.label} dir={cf.sc7.kind === 'text' ? undefined : 'ltr'} inputMode={cf.sc7.kind === 'days' ? 'numeric' : undefined} value={scv7} onChange={e => onChange({ ...values, [cf.sc7!.k]: e.target.value })} />
       </label>}
       {cf.sc8 && <label className="set-field">{cf.sc8.label}
-        <input aria-label={cf.sc8.label} dir={cf.sc8.kind === 'text' ? undefined : 'ltr'} inputMode={cf.sc8.kind === 'days' ? 'numeric' : undefined} value={scv8} onChange={e => onChange({ ...values, [cf.sc8!.k]: e.target.value })} />
+        <input data-scalar={cf.sc8.k} aria-label={cf.sc8.label} dir={cf.sc8.kind === 'text' ? undefined : 'ltr'} inputMode={cf.sc8.kind === 'days' ? 'numeric' : undefined} value={scv8} onChange={e => onChange({ ...values, [cf.sc8!.k]: e.target.value })} />
       </label>}
       {(cf.scx ?? []).map(x => <label key={x.k} className="set-field">{x.label}
-        <input aria-label={x.label} dir={x.kind === 'text' ? undefined : 'ltr'} inputMode={x.kind === 'days' ? 'numeric' : undefined} value={String(values[x.k] ?? '')} onChange={e => onChange({ ...values, [x.k]: e.target.value })} />
+        <input data-scalar={x.k} aria-label={x.label} dir={x.kind === 'text' ? undefined : 'ltr'} inputMode={x.kind === 'days' ? 'numeric' : undefined} value={String(values[x.k] ?? '')} onChange={e => onChange({ ...values, [x.k]: e.target.value })} />
       </label>)}
       <ul className="seb-env-rows seb-log" hidden={cf.noTable}>
         {rows.map((r, i) => (
           <li key={i} data-row className="seb-rec-row">
-            {cf.cols.map(([lab, kind, opts], j) => kind === 'choice' ? (
-              <span key={j} className="seb-choice-with-symbol">
-                {id === 363 && r[j] ? <LaundrySymbol code={r[j]} /> : null}
-                <select aria-label={plainArabic(lab)} value={r[j]} onChange={e => set(i, j, e.target.value)}>
-                  {opts!.map(o => <option key={o} value={o}>{o}</option>)}
-                </select>
-              </span>
-            ) : (
-              <input key={j} aria-label={plainArabic(lab)} placeholder={plainArabic(lab)} dir={kind === 'text' || kind === 'opttext' ? undefined : 'ltr'} inputMode={kind === 'days' ? 'numeric' : undefined} value={r[j]} onChange={e => set(i, j, e.target.value)} />
-            ))}
+            {[9,41,124,143,222,241,301,581,847].includes(id) && <RowShortcuts id={id} row={r} previous={rows.slice(0,i)}
+              today={()=>iso(new Date())} change={next=>write(rows.map((item,k)=>k===i?next:item))}/>}
+            {cells(cf.cols, r, i, set)}
             {cf.today && <button type="button" data-today aria-label={cf.today} className="seb-rec-today" onClick={() => set(i, di, asof)}>{cf.today}</button>}
             <button type="button" aria-label="حذف" data-del onClick={() => write(rows.filter((_, k) => k !== i))}>✕</button>
           </li>
         ))}
       </ul>
+      {!cf.noTable && <div className="seb-actions">
+        <button type="button" className="seb-btn" hidden={cf.noTable} data-add onClick={() => write([...rows, cf.cols.map(c => c[1] === 'choice' ? ((id === 181 || id === 446) && c[2]!.includes('لا') ? 'لا' : c[2]![0]) : '')])}>{cf.add}</button>
+      </div>}
       {fk2 && cf.cols2 && <>
         <h3 className="seb-env-sub">{cf.label2}</h3>
         <ul className="seb-env-rows seb-log">
           {rows2.map((r, i) => (
             <li key={i} data-row2 className="seb-rec-row">
-              {cf.cols2!.map(([lab, kind, opts], j) => kind === 'choice' ? (
-                <select key={j} aria-label={lab} value={r[j]} onChange={e => set2(i, j, e.target.value)}>
-                  {opts!.map(o => <option key={o} value={o}>{o}</option>)}
-                </select>
-              ) : (
-                <input key={j} aria-label={lab} placeholder={lab} dir={kind === 'text' || kind === 'opttext' ? undefined : 'ltr'} inputMode={kind === 'days' ? 'numeric' : undefined} value={r[j]} onChange={e => set2(i, j, e.target.value)} />
-              ))}
+              {(id===421 || id===281) && <RowShortcuts id={id} row={r} previous={[]} meters={rows}
+                today={()=>iso(new Date())} change={next=>write2(rows2.map((item,k)=>k===i?next:item))}/>}
+              {cells(cf.cols2!, r, i, set2)}
               <button type="button" aria-label="حذف" data-del onClick={() => write2(rows2.filter((_, k) => k !== i))}>✕</button>
             </li>
           ))}
@@ -1019,13 +1097,7 @@ export function RecurringList({ id, values, onChange, theme, drawOutput }: { id:
         <ul className="seb-env-rows seb-log">
           {rows3.map((r, i) => (
             <li key={i} data-row3 className="seb-rec-row">
-              {cf.cols3!.map(([lab, kind, opts], j) => kind === 'choice' ? (
-                <select key={j} aria-label={lab} value={r[j]} onChange={e => set3(i, j, e.target.value)}>
-                  {opts!.map(o => <option key={o} value={o}>{o}</option>)}
-                </select>
-              ) : (
-                <input key={j} aria-label={lab} placeholder={lab} dir={kind === 'text' || kind === 'opttext' ? undefined : 'ltr'} inputMode={kind === 'days' ? 'numeric' : undefined} value={r[j]} onChange={e => set3(i, j, e.target.value)} />
-              ))}
+              {cells(cf.cols3!, r, i, set3)}
               <button type="button" aria-label="حذف" data-del onClick={() => write3(rows3.filter((_, k) => k !== i))}>✕</button>
             </li>
           ))}
@@ -1039,13 +1111,7 @@ export function RecurringList({ id, values, onChange, theme, drawOutput }: { id:
         <ul className="seb-env-rows seb-log">
           {rows4.map((r, i) => (
             <li key={i} data-row4 className="seb-rec-row">
-              {cf.cols4!.map(([lab, kind, opts], j) => kind === 'choice' ? (
-                <select key={j} aria-label={lab} value={r[j]} onChange={e => set4(i, j, e.target.value)}>
-                  {opts!.map(o => <option key={o} value={o}>{o}</option>)}
-                </select>
-              ) : (
-                <input key={j} aria-label={lab} placeholder={lab} dir={kind === 'text' || kind === 'opttext' ? undefined : 'ltr'} inputMode={kind === 'days' ? 'numeric' : undefined} value={r[j]} onChange={e => set4(i, j, e.target.value)} />
-              ))}
+              {cells(cf.cols4!, r, i, set4)}
               <button type="button" aria-label="حذف" data-del onClick={() => write4(rows4.filter((_, k) => k !== i))}>✕</button>
             </li>
           ))}
@@ -1055,9 +1121,14 @@ export function RecurringList({ id, values, onChange, theme, drawOutput }: { id:
         </div>
       </>}
       <div className="seb-actions">
-        <button type="button" className="seb-btn" hidden={cf.noTable} data-add onClick={() => write([...rows, cf.cols.map(c => c[1] === 'choice' ? ((id === 181 || id === 446) && c[2]!.includes('لا') ? 'لا' : c[2]![0]) : '')])}>{cf.add}</button>
         <button type="button" className="seb-btn" data-ex onClick={() => onChange({ ...values, ...(cf.extra ?? {}), asof: cf.ex.asof, ...(cf.sc ? { [cf.sc.k]: cf.sc.ex } : {}), ...(cf.sc2 ? { [cf.sc2.k]: cf.sc2.ex } : {}), ...(cf.sc3 ? { [cf.sc3.k]: cf.sc3.ex } : {}), ...(cf.sc4 ? { [cf.sc4.k]: cf.sc4.ex } : {}), ...(cf.sc5 ? { [cf.sc5.k]: cf.sc5.ex } : {}), ...(cf.sc6 ? { [cf.sc6.k]: cf.sc6.ex } : {}), ...(cf.sc7 ? { [cf.sc7.k]: cf.sc7.ex } : {}), ...(cf.sc8 ? { [cf.sc8.k]: cf.sc8.ex } : {}), ...Object.fromEntries((cf.scx ?? []).map(x => [x.k, x.ex])), [fk]: cf.ex.rows.join('\n'), ...(fk2 ? { [fk2]: (cf.ex.rows2 ?? []).join('\n') } : {}), ...(fk3 ? { [fk3]: (cf.ex.rows3 ?? []).join('\n') } : {}), ...(fk4 ? { [fk4]: (cf.ex.rows4 ?? []).join('\n') } : {}) })}>جرّبي بمثال</button>
       </div>
+      {missing && Object.values(values).some(Boolean) && <button type="button" className="seb-btn missing-field"
+        onClick={e=>{
+          const target=e.currentTarget.closest('.seb-env')?.querySelector<HTMLElement>(missing.selector);
+          target?.focus({preventScroll:true});
+          target?.scrollIntoView({block:'center'});
+        }}>كمّلي هنا · {missing.label}</button>}
       {guard && <p role="alert" className="seb-allow-err" data-err>{guard}</p>}
       {err && <p role="alert" className="seb-allow-err" data-err>{err}</p>}
       {out.length > 0 && !err && <div className="seb-allow-card" role="status" aria-live="polite" data-out>{out.map((l, i) => <p key={i} className={i === 0 ? 'seb-env-key' : ''}>{l}</p>)}</div>}

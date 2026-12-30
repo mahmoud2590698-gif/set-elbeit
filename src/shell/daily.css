@@ -1,0 +1,160 @@
+.seb-hero .daily-links {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+  margin-top:20px;
+}
+.seb-hero .daily-links a {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  padding:9px 2px;
+  border:1px solid #ecd6d9;
+  border-radius:16px;
+  background:#fffaf7;
+  box-shadow:3px 4px 8px #8e495427,-3px -3px 7px #fff;
+  color:#412331;
+  font-size:15px;
+  line-height:1.6;
+  font-weight:700;
+  text-decoration:none;
+  text-align:center;
+}
+.daily-links span {
+  display:grid;
+  place-items:center;
+  width:38px;
+  height:38px;
+  border-radius:13px;
+  color:#94214e;
+  background:#ffe1ec;
+}
+.daily-links a:nth-child(3n+2) span {color:#125547;background:#d6f3e7}
+.daily-links a:nth-child(3n) span {color:#344b85;background:#e2ebff}
+.daily-links a:nth-child(4) span {color:#794008;background:#ffedcd}
+.seb-hero .daily-links a:active {box-shadow:inset 2px 3px 6px #8e495439}
+.daily-links a:focus-visible {outline:3px solid #8b204c;outline-offset:2px}
+@media(max-width:370px){
+  .seb-hero .daily-links {gap:6px}
+  .seb-hero .daily-links a {font-size:14px}
+}
+.seb-panel .daily-start {
+  padding:12px;
+  background:#fff8f1;
+  border:1px solid #dfb6b6;
+  border-radius:16px;
+  margin-bottom:14px;
+  color:#432439;
+  overflow-wrap:anywhere;
+}
+.daily-start summary {
+  cursor:pointer;
+  color:#8a1944;
+  font-weight:800;
+  line-height:1.6;
+  padding:10px 0;
+}
+.daily-start[open] summary {margin-bottom:8px}
+.daily-start .seb-btn[aria-pressed=true] {color:#124939;background:#d6f3e7;border:2px solid #14604d}
+.daily-start .seb-btn[aria-pressed=true]::before {content:'✓' / ''}
+.daily-start .seb-btn {min-height:44px;white-space:normal}
+.daily-start summary {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.daily-start summary span {font-size:22px;line-height:1}
+.daily-start summary::-webkit-details-marker {display:none}
+.seb-rec-row .rec-field {
+  display:grid;
+  flex:1 1 142px;
+  min-width:0;
+  gap:5px;
+  align-self:end;
+  font-size:.95rem;
+  font-weight:600;
+  line-height:1.6;
+  color:#502637;
+  overflow-wrap:anywhere;
+}
+.seb-rec-row .rec-field :is(input,select) {
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  min-height:44px;
+  font-size:16px;
+}
+.seb-rec-row .rec-field .seb-choice-with-symbol {min-width:0}
+.seb-rec-row .rec-field .seb-choice-with-symbol svg {flex-shrink:0}
+.seb-rec-row [data-del] {align-self:end}
+.row-shortcuts {
+  flex:1 0 100%;
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-block:6px;
+  min-width:0;
+}
+.row-shortcuts .seb-btn {
+  background:#e7f6ef;
+  color:#164e41;
+  padding:6px 12px;
+  min-height:44px;
+  font-size:.94rem;
+  overflow-wrap:anywhere;
+  white-space:normal;
+  max-width:100%;
+}
+.seb-rec-row .rec-field > label {display:grid;min-width:0;gap:5px}
+.seb-rec-row .rec-field:has(.rec-options) {flex-basis:100%}
+.rec-options {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  max-height:155px;
+  overflow:auto;
+  padding:5px;
+  min-width:0;
+}
+.rec-options .seb-btn {
+  font-size:1rem;
+  min-height:44px;
+  min-width:44px;
+  max-width:100%;
+  overflow-wrap:anywhere;
+  white-space:normal;
+  background:#e5f5ee;
+  color:#164e41;
+}
+[data-steps] .row-shortcuts .seb-btn[aria-pressed=true] {color:white;background:#18614d}
+[data-steps] input {scroll-margin-block:110px}
+.seb-rec-row .rec-field:has(.entry-mode) {
+  grid-template-columns:minmax(0,1fr) auto;
+  flex-basis:235px;
+  align-items:end;
+}
+.seb-rec-row .entry-mode {
+  min-height:44px;
+  color:#164e41;
+  background:#e5f5ee;
+  border:1px solid #91bdb1;
+  border-radius:12px;
+  font:inherit;
+  padding:4px 9px;
+  cursor:pointer;
+}
+.seb-rec-row input:is([type=date],[type=month],[type=time]) {
+  padding-inline:5px;
+  max-width:100%;
+}
+@media(max-width:380px){
+  .seb-rec-row .rec-field:has(.entry-mode){grid-template-columns:minmax(0,1fr)}
+  .seb-rec-row .entry-mode{justify-self:start}
+}
+.seb-env .missing-field {
+  margin-top:12px;
+  max-width:100%;
+  white-space:normal;
+  min-height:44px;
+  background:#fff1d6;
+  color:#663711;
+  overflow-wrap:anywhere;
+}

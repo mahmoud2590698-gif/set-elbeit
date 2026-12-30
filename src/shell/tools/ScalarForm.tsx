@@ -1,3 +1,4 @@
+import {recipeUnits,recipeMeasures} from '../../recipe-units.mjs';
 import React from 'react';
 import { run } from '../../tool-engine.mjs';
 
@@ -31,8 +32,8 @@ const SCFG: Record<47 | 50 | 107 | 553 | 87 | 118 | 224 | 142 | 149 | 24 | 44 | 
   },
   24: {
     heads: H(['تحويل مقادير وصفتي', 'تحويل مقادير وصفتي', 'تحويل مقادير وصفتي', 'تحويل مقادير وصفتي', 'تحويل مقادير وصفتي']),
-    hint: 'اكتبي الكمية والوحدتين وسعات أدوات قياسك وعدد الحصص، وعند التحويل من أو إلى جرام أدخلي كثافة المكون من مصدرك. تقريب حسابي، لا إثبات دقة وصفة ولا تحويل حرارة أو وقت.',
-    fields: [['amount', 'كمية الوصفة الأصلية', 'num'], ['from', 'الوحدة الأصلية: كوب أو ملعقة كبيرة أو ملعقة صغيرة أو مل أو جرام', 'text'], ['to', 'الوحدة المطلوبة من القائمة نفسها', 'text'], ['cup', 'سعة كوب القياس الذي تستخدمينه بالمل', 'num'], ['tablespoon', 'سعة ملعقة القياس الكبيرة بالمل', 'num'], ['teaspoon', 'سعة ملعقة القياس الصغيرة بالمل', 'num'], ['density', 'عند التحويل بين وزن وحجم: جرام لكل 1 مل لهذا المكون من مصدر قياسك', 'num'], ['original', 'عدد حصص الوصفة الأصلية', 'num'], ['target', 'عدد الحصص المطلوبة', 'num']],
+    hint: 'اختاري الوحدتين واكتبي الكمية. لو هتغيّري عدد الحصص، افتحي تعديل الحصص.',
+    fields: [['amount', 'كمية الوصفة الأصلية', 'num'], ['from', 'الوحدة الأصلية', 'text'], ['to', 'الوحدة المطلوبة', 'text'], ['cup', 'سعة كوب القياس الذي تستخدمينه بالمل', 'num'], ['tablespoon', 'سعة ملعقة القياس الكبيرة بالمل', 'num'], ['teaspoon', 'سعة ملعقة القياس الصغيرة بالمل', 'num'], ['density', 'عند التحويل بين وزن وحجم: جرام لكل 1 مل لهذا المكون من مصدر قياسك', 'num'], ['original', 'عدد حصص الوصفة الأصلية', 'num'], ['target', 'عدد الحصص المطلوبة', 'num']],
     ex: { amount: '2', from: 'كوب', to: 'جرام', cup: '240', tablespoon: '15', teaspoon: '5', density: '0.6', original: '4', target: '8' },
   },
   44: {
@@ -485,7 +486,19 @@ export function ScalarForm({ id, values, onChange, theme }: { id: 47 | 50 | 107 
   const cf = SCFG[id];
   const head = cf.heads[theme && (AUD as readonly string[]).includes(theme) ? theme : 'housewife'];
   const val = (k: string) => String(values[k] ?? '');
-  const complete = cf.fields.every(([k, , kind]) => kind === 'opt' || val(k).trim() !== '');
+  const [step,setStep]=React.useState<number|null>(null);
+  const [scale,setScale]=React.useState(false);
+  const current=React.useRef<HTMLDivElement>(null);
+  const scaling=scale||!!(val('original')||val('target'));
+  const required=id===24 ? ['amount','from','to',...recipeMeasures(val('from'),val('to')),...(scaling?['original','target']:[])] : null;
+  const fields=cf.fields.filter(([k])=>!required||required.includes(k));
+  const guided=step!==null && id!==24;
+  const pages=Math.ceil(fields.length/3);
+  const move=setStep;
+  React.useLayoutEffect(()=>{
+    if(step!==null)current.current?.querySelector('input')?.focus();
+  },[step]);
+  const complete = fields.every(([k, , kind]) => kind === 'opt' || val(k).trim() !== '');
   let out: string[] = [], err = '';
   if (complete) {
     try {
@@ -495,11 +508,34 @@ export function ScalarForm({ id, values, onChange, theme }: { id: 47 | 50 | 107 
   return (
     <div className="seb-env" data-tool={id}>
       <h2>{head}</h2><p className="seb-env-hint">{cf.hint}</p>
-      {cf.fields.map(([k, label, kind]) => (
+      {id!==24 && fields.length>=5 && <div className="seb-actions">
+        <button type="button" className="seb-btn" onClick={()=>move(guided?null:0)}>
+          {guided?'اعرضي كل الخانات':'خلّينا نمشي خطوة خطوة'}
+        </button>
+        {guided && <strong aria-live="polite">خطوة {step!+1} من {pages}</strong>}
+      </div>}
+      <div ref={current} data-steps>
+      {fields.map(([k, label, kind],i) => guided && Math.floor(i/3)!==step ? null : (
+        <React.Fragment key={k}>
         <label key={k} className="set-field">{label}
           <input aria-label={label} dir={kind === 'num' ? 'ltr' : undefined} inputMode={kind === 'num' ? 'decimal' : undefined} value={val(k)} onChange={e => onChange({ ...values, ...(id===437&&k==="bill"?{solarKwh:""}:{}), [k]: e.target.value })} />
         </label>
+        {id===24 && (k==='from'||k==='to') && <div className="row-shortcuts" role="group" aria-label={label}>
+          {recipeUnits.map(unit=><button className="seb-btn" type="button" key={unit} aria-pressed={val(k)===unit}
+            onClick={()=>onChange({...values,[k]:unit})}>{unit}</button>)}
+        </div>}
+        </React.Fragment>
       ))}
+      </div>
+      {id===24 && <button type="button" className="seb-btn" onClick={()=>{
+        setScale(!scaling);
+        if(scaling)onChange({...values,original:'',target:''});
+      }}>{scaling?'ارجعي لنفس عدد الحصص':'تعديل عدد الحصص'}</button>}
+      {guided && <div className="seb-actions">
+        {step!>0 && <button type="button" className="seb-btn" onClick={()=>move(step!-1)}>الخطوة السابقة</button>}
+        {step!+1<pages && <button type="button" className="seb-btn primary" onClick={()=>move(step!+1)}>الخطوة التالية</button>}
+        {!complete && step!+1===pages && <button type="button" className="seb-btn" onClick={()=>move(Math.floor(fields.findIndex(([key,,kind])=>kind!=='opt'&&!val(key).trim())/3))}>ارجعي للخانات الناقصة</button>}
+      </div>}
       <div className="seb-actions">
         <button type="button" className="seb-btn" data-ex onClick={() => onChange({ ...values, ...(id===437?{solarKwh:""}:{}), ...cf.ex })}>جرّبي بمثال</button>
       </div>
