@@ -18,7 +18,7 @@ const daily = [
   [321, 'family', 'نقسّم الشغل'],
 ] as const;
 
-const CAT_TONES = ['rose', 'sage', 'gold', 'plum'] as const;
+const CAT_TONES = ['rose', 'sage', 'gold', 'plum', 'butter'] as const;
 const SPOTLIGHT_IDS = [1, 122, 953];
 
 export function Home() {
@@ -65,7 +65,7 @@ export function Home() {
             <nav className="daily-links" aria-label="مهام يومية مجانية">
               {daily.map(([id, icon, text]) => (
                 <a key={id} href={`#/tool/${id}`}>
-                  <span aria-hidden="true"><SebIcon name={icon} size={25} /></span>
+                  <span aria-hidden="true"><SebIcon name={icon} size={28} /></span>
                   {text}
                 </a>
               ))}
@@ -166,7 +166,7 @@ export function Home() {
         <div className="seb-catgrid">
           {cats.map((c, idx) => (
             <a key={c.n} className="seb-cat" data-tone={CAT_TONES[idx % CAT_TONES.length]} href={`#/tools?cat=${c.n}`}>
-              <span className="seb-cat-icon" aria-hidden="true"><SebIcon name={categoryIconName(c.n, c.title)} size={24} /></span>
+              <span className="seb-cat-icon" aria-hidden="true"><SebIcon name={categoryIconName(c.n, c.title)} size={28} /></span>
               <h3>{c.n} · {c.title}</h3>
               <span className="seb-progress" aria-hidden="true"><i style={{ width: `${c.total ? Math.round((c.built / c.total) * 100) : 0}%` }} /></span>
               <span className="seb-cat-count">{c.built} أداة متاحة</span>

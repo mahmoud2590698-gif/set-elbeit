@@ -25,15 +25,19 @@
 .daily-links span {
   display:grid;
   place-items:center;
-  width:38px;
-  height:38px;
-  border-radius:13px;
-  color:#94214e;
-  background:#ffe1ec;
+  width:40px;
+  height:40px;
+  border-radius:14px;
+  color:#9c3350;
+  background:#f8dce4;
+  box-shadow: inset 3px 3px 8px rgba(138, 86, 98, 0.2), inset -2px -2px 6px rgba(255, 252, 252, 0.9);
 }
-.daily-links a:nth-child(3n+2) span {color:#125547;background:#d6f3e7}
-.daily-links a:nth-child(3n) span {color:#344b85;background:#e2ebff}
-.daily-links a:nth-child(4) span {color:#794008;background:#ffedcd}
+.daily-links a:nth-child(1) span {color:#9c3350;background:#f8dce4}
+.daily-links a:nth-child(2) span {color:#1f5a4b;background:#dcefe6}
+.daily-links a:nth-child(3) span {color:#5d3a9b;background:#ece4f8}
+.daily-links a:nth-child(4) span {color:#8a4b22;background:#fde6d4}
+.daily-links a:nth-child(5) span {color:#7a5a16;background:#f8efd2}
+.daily-links a:nth-child(6) span {color:#9c3350;background:#f8dce4}
 .seb-hero .daily-links a:active {box-shadow:inset 2px 3px 6px #8e495439}
 .daily-links a:focus-visible {outline:3px solid #8b204c;outline-offset:2px}
 @media(max-width:370px){

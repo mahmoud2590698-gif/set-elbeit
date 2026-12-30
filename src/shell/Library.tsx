@@ -114,7 +114,7 @@ export function Library() {
         <button aria-pressed={!cat} className={'seb-chip' + (!cat ? ' on' : '')} onClick={() => setCat(0)}>كل الأقسام</button>
         {cats.map(c => (
           <button key={c.n} aria-pressed={cat === c.n} className={'seb-chip' + (cat === c.n ? ' on' : '')} onClick={() => setCat(c.n === cat ? 0 : c.n)}>
-            <span className="seb-chip-ico"><SebIcon name={categoryIconName(c.n, c.title)} size={16} /></span>
+            <span className="seb-chip-ico"><SebIcon name={categoryIconName(c.n, c.title)} size={20} /></span>
             {c.title}
           </button>
         ))}

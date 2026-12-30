@@ -396,8 +396,17 @@ header.seb-appbar {
 .seb-cat[data-seg] .seb-seg-emblem {
   display: inline-grid;
   place-items: center;
+  width: 64px;
+  height: 64px;
   margin-bottom: 4px;
+  border-radius: 18px;
+  box-shadow: inset 4px 4px 10px rgba(138, 86, 98, 0.18), inset -3px -3px 8px rgba(255, 252, 252, 0.9);
 }
+.seb-cat[data-seg="housewife"] .seb-seg-emblem { background: #f8dce4; }
+.seb-cat[data-seg="prep"] .seb-seg-emblem { background: #f6d5ea; }
+.seb-cat[data-seg="secondary"] .seb-seg-emblem { background: #ece4f8; }
+.seb-cat[data-seg="college"] .seb-seg-emblem { background: #dcefe6; }
+.seb-cat[data-seg="bride"] .seb-seg-emblem { background: #fde6d4; }
 .seb-cat[data-seg="prep"] { background: linear-gradient(165deg, #ffffff 0%, #fff2f9 100%); border-color: #f4cae2; }
 .seb-cat[data-seg="secondary"] { background: linear-gradient(165deg, #ffffff 0%, #f6f1ff 100%); border-color: #dcd0f7; }
 .seb-cat[data-seg="college"] { background: linear-gradient(165deg, #ffffff 0%, #fdf2f6 100%); border-color: #edd0db; }
