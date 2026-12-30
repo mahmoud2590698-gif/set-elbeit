@@ -24,13 +24,13 @@ interface IconProps {
 const stroke = {
   fill: 'none',
   stroke: 'currentColor',
-  strokeWidth: 1.85,
+  strokeWidth: 2,
   strokeLinecap: 'round' as const,
   strokeLinejoin: 'round' as const,
 };
 
 function wash(d: string) {
-  return <path d={d} fill="currentColor" fillOpacity=".22" stroke="none" />;
+  return <path d={d} fill="currentColor" fillOpacity=".46" stroke="none" />;
 }
 
 /** Audience emblems stay illustrated, in the same rounded duo-tone language. */
@@ -113,23 +113,23 @@ function art(name: IconName, filled?: boolean): React.ReactNode {
     case 'home':
       return <>{wash('M4 11.2 12 4.4l8 6.8V20H4v-8.8Z')}<path d="M4 11.2 12 4.4l8 6.8V20H4v-8.8Z" /><path d="M9.2 20v-5.2a2.8 2.8 0 0 1 5.6 0V20" /><path d="M12 12.4c-.7-1.2-2.5-1-2.5.5 0 1.3 2.5 2.7 2.5 2.7s2.5-1.4 2.5-2.7c0-1.5-1.8-1.7-2.5-.5Z" fill="currentColor" stroke="none" /></>;
     case 'tools':
-      return <>{wash('M4 4.5h7v7H4z')}<rect x="4" y="4.5" width="7" height="7" rx="2.2" /><rect x="13" y="4.5" width="7" height="7" rx="2.2" /><rect x="4" y="13" width="7" height="7" rx="2.2" /><circle cx="16.5" cy="16.5" r="3.4" fill="currentColor" fillOpacity=".22" /><path d="M18.6 8.2 20 6.6" /></>;
+      return <>{wash('M4 4.5h7v7H4z')}<rect x="4" y="4.5" width="7" height="7" rx="2.2" /><rect x="13" y="4.5" width="7" height="7" rx="2.2" /><rect x="4" y="13" width="7" height="7" rx="2.2" /><circle cx="16.5" cy="16.5" r="3.4" fill="currentColor" fillOpacity=".46" /><path d="M18.6 8.2 20 6.6" /></>;
     case 'heart':
-      return <path d={heart} fill="currentColor" fillOpacity={filled ? 0.92 : 0.28} />;
+      return <path d={heart} fill="currentColor" fillOpacity={filled ? 0.95 : 0.62} />;
     case 'heartOutline':
-      return <path d={heart} fill="currentColor" fillOpacity=".12" />;
+      return <path d={heart} fill="currentColor" fillOpacity=".28" />;
     case 'planner':
       return <>{wash('M4 6.2h16v13.4H4z')}<rect x="4" y="6.2" width="16" height="13.4" rx="3" /><path d="M4 10.2h16M8.2 4.2v3.4M15.8 4.2v3.4" /><path d="M8.4 14.2c.8 1.4 2.4 1.4 3.2 0" /><circle cx="15.4" cy="14.4" r="1.1" fill="currentColor" stroke="none" /><path d="M17.6 7.4c1.2.2 1.8 1.2 1.4 2.2" /></>;
     case 'notebook':
       return <>{wash('M6 3.8h12.4v16.4H6z')}<rect x="6" y="3.8" width="12.4" height="16.4" rx="2.4" /><path d="M4.2 8h2.4M4.2 12h2.4M4.2 16h2.4M9.4 8.4h6M9.4 12h6M9.4 15.6h4" /><path d="M15.2 3.8v6.2l1.6-1.2 1.6 1.2V3.8" fill="currentColor" fillOpacity=".35" /></>;
     case 'plan':
-      return <><circle cx="12" cy="12" r="8" fill="currentColor" fillOpacity=".16" /><path d="m14.6 9.4-1.8 5.2-5.2 1.8 1.8-5.2 5.2-1.8Z" /></>;
+      return <><circle cx="12" cy="12" r="8" fill="currentColor" fillOpacity=".4" /><path d="m14.6 9.4-1.8 5.2-5.2 1.8 1.8-5.2 5.2-1.8Z" /></>;
     case 'search':
       return <><circle cx="11" cy="11" r="6.2" fill="currentColor" fillOpacity=".14" /><path d="m15.6 15.6 4.2 4.2" /></>;
     case 'sparkle':
       return <>{wash('M12 3.6 14.2 9l5.4 1.2-4.2 3.6.8 5.4L12 16.6 7.8 19.2l.8-5.4L4.4 10.2 9.8 9 12 3.6Z')}<path d="M7.2 8.2 12 4.2l4.8 4-1.6 8.2H8.8L7.2 8.2Z" /><path d="M9.2 8.4h5.6M12 4.2v12.4" /><path d="M18.6 5.2v2.4M17.4 6.4h2.4" /></>;
     case 'meal':
-      return <>{wash('M4.6 10.6h14.8v6.2a3.2 3.2 0 0 1-3.2 3.2H7.8a3.2 3.2 0 0 1-3.2-3.2v-6.2Z')}<path d="M4.6 10.6h14.8v6.2a3.2 3.2 0 0 1-3.2 3.2H7.8a3.2 3.2 0 0 1-3.2-3.2v-6.2Z" /><path d="M3.6 10.6h16.8M8 10.6V8.6M16 10.6V8.6" /><path d="M8.6 6.4c0-1.3.9-1.7.9-2.8M12 5.8c0-1.3.9-1.7.9-2.8M15.4 6.4c0-1.3.9-1.7.9-2.8" /><path d="M12 15.4c-.7-1.1-2.4-.9-2.4.6 0 1.2 2.4 2.5 2.4 2.5s2.4-1.3 2.4-2.5c0-1.5-1.7-1.7-2.4-.6Z" fill="currentColor" stroke="none" /></>;
+      return <>{wash('M4.6 10.6h14.8v6.2a3.2 3.2 0 0 1-3.2 3.2H7.8a3.2 3.2 0 0 1-3.2-3.2v-6.2Z')}<path d="M4.6 10.6h14.8v6.2a3.2 3.2 0 0 1-3.2 3.2H7.8a3.2 3.2 0 0 1-3.2-3.2v-6.2Z" /><path d="M3.6 10.6h16.8M8 10.6V8.6M16 10.6V8.6" /><path d="M8.6 6.4c0-1.3.9-1.7.9-2.8M12 5.8c0-1.3.9-1.7.9-2.8M15.4 6.4c0-1.3.9-1.7.9-2.8" /><path d="M12 14.6c-.9-1.4-3.1-1.1-3.1.8 0 1.6 3.1 3.2 3.1 3.2s3.1-1.6 3.1-3.2c0-1.9-2.2-2.2-3.1-.8Z" fill="currentColor" stroke="none" /></>;
     case 'recipe':
       return <>{wash('M5.2 12.6c0 3.6 3 6.2 6.8 6.2s6.8-2.6 6.8-6.2H5.2Z')}<path d="M5.2 12.6h13.6c0 3.6-3 6.2-6.8 6.2s-6.8-2.6-6.8-6.2Z" /><path d="M8.4 12.6c.2-2.4 1.8-4 3.6-4s3.4 1.6 3.6 4" /><path d="M16.2 7.2 19.2 4.2M17.4 4.6l1.6 1.6" /></>;
     case 'pantry':
@@ -141,13 +141,13 @@ function art(name: IconName, filled?: boolean): React.ReactNode {
     case 'prices':
       return <>{wash('M5 7.2h9.2l4.6 4.6-6.4 6.4L5 11.4V7.2Z')}<path d="M5 7.2h9.2l4.6 4.6-6.4 6.4L5 11.4V7.2Z" /><circle cx="8.4" cy="10.2" r="1.1" fill="currentColor" stroke="none" /><path d="M13.2 12.4h3.2" /></>;
     case 'wallet':
-      return <>{wash('M3.8 7.2h16.4v11.2H3.8z')}<rect x="3.8" y="7.2" width="16.4" height="11.2" rx="3" /><path d="M14.6 12.6h5.2v3.2h-5.2a1.6 1.6 0 0 1 0-3.2Z" fill="currentColor" fillOpacity=".28" /><circle cx="16.6" cy="14.2" r=".7" fill="currentColor" stroke="none" /><path d="M6.4 7.2 14.8 4.8 16.2 7.2" /><path d="M18.8 6.2c.8.2 1.2 1 1 1.7" /></>;
+      return <>{wash('M3.8 7.2h16.4v11.2H3.8z')}<rect x="3.8" y="7.2" width="16.4" height="11.2" rx="3" /><path d="M14.6 12.6h5.2v3.2h-5.2a1.6 1.6 0 0 1 0-3.2Z" fill="currentColor" fillOpacity=".55" /><circle cx="16.6" cy="14.2" r=".7" fill="currentColor" stroke="none" /><path d="M6.4 7.2 14.8 4.8 16.2 7.2" /><path d="M18.8 6.2c.8.2 1.2 1 1 1.7" /></>;
     case 'savings':
-      return <>{wash('M4.8 13.2c0-3.8 3.2-6.4 7.2-6.4 2.2 0 4.1.8 5.4 2.2l2.2.2-1.2 2.2c.4.6.6 1.3.6 2 0 3.2-3 5.6-6.8 5.6-4.2 0-7.4-2.4-7.4-5.8Z')}<path d="M4.8 13.2c0-3.8 3.2-6.4 7.2-6.4 2.2 0 4.1.8 5.4 2.2l2.2.2-1.2 2.2c.4.6.6 1.3.6 2 0 3.2-3 5.6-6.8 5.6-4.2 0-7.4-2.4-7.4-5.8Z" /><path d="M16.8 12.2h2.4" /><circle cx="14.2" cy="11.6" r=".8" fill="currentColor" stroke="none" /><path d="M8.2 18.6v1.6M14.6 18.8v1.4M10.6 6.8c.2-1.2 1.2-1.8 2.2-1.4" /><circle cx="13.2" cy="4.4" r="1.5" fill="currentColor" fillOpacity=".4" /><path d="M13.2 3.2v2.4" /></>;
+      return <>{wash('M4.8 13.2c0-3.8 3.2-6.4 7.2-6.4 2.2 0 4.1.8 5.4 2.2l2.2.2-1.2 2.2c.4.6.6 1.3.6 2 0 3.2-3 5.6-6.8 5.6-4.2 0-7.4-2.4-7.4-5.8Z')}<path d="M4.8 13.2c0-3.8 3.2-6.4 7.2-6.4 2.2 0 4.1.8 5.4 2.2l2.2.2-1.2 2.2c.4.6.6 1.3.6 2 0 3.2-3 5.6-6.8 5.6-4.2 0-7.4-2.4-7.4-5.8Z" /><path d="M16.8 12.2h2.4" /><circle cx="14.2" cy="11.6" r=".8" fill="currentColor" stroke="none" /><path d="M8.2 18.6v1.6M14.6 18.8v1.4M10.6 6.8c.2-1.2 1.2-1.8 2.2-1.4" /><circle cx="13.4" cy="4.2" r="2.1" fill="currentColor" fillOpacity=".7" /><path d="M13.4 2.6v3.2M12 4.2h2.8" /></>;
     case 'baby':
-      return <><circle cx="12" cy="12.2" r="6.6" fill="currentColor" fillOpacity=".2" /><path d="M12 5.2c.8 0 1.4-.7 1.2-1.5" /><path d="M9.6 11.4h.01M14.4 11.4h.01M10.2 14.4a2.6 2.6 0 0 0 3.6 0" /><path d="M17.8 7.2c1 .8.8 2-.2 2.4" /></>;
+      return <><circle cx="12" cy="12.2" r="6.6" fill="currentColor" fillOpacity=".42" /><path d="M12 5.2c.8 0 1.4-.7 1.2-1.5" /><path d="M9.6 11.4h.01M14.4 11.4h.01M10.2 14.4a2.6 2.6 0 0 0 3.6 0" /><path d="M17.8 7.2c1 .8.8 2-.2 2.4" /></>;
     case 'childHealth':
-      return <><path d={heart} fill="currentColor" fillOpacity=".2" /><path d="M12 9.2v5.2M9.4 11.8h5.2" /></>;
+      return <><path d={heart} fill="currentColor" fillOpacity=".42" /><path d="M12 9.2v5.2M9.4 11.8h5.2" /></>;
     case 'school':
       return <>{wash('M5 7.2 12 4.4l7 2.8v10.4L12 20.2 5 17.6V7.2Z')}<path d="M5 7.2 12 4.4l7 2.8v10.4L12 20.2 5 17.6V7.2Z" /><path d="M12 4.4v15.8M8.2 10.2h2.4M13.4 10.2h2.4" /></>;
     case 'kidsMoney':
@@ -155,15 +155,15 @@ function art(name: IconName, filled?: boolean): React.ReactNode {
     case 'tutoring':
       return <>{wash('M4.6 6.2h14.8v11.2H4.6z')}<rect x="4.6" y="6.2" width="14.8" height="11.2" rx="2" /><path d="M8 10h8M8 13.2h5.2" /><path d="M16.6 16.8 19 19.2" /></>;
     case 'parenting':
-      return <><circle cx="9" cy="8.6" r="2.5" fill="currentColor" fillOpacity=".22" /><circle cx="15.2" cy="9.4" r="2" fill="currentColor" fillOpacity=".22" /><path d="M4.8 18.6a4.2 4.2 0 0 1 8.4 0M13.2 18.6a3.4 3.4 0 0 1 6.2-1.6" /><path d="M12 6.2c-.6-1-2-.8-2 .4 0 1 2 2 2 2s2-1 2-2c0-1.2-1.4-1.4-2-.4Z" fill="currentColor" stroke="none" /></>;
+      return <><circle cx="9" cy="8.6" r="2.5" fill="currentColor" fillOpacity=".46" /><circle cx="15.2" cy="9.4" r="2" fill="currentColor" fillOpacity=".46" /><path d="M4.8 18.6a4.2 4.2 0 0 1 8.4 0M13.2 18.6a3.4 3.4 0 0 1 6.2-1.6" /><path d="M12 6.2c-.6-1-2-.8-2 .4 0 1 2 2 2 2s2-1 2-2c0-1.2-1.4-1.4-2-.4Z" fill="currentColor" stroke="none" /></>;
     case 'screens':
       return <>{wash('M4.2 5.4h15.6v10.4H4.2z')}<rect x="4.2" y="5.4" width="15.6" height="10.4" rx="2.2" /><path d="M9 18.6h6M12 15.8v2.8" /><path d="M8.2 10.4h7.6" /></>;
     case 'play':
       return <>{wash('M6.2 8.4h11.6v8.8H6.2z')}<rect x="6.2" y="8.4" width="11.6" height="8.8" rx="2.4" /><circle cx="9.4" cy="12.6" r="1.2" /><path d="M13.2 11.4h2.4v2.6h-2.4z" /><path d="M12 5.2v3.2M10.4 6.8h3.2" /></>;
     case 'chores':
-      return <><circle cx="8" cy="8" r="2.3" fill="currentColor" fillOpacity=".24" /><circle cx="16" cy="8" r="2.3" fill="currentColor" fillOpacity=".24" /><path d="M4.4 18.4a3.8 3.8 0 0 1 7.2 0M12.4 18.4a3.8 3.8 0 0 1 7.2 0" /><path d="M12 11.4c-.7-1.1-2.3-.9-2.3.6 0 1.2 2.3 2.4 2.3 2.4s2.3-1.2 2.3-2.4c0-1.5-1.6-1.7-2.3-.6Z" fill="currentColor" stroke="none" /></>;
+      return <><circle cx="8" cy="8" r="2.3" fill="currentColor" fillOpacity=".48" /><circle cx="16" cy="8" r="2.3" fill="currentColor" fillOpacity=".48" /><path d="M4.4 18.4a3.8 3.8 0 0 1 7.2 0M12.4 18.4a3.8 3.8 0 0 1 7.2 0" /><path d="M12 10.6c-.9-1.4-3.1-1.1-3.1.8 0 1.6 3.1 3.2 3.1 3.2s3.1-1.6 3.1-3.2c0-1.9-2.2-2.2-3.1-.8Z" fill="currentColor" stroke="none" /></>;
     case 'homeClean':
-      return <>{wash('M8.2 9.2h6.2l1 9.4H7.2l1-9.4Z')}<path d="M8.2 9.2h6.2l1 9.4H7.2l1-9.4Z" /><path d="M10 9.2V7.2h3.2v2M9.2 5.6h4.8" /><path d="M14.8 6.4h3.2l1.2 1.6" /><path d="M18.6 5.2v2M17.6 6.2h2M5.4 7.2v1.8M4.5 8.1h1.8" /></>;
+      return <>{wash('M8.2 9.2h6.2l1 9.4H7.2l1-9.4Z')}<path d="M8.2 9.2h6.2l1 9.4H7.2l1-9.4Z" /><path d="M10 9.2V7.2h3.2v2M9.2 5.6h4.8" /><path d="M14.8 6.4h3.2l1.2 1.6" /><path d="M19.2 4.4v3M17.7 5.9h3M4.8 6.4v2.6M3.5 7.7h2.6" /></>;
     case 'laundry':
       return <>{wash('M7.2 5.6 9.4 4.4h5.2l2.2 1.2 2.2 2-1.8 2.6-1.4-.7V19.4H8.2V9.5l-1.4.7-1.8-2.6 2.2-2Z')}<path d="M7.2 5.6 9.4 4.4h5.2l2.2 1.2 2.2 2-1.8 2.6-1.4-.7V19.4H8.2V9.5l-1.4.7-1.8-2.6 2.2-2Z" /><path d="M10.2 13.2c1.2 1 2.4 1 3.6 0" /></>;
     case 'closet':
@@ -175,11 +175,11 @@ function art(name: IconName, filled?: boolean): React.ReactNode {
     case 'medicine':
       return <>{wash('M7 7.4h10v12.2H7z')}<rect x="7" y="7.4" width="10" height="12.2" rx="2.4" /><path d="M9.2 4.6h5.6v2.8H9.2z" /><path d="M12 11.2v4.4M9.8 13.4h4.4" /></>;
     case 'elder':
-      return <><circle cx="9.2" cy="8.2" r="2.4" fill="currentColor" fillOpacity=".22" /><circle cx="15.4" cy="9" r="2" fill="currentColor" fillOpacity=".22" /><path d="M5 18.6a4.2 4.2 0 0 1 8.4 0M13.4 18.6a3.4 3.4 0 0 1 6-1.4" /><path d="M7.2 6.2c.4-1.2 1.6-1.6 2.4-.8" /></>;
+      return <><circle cx="9.2" cy="8.2" r="2.4" fill="currentColor" fillOpacity=".46" /><circle cx="15.4" cy="9" r="2" fill="currentColor" fillOpacity=".46" /><path d="M5 18.6a4.2 4.2 0 0 1 8.4 0M13.4 18.6a3.4 3.4 0 0 1 6-1.4" /><path d="M7.2 6.2c.4-1.2 1.6-1.6 2.4-.8" /></>;
     case 'pregnancy':
-      return <><circle cx="12" cy="7.2" r="2.4" fill="currentColor" fillOpacity=".22" /><path d="M8.2 18.8c.4-4.2 2-6.2 3.8-6.2s3.4 2 3.8 6.2" /><path d="M12 12.8c2.4.2 3.8 1.8 3.6 4" /><path d="M12 15.2c-.6-1-2-.8-2 .4 0 1 2 2 2 2s2-1 2-2c0-1.2-1.4-1.4-2-.4Z" fill="currentColor" stroke="none" /></>;
+      return <><circle cx="12" cy="7.2" r="2.4" fill="currentColor" fillOpacity=".46" /><path d="M8.2 18.8c.4-4.2 2-6.2 3.8-6.2s3.4 2 3.8 6.2" /><path d="M12 12.8c2.4.2 3.8 1.8 3.6 4" /><path d="M12 15.2c-.6-1-2-.8-2 .4 0 1 2 2 2 2s2-1 2-2c0-1.2-1.4-1.4-2-.4Z" fill="currentColor" stroke="none" /></>;
     case 'woman':
-      return <><circle cx="12" cy="8.4" r="3.4" fill="currentColor" fillOpacity=".22" /><path d="M7.2 19.2c.6-3.6 2.4-5.4 4.8-5.4s4.2 1.8 4.8 5.4" /><path d="M12 13.6c-.6-1-2-.8-2 .4 0 1 2 2 2 2s2-1 2-2c0-1.2-1.4-1.4-2-.4Z" fill="currentColor" stroke="none" /></>;
+      return <><circle cx="12" cy="8.4" r="3.4" fill="currentColor" fillOpacity=".46" /><path d="M7.2 19.2c.6-3.6 2.4-5.4 4.8-5.4s4.2 1.8 4.8 5.4" /><path d="M12 13.6c-.6-1-2-.8-2 .4 0 1 2 2 2 2s2-1 2-2c0-1.2-1.4-1.4-2-.4Z" fill="currentColor" stroke="none" /></>;
     case 'nutrition':
       return <>{wash('M12 19.2c-4.2-1.2-6.4-4.2-6.4-7.6 2.6.2 4.6 1.4 6.4 3.6 1.8-2.2 3.8-3.4 6.4-3.6 0 3.4-2.2 6.4-6.4 7.6Z')}<path d="M12 19.2c-4.2-1.2-6.4-4.2-6.4-7.6 2.6.2 4.6 1.4 6.4 3.6 1.8-2.2 3.8-3.4 6.4-3.6 0 3.4-2.2 6.4-6.4 7.6Z" /><path d="M12 11.4V6.2M12 6.2c1.6.2 2.6 1.4 2.4 2.8" /></>;
     case 'fitness':
@@ -191,7 +191,7 @@ function art(name: IconName, filled?: boolean): React.ReactNode {
     case 'gift':
       return <>{wash('M5 10h14v9.2H5z')}<rect x="5" y="10" width="14" height="9.2" rx="2" /><path d="M4 10h16v2.8H4zM12 10v9.2" /><path d="M12 10c-1.4 0-3.2-.8-3.2-2.3S10.4 5.6 12 7.6c1.6-2 3.2-1.6 3.2-.1S13.4 10 12 10Z" /></>;
     case 'bride':
-      return <><circle cx="12" cy="13.2" r="5.2" fill="currentColor" fillOpacity=".16" /><path d="M8.2 8.2 12 4.8l3.8 3.4" /><path d="M12 10.6c-.7-1.2-2.5-1-2.5.5 0 1.3 2.5 2.7 2.5 2.7s2.5-1.4 2.5-2.7c0-1.5-1.8-1.7-2.5-.5Z" fill="currentColor" stroke="none" /><path d="M17.8 6.4v2.2M16.7 7.5h2.2" /></>;
+      return <><circle cx="12" cy="13.2" r="5.2" fill="currentColor" fillOpacity=".4" /><path d="M8.2 8.2 12 4.8l3.8 3.4" /><path d="M12 10.6c-.7-1.2-2.5-1-2.5.5 0 1.3 2.5 2.7 2.5 2.7s2.5-1.4 2.5-2.7c0-1.5-1.8-1.7-2.5-.5Z" fill="currentColor" stroke="none" /><path d="M17.8 6.4v2.2M16.7 7.5h2.2" /></>;
     case 'divorce':
       return <>{wash('M5 5.2h14v14.2H5z')}<path d="M5 5.2h14v14.2H5z" /><path d="M12 5.2v14.2" /><path d="M8.2 10.2h1.8M14 13.6h1.8" /><path d="M8.4 15.6c.8-.8 1.8-.8 2.4 0" /></>;
     case 'marriage':
@@ -199,21 +199,21 @@ function art(name: IconName, filled?: boolean): React.ReactNode {
     case 'homeFood':
       return <>{wash('M4.4 11.4 12 5.2l7.6 6.2V19.4H4.4v-8Z')}<path d="M4.4 11.4 12 5.2l7.6 6.2" /><path d="M8.2 19.4v-4.2h7.6v4.2" /><path d="M9.4 13.4h5.2" /><path d="M12 9.2c-.5-1-1.8-.8-1.8.4 0 .9 1.8 1.9 1.8 1.9s1.8-1 1.8-1.9c0-1.2-1.3-1.4-1.8-.4Z" fill="currentColor" stroke="none" /></>;
     case 'craft':
-      return <><circle cx="12" cy="12.4" r="6.4" fill="currentColor" fillOpacity=".16" /><path d="M7.6 9.4c3.2 0 6 2.2 8.2 5.4M9.2 16.2c1.4-3.2 3.6-5.8 6.8-7.2" /><path d="M16.2 6.2 18.4 4" /><circle cx="18.6" cy="3.8" r="1" fill="currentColor" stroke="none" /></>;
+      return <><circle cx="12" cy="12.4" r="6.4" fill="currentColor" fillOpacity=".4" /><path d="M7.6 9.4c3.2 0 6 2.2 8.2 5.4M9.2 16.2c1.4-3.2 3.6-5.8 6.8-7.2" /><path d="M16.2 6.2 18.4 4" /><circle cx="18.6" cy="3.8" r="1" fill="currentColor" stroke="none" /></>;
     case 'orders':
       return <>{wash('M5.2 7.2h13.6v11.2H5.2z')}<rect x="5.2" y="7.2" width="13.6" height="11.2" rx="2.2" /><path d="M8.4 7.2V5.8A3.6 3.6 0 0 1 15.6 5.8v1.4" /><path d="M8.6 12.2h6.8M8.6 15h4.4" /></>;
     case 'profit':
-      return <>{wash('M4.6 16.8 9 12.2l3 2.4 6.4-7')}<path d="M4.6 16.8 9 12.2l3 2.4 6.4-7" /><path d="M15.2 7.6h3.2v3.2" /><circle cx="7.2" cy="7.2" r="2" fill="currentColor" fillOpacity=".28" /></>;
+      return <>{wash('M4.6 16.8 9 12.2l3 2.4 6.4-7')}<path d="M4.6 16.8 9 12.2l3 2.4 6.4-7" /><path d="M15.2 7.6h3.2v3.2" /><circle cx="7.2" cy="7.2" r="2" fill="currentColor" fillOpacity=".55" /></>;
     case 'charity':
       return <>{wash('M7.2 11.2h9.6v7.2H7.2z')}<path d="M7.2 11.2h9.6v7.2H7.2z" /><path d="M12 11.2V8.4" /><path d="M9.2 8.4h5.6" /><path d="M12 6.2c-.6-1-2-.8-2 .4 0 1 2 2 2 2s2-1 2-2c0-1.2-1.4-1.4-2-.4Z" fill="currentColor" stroke="none" /></>;
     case 'worship':
-      return <><path d="M15.2 5.2A7 7 0 1 0 18.8 15a5.8 5.8 0 0 1-3.6-9.8Z" fill="currentColor" fillOpacity=".22" /><path d="M15.2 5.2A7 7 0 1 0 18.8 15a5.8 5.8 0 0 1-3.6-9.8Z" /><path d="M17.4 6.2v2.2M16.3 7.3h2.2" /></>;
+      return <><path d="M15.2 5.2A7 7 0 1 0 18.8 15a5.8 5.8 0 0 1-3.6-9.8Z" fill="currentColor" fillOpacity=".46" /><path d="M15.2 5.2A7 7 0 1 0 18.8 15a5.8 5.8 0 0 1-3.6-9.8Z" /><path d="M17.4 6.2v2.2M16.3 7.3h2.2" /></>;
     case 'quran':
       return <>{wash('M5.2 5.4A2.4 2.4 0 0 1 7.6 3.2H19v16.4H7.6A2.4 2.4 0 0 0 5.2 22V5.4Z')}<path d="M5.2 5.4A2.4 2.4 0 0 1 7.6 3.2H19v16.4H7.6A2.4 2.4 0 0 0 5.2 22V5.4Z" /><path d="M5.2 18.2A2.4 2.4 0 0 1 7.6 16H19" /><path d="M9.2 8h6.2M9.2 11h4.4" /></>;
     case 'learning':
       return <>{wash('M4.6 7.2h14.8v10.2H4.6z')}<path d="M4.6 7.2h14.8v10.2H4.6z" /><path d="M8 7.2V5.4h8v1.8" /><path d="M8.2 11.2h7.6M8.2 14h5" /><path d="M17.6 5.2c1 .8.8 2-.2 2.4" /></>;
     case 'earlyLearn':
-      return <><circle cx="8.4" cy="9" r="2.6" fill="currentColor" fillOpacity=".22" /><path d="M4.8 18.4a3.8 3.8 0 0 1 7.2 0" /><path d="M14.2 8.2h5.2v7.4h-5.2z" fill="currentColor" fillOpacity=".16" /><path d="M15.4 11h2.8M15.4 13.4h2" /></>;
+      return <><circle cx="8.4" cy="9" r="2.6" fill="currentColor" fillOpacity=".46" /><path d="M4.8 18.4a3.8 3.8 0 0 1 7.2 0" /><path d="M14.2 8.2h5.2v7.4h-5.2z" fill="currentColor" fillOpacity=".4" /><path d="M15.4 11h2.8M15.4 13.4h2" /></>;
     case 'reading':
       return <>{wash('M4.4 6.2A2.4 2.4 0 0 1 6.8 4H12v15.2H6.8A2.4 2.4 0 0 0 4.4 21.4V6.2ZM19.6 6.2A2.4 2.4 0 0 0 17.2 4H12v15.2h5.2a2.4 2.4 0 0 1 2.4 2.2V6.2Z')}<path d="M4.4 6.2A2.4 2.4 0 0 1 6.8 4H12v15.2H6.8A2.4 2.4 0 0 0 4.4 21.4V6.2ZM19.6 6.2A2.4 2.4 0 0 0 17.2 4H12v15.2h5.2a2.4 2.4 0 0 1 2.4 2.2V6.2Z" /></>;
     case 'car':
@@ -223,9 +223,9 @@ function art(name: IconName, filled?: boolean): React.ReactNode {
     case 'clinic':
       return <>{wash('M5 8.2h14v11.2H5z')}<path d="M5 8.2h14v11.2H5z" /><path d="M9 8.2V5.6h6v2.6" /><path d="M12 11.4v4.4M9.8 13.6h4.4" /></>;
     case 'beauty':
-      return <><circle cx="12" cy="9.2" r="4.6" fill="currentColor" fillOpacity=".2" /><path d="M12 13.8v6.2M9.6 17.4h4.8" /><path d="M15.8 6.4c1 .8.8 2-.2 2.4" /><circle cx="10.2" cy="8.4" r=".6" fill="currentColor" stroke="none" /></>;
+      return <><circle cx="12" cy="9.2" r="4.6" fill="currentColor" fillOpacity=".42" /><path d="M12 13.8v6.2M9.6 17.4h4.8" /><path d="M15.8 6.4c1 .8.8 2-.2 2.4" /><circle cx="10.2" cy="8.4" r=".6" fill="currentColor" stroke="none" /></>;
     case 'pets':
-      return <><circle cx="8" cy="9.2" r="1.5" fill="currentColor" fillOpacity=".3" /><circle cx="12" cy="7.6" r="1.5" fill="currentColor" fillOpacity=".3" /><circle cx="16" cy="9.2" r="1.5" fill="currentColor" fillOpacity=".3" /><path d="M8.2 15.6c0-2.4 1.6-4 3.8-4s3.8 1.6 3.8 4-1.6 3.4-3.8 3.4-3.8-1-3.8-3.4Z" fill="currentColor" fillOpacity=".2" /><path d="M8.2 15.6c0-2.4 1.6-4 3.8-4s3.8 1.6 3.8 4-1.6 3.4-3.8 3.4-3.8-1-3.8-3.4Z" /></>;
+      return <><circle cx="8" cy="9.2" r="1.5" fill="currentColor" fillOpacity=".3" /><circle cx="12" cy="7.6" r="1.5" fill="currentColor" fillOpacity=".3" /><circle cx="16" cy="9.2" r="1.5" fill="currentColor" fillOpacity=".3" /><path d="M8.2 15.6c0-2.4 1.6-4 3.8-4s3.8 1.6 3.8 4-1.6 3.4-3.8 3.4-3.8-1-3.8-3.4Z" fill="currentColor" fillOpacity=".42" /><path d="M8.2 15.6c0-2.4 1.6-4 3.8-4s3.8 1.6 3.8 4-1.6 3.4-3.8 3.4-3.8-1-3.8-3.4Z" /></>;
     case 'leaf':
       return <>{wash('M5.2 18.6C5.2 10.6 11.2 5.4 19 5c-.4 7.6-5.6 13.2-13.8 13.6Z')}<path d="M5.2 18.6C5.2 10.6 11.2 5.4 19 5c-.4 7.6-5.6 13.2-13.8 13.6Z" /><path d="M5.2 18.6c3.8-3.8 7.6-7 11.4-9.6" /></>;
     case 'travel':
@@ -245,9 +245,9 @@ function art(name: IconName, filled?: boolean): React.ReactNode {
     case 'secondary':
       return art('reading', filled);
     case 'college':
-      return <><path d="M3.8 10.2 12 6.2l8.2 4-8.2 4-8.2-4Z" fill="currentColor" fillOpacity=".22" /><path d="M3.8 10.2 12 6.2l8.2 4-8.2 4-8.2-4Z" /><path d="M7.2 12.2v3.4c0 1.4 2.2 2.6 4.8 2.6s4.8-1.2 4.8-2.6v-3.4" /><path d="M18.4 11.2v4.2" /></>;
+      return <><path d="M3.8 10.2 12 6.2l8.2 4-8.2 4-8.2-4Z" fill="currentColor" fillOpacity=".46" /><path d="M3.8 10.2 12 6.2l8.2 4-8.2 4-8.2-4Z" /><path d="M7.2 12.2v3.4c0 1.4 2.2 2.6 4.8 2.6s4.8-1.2 4.8-2.6v-3.4" /><path d="M18.4 11.2v4.2" /></>;
     default:
-      return <><circle cx="12" cy="12" r="7.2" fill="currentColor" fillOpacity=".16" /><path d="M12 8.4v7.2M8.4 12h7.2" /></>;
+      return <><circle cx="12" cy="12" r="7.2" fill="currentColor" fillOpacity=".4" /><path d="M12 8.4v7.2M8.4 12h7.2" /></>;
   }
 }
 

@@ -65,7 +65,7 @@ export function Home() {
             <nav className="daily-links" aria-label="مهام يومية مجانية">
               {daily.map(([id, icon, text]) => (
                 <a key={id} href={`#/tool/${id}`}>
-                  <span aria-hidden="true"><SebIcon name={icon} size={28} /></span>
+                  <span aria-hidden="true"><SebIcon name={icon} size={30} /></span>
                   {text}
                 </a>
               ))}
@@ -84,14 +84,14 @@ export function Home() {
       <section className="seb-section" aria-label="أدواتك اليومية">
         <div className="seb-bento-2">
           <a className="seb-cat seb-feature-card is-planner" href="#/planner">
-            <span className="seb-cat-icon" aria-hidden="true"><SebIcon name="planner" size={24} /></span>
+            <span className="seb-cat-icon" aria-hidden="true"><SebIcon name="planner" size={28} /></span>
             <span className="seb-feature-body">
-              <h2>مخطط بيتي · مهام البيت في مكان واحد</h2>
+              <h2>ست البيت · مهام البيت في مكان واحد</h2>
               <span className="seb-cat-count">مهام كل غرفة تتكرر وتتصفّر وحدها، مع خطة الأسبوع والمطبخ والمصاريف.</span>
             </span>
           </a>
           <a className="seb-cat seb-feature-card" href="#/notebook">
-            <span className="seb-cat-icon" aria-hidden="true"><SebIcon name="notebook" size={24} /></span>
+            <span className="seb-cat-icon" aria-hidden="true"><SebIcon name="notebook" size={28} /></span>
             <span className="seb-feature-body">
               <h2>لا تكرريها · استفيدي من أخطائك</h2>
               <span className="seb-cat-count">{due > 0 ? `${due} ملاحظة حان موعد مراجعتها` : 'سجلي درسك بصوتك أو بالكتابة، واختاري يوم المراجعة.'}</span>
@@ -135,7 +135,7 @@ export function Home() {
             const c = { total: mine.length, built: mine.filter(t => t.built).length };
             return (
               <a key={x.key} className="seb-cat" data-seg={x.key} href={`#/tools?aud=${x.key}`}>
-                <span className="seb-seg-emblem" aria-hidden="true"><SegmentEmblem seg={x.key} size={62} /></span>
+                <span className="seb-seg-emblem" aria-hidden="true"><SegmentEmblem seg={x.key} size={40} /></span>
                 <h3>{x.title}</h3>
                 <span className="seb-cat-count">{x.blurb}</span>
                 <span className="seb-cat-count">{c.built} أداة متاحة لمرحلتك</span>
@@ -181,7 +181,7 @@ export function Home() {
           <a className="seb-chip" href="#/pricing">الباقات والتفعيل</a>
           <a className="seb-chip" href="#/legal">الخصوصية والشروط والاسترجاع</a>
           <a className="seb-chip" href="#/tools">تصفحي كل الأدوات</a>
-          <a className="seb-chip" href="#/planner">مخطط بيتي</a>
+          <a className="seb-chip" href="#/planner">ست البيت</a>
           <a className="seb-chip" href="#/notebook">دفتر لا تكرريها</a>
         </div>
         <p className="seb-note seb-honesty-note">

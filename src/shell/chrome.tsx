@@ -76,7 +76,7 @@ export function Shell({ children, active }: { children: React.ReactNode; active:
             <a aria-current={active === 'home' ? 'page' : undefined} href="#/" className={active === 'home' ? 'active' : ''}><SebIcon name="home" size={18} />الرئيسية</a>
             <a aria-current={active === 'tools' ? 'page' : undefined} href="#/tools" className={active === 'tools' ? 'active' : ''}><SebIcon name="tools" size={18} />الأدوات</a>
             <a aria-current={active === 'favs' ? 'page' : undefined} href="#/tools?fav=1" className={active === 'favs' ? 'active' : ''}><SebIcon name="heart" size={18} />المفضلة</a>
-            <a aria-current={active === 'planner' ? 'page' : undefined} href="#/planner" className={'seb-nav-wide' + (active === 'planner' ? ' active' : '')}><SebIcon name="planner" size={18} />مخطط بيتي</a>
+            <a aria-current={active === 'planner' ? 'page' : undefined} href="#/planner" className={'seb-nav-wide' + (active === 'planner' ? ' active' : '')}><SebIcon name="planner" size={18} />ست البيت</a>
             <a aria-current={active === 'notebook' ? 'page' : undefined} href="#/notebook" className={'seb-nav-wide' + (active === 'notebook' ? ' active' : '')}><SebIcon name="notebook" size={18} />لا تكرريها</a>
             <a aria-current={active === 'pricing' ? 'page' : undefined} href="#/pricing" className={'seb-nav-wide' + (active === 'pricing' ? ' active' : '')}><SebIcon name="sparkle" size={18} />الباقات</a>
           </nav>
@@ -100,7 +100,7 @@ export function Shell({ children, active }: { children: React.ReactNode; active:
           <span className="seb-nav-icon" aria-hidden="true"><SebIcon name="heart" size={20} filled={active === 'favs'} /></span>المفضلة
         </a>
         <a href="#/planner" className={active === 'planner' ? 'active' : ''} aria-current={active === 'planner' ? 'page' : undefined}>
-          <span className="seb-nav-icon" aria-hidden="true"><SebIcon name="planner" size={20} /></span>مخططي
+          <span className="seb-nav-icon" aria-hidden="true"><SebIcon name="planner" size={20} /></span>ست البيت
         </a>
         <a href="#/notebook" className={active === 'notebook' ? 'active' : ''} aria-current={active === 'notebook' ? 'page' : undefined}>
           <span className="seb-nav-icon" aria-hidden="true"><SebIcon name="notebook" size={20} /></span>لا تكرريها

@@ -126,7 +126,7 @@ export function PricingPage() {
         <p>
           {focusedPlan
             ? focusedPlan.tagline
-            : `ابدئي بـ ${visibleFreeCount()} أداة مجانية ومخطط بيتي ولا تكرريها، ثم افتحي الباقة التي تناسب مرحلتك أو كل الـ ${visibleToolCount()} أداة بدفعة واحدة أو اشتراك سنوي رمزي.`}
+            : `ابدئي بـ ${visibleFreeCount()} أداة مجانية وست البيت ولا تكرريها، ثم افتحي الباقة التي تناسب مرحلتك أو كل الـ ${visibleToolCount()} أداة بدفعة واحدة أو اشتراك سنوي رمزي.`}
         </p>
         <div className="seb-stats" style={{ marginTop: 14 }}>
           <span className="seb-stat">
@@ -260,7 +260,7 @@ export function PricingPage() {
         <SectionHead title="النسخ الاحتياطي المشفّر الشامل" hint="تشفير محلي AES-256 بكلمة مروركِ" />
         <div className="seb-panel">
           <p className="seb-hint">
-            يجمع هذا الخيار كل بياناتكِ المحفوظة (المفضلة، مخطط بيتي، لا تكرريها، ومسودات الأدوات) في ملف واحد مشفّر بكلمة مرور على جهازكِ دون رفع أي بيانات لأي خادم.
+            يجمع هذا الخيار كل بياناتكِ المحفوظة (المفضلة، ست البيت، لا تكرريها، ومسودات الأدوات) في ملف واحد مشفّر بكلمة مرور على جهازكِ دون رفع أي بيانات لأي خادم.
           </p>
           {!hasProBackup(ent.plan) ? (
             <p className="seb-note">

@@ -106,5 +106,6 @@
 @media(max-width:365px) {
   .seb-bottomnav.seb-track {inset-inline:4px}
   .seb-bottomnav.seb-track a {font-size:11px}
-  .seb-bottomnav.seb-track a[href="#/notebook"] {flex-grow:1.2; white-space:nowrap}
+  .seb-bottomnav.seb-track a[href="#/notebook"],
+  .seb-bottomnav.seb-track a[href="#/planner"] {flex-grow:1.15; white-space:nowrap}
 }
