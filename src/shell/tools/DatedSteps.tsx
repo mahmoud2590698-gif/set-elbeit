@@ -1,3 +1,4 @@
+import {StepBatch} from './StepBatch';
 import { editRows, writeRows } from '../../editRows.mjs';
 // DatedSteps.tsx: purpose-built screen for tools 714 (خطة إطلاق), 533 (تجهيز المناسبة), 677 (ترتيبات الخروجة).
 // Steps with a date and a done checkbox, plus an optional target date. All numbers and messages come from the tested engine.
@@ -38,6 +39,8 @@ export function DatedSteps({ id, values, onChange, theme }: { id: 714 | 533 | 67
           <input dir="ltr" aria-label={cf.label} value={values[cf.key] ?? ''} onChange={e => onChange({ ...values, asof, [cf.key!]: e.target.value })} />
         </label>
       )}
+      <StepBatch id={id} rows={rows} mid={cf.mid} eventLabel={cf.label} eventDate={cf.key ? values[cf.key]??'' : ''} asof={asof}
+        append={(items,date)=>write([...rows,...items],cf.key?{[cf.key]:date}:{})}/>
       {rows.length > 0 && <div className="seb-steps-bar" role="img" aria-label="التقدم"><i data-done={done} style={{ width: Math.round(done / rows.length * 100) + '%' }} /></div>}
       <ul className="seb-env-rows seb-log seb-steps">
         {rows.map((r, i) => (

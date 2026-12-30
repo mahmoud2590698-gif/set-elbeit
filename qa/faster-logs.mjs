@@ -1,0 +1,62 @@
+import assert from 'node:assert/strict';
+import {inApp} from './tool-browser.mjs';
+await inApp(async({go,page,fits})=>{
+  await page.clock.setFixedTime(new Date('2028-02-26T12:00:00'));
+  const result=page.locator('.seb-env [data-out]').first();
+  const rows=page.locator('[data-row]');
+  const fast=page.locator('[data-fast-log] button');
+  for(const id of [714,533,677,777,612,607,215]){
+    await go(id);
+    const panel=page.locator('[data-batch]');
+    await panel.locator('summary').click();
+    await panel.locator('textarea').fill('أول، ثاني\nثالث');
+    if([612,607,215].includes(id))await panel.locator('input:not([type=date])').fill('مشترك');
+    await panel.locator('input[type=date]').fill('2028-02-29');
+    await panel.locator('button').click();
+    assert.equal(await rows.count(),3);
+    await result.waitFor();
+    await rows.first().locator('[data-check]').click();
+    await panel.locator('textarea').fill('أول');
+    await panel.locator('button').click();
+    await panel.locator('[role=alert]').waitFor();
+    assert.equal(await rows.count(),3);
+    await panel.locator('textarea').fill('رابع');
+    await panel.locator('button').click();
+    assert.equal(await rows.count(),4);
+    assert.equal(await rows.first().locator('[data-check]').getAttribute('aria-checked'),'true');
+    await fits();
+  }
+  for(const id of [541,542,557,558,818,799]){
+    await go(id);
+    if(id===542) await page.getByLabel('الهدف الأسبوعي',{exact:true}).fill('120');
+    await fast.first().click();
+    await result.waitFor();
+    assert.equal(await fast.count(),0);
+    assert.equal(await rows.count(),1);
+    assert.equal(await rows.first().locator('input').first().inputValue(),'2028-02-26');
+    await page.locator('[data-del]').first().click();
+    assert.ok(await fast.count());
+    await fits();
+  }
+  await go(956);
+  await page.locator('[data-today]').click();
+  await page.getByLabel('العادة',{exact:true}).fill('قراءة');
+  await page.locator('[data-add]').click();
+  await rows.last().getByRole('button',{name:'قراءة'}).click();
+  assert.equal(await rows.last().locator('input').last().inputValue(),'قراءة');
+  await fits();
+  await go(128);
+  await page.locator('[data-totals]').click();
+  assert.equal(await page.locator("[data-chip]:visible, [data-add]:visible").count(),0);
+  await rows.locator('input').nth(1).fill('١٢٠٠');
+  await page.locator('[data-same]').click();
+  await result.waitFor();
+  assert.equal(await rows.locator('input').last().inputValue(),'١٢٠٠');
+  assert.equal(await page.locator('[data-same]').count(),0);
+  await fits();
+  await go(130);
+  await rows.first().locator('input').fill('٣٥٠٠');
+  await page.locator('[data-repeat-income]').click();
+  assert.match(await result.innerText(),/٣٬٥٠٠/);
+  await fits();
+});
