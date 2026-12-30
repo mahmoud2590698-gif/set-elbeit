@@ -6,6 +6,7 @@ import type { ToolMeta } from './tool-types';
 import { segmentsOf } from './segments';
 import { HIDDEN_FOR_LAUNCH } from '../hidden-launch.mjs';
 import { RETIRED } from '../retired.mjs';
+import { grantAllows } from './packages';
 
 export type PlanId = 'free' | 'bride' | 'business' | 'student' | 'full';
 export type BillingCycle = 'annual' | 'once';
@@ -220,6 +221,7 @@ export function requiredPackFor(tool: ToolMeta): Exclude<PlanId, 'free'> {
 }
 
 export function hasToolAccess(tool: ToolMeta, plan: PlanId): boolean {
+  if (grantAllows(tool)) return true;
   if (plan === 'full') return true;
   if (isFreeTool(tool.id) || isGuidanceOpenTool(tool)) return true;
   if (plan === 'free') return false;

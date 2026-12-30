@@ -26,13 +26,15 @@ import {
 } from './crypto-backup';
 import { useHashQuery } from '../ui';
 import { SebIcon, HeroFloralOrnament } from './Icons';
+import { PackageShop } from './PackageShop';
+import './packages.css';
 
 export function PricingPage() {
   const query = useHashQuery();
   const focusPack = (query.get('pack') || '') as PlanId | '';
   const ent = useEntitlement();
 
-  const [currency, setCurrency] = React.useState<'egp' | 'usd'>('egp');
+  const [currency, setCurrency] = React.useState<'egp' | 'sar' | 'usd'>('egp');
   const [cycle, setCycle] = React.useState<BillingCycle>('once');
   const [code, setCode] = React.useState('');
   const [actMsg, setActMsg] = React.useState('');
@@ -138,6 +140,8 @@ export function PricingPage() {
         </div>
       </section>
 
+      <PackageShop currency={currency} />
+
       <section className="seb-section" aria-label="اختيارات العرض">
         <div className="seb-lib-bar">
           <div className="seb-chips seb-track" role="group" aria-label="دورة الدفع">
@@ -153,6 +157,9 @@ export function PricingPage() {
           <SlidingMark group="currency" value={currency}/>
             <button type="button" aria-pressed={currency === 'egp'} className={'seb-chip' + (currency === 'egp' ? ' on' : '')} onClick={() => setCurrency('egp')}>
               جنيه مصري (ج.م)
+            </button>
+            <button type="button" aria-pressed={currency === 'sar'} className={'seb-chip' + (currency === 'sar' ? ' on' : '')} onClick={() => setCurrency('sar')}>
+              ريال سعودي (ر.س)
             </button>
             <button type="button" aria-pressed={currency === 'usd'} className={'seb-chip' + (currency === 'usd' ? ' on' : '')} onClick={() => setCurrency('usd')}>
               دولار ($)
@@ -181,7 +188,7 @@ export function PricingPage() {
                 <h2>{p.name}</h2>
                 <p className="seb-hint">{p.tagline}</p>
                 <div className="seb-plan-price">
-                  <strong>{currency === 'egp' ? (egpVal === 0 ? 'مجاناً' : `${egpVal} ج.م`) : usdVal}</strong>
+                  <strong>{currency === 'egp' ? (egpVal === 0 ? 'مجاناً' : `${egpVal} ج.م`) : currency === 'sar' ? (egpVal === 0 ? 'مجاناً' : `${Math.max(1, Math.round(Number(egpVal || 0) / 5))} ر.س`) : usdVal}</strong>
                   <span>{periodLabel}</span>
                 </div>
                 <ul className="seb-plan-list">
