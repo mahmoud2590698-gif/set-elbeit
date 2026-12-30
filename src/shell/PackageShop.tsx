@@ -177,6 +177,11 @@ export function PackageShop({ currency }: { currency: ShopCurrency }) {
             {capPhase === 'wait' && <p className="seb-cap-wait"><span className="seb-cap-dots" aria-hidden="true" />{CAP_COPY.wait}</p>}
             {capPhase === 'gift' && (
               <p className="seb-cap-gift">
+                {!reduceMotion && (
+                  <span className="seb-cap-confetti" aria-hidden="true">
+                    <i /><i /><i /><i /><i /><i />
+                  </span>
+                )}
                 {!reduceMotion && <span className="seb-cap-sparkles" aria-hidden="true">✦ ✧ ✦</span>}
                 {CAP_COPY.gift}
               </p>
