@@ -1,3 +1,4 @@
+import {previewOpen} from './offer';
 // packages.ts — ready bundles, per-tool builder prices, and the cap quote.
 // All launch prices live here. Checkout stays in preview mode.
 import { isFreeTool } from './commercial';
@@ -211,6 +212,7 @@ export function readPackageGrant(): PackageGrant | null {
 }
 
 export function grantAllows(tool: { id: number; catN: number }): boolean {
+  if (!previewOpen()) return false;
   const grant = readPackageGrant();
   if (!grant) return false;
   if (grant.all) return true;

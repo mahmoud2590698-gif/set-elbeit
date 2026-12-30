@@ -1,6 +1,8 @@
+import {localPlan} from './plan-fixture.mjs';
 import assert from 'node:assert/strict';
 import {inApp} from './tool-browser.mjs';
 await inApp(async({go,page,fits})=>{
+  await localPlan(page);
   await page.clock.setFixedTime(new Date('2028-02-26T12:00:00'));
   const result=page.locator('.seb-env [data-out]').first();
   const rows=page.locator('[data-row]');

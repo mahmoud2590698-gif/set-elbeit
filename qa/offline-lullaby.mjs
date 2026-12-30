@@ -1,3 +1,4 @@
+import {openPlan} from './plan-fixture.mjs';
 // Load the site, go offline before the first play, and start a lullaby.
 import { preview } from 'vite';
 import { chromium } from 'playwright-core';
@@ -11,7 +12,7 @@ const page = await context.newPage();
 page.setDefaultTimeout(15000);
 try {
   await page.goto(url + '#/pricing');
-  await page.locator('.seb-plan-card.is-featured').getByTestId('preview-full').click();
+  await openPlan(page);
   await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
   await page.waitForFunction(async () => {
     const names = await caches.keys();

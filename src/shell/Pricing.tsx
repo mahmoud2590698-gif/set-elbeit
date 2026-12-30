@@ -1,3 +1,4 @@
+import {OfferBanner} from './OfferBanner';
 import { SlidingMark } from './SlidingMark';
 // Pricing.tsx — commercial storefront, segment-pack landing views,
 // license key activation, preview mode, and encrypted full-app backup.
@@ -61,6 +62,7 @@ export function PricingPage() {
     setActMsg(`تم تفعيل ${planLabel(res.state.plan)} على هذا الجهاز بنجاح.`);
   }
 
+  React.useEffect(()=>{ if(!canPreviewDemo())setActMsg(''); },[ent.isPreview]);
   function trySampleKey(plan: Exclude<PlanId, 'free'>) {
     const k = createLicenseKey(plan, cycle, '2026');
     setCode(k);
@@ -69,7 +71,7 @@ export function PricingPage() {
   }
 
   function selectPreview(plan: PlanId) {
-    activatePreview(plan, cycle);
+    if (!activatePreview(plan,cycle)) { setActErr('تعذّر فتح المعاينة. تأكدي من صلاحية العرض والتخزين أو وجود باقة مفعّلة.'); return; }
     setActErr('');
     setActMsg(
       plan === 'free'
@@ -122,9 +124,10 @@ export function PricingPage() {
         <HeroFloralOrnament />
         <span className="seb-eyebrow">
           <SebIcon name="sparkle" size={14} />
-          نسخة تجريبية · الدفع غير متاح والأسعار للمعاينة فقط
+          الدفع غير متاح والأسعار للعرض فقط
         </span>
-        <h1>{focusedPlan ? focusedPlan.name : 'باقات ست البيت والتفعيل'}</h1>
+        <OfferBanner pricing/>
+            <h1>{focusedPlan ? focusedPlan.name : 'باقات ست البيت والتفعيل'}</h1>
         <p>
           {focusedPlan
             ? focusedPlan.tagline

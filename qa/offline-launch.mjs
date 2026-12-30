@@ -1,3 +1,4 @@
+import {openPlan} from './plan-fixture.mjs';
 import {preview} from 'vite';
 import {chromium} from 'playwright-core';
 import assert from 'node:assert/strict';
@@ -22,8 +23,7 @@ try{
  assert.ok(stored.names.includes('unrelated-project-test'));
  const chunks=(await readdir('dist/assets')).filter(p=>/\.(js|css)$/.test(p));
  for(const file of chunks)assert.ok(stored.paths.includes('/assets/'+file),file);
- await page.locator('.seb-plan-card.is-featured').getByTestId('preview-full').click();
- await page.getByText('معاينة مؤقتة مفتوحة',{exact:true}).waitFor();
+ await openPlan(page);
  await context.setOffline(true);
  await page.close();
  const offline=await context.newPage();

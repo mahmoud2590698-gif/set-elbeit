@@ -1,3 +1,4 @@
+import {previewEnd,previewOpen} from './offer';
 // commercial.ts — product tiers, segment packs, entitlements, license activation,
 // and configurable checkout links for ست البيت.
 // Visible tools work locally on-device; tiers control which packs and
@@ -131,6 +132,7 @@ export function getEntitlement(): EntitlementState {
     const raw = localStorage.getItem(ENTITLEMENT_KEY);
     if (!raw) return DEFAULT_STATE;
     const parsed = JSON.parse(raw);
+    if (parsed?.isPreview && !canPreviewDemo()) return DEFAULT_STATE;
     if (!parsed || !['free', 'bride', 'business', 'student', 'full'].includes(parsed.plan)) {
       return DEFAULT_STATE;
     }
@@ -179,6 +181,8 @@ export function activateWithCode(code: string): { ok: boolean; state?: Entitleme
 }
 
 export function activatePreview(plan: PlanId, cycle: BillingCycle = 'once'): boolean {
+  const current=getEntitlement();
+  if (!canPreviewDemo() || (current.plan!=='free' && !current.isPreview)) return false;
   return setEntitlement({
     plan,
     cycle,
@@ -196,10 +200,23 @@ import React from 'react';
 function ReactStateShim(): [EntitlementState, React.Dispatch<React.SetStateAction<EntitlementState>>] {
   const [state, setState] = React.useState<EntitlementState>(() => getEntitlement());
   React.useEffect(() => {
-    const sync = () => setState(getEntitlement());
+    const sync = () => setState({...getEntitlement()});
+    let timer:number;
+    function check(){
+      clearTimeout(timer);
+      const left=previewEnd-Date.now();
+      if(left<=0){sync();return}
+      timer=window.setTimeout(check,Math.min(left,3600000));
+    }
+    check();
+    document.addEventListener('visibilitychange',check);
+    window.addEventListener('pageshow',check);
     window.addEventListener('seb-entitlement-change', sync);
     window.addEventListener('storage', sync);
     return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener('visibilitychange',check);
+      window.removeEventListener('pageshow',check);
       window.removeEventListener('seb-entitlement-change', sync);
       window.removeEventListener('storage', sync);
     };
@@ -284,7 +301,7 @@ export const COMMERCIAL_CONFIG = {
 
 export function canPreviewDemo(): boolean {
   const liveFlag = (import.meta as any).env?.VITE_COMMERCIAL_LIVE === '1';
-  return !COMMERCIAL_CONFIG.checkoutConfigured && !liveFlag;
+  return previewOpen() && !COMMERCIAL_CONFIG.checkoutConfigured && !liveFlag;
 }
 
 const VISIBLE_TOOL_COUNT = visibleToolCount();

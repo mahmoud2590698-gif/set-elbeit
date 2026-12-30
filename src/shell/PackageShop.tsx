@@ -89,11 +89,11 @@ export function PackageShop({ currency }: { currency: ShopCurrency }) {
       total,
       savedAt: new Date().toISOString(),
     });
-    setPackageGrant({ all: packageId === 'full' && kind === 'ready', sections, tools: kind === 'custom' ? toolIds : [] });
+    if (canPreviewDemo()) setPackageGrant({ all: packageId === 'full' && kind === 'ready', sections, tools: kind === 'custom' ? toolIds : [] });
     if (canPreviewDemo()) activatePreview(packageId === 'full' && kind === 'ready' ? 'full' : 'free', cycle === 'year' ? 'annual' : 'once');
     setSavedMsg(canPreviewDemo()
       ? 'اتسجل اختيارك على الجهاز. الدفع لسه معاينة، ومفيش بوابة دفع متوصلة.'
-      : 'رابط الدفع قيد الإعداد.');
+      : 'اتسجل اختيارك على الجهاز. انتهت المعاينة ولم يتم أي دفع.');
   }
 
   const quizDone = quiz.kids && quiz.work && quiz.project && quiz.health;
@@ -122,7 +122,7 @@ export function PackageShop({ currency }: { currency: ShopCurrency }) {
                 {pack.sections.map(n => <li key={n}>{n} · {cats.find(c => c.n === n)?.title || 'قسم'}</li>)}
               </ul>
               <button type="button" className="seb-btn primary" data-ready-checkout={pack.id} onClick={() => checkout('ready', pack.id)}>
-                سجّلي الحزمة للمعاينة
+                {canPreviewDemo()?'سجّلي الحزمة للمعاينة':'احفظي الاختيار فقط'}
               </button>
             </article>
           ))}
@@ -192,7 +192,7 @@ export function PackageShop({ currency }: { currency: ShopCurrency }) {
             <span data-builder-count>{quote.count} أداة</span>
             <strong data-builder-total>{formatMoney(capPhase === 'gift' || !quote.capped ? quote.total : quote.raw, currency)}</strong>
             <button type="button" className="seb-btn primary" data-builder-checkout onClick={() => checkout('custom', quote.packageId)} disabled={!quote.count}>
-              سجّلي اختياري للمعاينة
+              {canPreviewDemo()?'سجّلي اختياري للمعاينة':'احفظي الاختيار فقط'}
             </button>
           </div>
         </div>
