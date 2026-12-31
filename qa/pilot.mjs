@@ -28,7 +28,27 @@ try{
   assert.doesNotMatch(await list.inputValue(),/طماطم/);
   assert.equal((await list.inputValue()).match(/تمر/g)?.length,1);
   await fits();
+  const saved=await list.inputValue();
+  const remember=page.getByLabel('احفظي اختياراتي على الجهاز ده');
+  assert.equal(await page.evaluate(()=>localStorage.getItem('seb.ramadan.v1')),null);
+  await remember.check();
+  await page.waitForFunction(()=>localStorage.getItem('seb.ramadan.v1'));
+  await page.reload();
+  assert.equal(await list.inputValue(),saved);
+  await remember.uncheck();
+  assert.equal(await page.evaluate(()=>localStorage.getItem('seb.ramadan.v1')),null);
+  await remember.check();
   await click('ابدئي من جديد');
+  await page.reload();
+  await remember.waitFor();
+  assert.equal(await remember.isChecked(),false);
+  await page.evaluate(()=>{
+    const write=Storage.prototype.setItem;
+    Storage.prototype.setItem=function(k,v){if(k==='seb.ramadan.v1')throw Error('quota');write.call(this,k,v)};
+  });
+  await remember.check();
+  await page.getByText(/تعذّر الحفظ/).waitFor();
+  await remember.uncheck();
   assert.equal(await list.count(),0);
   const stored=()=>page.evaluate(()=>localStorage.getItem('seb.pilot.v1'));
   assert.equal(await stored(),null);
