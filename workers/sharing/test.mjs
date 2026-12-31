@@ -6,7 +6,8 @@ import jpeg from 'jpeg-js';
 const port = 8799;
 const base = 'http://127.0.0.1:' + port;
 const origin = 'https://mahmoud2590698-gif.github.io';
-const child = spawn('npx', ['wrangler', 'dev', '--local', '--ip', '127.0.0.1', '--port', String(port)], {
+const release='a'.repeat(40);
+const child = spawn('npx', ['wrangler', 'dev', '--local', '--ip', '127.0.0.1', '--port', String(port), '--var', 'SEB_RELEASE:'+release], {
   cwd: new URL('.', import.meta.url),
   stdio: ['ignore', 'pipe', 'pipe'],
   env: { ...process.env, WRANGLER_SEND_METRICS: 'false' },
@@ -41,6 +42,7 @@ try {
   for (const path of ['/api/family-room', '/api/album', '/api/menu']) {
     const head = await fetch(base + path, { method: 'HEAD', headers: { Origin: origin } });
     assert.equal(head.status, 204);
+    assert.equal(head.headers.get('x-seb-release'),release);
     assert.equal(head.headers.get('access-control-allow-origin'), origin);
     const bad = await fetch(base + path, { method: 'POST', headers: { Origin: 'https://example.org', 'Content-Type': 'application/json' }, body: '{}' });
     assert.equal(bad.status, 403);

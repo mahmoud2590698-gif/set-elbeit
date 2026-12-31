@@ -33,7 +33,12 @@ export default {
     if (early) return early;
     const url = new URL(request.url);
     const origin = allowedOrigin(request, frontend);
-    const reply = response => withCors(response, origin === frontend ? origin : '');
+    const reply = response => {
+      if (request.method === 'HEAD' && /^[a-f0-9]{40}$/.test(env.SEB_RELEASE || '')) {
+        response.headers.set('X-SEB-Release', env.SEB_RELEASE);
+      }
+      return withCors(response, origin === frontend ? origin : '');
+    };
 
     if (url.pathname === '/api/family-room') {
       if (request.method === 'HEAD') return reply(new Response(null, { status: 204, headers: { 'X-Family-Room': '1', 'Cache-Control': 'no-store', 'Content-Type': 'application/json' } }));

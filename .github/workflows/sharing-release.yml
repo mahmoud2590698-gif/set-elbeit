@@ -1,0 +1,69 @@
+name: Verify and release sharing service
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        type: boolean
+        default: false
+        description: Publish the tested commit to set-elbeit-sharing
+  push:
+    branches: [main]
+    paths: ['.github/workflows/sharing-release.yml', 'workers/sharing/**', 'src/shell/plus/room-model.mjs', 'qa/live/sharing-check.mjs']
+permissions:
+  contents: read
+concurrency:
+  group: sharing-release
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'mahmoud2590698-gif/set-elbeit' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci --prefix workers/sharing
+      - run: npm run test:sharing
+      - run: node workers/support/test.mjs
+      - run: node qa/live/sharing-check.mjs
+      - name: Validate Worker bundle
+        working-directory: workers/sharing
+        run: npm run deploy -- --dry-run --var "SEB_RELEASE:$GITHUB_SHA"
+      - name: Check release access
+        id: access
+        env:
+          ENABLED: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && (secrets.CLOUDFLARE_ACCOUNT_ID != '' || vars.CLOUDFLARE_ACCOUNT_ID != '') }}
+        run: |
+          echo "ready=$ENABLED" >> "$GITHUB_OUTPUT"
+          if [ "$ENABLED" != true ]; then
+            echo "::warning::Deployment unavailable. The live service has not been updated by this job."
+          fi
+      - name: Publish only to the existing sharing account
+        id: publish
+        if: steps.access.outputs.ready == 'true' && (github.event.before == '46450addfc1e968e3258bc491ab6bdb25ac19fe2' || inputs.publish)
+        working-directory: workers/sharing
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote --exit-code origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          const id=process.env.CLOUDFLARE_ACCOUNT_ID;
+          assert.ok(/^[a-f0-9]{32}$/.test(id));
+          const r=await fetch('https://api.cloudflare.com/client/v4/accounts/'+id+'/workers/subdomain',{
+            headers:{Authorization:'Bearer '+process.env.CLOUDFLARE_API_TOKEN},redirect:'error'
+          });
+          assert.ok(r.ok && (await r.json()).result?.subdomain==='mahmoud2590698','Unverified Cloudflare account');
+          JS
+          npm run deploy -- --name set-elbeit-sharing --keep-vars --var "SEB_RELEASE:$GITHUB_SHA"
+      - name: Confirm public release on all three endpoints
+        if: steps.publish.outcome == 'success'
+        env:
+          EXPECT_RELEASE: ${{ github.sha }}
+        run: node qa/live/sharing-check.mjs
