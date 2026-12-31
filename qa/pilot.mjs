@@ -79,13 +79,13 @@ try{
   assert.doesNotMatch(await preview.inputValue(),/بيض|جبنة/);
   await fits();
   await click('إغلاق');
-  await page.locator('.pilot-bar a').tap();
+  await page.locator('.pilot-bar > a[href="#/pilot"]').tap();
   await page.locator('a[href="#/tool/1"]').tap();
   await page.locator('.daily-start summary').tap();
   await page.waitForFunction(()=>JSON.parse(localStorage.getItem('seb.pilot.v1')).results.includes('1'));
   assert.doesNotMatch(await stored(),/تجربة فقط|جبنة|بيض/);
   await page.clock.setFixedTime(new Date(Date.now()+86400000));
-  await page.locator('.pilot-bar a').tap();
+  await page.locator('.pilot-bar > a[href="#/pilot"]').tap();
   await page.getByText(/رجوع في يوم لاحق نعم/).waitFor();
   await page.locator('[data-consent]').tap();
   assert.equal(await stored(),null);
