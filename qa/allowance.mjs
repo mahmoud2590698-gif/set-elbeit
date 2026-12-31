@@ -13,3 +13,20 @@ for(let y=2024;y<2032;y++)for(let m=0;m<12;m++){
  assert.ok(calc({start,asof:start,sent:''}).includes(day(due)));
 }
 console.log('Allowance checks passed');
+
+const daily=(remaining,days,precision)=>run(122,{remaining,days,precision});
+assert.match(daily('١٠٫١٢٥',1)[1],/١٠٫١٢٥/);
+assert.match(daily('100',6)[1],/2 يوم × ١٦٫٦٦، ثم 4 يوم × ١٦٫٦٧/);
+assert.throws(()=>daily('1.125',1,'2'));
+assert.throws(()=>daily('1.1234',1));
+const read=s=>Number(s.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[٬٫]/g,''));
+let cases=0;
+for(const digits of [2,3])for(let d=1;d<=60;d++)for(const units of [0,1,2,7,29,100,9999,10000,10125,12345678]){
+  const line=daily((units/10**digits).toFixed(digits),d,String(digits))[1];
+  const parts=[...line.matchAll(/(\d+) يوم × ([٠-٩٫٬]+)/g)];
+  const today=read(line.match(/بالتساوي: ([٠-٩٫٬]+)/)[1]);
+  assert.equal(today,Math.floor(units/d));
+  assert.equal(parts.length?parts.reduce((sum,m)=>sum+Number(m[1])*read(m[2]),0):today*d,units);
+  cases++;
+}
+console.log(cases,'exact daily totals');

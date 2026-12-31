@@ -15,7 +15,7 @@ export function DailyAllowance({ values, onChange, theme }: { values: any; onCha
   const days = values.days ?? '';
   let daily = '', line1 = '', err = '';
   if (remaining !== '' || days !== '') {
-    try { const o = run(122, { remaining, days }); line1 = o[0]; daily = o[1]; } catch (e: any) { err = e.message; }
+    try { const o = run(122, values); line1 = o[0]; daily = o[1]; } catch (e: any) { err = e.message; }
   }
   const n = Math.max(0, Math.min(31, parseInt(String(days).replace(/[٠-٩]/g, ch => String(ch.charCodeAt(0) - 1632)), 10) || 0));
   return (
@@ -23,6 +23,13 @@ export function DailyAllowance({ values, onChange, theme }: { values: any; onCha
       <h2>{c.head}</h2>
       <label className="set-field">{c.rem}
         <input inputMode="decimal" aria-label={c.rem} placeholder={c.remHint} value={remaining} onChange={e => onChange({ ...values, remaining: e.target.value })} />
+      </label>
+      <label className="set-field">دقة العملة
+        <select value={values.precision || ''} onChange={e=>onChange({...values,precision:e.target.value})}>
+          <option value="">تلقائي حسب المبلغ</option>
+          <option value="2">مصر والسعودية والإمارات وقطر</option>
+          <option value="3">الكويت والبحرين وعُمان</option>
+        </select>
       </label>
       <label className="set-field">{c.days}
         <input inputMode="numeric" aria-label={c.days} value={days} onChange={e => onChange({ ...values, days: e.target.value })} />
@@ -32,7 +39,7 @@ export function DailyAllowance({ values, onChange, theme }: { values: any; onCha
         const end = new Date(now.getFullYear(),now.getMonth()+1,0);
         onChange({...values,days:String(end.getDate()-now.getDate()+1)});
       }}>احسبي الأيام لآخر الشهر شامل النهارده</button>
-      <button type="button" className="seb-btn" data-ex onClick={() => onChange({ remaining: c.ex[0], days: c.ex[1] })}>جرّبي بمثال</button>
+      <button type="button" className="seb-btn" data-ex onClick={() => onChange({ ...values, remaining: c.ex[0], days: c.ex[1] })}>جرّبي بمثال</button>
       {daily && !err && (
         <div className="seb-allow-card" role="status" aria-live="polite">
           <p className="seb-allow-line">{line1}</p>
