@@ -18,11 +18,11 @@ label,select,fieldset{max-width:100%;min-width:0}fieldset{border:1px solid #ecc5
 <strong id="code" dir="ltr"></strong>
 <textarea id="message" aria-label="نص الدعوة" readonly rows="6"></textarea>
 <p id="timing" role="status"></p>
-<p>اختبري الرابط من حساب زائر داخل التطبيق وتأكدي إن الرد شغّال. مفيش نشر أو متابعة تلقائية.</p>
+<p>اختبري الرابط من حساب زائر داخل التطبيق وتأكدي إن رد التذكرة وصل. مفيش نشر أو متابعة تلقائية.</p>
 <p><a id="checklink" target="_blank" rel="noopener noreferrer">افتحي رابط الأداة للاختبار</a></p>
 <fieldset><legend>قبل نسخ الدعوة الخاصة</legend>
 <label><input id="tested" type="checkbox"> فتحت الرابط من داخل المنصة كزائرة وأكملت المهمة</label>
-<label><input id="reply" type="checkbox"> جرّبت استقبال رسالة والرد عليها من حساب آخر</label>
+<label><input id="reply" type="checkbox"> فتحت تذكرة اختبار وقرأت رد الإدارة برمزها</label>
 <label><input id="safe" type="checkbox"> راجعت النص والصورة ولا يوجد عطل حرج مفتوح</label>
 <p id="gate" role="status"></p></fieldset>
 <button id="copy" disabled>نسخ الدعوة</button>
@@ -60,7 +60,7 @@ function campaign(country,platform,task,variant,start){
  const [title,path,file]=tasks[task],copy=tasks[task][country==='EG'?3:country==='SA'?4:5];
  const id=[country,platform,task,variant].join('-');
  const link='https://mahmoud2590698-gif.github.io/set-elbeit/#/'+path;
- const message=[copy[variant==='A'?0:1],copy[2],...(task==='D'?['دقة '+fxCode+' '+(fx[fxCode]===3?'٣ خانات':'خانتان')]:[]),link,'لو واجهتك مشكلة، ردي هنا باسم الخطوة فقط.'].join('\n');
+ const message=[copy[variant==='A'?0:1],copy[2],...(task==='D'?['دقة '+fxCode+' '+(fx[fxCode]===3?'٣ خانات':'خانتان')]:[]),link,'للمساعدة اختاري «رأيك أو مشكلة» واحتفظي برمز التذكرة.'].join('\n');
  const cohort=[at(0).slice(0,10),name,fxCode,channel,id,title,...Array(17).fill(''),'مسؤول المبيعات',at(168).slice(0,10),''].join(',');
  const social=[24,72].map(h=>[channel,at(0),'دعوة خاصة',id,'',link,h,...Array(11).fill('')].join(','));
  return {id,file,message,link,times:[24,72,168].map(at),cohort:header+'\n'+cohort,social:[socialHeader,...social].join('\n')};

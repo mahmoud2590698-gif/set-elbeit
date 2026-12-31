@@ -60,6 +60,9 @@ try{
   await click('خلصت المهمة');
   await click('رأيك أو مشكلة');
   const dialog=page.getByRole('dialog');
+  const ticket=dialog.getByRole('link',{name:'افتحي تذكرة أو تابعي الرد'});
+  assert.equal(await ticket.getAttribute('href'),'https://set-elbeit-help.nmahmousamirazhar.chatgpt.site/');
+  assert.equal(await ticket.getAttribute('rel'),'noopener noreferrer');
   const help=dialog.getByLabel(/مساعدة سريعة/);
   await help.selectOption({label:'القائمة مش ظاهرة'});
   assert.match(await dialog.locator('[data-advice]').innerText(),/نفس المتصفح/);

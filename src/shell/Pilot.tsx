@@ -62,7 +62,7 @@ export function Invitation(){
       <h2>ابدئي من هنا</h2>
       <div className="seb-actions"><a className="seb-btn primary" href="#/ramadan">تجهيزات رمضان</a>
         <a className="seb-btn" href="#/tool/1">أطبخ إيه؟</a><a className="seb-btn" href="#/tool/82">قايمة السوق</a><a className="seb-btn" href="#/">باقي المهام</a></div>
-      <p>بعد التجربة اختاري «رأيك أو مشكلة» وشاركي الرسالة مع اللي بعت لك الدعوة. جرّبي ترجعي في يوم تاني وشوفي لو فادتك تاني.</p>
+      <p>لو محتاجة مساعدة افتحي تذكرة واحتفظي برمزها. تقدري ترجعي بالرمز من جهاز تاني.</p><div className="seb-actions"><a className="seb-btn primary" href="https://set-elbeit-help.nmahmousamirazhar.chatgpt.site/" target="_blank" rel="noopener noreferrer">افتحي تذكرة أو تابعي الرد</a></div><p>جرّبي ترجعي في يوم تاني وشوفي لو فادتك تاني.</p>
     </section>
   </Shell>
 }
@@ -90,7 +90,7 @@ function Feedback({close,report}:{close:()=>void;report:Report|null}){
     try{
       if(share){await navigator.share({text});return}
       await navigator.clipboard.writeText(text);
-      setNote('اتنسخت الرسالة. ابعتيها للي دعاكي للتجربة.');
+      setNote('اتنسخت الرسالة. الصقيها في وصف المشكلة بمركز المساعدة.');
     }catch(e){if((e as Error).name!=='AbortError')setNote('حددي نص المعاينة وانسخيه يدويًا.')}
   }
   return <dialog aria-label="رأيك أو مشكلة" ref={ref} className="pilot-card pilot-dialog" onClose={close}>
@@ -103,7 +103,7 @@ function Feedback({close,report}:{close:()=>void;report:Report|null}){
       </select>
     </label>
     {advice&&<p role="status" data-advice>{advice}</p>}
-    <p>لو المشكلة مستمرة، انسخي الرسالة وابعتيها في نفس المحادثة اللي وصلتك فيها الدعوة. النسخ وحده مش بيوصلها لفريق الدعم.</p>
+    <p>لو محتاجة رد، افتحي مركز المساعدة في صفحة جديدة. احتفظي برمز التذكرة عشان تشوفي الرد.</p><div className="seb-actions"><a className="seb-btn primary" href="https://set-elbeit-help.nmahmousamirazhar.chatgpt.site/" target="_blank" rel="noopener noreferrer">افتحي تذكرة أو تابعي الرد</a></div><p>تقدري تجهّزي النص هنا وتنسخيه للتذكرة. فتح الرابط مش بينقل النص أو بيانات أدواتك.</p>
     <p>اكتبي اسم الأداة وإيه اللي حصل من غير بيانات شخصية أو صحية أو أكواد. مفيش إرسال تلقائي.</p>
     <label>نوع الرسالة<select value={kind} onChange={e=>setKind(e.target.value)}>{['اقتراح','واجهتني مشكلة','محتاجة مساعدة','التجربة فادتني'].map(x=><option key={x}>{x}</option>)}</select></label>
     <label>ملاحظتك<textarea maxLength={700} rows={3} value={body} onChange={e=>setBody(e.target.value)}/></label>
@@ -112,7 +112,7 @@ function Feedback({close,report}:{close:()=>void;report:Report|null}){
     <div className="seb-actions">
       {typeof navigator.share==='function'&&<button className="seb-btn primary" disabled={!body.trim()&&!topic} onClick={()=>send(true)}>اختاري مين يستلم</button>}
       <button className="seb-btn" disabled={!body.trim()&&!topic} onClick={()=>send(false)}>انسخي الرسالة</button>
-    </div><p role="status">{note||'شاركيها مع اللي بعت لك الدعوة.'}</p>
+    </div><p role="status">{note||'النسخ لوحده مش بيفتح تذكرة.'}</p>
   </dialog>
 }
 export function PilotBar(){
