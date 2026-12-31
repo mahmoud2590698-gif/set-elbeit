@@ -1,0 +1,53 @@
+name: Hosted sharing across machines
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/rooms-live.yml
+      - qa/live/rooms.mjs
+permissions:
+  contents: read
+concurrency:
+  group: synthetic-sharing
+  cancel-in-progress: false
+jobs:
+  host:
+    if: github.repository == 'mahmoud2590698-gif/set-elbeit' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    outputs:
+      invites: ${{ steps.session.outputs.invites }}
+      hosts: ${{ steps.session.outputs.hosts }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: npm ci --ignore-scripts
+      - id: session
+        run: node qa/live/rooms.mjs host
+  guest:
+    needs: host
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: npm ci --ignore-scripts
+      - run: node qa/live/rooms.mjs guest
+        env:
+          INVITES: ${{ needs.host.outputs.invites }}
+  verify:
+    needs: [host, guest]
+    if: always() && needs.host.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: npm ci --ignore-scripts
+      - run: node qa/live/rooms.mjs verify
+        env:
+          HOSTS: ${{ needs.host.outputs.hosts }}
