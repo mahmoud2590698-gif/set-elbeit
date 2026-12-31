@@ -68,6 +68,13 @@ jobs:
           fi
           pages_dir="$(mktemp -d)/pages"
           git clone --quiet --depth 1 --branch gh-pages "https://github.com/${GITHUB_REPOSITORY}.git" "$pages_dir"
+          # A slower build must never replace a newer release. Check after cloning:
+          # any later update to gh-pages also makes the normal push non-fast-forward.
+          current_main="$(git ls-remote --exit-code origin refs/heads/main | cut -f1)"
+          if [ "$current_main" != "$GITHUB_SHA" ]; then
+            echo "Skipping outdated build $GITHUB_SHA (main is $current_main)"
+            exit 0
+          fi
           touch dist/.nojekyll
           rsync -a --delete --exclude='.git' dist/ "$pages_dir/"
           git -C "$pages_dir" config user.name "github-actions[bot]"
