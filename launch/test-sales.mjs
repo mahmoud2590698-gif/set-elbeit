@@ -21,3 +21,74 @@ assert.throws(()=>calc({9:'41'}));
 assert.match(calc({21:'1'}).action,/ثانية/);
 assert.match(calc({7:'0'}).action,/الرابط/);
 console.log('Sales checks passed');
+
+const {campaign,socialHeader}=vm.runInNewContext(logic+';({campaign,socialHeader})');
+assert.equal(socialHeader,readFileSync(new URL('./Social-Log.csv',import.meta.url),'utf8').trim());
+const start='2027-01-04T18:00',ids=new Set();
+for(const country of ['EG','SA','AE','KW','QA','BH','OM']){
+ for(const platform of ['FB','TT','IG']){
+  for(const [task,route] of Object.entries({S:'tool/82',M:'tool/1',R:'ramadan'})){
+   for(const variant of ['A','B']){
+    const c=campaign(country,platform,task,variant,start);
+    ids.add(c.id);
+    assert.equal(c.link,'https://mahmoud2590698-gif.github.io/set-elbeit/#/'+route);
+    assert.ok(c.message.includes(c.link));
+    assert.equal(c.times.join('|'),'2027-01-05 18:00|2027-01-07 18:00|2027-01-11 18:00');
+    const [entry]=parse('\ufeff'+c.cohort);
+    assert.equal(entry[4],c.id);
+    assert.equal(evaluateRow(entry).net,null);
+    assert.equal(entry[24],'2027-01-11');
+    const rows=c.social.split('\n').slice(1);
+    assert.equal(rows.length,2);
+    rows.forEach((r,i)=>{
+     const cols=r.split(',');
+     assert.equal(cols.length,18);
+     assert.equal(cols[3],c.id);
+     assert.equal(cols[5],c.link);
+     assert.equal(+cols[6],[24,72][i]);
+    });
+   }
+  }
+ }
+}
+assert.equal(ids.size,126);
+for(const bad of ['2027-01-03T23:59','2027-01-18T00:00',''])assert.throws(()=>campaign('EG','FB','S','A',bad));
+assert.throws(()=>campaign('SA','IG','D','A',start));
+assert.throws(()=>calc({11:'31',12:''}));
+assert.match(calc({15:''}).action,/استكملي/);
+assert.match(calc({14:'',21:'1'}).action,/استكملي/);
+assert.equal(calc({}).values['مشترون للتعادل بنفس المتوسطات'],15);
+assert.equal(calc({20:'300'}).values['مشترون للتعادل بنفس المتوسطات'],'غير محسوب');
+console.log(ids.size,'campaigns passed');
+
+// Exercise UI handlers without a browser or clipboard permission.
+const elements={},downloads=[],blobs=[];
+function node(tag=''){
+ return {tag,value:'',children:[],append(child){this.children.push(child)},
+ replaceChildren(){this.children=[]},select(){this.selected=true},
+ click(){if(this.tag==='a')downloads.push(this.download)}};
+}
+for(const [,id] of html.matchAll(/ id="([^"]+)"/g))elements[id]=node();
+Object.assign(elements.start,{value:start});
+for(const [id,value] of Object.entries({country:'EG',channel:'FB',task:'S',variant:'A'}))elements[id].value=value;
+const document={createElement:node,getElementById:id=>elements[id]};
+vm.runInNewContext(logic+'\n'+ui,{document,Blob,navigator:{},URL:{createObjectURL:b=>{blobs.push(b);return 'blob:test'},revokeObjectURL(){}},setTimeout:fn=>fn()});
+assert.equal(elements.country.children.length,7);
+assert.equal(elements.copy.disabled,false);
+await elements.copy.onclick();
+assert.ok(elements.message.selected);
+elements.cohort.onclick();
+elements.social.onclick();
+assert.equal(downloads.length,2);
+assert.equal(parse(await blobs[0].text())[0][4],'EG-FB-S-A');
+assert.ok((await blobs[1].text()).includes('EG-FB-S-A'));
+elements.start.value='';
+elements.prep.oninput();
+assert.equal(elements.copy.disabled,true);
+assert.equal(elements.social.onclick,null);
+assert.equal(elements.message.value,'');
+elements.demo.onclick();
+assert.equal(elements.cards.children.length,1);
+elements.clear.onclick();
+assert.equal(elements.cards.children.length,0);
+console.log('UI handler checks passed');
