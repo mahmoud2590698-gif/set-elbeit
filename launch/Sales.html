@@ -18,12 +18,13 @@ label,select,fieldset{max-width:100%;min-width:0}fieldset{border:1px solid #ecc5
 <strong id="code" dir="ltr"></strong>
 <textarea id="message" aria-label="نص الدعوة" readonly rows="6"></textarea>
 <p id="timing" role="status"></p>
-<p>اختبري الرابط من حساب زائر داخل التطبيق وتأكدي إن رد التذكرة وصل. مفيش نشر أو متابعة تلقائية.</p>
+<p>اختبري الرابط من حساب زائر داخل التطبيق وتأكدي إن رد التذكرة وصل. مفيش نشر تلقائي. راجعي قرار المسار قبل النسخ.</p>
 <p><a id="checklink" target="_blank" rel="noopener noreferrer">افتحي رابط الأداة للاختبار</a></p>
+<p><a id="desk" target="_blank" rel="noopener noreferrer">راجعي قرار المسار في لوحة الإدارة</a></p>
 <fieldset><legend>قبل نسخ الدعوة الخاصة</legend>
 <label><input id="tested" type="checkbox"> فتحت الرابط من داخل المنصة كزائرة وأكملت المهمة</label>
 <label><input id="reply" type="checkbox"> فتحت تذكرة اختبار وقرأت رد الإدارة برمزها</label>
-<label><input id="safe" type="checkbox"> راجعت النص والصورة ولا يوجد عطل حرج مفتوح</label>
+<label><input id="safe" type="checkbox"> راجعت النص والصورة وقرار المسار في الإدارة صالح لدعوات محدودة</label>
 <p id="gate" role="status"></p></fieldset>
 <button id="copy" disabled>نسخ الدعوة</button>
 <button id="cohort">تنزيل سجل المجموعة</button>
@@ -138,12 +139,13 @@ function readiness(){
 function prepare(event){
  if(checks.includes(event?.target)){readiness();return}
  for(const box of checks)box.checked=false;
- el('checklink').removeAttribute('href');
+ el('checklink').removeAttribute('href');el('desk').removeAttribute('href');
  el('feedback').textContent='';
  const buttons=['copy','cohort','social'].map(el);
  try{
   const c=campaign(...['country','channel','task','variant','start'].map(id=>el(id).value));
   el('checklink').href=c.link;
+  el('desk').href='https://set-elbeit-help.nmahmousamirazhar.chatgpt.site/desk?route='+c.id.split('-').slice(0,3).join('-');
   el('code').textContent=c.id+' • '+c.file;
   el('message').value=c.message;
   el('timing').textContent=['النقرات بعد ٢٤ ساعة','البدايات بعد ٧٢ ساعة','العودة بعد أسبوع'].map((s,i)=>s+' '+c.times[i]).join('　•　');

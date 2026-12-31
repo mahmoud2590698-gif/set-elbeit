@@ -22,6 +22,7 @@ try {
   for(const id of ['tested','reply','safe'])await field(id).check();
   assert.ok(await field('copy').isEnabled());
   await field('variant').selectOption('B');
+  assert.equal(await field('desk').getAttribute('href'),'https://set-elbeit-help.nmahmousamirazhar.chatgpt.site/desk?route=KW-IG-D');
   assert.ok(await field('copy').isDisabled());
   assert.equal(await field('reply').isChecked(),false);
   for(const id of ['cohort','social']){

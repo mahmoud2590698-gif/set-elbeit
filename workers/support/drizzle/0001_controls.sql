@@ -1,0 +1,6 @@
+CREATE TABLE pilot_checks (
+ route TEXT PRIMARY KEY,
+ mask INTEGER NOT NULL CHECK(mask BETWEEN 0 AND 15),
+ revision INTEGER NOT NULL,
+ checked INTEGER NOT NULL
+);
