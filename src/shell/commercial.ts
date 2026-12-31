@@ -73,6 +73,8 @@ export interface EntitlementState {
   cycle: BillingCycle;
   activatedAt: string;
   licenseCode?: string;
+  expiresAt?: number;
+  tracked?: boolean;
   isPreview?: boolean;
 }
 
@@ -133,6 +135,7 @@ export function getEntitlement(): EntitlementState {
     if (!raw) return DEFAULT_STATE;
     const parsed = JSON.parse(raw);
     if (parsed?.isPreview && !canPreviewDemo()) return DEFAULT_STATE;
+    if (parsed?.expiresAt != null && (!Number.isSafeInteger(parsed.expiresAt) || parsed.expiresAt <= Date.now())) return DEFAULT_STATE;
     if (!parsed || !['free', 'bride', 'business', 'student', 'full'].includes(parsed.plan)) {
       return DEFAULT_STATE;
     }
@@ -141,6 +144,8 @@ export function getEntitlement(): EntitlementState {
       cycle: parsed.cycle === 'annual' ? 'annual' : 'once',
       activatedAt: String(parsed.activatedAt || ''),
       licenseCode: parsed.licenseCode ? String(parsed.licenseCode) : undefined,
+      expiresAt: parsed.expiresAt ?? undefined,
+      tracked: parsed.tracked === true,
       isPreview: !!parsed.isPreview,
     };
   } catch {
@@ -197,6 +202,22 @@ export function useEntitlement(): EntitlementState {
 }
 
 import React from 'react';
+let checkingCode:string|undefined;
+async function refreshPaidAccess(){
+  const current=getEntitlement(), code=current.licenseCode;
+  const endpoint=(import.meta as any).env?.VITE_LICENSE_API_URL as string|undefined;
+  if(!endpoint||!current.tracked||!code||current.isPreview||checkingCode===code||document.hidden)return;
+  checkingCode=code;
+  try{
+    const r=await fetch(endpoint.replace(/\/$/,'')+'/verify',{
+      method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code}),
+      cache:'no-store',redirect:'error',credentials:'omit',signal:AbortSignal.timeout(8000)
+    });
+    if(r.status===403 && (await r.json()).valid===false && getEntitlement().licenseCode===code)
+      setEntitlement(DEFAULT_STATE);
+  }catch{/* Keep the current local grant on transient network failures. */}
+  finally{if(checkingCode===code)checkingCode=undefined}
+}
 function ReactStateShim(): [EntitlementState, React.Dispatch<React.SetStateAction<EntitlementState>>] {
   const [state, setState] = React.useState<EntitlementState>(() => getEntitlement());
   React.useEffect(() => {
@@ -204,21 +225,25 @@ function ReactStateShim(): [EntitlementState, React.Dispatch<React.SetStateActio
     let timer:number;
     function check(){
       clearTimeout(timer);
-      const left=previewEnd-Date.now();
-      if(left<=0){sync();return}
-      timer=window.setTimeout(check,Math.min(left,3600000));
+      const now=Date.now(), grant=getEntitlement();
+      sync();
+      if(grant.tracked)void refreshPaidAccess();
+      const left=grant.tracked?Math.min((grant.expiresAt??Infinity)-now,900000):previewEnd-now;
+      if(left>0)timer=window.setTimeout(check,Math.min(left,3600000));
     }
     check();
     document.addEventListener('visibilitychange',check);
     window.addEventListener('pageshow',check);
-    window.addEventListener('seb-entitlement-change', sync);
-    window.addEventListener('storage', sync);
+    window.addEventListener('online',check);
+    window.addEventListener('seb-entitlement-change', check);
+    window.addEventListener('storage', check);
     return () => {
       window.clearTimeout(timer);
       document.removeEventListener('visibilitychange',check);
       window.removeEventListener('pageshow',check);
-      window.removeEventListener('seb-entitlement-change', sync);
-      window.removeEventListener('storage', sync);
+      window.removeEventListener('online',check);
+      window.removeEventListener('seb-entitlement-change', check);
+      window.removeEventListener('storage', check);
     };
   }, []);
   return [state, setState];
@@ -264,11 +289,15 @@ export async function activateWithCodeAsync(code: string): Promise<{ ok: boolean
       });
       const data = await res.json().catch(() => null);
       if (res.ok && data && data.valid && data.plan) {
+        if(data.expiresAt!=null && (!Number.isSafeInteger(data.expiresAt)||data.expiresAt<=Date.now()))
+          return {ok:false,error:'انتهت مدة الاشتراك أو تعذّر تأكيد تاريخ انتهائه.'};
         const state: EntitlementState = {
           plan: data.plan,
           cycle: data.cycle === 'annual' ? 'annual' : 'once',
           activatedAt: new Date().toISOString(),
           licenseCode: String(data.normalized || code).trim().toUpperCase(),
+          tracked: Object.hasOwn(data,'expiresAt'),
+          expiresAt: data.expiresAt ?? undefined,
           isPreview: false,
         };
         if (!setEntitlement(state)) {

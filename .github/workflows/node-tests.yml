@@ -41,6 +41,10 @@ jobs:
           node --input-type=module -e 'import {readFileSync} from "node:fs"; const html=readFileSync("dist/index.html","utf8"); if (html.includes("src=\"/") || html.includes("href=\"/") || html.includes("src=\\x27/") || html.includes("href=\\x27/")) { console.error("Found a root-absolute asset path in dist/index.html"); process.exit(1); }'
       - name: Run the test suite
         run: npm test
+      - name: Verify synthetic order and support lifecycles
+        run: |
+          node qa/test-orders.mjs
+          node workers/support/test.mjs
       - name: Install sharing Worker dependencies
         run: npm ci --prefix workers/sharing
       - name: Test the sharing Worker

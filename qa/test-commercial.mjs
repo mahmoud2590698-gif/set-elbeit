@@ -51,6 +51,16 @@ const cat = JSON.parse(fs.readFileSync(path.join(ROOT, 'catalogue-original.json'
 let n = 0;
 const t = (name, fn) => Promise.resolve(fn()).then(() => { n++; }).catch(e => { console.error('FAIL', name, e); process.exit(1); });
 
+await t('stored annual grants expire without resetting the term on reload', () => {
+  const grant={plan:'full',cycle:'annual',activatedAt:new Date().toISOString(),tracked:true,expiresAt:Date.now()+60000};
+  try{
+    assert.ok(commercial.setEntitlement(grant));
+    assert.equal(commercial.getEntitlement().expiresAt,grant.expiresAt);
+    commercial.setEntitlement({...grant,expiresAt:Date.now()-1});
+    assert.equal(commercial.getEntitlement().plan,'free');
+  }finally{localStorage.clear()}
+});
+
 await t('45 free tools all exist and are not retired', () => {
   assert.equal(commercial.FREE_TOOL_IDS.size, 45);
   const builtIds = new Set(definitions.map(d => d.id));
