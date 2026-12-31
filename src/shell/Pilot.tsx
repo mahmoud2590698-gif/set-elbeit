@@ -66,14 +66,25 @@ export function Invitation(){
     </section>
   </Shell>
 }
+const helpTopics = [
+  ['القائمة مش ظاهرة','افتحي نفس المتصفح والجهاز اللي استخدمتيهم أول مرة. متحذفيش بيانات الموقع. حفظ رمضان اختياري على المتصفح ده، ولو الحفظ متعطّل انسخي القائمة قبل الخروج.'],
+  ['الرابط مش بيفتح','انسخي رابط الدعوة كامل وافتحيه في متصفح الموبايل. لو عندك قائمة مفتوحة انسخيها الأول، لأن الحفظ ممكن يختلف بين التطبيق والمتصفح.'],
+  ['قايمة السوق مش متقسّمة','اكتبي القسم والمحل فوق، وبعدها نفس اسم القسم مع الصنف والكمية والوحدة تحت. مثال القسم خضار والمحل السوق.'],
+  ['المصروف مختلف','لو عملتك بالدينار الكويتي أو البحريني أو الريال العُماني اختاري دقة ٣ خانات. لو فيه باقي هتلاقيه موزّع على آخر أيام الفترة.'],
+  ['النسخ مش شغّال','اضغطي داخل مربع النص وحددي الكلام واختاري نسخ من الموبايل.'],
+  ['حد طلب مني تحويل','الدفع مقفول في التجربة. متبعتيش فلوس أو بيانات بطاقة أو رمز تحقق. بلّغي صاحب الدعوة من قناة معروفة.']
+] as const;
+
 function Feedback({close,report}:{close:()=>void;report:Report|null}){
   const ref=React.useRef<HTMLDialogElement>(null);
+  const [topic,setTopic]=React.useState('');
+  const advice=helpTopics.find(([name])=>name===topic)?.[1];
   const [kind,setKind]=React.useState('اقتراح');
   const [body,setBody]=React.useState('');
   const [include,setInclude]=React.useState(false);
   const [note,setNote]=React.useState('');
   React.useEffect(()=>{ref.current?.showModal()},[]);
-  const text=['ست البيت · '+kind,body.trim(),include&&report?totals(report):''].filter(Boolean).join('\n');
+  const text=['ست البيت · '+kind,topic,body.trim(),include&&report?totals(report):''].filter(Boolean).join('\n');
   React.useEffect(()=>setNote(''),[text]);
   async function send(share:boolean){
     try{
@@ -85,14 +96,22 @@ function Feedback({close,report}:{close:()=>void;report:Report|null}){
   return <dialog aria-label="رأيك أو مشكلة" ref={ref} className="pilot-card pilot-dialog" onClose={close}>
     <button className="seb-btn" onClick={()=>ref.current?.close()}>إغلاق</button>
     <h2>رأيك أو مشكلة</h2>
+    <label>مساعدة سريعة
+      <select value={topic} onChange={e=>{setTopic(e.target.value);if(e.target.value)setKind('محتاجة مساعدة')}}>
+        <option value="">اختاري المشكلة أو اكتبي رسالتك</option>
+        {helpTopics.map(([name])=><option key={name}>{name}</option>)}
+      </select>
+    </label>
+    {advice&&<p role="status" data-advice>{advice}</p>}
+    <p>لو المشكلة مستمرة، انسخي الرسالة وابعتيها في نفس المحادثة اللي وصلتك فيها الدعوة. النسخ وحده مش بيوصلها لفريق الدعم.</p>
     <p>اكتبي اسم الأداة وإيه اللي حصل من غير بيانات شخصية أو صحية أو أكواد. مفيش إرسال تلقائي.</p>
     <label>نوع الرسالة<select value={kind} onChange={e=>setKind(e.target.value)}>{['اقتراح','واجهتني مشكلة','محتاجة مساعدة','التجربة فادتني'].map(x=><option key={x}>{x}</option>)}</select></label>
     <label>ملاحظتك<textarea maxLength={700} rows={3} value={body} onChange={e=>setBody(e.target.value)}/></label>
     {report&&<label><input type="checkbox" checked={include} onChange={e=>setInclude(e.target.checked)}/> أضيفي ملخص الأعداد من غير أسماء الأدوات</label>}
     <label>معاينة الرسالة<textarea value={text} rows={4} readOnly onFocus={e=>e.target.select()}/></label>
     <div className="seb-actions">
-      {typeof navigator.share==='function'&&<button className="seb-btn primary" disabled={!body.trim()} onClick={()=>send(true)}>اختاري مين يستلم</button>}
-      <button className="seb-btn" disabled={!body.trim()} onClick={()=>send(false)}>انسخي الرسالة</button>
+      {typeof navigator.share==='function'&&<button className="seb-btn primary" disabled={!body.trim()&&!topic} onClick={()=>send(true)}>اختاري مين يستلم</button>}
+      <button className="seb-btn" disabled={!body.trim()&&!topic} onClick={()=>send(false)}>انسخي الرسالة</button>
     </div><p role="status">{note||'شاركيها مع اللي بعت لك الدعوة.'}</p>
   </dialog>
 }
