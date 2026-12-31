@@ -7,7 +7,7 @@
 | ![أطبخ إيه؟](Menu.png) | ![نازلة السوق؟](Market.png) |
 | [منيو الأسبوع](https://mahmoud2590698-gif.github.io/set-elbeit/#/tool/1) | [قائمة السوق](https://mahmoud2590698-gif.github.io/set-elbeit/#/tool/82) |
 | ![مصاريف اليوم](Daily.png) | ![فطار وسحور](Ramadan.png) |
-| [المصروف، مؤجل لحين اختبار الدقة](https://mahmoud2590698-gif.github.io/set-elbeit/#/tool/122) | [رمضان](https://mahmoud2590698-gif.github.io/set-elbeit/#/ramadan) |
+| [المصروف، اختبري الدقة قبل الدعوة](https://mahmoud2590698-gif.github.io/set-elbeit/#/tool/122) | [رمضان](https://mahmoud2590698-gif.github.io/set-elbeit/#/ramadan) |
 
 الصور الأصلية ١١٢٢ × ١٤٠٢. استخدم الأصل للمنشور الرأسي. راجع موضع النص قبل إنتاج نسخة القصة ٩×١٦. النسخ المصرية جاهزة للتجربة اللغوية. للخليج نختبر صياغة محلية على التصميم نفسه قبل شراء توزيع.
 

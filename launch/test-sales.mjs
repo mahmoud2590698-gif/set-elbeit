@@ -27,10 +27,11 @@ assert.equal(socialHeader,readFileSync(new URL('./Social-Log.csv',import.meta.ur
 const start='2027-01-04T18:00',ids=new Set();
 for(const country of ['EG','SA','AE','KW','QA','BH','OM']){
  for(const platform of ['FB','TT','IG']){
-  for(const [task,route] of Object.entries({S:'tool/82',M:'tool/1',R:'ramadan'})){
+  for(const [task,route] of Object.entries({S:'tool/82',D:'tool/122',M:'tool/1',R:'ramadan'})){
    for(const variant of ['A','B']){
     const c=campaign(country,platform,task,variant,start);
     ids.add(c.id);
+    if(task==='D')assert.ok(c.message.includes(['BH','KW','OM'].includes(country)?'٣ خانات':'خانتان'));
     assert.equal(c.link,'https://mahmoud2590698-gif.github.io/set-elbeit/#/'+route);
     assert.ok(c.message.includes(c.link));
     assert.equal(c.times.join('|'),'2027-01-05 18:00|2027-01-07 18:00|2027-01-11 18:00');
@@ -51,9 +52,9 @@ for(const country of ['EG','SA','AE','KW','QA','BH','OM']){
   }
  }
 }
-assert.equal(ids.size,126);
+assert.equal(ids.size,168);
 for(const bad of ['2027-01-03T23:59','2027-01-18T00:00',''])assert.throws(()=>campaign('EG','FB','S','A',bad));
-assert.throws(()=>campaign('SA','IG','D','A',start));
+assert.throws(()=>campaign('SA','IG','Z','A',start));
 assert.throws(()=>calc({11:'31',12:''}));
 assert.match(calc({15:''}).action,/استكملي/);
 assert.match(calc({14:'',21:'1'}).action,/استكملي/);
@@ -64,7 +65,7 @@ console.log(ids.size,'campaigns passed');
 // Exercise UI handlers without a browser or clipboard permission.
 const elements={},downloads=[],blobs=[];
 function node(tag=''){
- return {tag,value:'',children:[],append(child){this.children.push(child)},
+ return {tag,value:'',children:[],removeAttribute(key){delete this[key]},append(child){this.children.push(child)},
  replaceChildren(){this.children=[]},select(){this.selected=true},
  click(){if(this.tag==='a')downloads.push(this.download)}};
 }
@@ -74,6 +75,13 @@ for(const [id,value] of Object.entries({country:'EG',channel:'FB',task:'S',varia
 const document={createElement:node,getElementById:id=>elements[id]};
 vm.runInNewContext(logic+'\n'+ui,{document,Blob,navigator:{},URL:{createObjectURL:b=>{blobs.push(b);return 'blob:test'},revokeObjectURL(){}},setTimeout:fn=>fn()});
 assert.equal(elements.country.children.length,7);
+assert.equal(elements.copy.disabled,true);
+assert.ok(elements.checklink.href.endsWith('#/tool/82'));
+for(const target of [elements.tested,elements.reply,elements.safe]){
+ assert.equal(elements.copy.disabled,true);
+ target.checked=true;
+ elements.prep.oninput({target});
+}
 assert.equal(elements.copy.disabled,false);
 await elements.copy.onclick();
 assert.ok(elements.message.selected);
@@ -82,6 +90,11 @@ elements.social.onclick();
 assert.equal(downloads.length,2);
 assert.equal(parse(await blobs[0].text())[0][4],'EG-FB-S-A');
 assert.ok((await blobs[1].text()).includes('EG-FB-S-A'));
+elements.task.value='D';
+elements.prep.oninput({target:elements.task});
+assert.ok(elements.copy.disabled);
+assert.ok(elements.checklink.href.endsWith('#/tool/122'));
+assert.equal(elements.reply.checked,false);
 elements.start.value='';
 elements.prep.oninput();
 assert.equal(elements.copy.disabled,true);
@@ -92,3 +105,19 @@ assert.equal(elements.cards.children.length,1);
 elements.clear.onclick();
 assert.equal(elements.cards.children.length,0);
 console.log('UI handler checks passed');
+
+const checksFile=readFileSync(new URL('./Channel-Checks.csv',import.meta.url),'utf8').trim().split(/\r?\n/);
+assert.equal(checksFile.length,85);
+const codes=new Set();
+for(const line of checksFile.slice(1)){
+ const cols=line.split(',');
+ assert.equal(cols.length,18);
+ const [country,platform,task]=cols[3].split('-');
+ const c=campaign(country,platform,task,'A',start);
+ assert.equal(c.link,cols[4]);
+ assert.ok(ids.has(cols[3]+'-A'));
+ assert.equal(cols[17],'معلّق');
+ codes.add(cols[3]);
+}
+assert.equal(codes.size,84);
+console.log('84 channel checks mapped to campaign links');

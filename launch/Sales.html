@@ -3,13 +3,13 @@
 <style>
 *{box-sizing:border-box}body{margin:auto;padding:24px 5%;max-width:1180px;background:#fff6f0;color:#48162b;font:17px/1.7 Tahoma,Arial,sans-serif}
 header{background:#300d28;color:white;padding:26px;border-radius:24px}h1,h2,p{margin:5px 0}header b{color:#ff91ba}button,label{display:inline-block;border:0;border-radius:14px;color:white;background:#9a144e;padding:11px 18px;margin:6px 0;font:inherit;cursor:pointer}
-input{max-width:100%}article{margin-top:16px;border-radius:18px;background:white;border:1px solid #efd7db;padding:20px;overflow-wrap:anywhere}
+input,select{max-width:100%;min-width:0}input[type=datetime-local]{width:100%}#prep label{overflow-wrap:anywhere}article{margin-top:16px;border-radius:18px;background:white;border:1px solid #efd7db;padding:20px;overflow-wrap:anywhere}
 section{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0}section p{background:#fff2ed;border-radius:12px;padding:12px}strong{display:block;font-size:21px;color:#951448}
 small{display:block}#note{font-weight:bold;color:#93194d}select{font:inherit;padding:6px;border-radius:10px}button:focus-visible,label:focus-within{outline:3px solid #fa7797}
-label,select{max-width:100%}textarea{width:100%;font:inherit;padding:12px;border:1px solid #9a144e;border-radius:12px;direction:rtl}button:disabled{opacity:.5}#timing{font-weight:bold}input{min-width:0}</style>
+label,select,fieldset{max-width:100%;min-width:0}fieldset{border:1px solid #ecc5d1;border-radius:14px}fieldset label{display:block;background:#fff2ed;color:#48162b}fieldset input{width:20px;height:20px;vertical-align:middle}textarea{width:100%;font:inherit;padding:12px;border:1px solid #9a144e;border-radius:12px;direction:rtl}button:disabled{opacity:.5}#timing{font-weight:bold}input{min-width:0}</style>
 <header><b>ست البيت　 /　 إدارة المبيعات</b><h1>مين رجعت؟ وإيه اللي كسبنا؟</h1><p>راجعي كل مجموعة بعملتها. الملف يفضل على جهازك ومفيش إرسال أو تخزين للبيانات.</p></header><article id="prep">
 <h2>جهّزي دعوة خاصة</h2>
-<p>ابدئي بالسوق في مصر والسعودية. راجعي اللهجة والصورة محليًا قبل تجربة باقي الدول. المصروف مؤجّل لحين نشر الإصلاح واختباره. المنيو والسوق من الأدوات المجانية.</p>
+<p>ابدئي بالسوق في مصر والسعودية. راجعي اللهجة والصورة محليًا قبل تجربة باقي الدول. للمصروف اختاري دقة العملة المناسبة. قبل الدعوة تأكدي من ظهور دقة العملة وصحة التوزيع على الرابط المباشر. المنيو والسوق من الأدوات المجانية.</p>
 <label>البلد <select id="country"></select></label>
 <label>المنصة <select id="channel"></select></label>
 <label>المهمة <select id="task"></select></label>
@@ -19,7 +19,13 @@ label,select{max-width:100%}textarea{width:100%;font:inherit;padding:12px;border
 <textarea id="message" aria-label="نص الدعوة" readonly rows="6"></textarea>
 <p id="timing" role="status"></p>
 <p>اختبري الرابط من حساب زائر داخل التطبيق وتأكدي إن الرد شغّال. مفيش نشر أو متابعة تلقائية.</p>
-<button id="copy">نسخ الدعوة</button>
+<p><a id="checklink" target="_blank" rel="noopener noreferrer">افتحي رابط الأداة للاختبار</a></p>
+<fieldset><legend>قبل نسخ الدعوة الخاصة</legend>
+<label><input id="tested" type="checkbox"> فتحت الرابط من داخل المنصة كزائرة وأكملت المهمة</label>
+<label><input id="reply" type="checkbox"> جرّبت استقبال رسالة والرد عليها من حساب آخر</label>
+<label><input id="safe" type="checkbox"> راجعت النص والصورة ولا يوجد عطل حرج مفتوح</label>
+<p id="gate" role="status"></p></fieldset>
+<button id="copy" disabled>نسخ الدعوة</button>
 <button id="cohort">تنزيل سجل المجموعة</button>
 <button id="social">تنزيل سجل ٢٤ و٧٢ ساعة</button>
 <p role="status" id="feedback"></p>
@@ -40,6 +46,7 @@ const markets={EG:['مصر','EGP'],SA:['السعودية','SAR'],AE:['الإما
 const channels={FB:'فيسبوك',IG:'إنستجرام',TT:'تيك توك'};
 const tasks={
  S:['السوق','tool/82','Market.png',['نازلة السوق؟','بتنسي طلبات؟','قسّمي طلباتك حسب المحلات. اكتبي القسم والمحل وبعدها الصنف وكميته ووحدته لنفس القسم.'],['طالعة للمقاضي؟','وش باقي من المقاضي؟','رتّبي المقاضي حسب المحلات. اكتبي القسم والمحل ثم الصنف وكميته ووحدته في نفس القسم.'],['رايحة للتسوّق؟','وش ناقص البيت؟','وزّعي مشترياتك على المحلات. اختاري لكل قسم محلًا وأضيفي الصنف وكميته ووحدته للقسم نفسه.']],
+ D:['المصروف','tool/122','Daily.png',['الشهر لسه طويل؟','فاضل كام للنهارده؟','جرّبي بمبلغ افتراضي وعدد الأيام وشوفي نصيب كل يوم.'],['كم باقي إلى آخر الشهر؟','كيف توزعين المصروف؟','جرّبي مبلغًا افتراضيًا وعدد الأيام وشوفي توزيع المصروف.'],['كم مصروف اليوم؟','كيف يتوزع المبلغ حتى نهاية الشهر؟','جرّبي مبلغًا افتراضيًا وعدد الأيام وشوفي نصيب كل يوم.']],
  M:['منيو الأسبوع','tool/1','Menu.png',['هنطبخ إيه بكرة؟','محتارة في أكل الأسبوع؟','اكتبي أكلات البيت كل أكلة في سطر واختاري أكلة لكل يوم.'],['وش نطبخ بكرة؟','وش جدول طبخ الأسبوع؟','اكتبي أكلاتكم المفضلة كل أكلة في سطر واختاري لكل يوم وجبة.'],['ما وجبة الغد؟','كيف ترتبين وجبات الأسبوع؟','اكتبي كل أكلة في سطر ثم اختاري وجبة لكل يوم.']],
  R:['رمضان','ramadan','Ramadan.png',['محتارة في الفطار؟','إيه ناقص للسحور؟','اختاري الفطار والسحور وانسخي قايمة الناقص.'],['وش فطور اليوم؟','وش ناقص للسحور؟','اختاري الفطور والسحور وانسخي المقاضي.'],['ماذا نجهّز للفطور؟','ماذا ينقص السحور؟','اختاري الفطور والسحور وانسخي قائمة المشتريات.']]
 };
@@ -53,7 +60,7 @@ function campaign(country,platform,task,variant,start){
  const [title,path,file]=tasks[task],copy=tasks[task][country==='EG'?3:country==='SA'?4:5];
  const id=[country,platform,task,variant].join('-');
  const link='https://mahmoud2590698-gif.github.io/set-elbeit/#/'+path;
- const message=[copy[variant==='A'?0:1],copy[2],link,'لو واجهتك مشكلة، ردي هنا باسم الخطوة فقط.'].join('\n');
+ const message=[copy[variant==='A'?0:1],copy[2],...(task==='D'?['دقة '+fxCode+' '+(fx[fxCode]===3?'٣ خانات':'خانتان')]:[]),link,'لو واجهتك مشكلة، ردي هنا باسم الخطوة فقط.'].join('\n');
  const cohort=[at(0).slice(0,10),name,fxCode,channel,id,title,...Array(17).fill(''),'مسؤول المبيعات',at(168).slice(0,10),''].join(',');
  const social=[24,72].map(h=>[channel,at(0),'دعوة خاصة',id,'',link,h,...Array(11).fill('')].join(','));
  return {id,file,message,link,times:[24,72,168].map(at),cohort:header+'\n'+cohort,social:[socialHeader,...social].join('\n')};
@@ -121,16 +128,29 @@ function add(parent,tag,s){const n=document.createElement(tag);n.textContent=s;p
 for(const [id,items] of [['country',markets],['channel',channels],['task',tasks]]){
  for(const [key,val] of Object.entries(items))add(el(id),'option',Array.isArray(val)?val[0]:val).value=key;
 }
-function prepare(){
+const checks=['tested','reply','safe'].map(el);
+function readiness(){
+ const ready=checks.every(box=>box.checked)&&!!el('message').value;
+ el('copy').disabled=!ready;
+ el('gate').textContent=ready?'جاهزة لدعوة خاصة فقط':'النسخ متوقف لحد ما تكتمل المراجعة';
+ return ready;
+}
+function prepare(event){
+ if(checks.includes(event?.target)){readiness();return}
+ for(const box of checks)box.checked=false;
+ el('checklink').removeAttribute('href');
  el('feedback').textContent='';
  const buttons=['copy','cohort','social'].map(el);
  try{
   const c=campaign(...['country','channel','task','variant','start'].map(id=>el(id).value));
+  el('checklink').href=c.link;
   el('code').textContent=c.id+' • '+c.file;
   el('message').value=c.message;
   el('timing').textContent=['النقرات بعد ٢٤ ساعة','البدايات بعد ٧٢ ساعة','العودة بعد أسبوع'].map((s,i)=>s+' '+c.times[i]).join('　•　');
   for(const btn of buttons)btn.disabled=false;
+  readiness();
   el('copy').onclick=async()=>{
+   if(!readiness())return;
    try{await navigator.clipboard.writeText(c.message);el('feedback').textContent='تم النسخ'}
    catch{el('message').select();el('feedback').textContent='النص محدد، انسخيه يدويًا'}
   };
@@ -142,11 +162,12 @@ function prepare(){
   };
  }catch(e){
   el('code').textContent=el('message').value='';
-  el('timing').textContent=e.message;
+  readiness();el('timing').textContent=e.message;
   for(const btn of buttons){btn.disabled=true;btn.onclick=null}
  }
 }
 el('prep').oninput=prepare;
+if(typeof window!=='undefined')window.addEventListener('pageshow',()=>prepare());
 prepare();
 function show(csv,demo=false){
  const cards=el('cards');cards.replaceChildren();
