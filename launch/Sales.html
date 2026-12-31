@@ -1,0 +1,103 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ست البيت | متابعة المبيعات</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:24px 5%;max-width:1180px;background:#fff6f0;color:#48162b;font:17px/1.7 Tahoma,Arial,sans-serif}
+header{background:#300d28;color:white;padding:26px;border-radius:24px}h1,h2,p{margin:5px 0}header b{color:#ff91ba}button,label{display:inline-block;border:0;border-radius:14px;color:white;background:#9a144e;padding:11px 18px;margin:6px 0;font:inherit;cursor:pointer}
+input{max-width:100%}article{margin-top:16px;border-radius:18px;background:white;border:1px solid #efd7db;padding:20px;overflow-wrap:anywhere}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0}section p{background:#fff2ed;border-radius:12px;padding:12px}strong{display:block;font-size:21px;color:#951448}
+small{display:block}#note{font-weight:bold;color:#93194d}select{font:inherit;padding:6px;border-radius:10px}button:focus-visible,label:focus-within{outline:3px solid #fa7797}
+</style>
+<header><b>ست البيت　 /　 إدارة المبيعات</b><h1>مين رجعت؟ وإيه اللي كسبنا؟</h1><p>راجعي كل مجموعة بعملتها. الملف يفضل على جهازك ومفيش إرسال أو تخزين للبيانات.</p></header>
+<p>حمّلي نسخة خاصة من Cohorts.csv بترميز UTF-8. صف واحد لكل أسبوع وبلد ومنصة وإعلان. اكتبي صفر لما تتأكدي منه وسيبي المجهول فاضي.</p>
+<label>فتح سجل المتابعة <input id="file" type="file" accept=".csv"></label>
+<button id="demo">جرّبي مثال افتراضي</button>
+<button id="clear">مسح العرض</button>
+<p id="note" role="status"></p>
+<div id="cards"></div>
+<small>الإتمام من البادئات. العودة والمجهول ممن مر أسبوع على بدايتهن. النتيجة بعد المردود والضرائب والرسوم والخدمة والإعلان والثابت. تكلفة العميل من المشترين الجدد المنسوبين للقناة. لا تجمعي العملات أو تنسبي تكرار الشراء لأول عملية.</small>
+<script>
+const header="أسبوع البداية,البلد,العملة,المنصة,رمز الإعلان,المهمة,الوصول,النقرات,البادئات,إتمام مستقل,مر أسبوع,عودة مؤكدة,مجهول,طلب عرض سعر,مشترون جدد من القناة,محصل,مردود,ضرائب للغير,رسوم,خدمة ودعم متغير,إنفاق,ثابت مخصص,عائق حرج,مسؤول,موعد مراجعة,قرار";
+const fx={EGP:2,SAR:2,AED:2,QAR:2,BHD:3,KWD:3,OMR:3};
+function parse(text){
+ const rows=[];let row=[],word='',quoted=false;
+ for(let i=0;i<text.length;i++){
+  const c=text[i];
+  if(c==='"'){
+   if(quoted&&text[i+1]==='"'){word+=c;i++}else quoted=!quoted;
+  }else if(!quoted&&(c===','||c==='\n')){
+   row.push(word.trim());word='';
+   if(c==='\n'){if(row.some(Boolean))rows.push(row);row=[]}
+  }else word+=c;
+ }
+ if(quoted)throw Error('علامات الاقتباس غير مكتملة');
+ row.push(word.trim());if(row.some(Boolean))rows.push(row);
+ if(rows.shift()?.join(',')!==header)throw Error('استخدمي عناوين نموذج Cohorts.csv بنفس الترتيب');
+ return rows;
+}
+function evaluateRow(row){
+ if(row.length!==26||row.slice(0,6).some(x=>!x))throw Error('راجعي عدد الأعمدة وهوية المجموعة');
+ const currency=row[2].toUpperCase();
+ if(!Object.hasOwn(fx,currency))throw Error('استخدمي رمز العملة مثل SAR أو EGP');
+ const scale=10**fx[currency];
+ const nums=row.slice(6,22).map((s,i)=>{
+   if(!s)return null;
+   const v=s.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace('٫','.');
+   if(!/^\d+(\.\d+)?$/.test(v)||(v.split('.')[1]?.length||0)>(i<9?0:fx[currency])||Number(v)>1e11)throw Error('راجعي '+header.split(',')[6+i]);
+   return Math.round(Number(v)*(i<9?1:scale));
+ });
+ const [reach,click,start,done,week,back,unknown,intent,buy,gross,refund,tax,fees,service,ads,fixed]=nums;
+ const known=(...v)=>v.every(x=>x!==null);
+ if((known(start,done)&&done>start)||(known(start,week)&&week>start)||(known(back,unknown,week)&&back+unknown>week))throw Error('الأعداد أكبر من حجم المجموعة');
+ const rate=(a,b)=>known(a,b)&&b?a/b:null;
+ const completion=rate(done,start),retention=rate(back,week);
+ const net=known(gross,refund,tax,fees,service,ads,fixed)?gross-refund-tax-fees-service-ads-fixed:null;
+ const cac=rate(ads,buy);
+ const blocked=row[22];
+ let action='استكملي بيانات التجربة';
+ if(['نعم','1','١'].includes(blocked))action='أوقفي المسار وعالجي العائق الحرج';
+ else if(!['لا','0','٠'].includes(blocked))action='تأكدي من عدم وجود عائق حرج';
+ else if(reach>0&&click===0)action='اختبري الرابط والعنوان قبل زيادة الإنفاق';
+ else if(click>0&&start===0)action='راجعي فتح الصفحة من داخل التطبيق وطابقيها مع الإعلان';
+ else if(!known(completion,week,unknown,back)||week<30)action='استكملي متابعة ٣٠ مشاركة مرّ على بدايتهن أسبوع';
+ else if(unknown/week>0.2)action='المتابعة ناقصة. راجعي نسب الرد';
+ else if(completion<0.7)action='بسّطي أول خطوة متعثرة';
+ else if(retention<0.3)action='اختبري سبب العودة قبل توسيع الحملة';
+ else if(ads>0&&buy===0)action='أوقفي زيادة الإنفاق. راجعي العرض ومسار الشراء';
+ else if(net!==null&&net<0)action='راجعي التكلفة والسعر قبل أي زيادة';
+ else if(net>0&&buy>0)action='راجعي مجموعة ثانية رابحة والتسويات قبل قرار التوسع';
+ else action='وسّعي الدعوات فقط واختبري الطلب على الباقة';
+ const money=n=>n===null?'غير محسوب':(n/scale).toFixed(fx[currency])+' '+currency;
+ const pct=x=>x===null?'غير محسوب':(100*x).toFixed(1)+'٪';
+ return {net,cac,action,values:{'إتمام مستقل':pct(completion),'عودة أسبوعية':pct(retention),'طلب سعر':intent??'غير معروف','عملاء جدد':buy??'غير معروف','تكلفة العميل':money(cac),'نتيجة التشغيل':money(net)}};
+}
+</script>
+<script>
+const el=id=>document.getElementById(id);
+function add(parent,tag,s){const n=document.createElement(tag);n.textContent=s;parent.append(n);return n}
+function show(csv,demo=false){
+ const cards=el('cards');cards.replaceChildren();
+ try{
+ const rows=parse(csv),keys=new Set();
+ el('note').textContent=demo?'بيانات افتراضية للتجربة فقط':'عدد المجموعات في الملف '+rows.length;
+ rows.forEach((r,i)=>{
+ const a=add(cards,'article','');
+ try{
+ const k=JSON.stringify(r.slice(0,5));
+ if(keys.has(k))throw Error('مجموعة مكررة. راجعي السجل');
+ keys.add(k);
+ const result=evaluateRow(r);
+ add(a,'h2',[r[1],r[3],r[4]].join(' • '));
+ add(a,'small',r[0]+'　/　'+r[5]);
+ const grid=add(a,'section','');
+ for(const [name,value] of Object.entries(result.values))add(add(grid,'p',name),'strong',value);
+ add(a,'strong',result.action);
+ add(a,'small','المسؤول '+(r[23]||'غير محدد')+'　•　المراجعة '+(r[24]||'غير محددة'));
+ if(r[25])add(a,'p',r[25]);
+ }catch(e){add(a,'strong','صف '+(i+2)+' — '+e.message)}
+ });
+ }catch(e){el('note').textContent=e.message}
+}
+el('file').onchange=async e=>{const f=e.target.files[0];if(f)show(await f.text())};
+el('demo').onclick=()=>{el('file').value='';show(header+'\n2027-01-04,مصر,EGP,فيسبوك,EG-FB-S-A,السوق,2500,110,40,32,30,10,3,14,10,500,50,30,20,100,200,150,لا,مدير المبيعات,2027-01-12,مثال خسارة رغم وجود مبيعات',true)};
+el('clear').onclick=()=>{el('file').value='';el('cards').replaceChildren();el('note').textContent=''};
+</script></html>
