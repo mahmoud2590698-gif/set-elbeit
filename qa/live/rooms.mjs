@@ -36,6 +36,41 @@ try{
  for(const p of ['family-room','album','menu'])await call(p,null,204);
  const state=JSON.parse(process.env.INVITES||process.env.HOSTS||'{}'),invites={};
  const failures=[];
+ // Use only the public offer. Never simulate an entitlement on Pages.
+ const ui=phase!=='verify' && Date.now()<Date.parse('2027-01-18T00:00:00+02:00');
+ if(ui){
+  await page.goto(home+'#/pricing',{waitUntil:'domcontentloaded'});
+  await page.locator('.seb-plan-card.is-featured').getByTestId('preview-full').click({timeout:20000});
+  await page.getByText('معاينة مؤقتة مفتوحة',{exact:true}).waitFor();
+  page.setDefaultTimeout(12000);
+  console.log('Room forms: public preview');
+ }else console.log('Protocol checks');
+ async function useForm(id,s,subject,detail){
+  await page.evaluate(n=>location.hash='#/tool/'+n,id);
+  const panel=page.locator('[data-room="'+id+'"]');
+  await panel.locator('summary').click();
+  await panel.locator('input').first().fill(guest?'تجربة ب':'تجربة أ');
+  const click=name=>panel.getByRole('button',{name,exact:true}).click();
+  if(!guest){
+   const [created]=await Promise.all([
+    page.waitForResponse(r=>r.url()===api+'/api/family-room'&&r.request().method()==='POST'&&r.request().postDataJSON().action==='create'),
+    click('إنشاء غرفة')
+   ]);
+   check(created.ok(),'Create failed');
+   const auth=await created.json();
+   check((await panel.locator('[data-code]').inputValue())===auth.code,'Invite mismatch');
+   return auth;
+  }
+  await panel.locator('input').last().fill(s.code);
+  await click('دخول الغرفة');
+  await panel.locator('[data-subject]').fill(subject);
+  const input=panel.locator('[data-detail]');
+  if(layouts[id][2].includes('|'))await input.selectOption(detail);
+  else await input.fill(detail);
+  await click('إرسال للغرفة');
+  await panel.locator('article').first().waitFor();
+ }
+
  for(const id of [...ids,632,683]){
   try{
    const s=state[id];
@@ -61,8 +96,10 @@ try{
     const subject=id===581?'2027-01-31':id===808?'١٢':'تجربة '+id;
     const detail=[81,551].includes(id)?'٣':layouts[id][2].split('|')[0];
     if(phase==='host'){
-     state[id]=await room('create',{name:'تجربة أ'});
+     state[id]=ui?await useForm(id):await room('create',{name:'تجربة أ'});
      invites[id]={code:state[id].code};
+    }else if(guest&&ui){
+     await useForm(id,s,subject,detail);
     }else if(guest){
      const auth=await room('join',{...s,name:'تجربة ب'});
      const view=await room('put',{...auth,subject,detail});

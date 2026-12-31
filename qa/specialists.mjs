@@ -12,6 +12,11 @@ await inApp(async({page,go,fits})=>{
   await p.locator('select').last().selectOption('3');
   await fee.fill('-1');assert.match(await card.innerText(),/موجب/);
   await fee.fill('١٢٫٣٥');assert.ok((await card.innerText()).includes('37.05 '+currency));
+  await fee.fill('١٠٫١٢٥');
+  const status=await card.locator('[role=status]').innerText();
+  if(['الأردن','الكويت','البحرين','عمان'].includes(country))assert.ok(status.includes('30.375 '+currency));
+  else assert.match(status,/منزلتين/);
+  await fee.fill('10.1251');assert.match(await card.innerText(),/موجب/);
   await fits();await q.fill('zzz');assert.equal(await p.locator('article').count(),0);
  }
  await p.locator('select').first().selectOption('مصر');await q.fill('احمد');assert.equal(await p.locator('article').count(),1);

@@ -32,6 +32,8 @@ export default function Specialists(_:ActionProps){
  const [country,choose]=useState('مصر'),[query,search]=useState(''),[count,setCount]=useState('1');
  const [fees,setFees]=useState<Record<string,string>>({});
  const [currency,list]=directory[country];
+ const three=['الأردن','الكويت','البحرين','عمان'].includes(country);
+ const scale=three?1000:100;
  const norm=(s:string)=>s.toLowerCase().replace(/[اأإآ]/g,'ا').replace(/ى/g,'ي').trim();
  const matches=list.filter(([name,specialty])=>norm(name+' '+specialty).includes(norm(query)));
  return <section className="seb-plus" data-specialists>
@@ -45,12 +47,12 @@ export default function Specialists(_:ActionProps){
   <p>أسعار الكشف المنشورة عند المراجعة في ٢٨ ديسمبر ٢٠٢٦ استرشادية. قد تختلف المتابعة عن الكشف الأول. للحساب أدخلي سعر الزيارة الذي تأكدتِ منه. لا تُحفظ هذه القيم عند مغادرة الدليل.</p>
   {!matches.length&&<p role="status">لا توجد نتيجة مطابقة. جرّبي اسمًا آخر أو امسحي البحث.</p>}
   <div className="seb-plus-grid">{matches.map(([name,specialty,url,price])=>{
-    const fee=western(fees[name]),valid=/^\d{1,6}(\.\d{1,2})?$/.test(fee);
+    const fee=western(fees[name]),valid=(three?/^\d{1,6}(\.\d{1,3})?$/:/^\d{1,6}(\.\d{1,2})?$/).test(fee);
     return <article key={name} data-spot><h3>{name}</h3><p>{specialty}</p>
      <a href={url} target="_blank" rel="noopener noreferrer">{new URL(url).hostname.includes('vezeeta')?'صفحة الحجز على فيزيتا':country==='قطر'?'ملف المستشفى':country==='البحرين'?'دليل أطباء وزارة الصحة':country==='الكويت'||country==='عمان'?'خدمة وزارة الصحة':'سجل هيئة الصحة بدبي'}</a>
      <p>{price?'كشف منشور بقيمة '+price+' '+currency:'استعلمي عن السعر من الجهة'}</p>
      <label className="set-field">سعر الزيارة المؤكد ({currency})<input autoComplete="off" inputMode="decimal" value={fees[name]||''} onChange={e=>setFees({...fees,[name]:e.target.value})}/></label>
-     <p role="status">{!fee?'':valid?'التقدير الشهري '+Math.round(Number(fee)*100)*Number(count)/100+' '+currency:'اكتبي مبلغًا موجبًا أو صفرًا بمنزلتين عشريتين كحد أقصى.'}</p>
+     <p role="status">{!fee?'':valid?'التقدير الشهري '+Math.round(Number(fee)*scale)*Number(count)/scale+' '+currency:'اكتبي مبلغًا موجبًا أو صفرًا ب'+(three?'ثلاث منازل عشرية':'منزلتين عشريتين')+' كحد أقصى.'}</p>
     </article>
   })}</div>
   <small>للمقارنة في دفتر الميزانية أدناه استخدمي عملة واحدة في كل مرة.</small>
