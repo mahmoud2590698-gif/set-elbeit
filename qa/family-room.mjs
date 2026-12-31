@@ -73,7 +73,13 @@ await inApp(async({page,go,btn,width,fits})=>{
  });
  await go(59);
  for(let i=0;i<40&&!probes;i++)await page.waitForTimeout(100);
- assert.ok(probes);assert.equal(await page.locator('[data-room]').count(),0);
+ assert.ok(probes);
+ await page.locator('[data-room-local]').waitFor();
+ assert.equal(await page.locator('[data-room]').count(),0);
+ await page.unroute('**/api/family-room');
+ await click(page,'إعادة فحص الاتصال بالغرف');
+ await page.locator('[data-room="59"] summary').waitFor();
+ assert.equal(await page.locator('[data-room-local]').count(),0);
  await fits();
  }finally{await guest.close()}
 });

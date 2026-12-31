@@ -19,15 +19,22 @@ export default function FamilyRoom({id,values,apply}:ActionProps){
  const [person,setPerson]=useState(''),[deadline,setDeadline]=useState('09:00'),[note,say]=useState('');
  const sequence=useRef(0),alerted=useRef('');
  const [supported,enable]=useState(false);
+ const [failed,fail]=useState(false),[attempt,retry]=useState(0);
  const turn=id===154?jam3iyaTurn(values.members,values.start):null;
  useEffect(()=>{
+  let active=true;
+  fail(false);
   const controller=new AbortController();
   const timer=setTimeout(()=>controller.abort(),4500);
   sharingFetch('/api/family-room',{method:'HEAD',credentials:'omit',cache:'no-store',redirect:'error',signal:controller.signal})
-   .then(r=>{if(r.status===204&&r.headers.get('X-Family-Room')==='1')enable(true)})
-   .catch(()=>{}).finally(()=>clearTimeout(timer));
-  return ()=>{controller.abort();clearTimeout(timer)};
- },[]);
+   .then(r=>{
+    if(!active)return;
+    if(r.status===204&&r.headers.get('X-Family-Room')==='1')enable(true);
+    else fail(true);
+   })
+   .catch(()=>{if(active)fail(true)}).finally(()=>clearTimeout(timer));
+  return ()=>{active=false;controller.abort();clearTimeout(timer)};
+ },[attempt]);
  function clear(){first('');second('');edit(null)}
  function close(){session(null);set(null);clear();code('');warn('');network(false);say('');alerted.current=''}
  async function request(action:string,extra:Record<string,unknown>={}){
@@ -95,20 +102,23 @@ export default function FamilyRoom({id,values,apply}:ActionProps){
   download(new Blob([calendar([{at,repeat:'daily',uid:crypto.randomUUID(),label:'تذكير الأداة '+id}])],{type:'text/calendar;charset=utf-8'}),'reminders-'+id+'.ics');
   say('استوردي الملف في التقويم وتحققي من تشغيل التنبيهات فيه.');
  }
- if(!supported)return null;
+ if(!supported)return failed?<section data-room-local className="seb-plus">
+  <p role="status">تعذّر الاتصال بالغرفة المشتركة. الدفتر المحلي يعمل على جهازك.</p>
+  {button('إعادة فحص الاتصال بالغرف',()=>retry(n=>n+1))}
+ </section>:null;
  const rows=view?.rows.slice()||[];
  if(id===581)rows.sort((a,b)=>a.subject.localeCompare(b.subject));
  if(id===551)rows.sort((a,b)=>+b.detail-+a.detail);
  if(id===808)rows.sort((a,b)=>+a.subject-+b.subject);
  return <details className="seb-plus" data-room={id} style={{overflowWrap:'anywhere'}}><summary>غرفة مؤقتة • {title}</summary>
- <p>تعمل على استضافة تدعم الغرف. المحتوى في ذاكرة الخادم لمدة ساعة كحد أقصى. لا نرسل دفتر الأداة. كل من لديه الرمز يمكنه الدخول وقراءة المنشور. شاركيه مع أشخاص موثوقين فقط.</p>
+ <p>تعمل على استضافة تدعم الغرف. تنتهي صلاحية الغرفة بعد ساعة من إنشائها. لا نرسل دفتر الأداة. كل من لديه الرمز يمكنه الدخول وقراءة المنشور. شاركيه مع أشخاص موثوقين فقط.</p>
  <p>استخدمي اسمًا مستعارًا وتجنبي بيانات الاتصال والصحة والمال. الأسماء غير موثّقة. {supervised?'تراجع صاحبة الغرفة مشاركات الأعضاء قبل عرضها.':'يرى الأعضاء المشاركات مباشرة.'} التحديث أثناء فتح الصفحة، دون ضمان وصول التنبيه أو الاستجابة في الطوارئ.</p>
  {id===154&&<section data-jam3iya>
   <h3>تذكير الدور من الجدول</h3>
   <p>يُحسب الدور من أسماء الأعضاء وأول شهر في النموذج أعلاه. لا تُرسل المبالغ إلى الغرفة.</p>
   {turn?<p data-turn>{turn.state==='الدور الحالي'?'الدور هذا الشهر: '+turn.name+' · '+turn.month:turn.state==='قبل البداية'?'لم يبدأ الجدول بعد. أول دور: '+turn.name: 'انتهت أدوار هذه الجمعية حسب الجدول.'}</p>:<p>أكملي الأعضاء وأول شهر ثم احسبي الجدول.</p>}
  </section>}
- {!supported?<p role="status" data-room-local>الغرفة المشتركة تحتاج خادمًا مستضافًا، وهي غير متاحة على هذه النسخة. الدفتر المحلي يعمل على جهازك.</p>:!auth?<><label className="set-field">اسم مستعار<input value={alias} maxLength={24} onChange={e=>name(e.target.value)}/></label>
+ {!auth?<><label className="set-field">اسم مستعار<input value={alias} maxLength={24} onChange={e=>name(e.target.value)}/></label>
  {button('إنشاء غرفة',()=>request('create',{name:alias}),!alias.trim())}
  <label className="set-field">أو أدخلي رمز صاحبة الغرفة<input dir="ltr" autoComplete="off" value={invite} onChange={e=>code(e.target.value.trim())}/></label>
  {button('دخول الغرفة',()=>request('join',{name:alias,code:invite}),!alias.trim()||!invite)}</>:<>

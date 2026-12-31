@@ -55,7 +55,8 @@ export default {
         }
         if (typeof body.code !== 'string' || body.code.length !== 48) return reply(json(400));
         try {
-          return reply(json(200, await env.ROOMS.getByName(body.code).act(body)));
+          const result = await env.ROOMS.getByName(body.code).act(body);
+          return reply(json(result.status, result.data || {}));
         } catch (error) {
           return reply(json(error.status || 400));
         }

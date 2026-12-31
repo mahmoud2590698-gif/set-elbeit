@@ -56,6 +56,17 @@ try {
   assert.equal(view.rows[0].subject, 'سكر');
   assert.equal(view.people, 2);
 
+  const other = await (await post('/api/family-room', {id:59,action:'create',name:'ثانية'})).json();
+  const read = auth => post('/api/family-room', {id:59,action:'read',...auth});
+  assert.deepEqual((await (await read(other)).json()).rows, []);
+  for (const key of [other.key, [guest.key], 'constructor', '__proto__']) {
+    assert.equal((await read({...host,key})).status,403);
+  }
+  for (const auth of [host,other]) {
+    assert.equal((await post('/api/family-room',{id:59,action:'leave',...auth})).status,200);
+    assert.equal((await read(auth)).status,404);
+  }
+
   const album = await (await post('/api/album', {}, { 'X-Action': 'create', 'Content-Type': 'application/json' })).json();
   const listed = await (await post('/api/album', {}, { 'X-Action': 'list', 'X-Key': album.owner })).json();
   const photo = jpeg.encode({ width: 16, height: 16, data: Buffer.alloc(1024, 80) }, 90).data;

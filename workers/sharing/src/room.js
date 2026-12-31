@@ -27,7 +27,17 @@ export class RoomDO extends DurableObject {
     return { code, key };
   }
 
+  // Custom exception properties need not survive a Durable Object RPC boundary.
   async act(body) {
+    try {
+      return { status: 200, data: await this.applyAction(body) };
+    } catch (error) {
+      if (error.status) return { status: error.status };
+      throw error;
+    }
+  }
+
+  async applyAction(body) {
     const room = await this.load();
     const { action, id } = body;
     if (!room || room.id !== id || room.until <= Date.now()) deny(404);
@@ -41,10 +51,11 @@ export class RoomDO extends DurableObject {
       await this.save(room);
       return { code: body.code, key };
     }
-    if (!room.users[body.key]) deny(403);
+    if (typeof body.key !== 'string' || !Object.hasOwn(room.users, body.key)) deny(403);
     const host = body.key === room.owner;
     if (action === 'leave') {
       if (host) {
+        await this.ctx.storage.deleteAlarm();
         await this.ctx.storage.deleteAll();
         await this.env.REGISTRY.getByName('global').release('rooms');
       } else {
@@ -75,7 +86,7 @@ export class RoomDO extends DurableObject {
       if (action === 'approve') { if (!host) deny(403); row.pending = false; row.rev++; }
       else { if (!host && row.owner !== body.key) deny(403); room.rows = room.rows.filter(item => item !== row); }
     } else if (action !== 'read') deny();
-    await this.save(room);
+    if (action !== 'read') await this.save(room);
     return {
       host,
       until: room.until,
@@ -87,7 +98,8 @@ export class RoomDO extends DurableObject {
 
   async alarm() {
     const room = await this.load();
-    if (room && room.until > Date.now()) {
+    if (!room) return;
+    if (room.until > Date.now()) {
       await this.ctx.storage.setAlarm(room.until);
       return;
     }
