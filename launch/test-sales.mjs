@@ -1,3 +1,4 @@
+import {offer,advance,startInvite,current,clearInvite,day,line} from '../src/shell/campaign.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
@@ -31,9 +32,13 @@ for(const country of ['EG','SA','AE','KW','QA','BH','OM']){
    for(const variant of ['A','B']){
     const c=campaign(country,platform,task,variant,start);
     ids.add(c.id);
+    assert.equal(c.landing,"https://mahmoud2590698-gif.github.io/set-elbeit/#/try/"+c.id);
+    assert.equal(offer(c.id).route,"#/"+route);
+    assert.equal(offer(c.id).head,c.message.split("\n")[0]);
+    assert.equal(offer(c.id).art,c.file.replace(".png",".webp"));
     if(task==='D')assert.ok(c.message.includes(['BH','KW','OM'].includes(country)?'٣ خانات':'خانتان'));
     assert.equal(c.link,'https://mahmoud2590698-gif.github.io/set-elbeit/#/'+route);
-    assert.ok(c.message.includes(c.link));
+    assert.ok(c.message.includes(c.landing));
     assert.equal(c.times.join('|'),'2027-01-05 18:00|2027-01-07 18:00|2027-01-11 18:00');
     const [entry]=parse('\ufeff'+c.cohort);
     assert.equal(entry[4],c.id);
@@ -45,7 +50,7 @@ for(const country of ['EG','SA','AE','KW','QA','BH','OM']){
      const cols=r.split(',');
      assert.equal(cols.length,18);
      assert.equal(cols[3],c.id);
-     assert.equal(cols[5],c.link);
+     assert.equal(cols[5],c.landing);
      assert.equal(+cols[6],[24,72][i]);
     });
    }
@@ -123,3 +128,42 @@ for(const line of checksFile.slice(1)){
 }
 assert.equal(codes.size,84);
 console.log('84 channel checks mapped to campaign links');
+
+const {summaries}=vm.runInNewContext(logic+';({summaries})');
+const data=new Map();
+globalThis.localStorage={setItem:(k,v)=>data.set(k,v),getItem:k=>data.get(k),removeItem:k=>data.delete(k)};
+const today='2027-01-04';
+assert.equal(day(new Date('2027-01-03T22:10Z')),today);
+assert.equal(offer('SA-IG-S-C'),null);
+assert.equal(offer('SA-IG-S-A/../../'),null);
+assert.equal(startInvite('EG-FB-M-B',false,today),null);
+assert.equal(data.size,0);
+for(const id of ids){
+ const {route,art}=offer(id);
+ assert.ok(readFileSync(new URL('../public/campaign/'+art,import.meta.url)).length>100);
+ const first=startInvite(id,true,today);
+ const ref=first.ref;
+ assert.equal(startInvite(id,true,today).ref,ref);
+ assert.equal(advance(ref,'#/other','open',today),null);
+ assert.equal(advance(ref,route,'finish',today).step,1);
+ const opened=advance(ref,route,'open',today);
+ assert.equal(opened.step,2);
+ const result=advance(ref,route,'result',today);
+ assert.equal(result.step,3);
+ assert.equal(advance(ref,route,'finish',today).step,4);
+ assert.equal(advance(ref,route,'open',today).back,false);
+ const last=advance(ref,route,'open','2027-01-11');
+ assert.equal(last.back,true);
+ const lines=[last,result,first,opened,last].map(line).join('\n');
+ assert.equal(summaries(lines)[0][1].join(','),'1,1,1,1,1');
+ assert.equal(current('2027-01-12'),null);
+ assert.equal(advance(ref,route,'open','2027-01-12'),null);
+}
+assert.throws(()=>summaries('SEB1|invalid'));
+assert.throws(()=>summaries('SEB1|EG-FB-S-A|2027-02-31|1111111111111111|3|0'));
+assert.throws(()=>summaries('<script>alert(1)'));
+localStorage.setItem=()=>{throw Error('blocked')};
+assert.equal(startInvite('EG-FB-D-A',true,today),null);
+assert.ok(clearInvite());
+console.log('Invite opt-in, lifecycle, seven-day window, import and deduplication passed');
+

@@ -1,3 +1,4 @@
+import {InviteProgress} from './Campaign';
 import {OfferBanner} from './OfferBanner';
 import React from 'react';
 import {Shell} from './chrome';
@@ -141,6 +142,7 @@ export function PilotBar(){
     return ()=>watch.disconnect();
   },[route,enabled,task]);
   return <div className="pilot-bar">
+    <InviteProgress key={route} route={route}/>
     {route!=='#/pilot'&&<a href="#/pilot">{enabled?'ملخص تجربتي':'دعوة التجربة'}</a>}
     <button type="button" onClick={()=>setShow(true)}>رأيك أو مشكلة</button>
     {r&&tasks.includes(task)&&<button disabled={r.finished.includes(task)} onClick={()=>mark(task,'finished')}>{r.finished.includes(task)?'✓ خلصت المهمة':'خلصت المهمة'}</button>}
